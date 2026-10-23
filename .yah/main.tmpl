@@ -115,4 +115,9 @@ and successful verification do not enlarge authority.
 
 {{template "fragments/swarm" .}}
 {{template "fragments/research" .}}
+**Understand lazy build-cache setup.** The harness lazily
+copies `.lake/build` into each jj workspace on the
+first `lake` invocation run in that workspace. It is
+not copied when the workspace is created.
+
 {{template "fragments/lake" .}}
