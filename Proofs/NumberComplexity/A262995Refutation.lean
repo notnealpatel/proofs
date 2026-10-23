@@ -62,11 +62,13 @@ def pairSet (n : ℕ) : Set (ℕ × ℕ) :=
   {p | 0 < p.1 ∧ 0 < p.2 ∧
     n = Nat.primeCounting (p.1 * (p.1 + 1) / 2) + Nat.primeCounting (1 + p.2 * (p.2 + 1) / 2)}
 
+example : (1, 1) ∈ pairSet 1 := by
+  change 0 < 1 ∧ 0 < 1 ∧ 1 = Nat.primeCounting 1 + Nat.primeCounting 2
+  decide
+
 /-- OEIS A262995: the number of ordered pairs `(k, m)` with `k > 0`, `m > 0` and
-`n = π(k(k+1)/2) + π(1 + m(m+1)/2)`.  Mathematically the set is finite for
-every `n` because `π` is unbounded, but that global finiteness fact is not
-proved in this module.  The refutation below instead proves the relevant pair
-set empty, so its use of `Set.ncard` does not depend on that residual bridge. -/
+`n = π(k(k+1)/2) + π(1 + m(m+1)/2)`.  The set is finite for every `n`
+(`pairSet_finite`), so `Set.ncard` is the honest count. -/
 noncomputable def a (n : ℕ) : ℕ := (pairSet n).ncard
 
 /-- **Sun's conjecture (A262995, Zhi-Wei Sun, Oct 07 2015).**
@@ -1219,6 +1221,19 @@ theorem pairSet_subset (n K M : ℕ) (hK : n < Nat.primeCounting (K * (K + 1) / 
     have hmono := Nat.monotone_primeCounting
       (Nat.add_le_add_left (tri_mono (show M ≤ m by omega)) 1)
     omega
+
+/-- The pair set is finite for every `n`, because `π` is unbounded. -/
+theorem pairSet_finite (n : ℕ) : (pairSet n).Finite := by
+  obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp
+    (Nat.tendsto_primeCounting.eventually (Filter.eventually_gt_atTop n))
+  have htri : N ≤ (2 * N) * (2 * N + 1) / 2 := by
+    have hmul : 2 * N ≤ (2 * N) * (2 * N + 1) :=
+      Nat.le_mul_of_pos_right _ (by omega)
+    simpa using Nat.div_le_div_right (c := 2) hmul
+  have hK : n < Nat.primeCounting ((2 * N) * (2 * N + 1) / 2) := hN _ htri
+  have hM : n < Nat.primeCounting (1 + (2 * N) * (2 * N + 1) / 2) :=
+    hN _ (by omega)
+  exact (Finset.finite_toSet _).subset (pairSet_subset n (2 * N) (2 * N) hK hM)
 
 /-- Under the bounds of `pairSet_subset`, `a(n)` is the cardinality of an
 explicit finite filter. -/
