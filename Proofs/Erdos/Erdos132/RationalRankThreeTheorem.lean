@@ -7,11 +7,19 @@ namespace Erdos132.RationalRankThree
 
 open TwoInteriorCircle
 
-/-- A finite planar configuration with at least five points, rational difference
-rank three, and actual collision-span dimension at most two has two distinct
-positive occurring distances, each realized by at most its number of genuine
-unordered vertex pairs. No coordinate, diameter, or classification premise is
-required. -/
+/-- An algebraic sufficient criterion for the two-sparse-distances conclusion
+of Erdős 132: a finite planar configuration with at least five points, rational
+difference rank three, and actual collision-span dimension at most two has two
+distinct positive occurring distances, each realized by at most `X.card`
+unordered vertex pairs. No additional coordinate, diameter, or classification
+premise is required.
+
+This is a restricted result, not a resolution of Erdős 132. The supplied
+five-point fixture establishes joint nonvacuity of the hypotheses, but all its
+distance multiplicities are at most two, so it does not demonstrate reach
+beyond elementary sparse configurations. Applicability to dense repeated-distance
+families, additional reach over existing sufficient criteria, and novelty have
+not been established. -/
 theorem rational_rank_three_collision_intrinsic (X : Finset Plane)
     (hcard : 5 ≤ X.card) (hrank : Module.finrank ℚ (differenceSpan X) = 3)
     (hcollision : Module.finrank ℚ (intrinsicCollisionSpan X hrank) ≤ 2) :
