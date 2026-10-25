@@ -1,5 +1,9 @@
 # Conjecture-mining ledger
 
+For the bounded campaign's current accounting, verification, and continuation
+points, see [ClosureSnapshot.md](ClosureSnapshot.md). Historical round logs
+remain snapshots rather than current global totals.
+
 This directory is an **iterative research ledger**, not a permanent service.  Each
 team manifest is its cumulative current-team state: when a new bounded batch is
 added, increment its positive-integer `round` and retain prior claims and
