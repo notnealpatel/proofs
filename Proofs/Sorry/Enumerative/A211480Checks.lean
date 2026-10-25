@@ -1,7 +1,7 @@
-import Sorry.Enumerative.A211480Claims
+import Enumerative.A211480Claims
 
 /-!
-A211480 boundary proofs independent of the universal admission.
+A211480 boundary proofs independent of the universal theorem.
 
 Kernel reduction lists exactly the three radius-one signed triples.
 Partition positivity implies parts.card ≤ parts.sum, so three positive
@@ -15,7 +15,7 @@ set_option autoImplicit false
 
 namespace Sorry.Enumerative.A211480Checks
 
-open Sorry.Enumerative.A211480
+open Enumerative.A211480
 
 /-- The radius-one signed class is explicit, with order retained. -/
 theorem signedTriples_one : signedTriples 1 =
@@ -38,17 +38,16 @@ theorem threePartPartitions_zero : threePartPartitions 0 = ∅ := by
 theorem threePartCount_zero : threePartCount 0 = 0 := by
   simp [threePartCount, threePartPartitions_zero]
 
-/-- The structural equality at zero is proved without invoking the admitted
-universal assertion. -/
+/-- The structural equality at zero is proved without invoking the universal assertion. -/
 theorem partition_conjecture_zero : signedTripleCount 0 = threePartCount 0 := by
   rw [signedTripleCount_zero, threePartCount_zero]
 
 end Sorry.Enumerative.A211480Checks
 
-#print axioms Sorry.Enumerative.A211480.partition_conjecture
-#print axioms Sorry.Enumerative.A211480.signedTripleCount_zero
-#print axioms Sorry.Enumerative.A211480.signedTripleCount_one
-#print axioms Sorry.Enumerative.A211480.literalPrintedFormula_false
+#print axioms Enumerative.A211480.partition_conjecture
+#print axioms Enumerative.A211480.signedTripleCount_zero
+#print axioms Enumerative.A211480.signedTripleCount_one
+#print axioms Enumerative.A211480.literalPrintedFormula_false
 #print axioms Sorry.Enumerative.A211480Checks.signedTriples_one
 #print axioms Sorry.Enumerative.A211480Checks.threePartPartitions_zero
 #print axioms Sorry.Enumerative.A211480Checks.threePartCount_zero

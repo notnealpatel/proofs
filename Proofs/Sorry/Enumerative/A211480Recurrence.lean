@@ -1,4 +1,4 @@
-import Sorry.Enumerative.A211480Claims
+import Enumerative.A211480Claims
 
 /-!
 Barker's literal recurrence for the actual A211480 signed-box count.
@@ -14,18 +14,20 @@ uses a(0) and is legal. The theorem remains admitted.
 The same source block's literal OGF has an extra factor x at the corrected
 offset and is false at coefficient one. That indexing error does not refute
 this homogeneous recurrence. Exact checks of original objects at n = 5..100
-show no failure but are not universal evidence. A proof route is to finish
-the signed-to-coin decomposition in `A211480Claims`, obtain the degree-two
-period-three quasipolynomial from the proved coin residue formula, and verify
-the displayed integer identity in the three n mod 3 cases, including n = 5.
-Equivalently the expected annihilator has OGF denominator
-(1−x)^3*(1+x+x²) = 1−2x+x²−x³+2x⁴−x⁵. Neither route is implemented here;
-the main admitted equality cannot serve as an admission-free bridge.
+show no failure but are not universal evidence. A proof route is to use the now-proved signed-to-coin decomposition in
+`Enumerative.A211480Signed`, obtain the degree-two period-three
+quasipolynomial from the proved coin residue formula, and verify the displayed
+integer identity in the three n mod 3 cases, including n = 5. The structural
+partition theorem is now proved in `Enumerative.A211480Claims`; this separate
+recurrence remains admitted. Its expected annihilator has OGF denominator
+(1−x)^3*(1+x+x²) = 1−2x+x²−x³+2x⁴−x⁵.
 -/
 
 set_option autoImplicit false
 
 namespace Sorry.Enumerative.A211480
+
+open _root_.Enumerative.A211480
 
 /-- Barker's literal recurrence for the actual A211480 signed-triple count,
 with genuine integer subtraction and the inclusive legal boundary `n = 5`. -/

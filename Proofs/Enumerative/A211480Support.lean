@@ -1,5 +1,5 @@
-import Sorry.Enumerative.A211480Claims
-import Sorry.Enumerative.A211480Lattice
+import Enumerative.A211480Definitions
+import Enumerative.A211480Lattice
 import Enumerative.PartitionConjugation
 
 /-!
@@ -19,15 +19,14 @@ other value; this supplies injectivity, not merely equality of sums.
 `threePartCount_eq_coinCount` consequently proves T(n) = P(4n−1) for n ≥ 1,
 where total 4n+2 = (4n−1)+3. The positive hypothesis is essential: at n = 0,
 T(0) = 0 but P(0) = 1 because of natural truncated subtraction. The zero
-source case is handled separately in `A211480Checks`. These supports do not
-invoke the admitted structural conjecture. The signed-box shift/decomposition
-and residue cancellation, described in `A211480Claims`, remain unpaid.
+source case is handled in `A211480Definitions`. These supports do not
+invoke the structural conjecture; `A211480Claims` assembles the final proof.
 -/
 
 set_option autoImplicit false
 
-namespace Sorry.Enumerative.A211480Support
-open Sorry.Enumerative.A211480 Sorry.Enumerative.A211480Lattice
+namespace Enumerative.A211480Support
+open Enumerative.A211480 Enumerative.A211480Lattice
 
 lemma parts_eq_replicate_counts {N : ℕ} (p : Nat.Partition N) (h : p.parts.sup = 3) :
     p.parts = Multiset.replicate (p.parts.count 1) 1 +
@@ -144,4 +143,4 @@ theorem threePartCount_eq_coinCount (n : ℕ) (hn : 1 ≤ n) :
   have hsize : 4 * n + 2 = (4 * n - 1) + 3 := by omega
   rw [hsize, card_sup_three_eq_coinCount]
 
-end Sorry.Enumerative.A211480Support
+end Enumerative.A211480Support

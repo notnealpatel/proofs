@@ -15,16 +15,15 @@ P(k+6) = P(k)+k+6.
 
 Induction gives P(6q+r) = 3q²+(r+3)q+P(r) for every q,r. Kernel-reduced
 seeds P(0..5) = [1,1,2,3,4,5] then give `coinCount_residue` for r < 6.
-These proofs do not use A211480's admitted structural claim. The actual
+These proofs do not invoke A211480's structural theorem. The actual
 partition/conjugation bridge is proved in `A211480Support`. The signed-box
-shift, exhaustive complement decomposition and final three-case arithmetic
-in `A211480Claims` are still needed before these formulas prove the main
-source assertion; a recurrence for P alone does not identify S or T with P.
+decomposition and residue identity are proved separately in `A211480Signed`
+and `A211480Arithmetic`; the main assertion is assembled in `A211480Claims`.
 -/
 
 set_option autoImplicit false
 
-namespace Sorry.Enumerative.A211480Lattice
+namespace Enumerative.A211480Lattice
 
 /-- Actual finite nonnegative solutions, with tuple convention `(r,(s,t))`. -/
 def coinTriples (k : ℕ) : Finset (ℕ × ℕ × ℕ) :=
@@ -156,22 +155,4 @@ theorem coinCount_residue (q r : ℕ) (hr : r < 6) :
     coinCount (6 * q + r) = 3 * q ^ 2 + (r + 3) * q + max r 1 := by
   rw [coinCount_six_mul_add, coinCount_small r hr]
 
-#check Finset.card_bij
-#check Finset.card_filter_add_card_filter_not
-#check Finset.mem_product
-#check Finset.product_eq_sprod
-#check Finset.card_range
-#print coinTriples
-#print coinCount
-#check coinCount_add_six
-#check coinCount_residue
-#print axioms mem_coinTriples
-#print axioms card_slice
-#print axioms card_tail
-#print axioms card_decomposition
-#print axioms coinCount_add_six
-#print axioms coinCount_six_mul_add
-#print axioms coinCount_small
-#print axioms coinCount_residue
-
-end Sorry.Enumerative.A211480Lattice
+end Enumerative.A211480Lattice
