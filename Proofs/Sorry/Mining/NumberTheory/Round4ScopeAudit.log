@@ -1,7 +1,0 @@
-All 2346 accepted tracked files compared byte-for-byte to the actual workspace
-Only changed accepted file: Proofs/Sorry/Mining/NumberTheory/manifest.json
-Read-only jj snapshot summary: every retained addition/modification is within Proofs/Sorry/Mining/NumberTheory/
-Snapshot summary is not a claim about ignored/untracked caches or scratch files
-Baseline artifact hashes and cumulative prefix hashes agree with immutable accepted base
-No generated .olean remains within owned subtree
-Round4 scope/history PASS; no graph operations or root build changes performed by this audit

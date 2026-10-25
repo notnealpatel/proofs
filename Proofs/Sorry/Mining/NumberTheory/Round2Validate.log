@@ -1,5 +1,0 @@
-EuclidMullin.lean: 11 sorryAx-free proofs, 5 intentional admissions; all theorem axioms audited
-ChuaSupport.lean: 22 sorryAx-free proofs, 0 intentional admissions; all theorem axioms audited
-GraphClaims.lean: 13 sorryAx-free proofs, 17 intentional admissions; all theorem axioms audited
-Cumulative: 46 proved support declarations, 22 admitted source declarations
-Ledger: {'blocked': 6, 'duplicate': 3, 'formalized_sorry': 22}; retained round1 hashes/prefixes, reviewed digests, links, Python syntax and cleanup PASS

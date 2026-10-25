@@ -1,6 +1,0 @@
-python /opt/sage-10.9/bin/python
-Sage 10.9
-import sage.all: OK
-Integer(1).divisors() [1]
-sagedoc Integer keys ['mode', 'matches']
-{'mode': 'exact', 'matches': [{'name': 'Integer', 'qualname': 'sage.rings.integer.Integer', 'kind': 'class', 'signature': 'Integer(*args, **kwds)', 'docstring': 'The :class:`Integer` class represents arbitrary precision\nintegers. It derives from the :class:`Element` class, so\nintegers can be used as ring elements anywhere in Sage.\n\nThe constructor of :class:`Integer` interprets strings that begin with ``0o`` as octal numbers,\nstrings that begin with ``0x`` as hexadecimal numbers and strings\nthat begin with ``0b`` as binary numbers.\n\nThe class :class:`Integer` is implemented in Cython, as a wrapper of the\nGMP ``mpz_t`` integer type.\n\nEXAMPLES::\n\n    sage: Integer(123)\n    123\n    sage: Integer("123")\n    123\n\nSage Integers support :pep:`3127` literals::\n\n    sage: Integer(\'0x12\')\n    18\n    sage: Integer(\'-0o12\')\n    -10\n    sage: Integer(\'+0b101010\')\n    42\n\nConversion from PARI::\n\n    sage: Integer(pari(\'-10380104371593008048799446356441519384\'))  
