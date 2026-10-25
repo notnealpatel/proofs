@@ -1,0 +1,9 @@
+PASS accepted37 nonmanifest artifacts byte-identical, snapshot validators unchanged
+PASS accepted51 source claims and full seed/edge/check/frontier prefixes preserved
+PASS source is full pinned OEIS entry, not an invented fifth paper; four new conjecture records
+PASS all-natural exact-object target status: formalized_sorry
+PASS complete public-declaration axiom audit: 36 including 27 theorems/lemmas; 26 admission-free proofs; 1 direct admissions; 0 additional dependent proofs
+PASS literal stale floor formula refuted independently of admissions
+PASS actual Lean/normal Lake/experiment/ledger validate+merge outputs consumed
+PASS local source-claim statuses: {'formalized_sorry': 22, 'refuted': 3, 'blocked': 16, 'duplicate': 14}
+This supplement does not itself establish source fidelity or a universal unproved conjecture.

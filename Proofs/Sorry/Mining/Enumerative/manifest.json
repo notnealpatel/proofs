@@ -1,5 +1,5 @@
 {
-  "round": 4,
+  "round": 5,
   "team": "enumerative",
   "seeds": [
     {
@@ -559,6 +559,55 @@
           "notes": "LC component of DJ-H3-CraigPun-cp1 and prior CP k2 history. Checked projection of admitted direct-count minimum clause; no Euler/Glaisher cardinality bridge or identification of distinct/odd object types assumed. Historical resolution is separate from Lean admission status; not cubic, strict LC or a new minimum proof."
         }
       ]
+    },
+    {
+      "id": "OEIS:A211480:rev44",
+      "title": "OEIS A211480 canonical sequence entry, internal revision #44 (not a paper)",
+      "url": "https://oeis.org/A211480/internal",
+      "selection_reason": "ROUND5 continues accepted R5-OEIS-A211480/ Round4OEIS.md. This primary is an OEIS canonical entry, not a paper: the fixed schema papers container has no source_type field. Full actual revision44 Jun10 2023 08:09:08 retained as A211480Canonical.html (12675bytes SHA25672d32c18a8ab2af371841ada195f46f61648ca098643e9a257938e389c04e11f). Complete field-by-field inspection and all conjectural clauses in A211480Inventory.md. Corrected offset0,2 retained. No new scholarly paper selected or fetched; bounded metadata and actual primary-link inspection in A211480Discovery.json/Round5Research.md.",
+      "inventory_complete": true,
+      "claims": [
+        {
+          "id": "A211480-Beck-three-parts",
+          "location": "revision44 %C: George Beck, Mar23 2023; %N signed-triple definition; %O 0,2 and %E Israel offset correction Jun09 2023",
+          "kind": "conjecture",
+          "statement": "For every natural n including0, the number of ordered integer triples (w,x,y) with each coordinate in inclusive [-n,n] and w+2x+3y=1 equals the number of unordered partitions of4n+2 into exactly3 positive parts.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/Enumerative/A211480Claims.lean",
+          "lean_declaration": "Mining.Enumerative.A211480.partition_conjecture",
+          "notes": "Uses actual inclusive integer-box Finset and filtered Nat.Partition(4*n+2), all natural n including0; no arbitrary sequence or recurrence substitute. Universal theorem remains the sole new admission. Actual partition-to-coin bridge, actual coin recurrence/residue formula, both bad-region cardinalities/disjointness, and zero equality are proved independently of sorryAx. Unpaid: signed coordinate translation, exhaustive good/bad decomposition, then residue arithmetic/cancellation. Six integrated targets build; all36 public declarations axiom-audited (27 proofs,26 admission-free,9 definitions). Finite n0..100 agreement is not proof. See Round5Review.md, A211480ProofRoute.md and retained logs. Corrected plus-sign floor is a reader route, not the literal source formula."
+        },
+        {
+          "id": "A211480-Barker-GF",
+          "location": "revision44 %F: Conjectures from Colin Barker, May15 2017 (Start), G.f. line, (End)",
+          "kind": "conjecture",
+          "statement": "At corrected offset0, the ordinary generating function of the %N actual signed-triple counts is x^2*(3+2*x+3*x^2)/((1-x)^3*(1+x+x^2)).",
+          "status": "refuted",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Preserved literally, not silently shifted after the2023 offset correction. Coefficient of x is0, while actual signedTripleCount1=3 (independently Lean-proved in A211480Claims.lean). Exact Sage coefficient experiment recorded in A211480Experiments.md. This refutes the literal current-offset GF, not Beck conjecture. No formal FPS identity/negation theorem is claimed."
+        },
+        {
+          "id": "A211480-Barker-recurrence",
+          "location": "revision44 %F: Barker May15 2017, recurrence n>=5 within (Start)/(End)",
+          "kind": "conjecture",
+          "statement": "For every integer index n>=5, a(n)=2*a(n-1)-a(n-2)+a(n-3)-2*a(n-4)+a(n-5), where a(n) counts the actual signed triples in %N at corrected natural offset0.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Complete exact recurrence, coefficients, subtraction and first legal index retained. No arbitrary recurrence sequence replaces the actual count. Exact finite recurrence tests are external evidence only. Universal actual-count recurrence not formalized/proved this round; a future statement should use signed integer arithmetic for differences, not Nat truncated subtraction. It is not refuted merely because the adjacent printed GF is shifted."
+        },
+        {
+          "id": "A211480-Etienne-compound-formula",
+          "location": "revision44 %F: Luce ETIENNE, May25 2017, complete joined equality",
+          "kind": "conjecture",
+          "statement": "For every natural n at corrected offset0, a(n)=(8*floor(n/3)*(2*n-3*floor(n/3)-1)+3*(1-(-1)^(n+2-floor((n+2)/3))))/2=floor((2*n-1)^2/3), with a(n) the %N signed-triple count.",
+          "status": "refuted",
+          "lean_file": "Proofs/Sorry/Mining/Enumerative/A211480Claims.lean",
+          "lean_declaration": "Mining.Enumerative.A211480.literalPrintedFormula_false",
+          "notes": "Both joined source expressions retained exactly, including exponent and all floors. At n1 both printed expressions are0 whereas actual count is3. Lean refutes universal final-floor clause with genuine integer subtraction/square/division and proves count1=3 admission-free; a counterexample to that clause refutes the joined equality. First clause also independently tested/refuted in exact experiments, not silently dropped. No Nat truncation substitute or corrected plus-sign source attribution."
+        }
+      ]
     }
   ],
   "edges": [
@@ -1065,6 +1114,38 @@
         "10.1007/s11139-014-9599-y"
       ],
       "evidence": "ROUND4 first5 of24 indexed references in OpenAlex provider order, truncated; also directly present in full publisher bibliography: DeSalvo-Pak[10], arXiv1310.7982. Neighbor primary NOT fetched/inspected/selected this round. Metadata abstract mostly unavailable; no conjecture or resolution reconstructed from title."
+    },
+    {
+      "relation": "seed_paper",
+      "nodes": [
+        "A211480",
+        "OEIS:A211480:rev44"
+      ],
+      "evidence": "Schema primary-source container only: the selected primary IS canonical OEIS entry revision44, not a linked or invented paper. Full local HTML and exact provenance in A211480Inventory.md/Round5Research.md."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "A211480-Beck-three-parts",
+        "Mining.Enumerative.A211480.partition_conjecture"
+      ],
+      "evidence": "Exact every-natural n structural count target over ordered signed integer box and actual Nat.Partition(4*n+2) with parts.card=3; proof/admission state explicitly audited in Round5Review.md."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "A211480-Etienne-compound-formula",
+        "Mining.Enumerative.A211480.literalPrintedFormula_false"
+      ],
+      "evidence": "Admission-free literal final-floor-clause refutation at n1 refutes complete joined equality. Does not refute Beck target; source first expression retained and independently tested."
+    },
+    {
+      "relation": "shared_object",
+      "nodes": [
+        "OEIS:A211480:rev44",
+        "PartitionConjugation.card_card_parts_eq_eq_card_sup_parts_eq"
+      ],
+      "evidence": "Actual Nat.Partition exact-part finite class already exists in repository. Reuse explicit conjugation equality for exactly3 parts versus largest part3; generic infrastructure not prior proof of signed-box equality."
     }
   ],
   "frontier": [
@@ -1186,7 +1267,22 @@
     {
       "id": "R5-OEIS-A211480",
       "reason": "ACTIONABLE genuine unused-ID conjecture seed, canonical revision44 Beck2023, corrected offset0; independent n0..100 enumerations pass.",
-      "next_action": "Next bounded round may formalize signed integer-box triple cardinality = Nat.Partition(4*n+2) filtered to exactly3 positive parts for all natural n incl0, reusing PartitionConjugation infrastructure. Entry separate floor((2*n-1)^2/3) formula is stale and false at1; do not import it. No additional primary selected/Lean claim invented this round."
+      "next_action": "Next bounded round may formalize signed integer-box triple cardinality = Nat.Partition(4*n+2) filtered to exactly3 positive parts for all natural n incl0, reusing PartitionConjugation infrastructure. Entry separate floor((2*n-1)^2/3) formula is stale and false at1; do not import it. No additional primary selected/Lean claim invented this round. [ROUND5 EXPLORED: complete canonical entry pinned/read; actual signed-box and Nat.Partition exactly3-part theorem encoded including n0, literal stale floor formula refuted in Lean. Full source conjecture inventory, finite experiments, proof design, final proof status and remaining bridge in A211480Inventory.md/Round5Review.md; do not repeat unused-ID discovery. No new paper selected.]"
+    },
+    {
+      "id": "R6-A211480-universal-bridge",
+      "reason": "ACTIONABLE: source target faithfully encoded but sole main sorry retained after substantial admission-free supports. Actual partition bridge and actual coin recurrence/residues already integrated; do not redo them. Independent final source-to-code review clean; finite checks are not a universal proof.",
+      "next_action": "Import A211480Claims, A211480Checks, A211480Lattice, A211480Support and A211480Signed. Finish coordinatewise addition/subtraction of n bijection between signedTriples n and bounded coinTriples(6*n+1); show third coordinate automatically<=2*n; exhaust disjoint bounded/badW/badX classes. Combine existing card_badW/card_badX/disjointness to prove coinCount(6*n+1)=signedTripleCount n+coinCount(4*n)+coinCount(2*n-1) for n>=1. Use proved coinCount_residue and threePartCount_eq_coinCount for three n mod3 cases/cancellation, plus proved zero case. Exact maps/arithmetic in A211480ProofRoute.md. Rerun all six targets and full axiom audit before removing sole main sorry. No further round executed here."
+    },
+    {
+      "id": "R6-A211480-source-recurrence",
+      "reason": "ACTIONABLE Barker n>=5 recurrence retained; literal printed GF and Etienne formulas refuted at corrected offset, not erased.",
+      "next_action": "Prove signed actual-count recurrence with signed integer subtraction after actual count bridge. If studying GF, keep original false shifted formula and a separately justified corrected series; do not silently fix source. Hurt2014 nonconjectural ones-count and Etienne2017 interleaving comments remain inventoried but unformalized, not new conjectures."
+    },
+    {
+      "id": "R5-A211480-discovery-bounded",
+      "reason": "EXPLORED bounded OpenAlex two-query discovery and canonical primary-link inspection; no eligible additional primary essential to target.",
+      "next_action": "Retain A211480Discovery.json negative/malformed/unrelated metadata outcomes and exact canonical links. No claim of exhaustive literature or citation traversal. Do not fetch unrelated hits merely to fill a paper quota; current seed is genuine OEIS conjecture, not fabricated paper."
     }
   ],
   "checks": [
@@ -1305,6 +1401,26 @@
     {
       "command": "python3 Proofs/Sorry/Mining/Enumerative/Round4Validate.py with six final Lean logs,three semantic logs,final experiment/ledger/merge outputs,canonical Lake log and exact primary PDF",
       "result": "PASS first actual supplement execution verifies all24accepted nonmanifest files byte-identical, old45record and graph/frontier/check history preservation with explicit recovery, full69theorem transitive audit, source/support separation, bounded experiment outputs and actual ledger merge claim retention. Final supplement additionally requires successful normal canonical Lake build and source-artifact cleanup. Final post-completion-record ledger validate+merge and supplement are executed after this last manifest edit; exact command/output retained in Round4Review.md. This is an evidence/preservation supplement, not a proof of universal source conjectures or semantic fidelity by itself."
+    },
+    {
+      "command": "ROUND5 full canonical A211480 entry inspection and source-to-definition audit; scoped ID/math dedup; two bounded OpenAlex queries; direct primary-link inspection",
+      "result": "One existing OEIS seed continued, no new scholarly paper. Canonical12675byte HTML exact hash pinned. Four conjectural occurrences retained: Beck target, Barker GF, Barker recurrence, Etienne joined two-expression formula. Corrected offset0 and false stale claims preserved separately. New exact-object Lean and independent finite computations; final commands/outcomes appended in Round5Review.md and checks. All51accepted claim records, all old files, seeds and graph/check histories retained."
+    },
+    {
+      "command": "env -u LEAN_PATH lake build +Sorry.Mining.Enumerative.A211480Claims +Sorry.Mining.Enumerative.A211480Checks +Sorry.Mining.Enumerative.A211480Lattice +Sorry.Mining.Enumerative.A211480Support +Sorry.Mining.Enumerative.A211480Signed +Sorry.Mining.Enumerative.Round5Checks",
+      "result": "PASS normal actual integrated six-target build,8700jobs. Sole warning is Claims.partition_conjecture admission; no warnings in supports. Real lattice dependency rebuilt with Support/Signed, replacing temporary isolated contract. Retained Round5Build.log."
+    },
+    {
+      "command": "env -u LEAN_PATH lake env lean -DautoImplicit=false Proofs/Sorry/Mining/Enumerative/A211480Claims.lean; independently run same lean setting on Proofs/Sorry/Mining/Enumerative/Round5Checks.lean",
+      "result": "PASS each actual compiler invocation exit0. Round5ClaimsCheck.log has exactly1 intended sorry warning. Round5AxiomAudit.log covers all36public declarations:27theorems/lemmas (26independent proofs) and9definitions; only partition_conjecture depends on sorryAx; other dependencies subset propext/Classical.choice/Quot.sound. No native evaluation."
+    },
+    {
+      "command": "/usr/bin/time -f external_elapsed_seconds=%e,max_rss_kib=%M,exit_status=%x /opt/sage-10.9/bin/python Proofs/Sorry/Mining/Enumerative/A211480Experiments.py",
+      "result": "PASS_WITH_LITERAL_SOURCE_COUNTEREXAMPLES, exit0, Sage10.9, exact integers/rational formal series precision103. All n0..100 independent signed/positive-partition counts match and all47canonical terms match; recurrence5..100 passes. Literal Barker GF and each of BOTH Etienne expressions fail at n1 (0 versus3). External2.67s,221816KiB. Marker preserved honestly, not converted to universal success. Retained Round5Experiments.log."
+    },
+    {
+      "command": "Independent exact-file source-to-code review r5-final-review against full pinned OEIS rev44 and all six integrated Lean modules; independent Sage rerun",
+      "result": "PASS no actionable semantic defects. Reviewer read original all261HTML lines and current all4source conjectural occurrences, both joined Etienne expressions, actual object/partition boundaries, source inventory, experiment code and all theorem types. Read final successful build/full36axiom logs, did not independently rerun Lean. Independently reran retained Sage script exit0,internal0.193412s. Explicitly confirmed universal main remains unproved; source refutations are separate. Reviewed six Lean hashes retained in Round5Review.md. Final ledger/preservation are separate administrative gates."
     }
   ]
 }

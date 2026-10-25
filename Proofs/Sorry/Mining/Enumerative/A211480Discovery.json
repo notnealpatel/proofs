@@ -1,0 +1,235 @@
+{
+  "scope": "ROUND5 only; metadata leads, no additional primary selected or fetched",
+  "queries": [
+    {
+      "query": "A211480",
+      "limit": 5,
+      "provider_count": 1,
+      "truncated": false,
+      "results": [
+        {
+          "openalex_id": "W1977951440",
+          "doi": "10.1038/eye.1999.46",
+          "title": "Dinucleotide repeat polymorphisms in EDN1 and NOS3 are not associated with severe diabetic retinopathy in type 1 or type 2 diabetes",
+          "abstract_state": "missing",
+          "outcome": "irrelevant biomedical ID/fulltext collision; no edge, retrieval, or mathematical claim inferred"
+        }
+      ]
+    },
+    {
+      "query": "\"ordered triples\" \"partitions\" \"three\"",
+      "limit": 5,
+      "provider_count": 1601,
+      "truncated": true,
+      "provider_count_advisory": true,
+      "raw_evidence": "/tmp/yah/spill/01a17150-ed55-71aa-ab8a-e84987b5d2e7/openalex-DvVggbS.txt",
+      "results": [
+        {
+          "abstract": "Combinatorialists often consider a balanced incomplete-block design to consist of a set of points, a set of blocks, and an incidence relation between them which satisfies certain conditions. To a statistician, such a design is a set of experimental units with two partitions, one into blocks and the other into treatments; it is the relation between these two partitions which gives the design its properties. The most common binary relations between partitions that occur in statistics are refinement, orthogonality and balance. When there are more than two partitions, the binary relations may not suffice to give all the properties of the system. I shall survey work in this area, including designs such as double Youden rectangles. Introduction Many combinatorialists think of a balanced incomplete-block design (BIBD) as a set P of points together with a collection B of subsets of P , called blocks , which satisfy various conditions. For example, see [52]. Some papers, such as [16, 65, 201], call a BIBD simply a design . Others think of it as the pair of sets P and B with a binary incidence relation between their elements. These views are both rather different from that of a statistician who is involved in designing experiments. The following examples introduce the statistical point of view, as well as serving as a basis for the combinatorial ideas in this paper. Example 1.1 A horticultural enthusiast wants to compare three varieties of lettuce for people to grow in their own gardens. He enlists twelve people in his neighbourhood. Each of these prepares three patches in their vegetable garden, and grows one of the lettuce varieties on each patch, so that each gardener grows all three varieties. Here the patches of land are experimental units. There may be some differences between the gardeners, so the three patches in a single garden form what is called a block . Each variety occurs just once in each block, and so the blocks are said to be complete . Complete-block designs were advocated by Fisher in [78], and are frequently used in practice.",
+          "abstract_state": "complete",
+          "title": "Relations among partitions",
+          "year": 2017,
+          "authors": [
+            "R. A. Bailey"
+          ],
+          "topics": [
+            "Optimal Experimental Design Methods",
+            "Advanced Combinatorial Mathematics",
+            "Statistical Methods in Clinical Trials"
+          ],
+          "openalex_id": "W2738579895",
+          "doi": "10.1017/9781108332699.002",
+          "retrieval_refs": [
+            {
+              "kind": "url",
+              "url": "https://research-repository.st-andrews.ac.uk/bitstream/10023/12407/1/Bailey_2017_Relations_Surveys_LMSLNS_AAM.pdf"
+            },
+            {
+              "kind": "url",
+              "url": "https://hdl.handle.net/10023/12407"
+            },
+            {
+              "kind": "url",
+              "url": "https://doi.org/10.1017/9781108332699.002"
+            }
+          ]
+        },
+        {
+          "abstract": "Rodrigues-Neto (2009) has shown that a given specification of posteriors of different players in an incomplete-information setting is compatible with a common prior if and only if the posteriors satisfy the so-called cycle equations. This note shows that, if, for any player, any element of the partition of this player has a nonempty intersection with any element of the partition of any other player, then it suffices to verify the cycle equations for all cycles of length 4 or less.",
+          "abstract_state": "complete",
+          "title": "From Posteriors to Priors via Cycles: An Addendum",
+          "year": 2011,
+          "authors": [
+            "Martin Hellwig"
+          ],
+          "topics": [
+            "Game Theory and Applications",
+            "Game Theory and Voting Systems",
+            "Economic theories and models"
+          ],
+          "openalex_id": "W3124867316",
+          "retrieval_refs": [
+            {
+              "kind": "url",
+              "url": "https://www.econstor.eu/bitstream/10419/57519/1/657929050.pdf"
+            },
+            {
+              "kind": "url",
+              "url": "http://hdl.handle.net/10419/57519"
+            },
+            {
+              "kind": "url",
+              "url": "http://www.coll.mpg.de/pdf_dat/2011_07online.pdf"
+            },
+            {
+              "kind": "url",
+              "url": "https://econpapers.repec.org/paper/mpgwpaper/2011_5f07.htm"
+            },
+            {
+              "kind": "url",
+              "url": "http://www.sciencedirect.com/science/article/pii/S0165176512006441"
+            },
+            {
+              "kind": "url",
+              "url": "http://www.coll.mpg.de/?q=node/2662"
+            },
+            {
+              "kind": "url",
+              "url": "http://hdl.handle.net/11858/00-001M-0000-0028-6E88-0"
+            },
+            {
+              "kind": "url",
+              "url": "https://hdl.handle.net/11858/00-001M-0000-0028-6E88-0"
+            },
+            {
+              "kind": "url",
+              "url": "https://hdl.handle.net/11858/00-001M-0000-0028-FA7A-1"
+            }
+          ]
+        },
+        {
+          "abstract": "Littlewood--Richardson (LR) coefficients $c_{\\mu\\nu}^\\lambda$ may be evaluated by means of several combinatorial models. These include not only the original one, based on the LR rule for enumerating LR tableaux of skew shape $\\lambda/\\mu$ and weight $\\nu$, but also one based on the enumeration of LR hives with boundary edge labels $\\lambda$, $\\mu$, and $\\nu$. Unfortunately, neither of these reveals in any obvious way the well-known symmetry property $c_{\\mu\\nu}^\\lambda=c_{\\nu\\mu}^\\lambda$. Here we introduce a map $\\sigma^{(n)}$ on LR hives that interchanges contributions to $c_{\\mu\\nu}^\\lambda$ and $c_{\\nu\\mu}^\\lambda$ for any partitions $\\lambda$, $\\mu$, $\\nu$ of lengths no greater than $n$, and then we prove that it is a bijection, thereby making manifest the required symmetry property. The map $\\sigma^{(n)}$ involves repeated path removals from a given LR hive with boundary edge labels $(\\lambda,\\mu,\\nu)$ that give rise to a sequence of hives whose left-hand boundary edge labels define a partner LR hive with boundary edge labels $(\\lambda,\\nu,\\mu)$. A new feature of our hive model is its realization in terms of edge labels and rhombus gradients, with the latter playing a key role in defining the action of path removal operators in a manner designed to preserve the required hive conditions. A consideration of the detailed properties of the path removal procedures also leads to a wholly combinatorial self-contained hive based proof that $\\sigma^{(n)}$ is an involution.",
+          "abstract_state": "complete",
+          "title": "The Symmetry of Littlewood--Richardson Coefficients: A New Hive Model Involutory Bijection",
+          "year": 2018,
+          "authors": [
+            "Itaru Terada",
+            "Ronald C. King",
+            "Olga Azenhas"
+          ],
+          "topics": [
+            "Advanced Combinatorial Mathematics",
+            "Advanced Mathematical Identities",
+            "Finite Group Theory Research"
+          ],
+          "openalex_id": "W2904534706",
+          "doi": "10.1137/17m1162834",
+          "retrieval_refs": [
+            {
+              "kind": "url",
+              "url": "https://estudogeral.uc.pt/bitstream/10316/89666/1/cmuc-akt-hives.pdf"
+            },
+            {
+              "kind": "url",
+              "url": "http://hdl.handle.net/10316/89666"
+            },
+            {
+              "kind": "url",
+              "url": "https://doi.org/10.1137/17m1162834"
+            },
+            {
+              "kind": "url",
+              "url": "https://hdl.handle.net/10316/89666"
+            }
+          ]
+        },
+        {
+          "abstract": "This study presents the Spherical Fuzzy Hypergraph (SFHG), an advancement that integrates the principles of fuzzy theory with hypergraph models, and improving decision-making processes. The SFHG extends the existing frameworks of Pythagorean fuzzy sets and Picture fuzzy sets. Unlike spherical fuzzy graphs, SFHGs are capable of representing multi-arity relations, which prove beneficial for various applications including partitioning, clustering, and covering tasks, particularly in circuit design and the simulation of complex system architectures. This paper develops the theory of SFHGs, explaining their distinctive characteristics with illustrative examples. The practical applicability of SFHGs is demonstrated through a real-world application by optimizing decision-making in e-marketing companies. The results demonstrate improvements over existing fuzzy graph methodologies.",
+          "abstract_state": "complete",
+          "title": "Spherical fuzzy hypergraph in decision making",
+          "year": 2026,
+          "authors": [
+            "Tarasankar Pramanik",
+            "Rupkumar Mahapatra",
+            "Tofigh Allahviranloo",
+            "Leo Mršić",
+            "Antonios Kalampakas",
+            "Sovan Samanta"
+          ],
+          "topics": [
+            "Fuzzy and Soft Set Theory",
+            "Multi-Criteria Decision Making",
+            "Cognitive Science and Mapping"
+          ],
+          "openalex_id": "W7140132872",
+          "doi": "10.1038/s41598-026-44917-3",
+          "retrieval_refs": [
+            {
+              "kind": "url",
+              "url": "https://www.nature.com/articles/s41598-026-44917-3_reference.pdf"
+            },
+            {
+              "kind": "url",
+              "url": "https://doi.org/10.1038/s41598-026-44917-3"
+            },
+            {
+              "kind": "url",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/41872450"
+            },
+            {
+              "kind": "url",
+              "url": "https://dirros.openscience.si/Dokument.php?id=51638&dn="
+            },
+            {
+              "kind": "url",
+              "url": "https://dirros.openscience.si/Dokument.php?id=51637&dn="
+            },
+            {
+              "kind": "url",
+              "url": "https://doaj.org/article/eef5e7d3fa304152b71a219c1907ad31"
+            },
+            {
+              "kind": "url",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13153302/"
+            }
+          ]
+        },
+        {
+          "abstract_state": "malformed",
+          "title": "An ordered-triple theory of language",
+          "year": 2015,
+          "authors": [
+            "Aleš Svoboda"
+          ],
+          "topics": [
+            "Syntax, Semantics, Linguistic Variation",
+            "Historical Linguistics and Language Studies",
+            "Language, Discourse, Communication Strategies"
+          ],
+          "openalex_id": "W2217631055",
+          "retrieval_refs": [
+            {
+              "kind": "url",
+              "url": "https://digilib.phil.muni.cz/handle/11222.digilib/118077"
+            }
+          ]
+        }
+      ],
+      "outcome": "All five titles and four complete abstracts inspected; block-design set partitions, probability information partitions, LR hives, fuzzy hypergraphs, and malformed language abstract do not evidence A211480. No primary selected, no invented citation/shared-object edge."
+    }
+  ],
+  "primary_link_inspection": {
+    "canonical_url": "https://oeis.org/A211480/internal",
+    "version": "#44 Jun 10 2023 08:09:08",
+    "local_snapshot": "A211480Canonical.html",
+    "sha256": "72d32c18a8ab2af371841ada195f46f61648ca098643e9a257938e389c04e11f",
+    "actual_mathematical_links": [
+      "https://oeis.org/A211480/b211480.txt",
+      "https://oeis.org/A211422",
+      "https://oeis.org/A014642",
+      "https://oeis.org/A005449",
+      "https://oeis.org/A016754"
+    ],
+    "outcome": "b-file and four related OEIS sequences, not a linked mathematical paper. None essential for literal target; not fetched in ROUND5. No second paper selected. Complete entry read, not complete linked-literature coverage."
+  }
+}
