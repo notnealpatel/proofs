@@ -1,0 +1,26 @@
+{
+  "diagnostics": [
+    {
+      "code": "absent",
+      "field": "$",
+      "manifest": "Proofs/Sorry/Mining/Enumerative/manifest.json",
+      "message": "manifest is not present",
+      "severity": "info"
+    },
+    {
+      "code": "absent",
+      "field": "$",
+      "manifest": "Proofs/Sorry/Mining/NumberTheory/manifest.json",
+      "message": "manifest is not present",
+      "severity": "info"
+    }
+  ],
+  "manifest_count": 1,
+  "status_counts": {
+    "blocked": 5,
+    "duplicate": 0,
+    "formalized_sorry": 5,
+    "proved": 0,
+    "refuted": 0
+  }
+}

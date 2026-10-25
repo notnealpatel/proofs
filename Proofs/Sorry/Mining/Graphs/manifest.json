@@ -1,0 +1,280 @@
+{
+  "round": 1,
+  "team": "graphs",
+  "seeds": [
+    {
+      "oeis_id": "A297557",
+      "url": "https://oeis.org/A297557",
+      "novelty_evidence": "Full Proofs/ and Palomar/ source searches for sequence ID, author, paper title, monomial/exponent degree graph, triangular/tetrahedral grid, L1=2 adjacency, maximum-independent-set count, and domination equality found no matching formalization. Near hits independently inspected; exact search patterns and inspected files in SourceInventory.md. Scoped absence, not global novelty."
+    }
+  ],
+  "papers": [
+    {
+      "id": "arXiv:2010.11112v2",
+      "title": "Unique maximum independent sets in graphs on monomials of a fixed degree",
+      "url": "https://arxiv.org/abs/2010.11112v2",
+      "selection_reason": "OpenAlex topical search returned W3094248273 with accessible arXiv primary source and exact OEIS A297557 link. A single paper supports a complete inventory and actual finite graph definitions; all five precise conjectures are targeted.",
+      "inventory_complete": true,
+      "claims": [
+        {
+          "id": "MACHACEK-2021-CONJ-1.1-AH",
+          "location": "Section 1, Conjecture 1.1 (conj:AH), main.tex lines 121–133",
+          "kind": "conjecture",
+          "statement": "For every natural d >= 9, the number a_3(d) of maximum independent vertex subsets of G_3(d) is 1 if 3 divides d and 27 otherwise.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean",
+          "lean_declaration": "MonomialGraphs.howroyd_conjecture",
+          "notes": "Faithful finite graph assertion elaborated; conjectural proof admitted, not a proof of the source claim. OEIS A297557; variable labels retained, no automorphism quotient. The paper proves the residue-zero part separately, not the whole conjecture."
+        },
+        {
+          "id": "MACHACEK-2021-PROSE-ODD-A4",
+          "location": "Section 1, main.tex lines 138–140",
+          "kind": "problem",
+          "statement": "Determine a_4(d), the number of maximum independent sets, for odd d; the source has neither a proven nor conjectural value.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Underspecified prose research request / source-time knowledge gap, not a precise proposed assertion with a supplied candidate. Open formula gap, not a proposed numerical assertion. Small exact computations do not supply a general formula."
+        },
+        {
+          "id": "MACHACEK-2021-PROSE-LARGER-N",
+          "location": "Section 1, main.tex line 140",
+          "kind": "problem",
+          "statement": "Investigate analogous uniqueness and counting problems for larger n.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Underspecified prose research request / source-time knowledge gap, not a precise proposed assertion with a supplied candidate. Broad prose direction, made partly precise by Conjectures 4.1 and 4.2; no invented universal formula."
+        },
+        {
+          "id": "MACHACEK-2021-CONJ-4.1-UNIQUE",
+          "location": "Section 4.1, Conjecture 4.1 (conj:1), main.tex lines 602–605",
+          "kind": "conjecture",
+          "statement": "For every n >= 1 there exists N >= 0 such that a_n(d)=1 for every d >= N divisible by n.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean",
+          "lean_declaration": "MonomialGraphs.eventual_unique_on_multiples",
+          "notes": "N may depend on n. Faithful finite graph assertion elaborated; conjectural proof admitted, not a proof of the source claim."
+        },
+        {
+          "id": "MACHACEK-2021-CONJ-4.2-PERIOD",
+          "location": "Section 4.1, Conjecture 4.2 (conj:period), main.tex lines 607–610",
+          "kind": "conjecture",
+          "statement": "For every n >= 1 there exists N >= 0 such that a_n(d+n)=a_n(d) for every d >= N.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean",
+          "lean_declaration": "MonomialGraphs.eventual_periodicity",
+          "notes": "n is a period, not asserted least. Does not prescribe residue-class values. Faithful finite graph assertion elaborated; conjectural proof admitted, not a proof of the source claim."
+        },
+        {
+          "id": "MACHACEK-2021-PROSE-COMPUTE-NGE4",
+          "location": "Section 4.1, main.tex lines 618–624",
+          "kind": "problem",
+          "statement": "Perform further computations for n >= 4 to test the eventual uniqueness and periodicity conjectures.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Underspecified prose research request / source-time knowledge gap, not a precise proposed assertion with a supplied candidate. Bounded experiments in this batch provide partial progress only; no finite completion condition is asserted by the source."
+        },
+        {
+          "id": "MACHACEK-2021-PROSE-ALPHA5-FORMULA",
+          "location": "Section 4.1, main.tex lines 626–630",
+          "kind": "problem",
+          "statement": "Find a formula for the independence number alpha_5(d), analogous to known alpha_3 and alpha_4 formulas.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Underspecified prose research request / source-time knowledge gap, not a precise proposed assertion with a supplied candidate. This is alpha, the maximum cardinality, not a, the number of optimum subsets. Printed initial alpha_5 terms omit the d=1 term; do not use that list as a conjecture."
+        },
+        {
+          "id": "MACHACEK-2021-CONJ-4.6-DOMINATION",
+          "location": "Section 4.2, Conjecture 4.6 (conj:igamma), main.tex lines 741–744",
+          "kind": "conjecture",
+          "statement": "For every n >= 1 and natural d, the independent domination number of G_n(d) equals its domination number.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean",
+          "lean_declaration": "MonomialGraphs.independent_domination_eq_domination",
+          "notes": "Whole graph only, not every induced subgraph. Faithful finite graph assertion elaborated; conjectural proof admitted, not a proof of the source claim."
+        },
+        {
+          "id": "MACHACEK-2021-HIST-WAGON-GAMMA3",
+          "location": "Section 4.2, unnumbered Wagon conjecture, main.tex lines 747–749",
+          "kind": "conjecture",
+          "statement": "For every d >= 14, gamma_3(d)=floor((d^2+7d-23)/14).",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean",
+          "lean_declaration": "MonomialGraphs.wagon_gamma_three",
+          "notes": "Historical attribution to Wagon (chess); original cited text not independently retrieved. d>=14 protects against negative numerator/truncated subtraction. Faithful finite graph assertion elaborated; conjectural proof admitted, not a proof of the source claim."
+        },
+        {
+          "id": "MACHACEK-2021-PROSE-DOMINATION-FORMULAS",
+          "location": "Section 4.2, main.tex lines 749–751",
+          "kind": "problem",
+          "statement": "Determine formulas for gamma_n(d) and i_n(d) at n >= 3; the source reports no proven formula and a non-tight gamma_3 upper bound.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Underspecified prose research request / source-time knowledge gap, not a precise proposed assertion with a supplied candidate. Source-time knowledge report, not a verified present-day literature status or an assertion that no formula exists."
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "relation": "seed_paper",
+      "nodes": [
+        "A297557",
+        "arXiv:2010.11112v2"
+      ],
+      "evidence": "OEIS A297557 internal %H links arXiv:2010.11112; paper lines 121–133 explicitly attributes Conjecture 1.1 to this entry and Howroyd. OEIS retrieved HTTP 200."
+    },
+    {
+      "relation": "cites",
+      "nodes": [
+        "arXiv:2010.11112v2",
+        "10.4169/college.math.j.44.4.307"
+      ],
+      "evidence": "OpenAlex W3094248273 references returned W170212537: Domination and Independence on a Triangular Honeycomb Chessboard. First five valid distinct indexed references in provider order, 15 advisory total, truncated=true. Metadata edge only; primary text not read."
+    },
+    {
+      "relation": "cites",
+      "nodes": [
+        "arXiv:2010.11112v2",
+        "arXiv:1109.5847"
+      ],
+      "evidence": "OpenAlex W3094248273 references returned W1495488601: Revisiting the spreading and covering numbers. First five valid distinct indexed references in provider order, 15 advisory total, truncated=true. Metadata edge only; primary text not read."
+    },
+    {
+      "relation": "cites",
+      "nodes": [
+        "arXiv:2010.11112v2",
+        "10.1016/0012-365x(78)90105-x"
+      ],
+      "evidence": "OpenAlex W3094248273 references returned W1995459638: On domination and independent domination numbers of a graph. First five valid distinct indexed references in provider order, 15 advisory total, truncated=true. Metadata edge only; primary text not read."
+    },
+    {
+      "relation": "cites",
+      "nodes": [
+        "arXiv:2010.11112v2",
+        "10.1002/jgt.3190030306"
+      ],
+      "evidence": "OpenAlex W3094248273 references returned W1997787124: Graph-theoretic parameters concerning domination, independence, and irredundance. First five valid distinct indexed references in provider order, 15 advisory total, truncated=true. Metadata edge only; primary text not read."
+    },
+    {
+      "relation": "cites",
+      "nodes": [
+        "arXiv:2010.11112v2",
+        "10.1081/agb-100107953"
+      ],
+      "evidence": "OpenAlex W3094248273 references returned W2003036858: Computing the spreading and covering numbers. First five valid distinct indexed references in provider order, 15 advisory total, truncated=true. Metadata edge only; primary text not read."
+    },
+    {
+      "relation": "cited_by",
+      "nodes": [
+        "arXiv:2010.11112v2",
+        "10.1007/s13370-025-01381-y"
+      ],
+      "evidence": "OpenAlex newest-first citers query, limit five, returned W4415018229 (2025), whose indexed references include W3094248273. Advisory count 1; nonexhaustive. Primary text not inspected."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "MACHACEK-2021-CONJ-1.1-AH",
+        "MonomialGraphs.howroyd_conjecture"
+      ],
+      "evidence": "MonomialGraphs.lean defines finite exponent-sum vertices, LCM-degree adjacency, actual maximum independent subsets and attained domination minima; only the source assertion proof is sorry."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "MACHACEK-2021-CONJ-4.1-UNIQUE",
+        "MonomialGraphs.eventual_unique_on_multiples"
+      ],
+      "evidence": "MonomialGraphs.lean defines finite exponent-sum vertices, LCM-degree adjacency, actual maximum independent subsets and attained domination minima; only the source assertion proof is sorry."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "MACHACEK-2021-CONJ-4.2-PERIOD",
+        "MonomialGraphs.eventual_periodicity"
+      ],
+      "evidence": "MonomialGraphs.lean defines finite exponent-sum vertices, LCM-degree adjacency, actual maximum independent subsets and attained domination minima; only the source assertion proof is sorry."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "MACHACEK-2021-CONJ-4.6-DOMINATION",
+        "MonomialGraphs.independent_domination_eq_domination"
+      ],
+      "evidence": "MonomialGraphs.lean defines finite exponent-sum vertices, LCM-degree adjacency, actual maximum independent subsets and attained domination minima; only the source assertion proof is sorry."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "MACHACEK-2021-HIST-WAGON-GAMMA3",
+        "MonomialGraphs.wagon_gamma_three"
+      ],
+      "evidence": "MonomialGraphs.lean defines finite exponent-sum vertices, LCM-degree adjacency, actual maximum independent subsets and attained domination minima; only the source assertion proof is sorry."
+    }
+  ],
+  "frontier": [
+    {
+      "id": "arXiv:1109.5847",
+      "reason": "Actual indexed cited neighbor on spreading/covering numbers, related to alpha_n rather than maximum-set count.",
+      "next_action": "Fetch known arXiv ID directly; read fully only if selected for round 2, compare mathematical duplicates and clarify alpha_5 values."
+    },
+    {
+      "id": "10.4169/college.math.j.44.4.307",
+      "reason": "Actual indexed citation neighbor on triangular honeycomb domination; original Wagon attribution remains unverified.",
+      "next_action": "Inspect original primary chess papers and identify precise board/degree shift before reusing Wagon formula."
+    },
+    {
+      "id": "10.1007/s13370-025-01381-y",
+      "reason": "Only indexed citing work returned; rainbow coloring on graph families may supply new source-linked direction.",
+      "next_action": "Retrieve primary text and verify same triangular-grid convention before selection; current metadata does not establish conjectures or resolutions."
+    },
+    {
+      "id": "MACHACEK-2021-SOURCE-ERRORS",
+      "reason": "Full reading exposed statement and proof typos, including omitted d=6 abstract exception, alpha_5 d=1 omission, n=0 boundary, and false deletion isomorphisms.",
+      "next_action": "Verify corrigenda or published version, investigate intended deleted neighborhoods, and do not import unverified source proofs."
+    }
+  ],
+  "checks": [
+    {
+      "command": "leandoc SimpleGraph.IsIndepSet",
+      "result": "Exact real definition, signature and source returned; focused exact lookups also used for Finset extrema and graph symmetry interfaces."
+    },
+    {
+      "command": "SAGEDOC_PYTHON=/opt/sage-10.9/bin/python sagedoc Graph",
+      "result": "Exact public sage.all Graph lookup succeeded; constructor and method conventions confirmed in experiment-results.json."
+    },
+    {
+      "command": "lake env lean Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean",
+      "result": "PASS exit 0 under leanprover/lean4:v4.33.0-rc1 and explicit autoImplicit=false. Expected five declaration-uses-sorry warnings and four unused-section-variable linter warnings; no elaboration errors. Only Lean module in this batch."
+    },
+    {
+      "command": "python3 Proofs/Sorry/Mining/Graphs/audit_axioms.py",
+      "result": "PASS exit 0. Compiles exact real module, then appended #print axioms for all 29 named theorem declarations. Exactly the five source conjectures contain sorryAx; all 24 support facts do not. Support dependencies are propext, Classical.choice, Quot.sound (or subsets). Full retained diagnostics: lean-check.log."
+    },
+    {
+      "command": "SAGEDOC_PYTHON=/opt/sage-10.9/bin/python /opt/sage-10.9/bin/python Proofs/Sorry/Mining/Graphs/experiment.py",
+      "result": "PASS exit 0 in integrated workspace; final run 7.335898 seconds. Exact 22 maximum-independent-set counts, 11 independent all-subsets cross-checks, 20 domination cases, all construction checks pass. Source six-vertex induced witness gamma=2, independent gamma=3 certified. No case d>=14 tested for Wagon."
+    },
+    {
+      "command": "Full ordered read of arXiv:2010.11112v2 main.tex lines 1–767 and scoped Proofs/ Palomar/ equivalence audit",
+      "result": "Complete selected primary text inventoried: four labeled conjectures, one historical conjecture, five prose open requests. refs.bib absent in source extraction; cited originals not independently read. No matching seed or mathematical formalization found in inspected repository scope; see SourceInventory.md."
+    },
+    {
+      "command": "python3 -m json.tool Proofs/Sorry/Mining/Graphs/manifest.json",
+      "result": "PASS JSON parses; entry locators and statuses checked. Five formalized_sorry plus five blocked underspecified prose items; no source conjecture claimed proved or refuted."
+    },
+    {
+      "command": "Independent read-only semantic review of MonomialGraphs.lean against arXiv:2010.11112v2",
+      "result": "No high- or medium-severity fidelity defects: all five source assertions faithful. Sole low-severity documentation overstatement corrected by weakening pureVertex comment to explicit vertex construction only. No mathematical changes; focused Lean compilation and 29-theorem axiom audit rerun after correction. Review details retained in README.md."
+    },
+    {
+      "command": "python3 /home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/integration-tkzlJIv/Programs/ConjectureMining/ledger.py --repo . validate --json",
+      "result": "Accepted campaign validator invoked read-only against this workspace; result retained in ledger-check.json. Manifest uses only agreed schema fields; additional source/review evidence remains in allowed notes, checks and markdown."
+    }
+  ]
+}
