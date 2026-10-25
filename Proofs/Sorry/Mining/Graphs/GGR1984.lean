@@ -1,4 +1,4 @@
-import «Proofs».Sorry.Mining.Graphs.MonomialGraphs
+import Sorry.Mining.Graphs.MonomialGraphs
 
 /-!
 # GGR 1984: point-ideal rank conjectures, affine-chart specialization

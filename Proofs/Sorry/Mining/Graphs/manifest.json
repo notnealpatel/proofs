@@ -1,5 +1,5 @@
 {
-  "round": 3,
+  "round": 4,
   "team": "graphs",
   "seeds": [
     {
@@ -232,20 +232,20 @@
           "location": "Section1 p2 equality-threshold paragraph",
           "kind": "conjecture",
           "statement": "When s=choose(d+n,n), all configurations of distinct points in generic s-position have minimal homogeneous generator count choose(d+n,n-1).",
-          "status": "blocked",
-          "lean_file": null,
-          "lean_declaration": null,
-          "notes": "Historical conjectured value reported already resolved in this primary source. Lean proof admitted, not claimed reproved. Chart formulation and actual graded generator count, equality case distinct from strict I_d nonzero setting. BLOCKED SOURCE COVERAGE (corrected on resumed round): Full arbitrary-field projective configurations are not modeled; finite-field instances may have no chart representative, e.g. all three points of P¹(F₂), n=1,s=3,d=2. No formal total-generator/full-type identification or full-source equivalence is proved. Partial artifact only: Proofs/Sorry/Mining/Graphs/GGR1984.lean, `GGR1984.threshold_generator_count`; its admitted statement is explicitly chart-specialized and is NOT counted as a completed source formalization. The four specialized admissions are tracked separately in Round3Lean.md/Round3Review.md and by audit_round3_axioms.py. No source statement or quantifier has been weakened in this record."
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/Graphs/GGR1984Projective.lean",
+          "lean_declaration": "GGR1984.Projective.threshold_generator_count",
+          "notes": "Historical conjectured value reported already resolved in this primary source. Lean proof admitted, not claimed reproved. Chart formulation and actual graded generator count, equality case distinct from strict I_d nonzero setting. BLOCKED SOURCE COVERAGE (corrected on resumed round): Full arbitrary-field projective configurations are not modeled; finite-field instances may have no chart representative, e.g. all three points of P¹(F₂), n=1,s=3,d=2. No formal total-generator/full-type identification or full-source equivalence is proved. Partial artifact only: Proofs/Sorry/Mining/Graphs/GGR1984.lean, `GGR1984.threshold_generator_count`; its admitted statement is explicitly chart-specialized and is NOT counted as a completed source formalization. The four specialized admissions are tracked separately in Round3Lean.md/Round3Review.md and by audit_round3_axioms.py. No source statement or quantifier has been weakened in this record. ROUND4 RECOVERY: the preceding blocker describes round3 and is retained as historical provenance, not the current threshold-encoding status. A genuine arbitrary-field projective model covers nonzero pairwise nonproportional representatives in original all-degree generic s-position, n>=1,s>n,least cutoff and equality, including finite fields without an original rational chart. The final conclusion is for the original total minimal-generator quotient I/(sum_i X_i I), with multiplication on ALL ideal elements and explicit finiteness. Transparent actual objects are admission-free; structural/finiteness/invariant comparisons are explicit admitted theorem statements. The first actual-code review withheld recovery; corrective design was approved before rewriting; independent exact-final review of ea0921f2fc5fc11cc1d46dfa9ae31fec0572d656 authorized this transition (review output0e4169d0a3b8a730b5836d8561cba9202048b290). See Round4Review.md and Round4Lean.md. Full-domain statement encoding only, NOT a completed proof; source historical resolved status unchanged. Old chart partial artifacts and all prior source statement fields retained."
         },
         {
           "id": "GGR84-HIST-THRESHOLD-TYPE",
           "location": "Section1 p2 equality-threshold paragraph",
           "kind": "conjecture",
           "statement": "When s=choose(d+n,n), all configurations of distinct points in generic s-position have Cohen–Macaulay type choose(d+n-1,n-1).",
-          "status": "blocked",
-          "lean_file": null,
-          "lean_declaration": null,
-          "notes": "Historical conjectured value reported already resolved in source. Lean proof admitted; actual Artinian reduction socle invariant. No current open claim. BLOCKED SOURCE COVERAGE (corrected on resumed round): Full arbitrary-field projective configurations are not modeled; finite-field instances may have no chart representative, e.g. all three points of P¹(F₂), n=1,s=3,d=2. No formal total-generator/full-type identification or full-source equivalence is proved. Partial artifact only: Proofs/Sorry/Mining/Graphs/GGR1984.lean, `GGR1984.threshold_cohen_macaulay_type`; its admitted statement is explicitly chart-specialized and is NOT counted as a completed source formalization. The four specialized admissions are tracked separately in Round3Lean.md/Round3Review.md and by audit_round3_axioms.py. No source statement or quantifier has been weakened in this record."
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/Graphs/GGR1984Projective.lean",
+          "lean_declaration": "GGR1984.Projective.threshold_cohen_macaulay_type",
+          "notes": "Historical conjectured value reported already resolved in source. Lean proof admitted; actual Artinian reduction socle invariant. No current open claim. BLOCKED SOURCE COVERAGE (corrected on resumed round): Full arbitrary-field projective configurations are not modeled; finite-field instances may have no chart representative, e.g. all three points of P¹(F₂), n=1,s=3,d=2. No formal total-generator/full-type identification or full-source equivalence is proved. Partial artifact only: Proofs/Sorry/Mining/Graphs/GGR1984.lean, `GGR1984.threshold_cohen_macaulay_type`; its admitted statement is explicitly chart-specialized and is NOT counted as a completed source formalization. The four specialized admissions are tracked separately in Round3Lean.md/Round3Review.md and by audit_round3_axioms.py. No source statement or quantifier has been weakened in this record. ROUND4 RECOVERY: the preceding blocker describes round3 and is retained as historical provenance, not the current threshold-encoding status. A genuine arbitrary-field projective model covers nonzero pairwise nonproportional representatives in original all-degree generic s-position, n>=1,s>n,least cutoff and equality, including finite fields without an original rational chart. The final conclusion is for the original-K final Koszul homology H_n(x_0,...,x_n;R/I), with actual signed differentials, proved composite-zero and corestriction, and explicit finiteness. Transparent actual objects are admission-free; structural/finiteness/invariant comparisons are explicit admitted theorem statements. The first actual-code review withheld recovery; corrective design was approved before rewriting; independent exact-final review of ea0921f2fc5fc11cc1d46dfa9ae31fec0572d656 authorized this transition (review output0e4169d0a3b8a730b5836d8561cba9202048b290). See Round4Review.md and Round4Lean.md. Full-domain statement encoding only, NOT a completed proof; source historical resolved status unchanged. Old chart partial artifacts and all prior source statement fields retained."
         },
         {
           "id": "GGR84-QUAL-LIFTABILITY",
@@ -533,6 +533,22 @@
         "GGR1984.threshold_cohen_macaulay_type"
       ],
       "evidence": "PARTIAL ARTIFACT ONLY, not a full-source formalization edge: source claim remains blocked; linked Lean declaration is an admitted affine-chart specialization using actual multiplication/socle objects. No proved full-source equivalence. See Round3Lean.md/Round3Review.md."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "GGR84-HIST-THRESHOLD-GENERATORS",
+        "GGR1984.Projective.threshold_generator_count"
+      ],
+      "evidence": "ROUND4 exact-final source-to-actual-Lean review authorizes full arbitrary-field projective equality-threshold statement encoding. Genuine original ideal/coordinate-ring invariants; no chart subclass, no desired-rank predicate. Actual objects checked admission-free; explicit bridge/finiteness proofs and numerical assertion remain sorryAx-dependent. See Round4Review.md; old round3 partial-artifact edge retained as history."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "GGR84-HIST-THRESHOLD-TYPE",
+        "GGR1984.Projective.threshold_cohen_macaulay_type"
+      ],
+      "evidence": "ROUND4 exact-final source-to-actual-Lean review authorizes full arbitrary-field projective equality-threshold statement encoding. Genuine original ideal/coordinate-ring invariants; no chart subclass, no desired-rank predicate. Actual objects checked admission-free; explicit bridge/finiteness proofs and numerical assertion remain sorryAx-dependent. See Round4Review.md; old round3 partial-artifact edge retained as history."
     }
   ],
   "frontier": [
@@ -583,8 +599,8 @@
     },
     {
       "id": "GGR84-PROJECTIVE-COVERAGE",
-      "reason": "ROUND3 BLOCKED full projective equivalence: four source assertions encoded in affine chart; generic infinite-field chart equivalence and algebra invariant bridges unpaid. Finite-field equality thresholds may have no chart representative (P¹(F₂),s3,d2); blanket coordinate-change is not valid. RESUMED ACCOUNTING: all four original claims now blocked, not formalized_sorry; partial declarations retained separately without full-formalization edges.",
-      "next_action": "Prioritize genuine projective point/evaluation model and scalar-extension/regular-linear-form socle invariant for finite fields, or explicitly restrict claimed coverage. Prove generator and full-socle identification bridges. Do not label chart-only elaboration as full source coverage."
+      "reason": "ROUND3 BLOCKED full projective equivalence: four source assertions encoded in affine chart; generic infinite-field chart equivalence and algebra invariant bridges unpaid. Finite-field equality thresholds may have no chart representative (P¹(F₂),s3,d2); blanket coordinate-change is not valid. RESUMED ACCOUNTING: all four original claims now blocked, not formalized_sorry; partial declarations retained separately without full-formalization edges. ROUND4 EXPLORED/PARTIALLY COMPLETED: both historical EQUALITY thresholds now have reviewed full-projective actual-invariant encodings, formalized_sorry only. The earlier round3 block remains historical; strict generic IGC/CMT coverage remains blocked. No additional source selected.",
+      "next_action": "Prioritize genuine projective point/evaluation model and scalar-extension/regular-linear-form socle invariant for finite fields, or explicitly restrict claimed coverage. Prove generator and full-socle identification bridges. Do not label chart-only elaboration as full source coverage. ROUND4 OUTCOME: prove the10 explicit local structural/finiteness bridges in GGR1984Projective.lean; start with projectiveIdeal_piece and totalGeneratorSpace_finite, then coordinate/field-extension invariance, regular reduction and full Koszul/socle comparison. Preserve equality versus strict quantifiers. A full-projective nonempty-open certificate/equivalence is still required before recovering strict IGC/CMT."
     }
   ],
   "checks": [
@@ -687,6 +703,38 @@
     {
       "command": "python3 Proofs/Sorry/Mining/Graphs/round3_preservation.py",
       "result": "ROUND3 PASS: all19 unchanged accepted Graphs files byte-identical, including MonomialGraphs.lean and audit_axioms.py; old README retained verbatim, Research prefix intact, accepted seeds/claims/edges/checks unchanged except appended BV IGC note, old frontier text preserved as prefixes. Source accounting asserts5 formalized_sorry+17 blocked, all6 new source items blocked, four partial admissions separate and zero new GGR formalizes edges. Stored jj diff and all explicit writes confined to Graphs; --ignore-working-copy snapshot caveat retained. round3-preservation-check.json."
+    },
+    {
+      "command": "ROUND4 design-before-writer; first actual-code review; corrective design approval; independent exact-final source-to-Lean review",
+      "result": "First review withheld BOTH recoveries because source-invariant statements were absent. Corrective design17ce426... preceded repair. Exact repaired output ea0921f2fc5fc11cc1d46dfa9ae31fec0572d656 independently reviewed; verdict0e4169d0a3b8a730b5836d8561cba9202048b290 authorizes BOTH historical equality thresholds blocked->formalized_sorry, no coverage blockers. Arbitrary fields/projective configurations/original all-degree GP/n1/d1/char2 retained. Bridge proofs admitted, no source proof. Round4Review.md."
+    },
+    {
+      "command": "python3 Proofs/Sorry/Mining/Graphs/audit_round4_axioms.py > Proofs/Sorry/Mining/Graphs/round4-lean-check.log 2>&1",
+      "result": "ROUND4 final integrated PASS exit0 with autoImplicit=false; exact source SHA256 c798fbcf15f9456691683dbe2c26e8ece01f78958c457042585072be91986f20.39 theorems:24 clean support,10 local structural/finiteness admissions,3 derived admission-dependent numerical lemmas,2 admission-dependent source assertions. All32 actual objects sorryAx-free;56 old declarations/projections audited with exactly4 old chart admissions; no custom axioms/native execution. Actual total quotient and original Koszul H_n; explicit finite instances. Not source proofs."
+    },
+    {
+      "command": "lake build Sorry.Mining.Graphs.GGR1984 Sorry.Mining.Graphs.GGR1984Projective > Proofs/Sorry/Mining/Graphs/round4-lake-projective.log 2>&1",
+      "result": "ROUND4 exact integrated final PASS exit0,8696 jobs, expected admitted-declaration warnings. Canonical Sorry library target, no root configuration changes. Accepted import-only correction and round3 audit path/environment fix documented in Round4Design.md and checked exactly by round4_preservation.py."
+    },
+    {
+      "command": "python3 Proofs/Sorry/Mining/Graphs/audit_round3_axioms.py; python3 Proofs/Sorry/Mining/Graphs/audit_axioms.py (run as dependent checked commands)",
+      "result": "ROUND4 final integrated reruns PASS exit0: round4-round3-lean-check.log retains17 theorems13 clean support/4 chart admissions and35 clean objects; round4-accepted-lean-check.log retains33 theorems28 clean support/5 source admissions. Accepted mathematical source bytes retained; only canonical import/audit integration exceptions."
+    },
+    {
+      "command": "ROUND4 focused leandoc plus SAGEDOC_PYTHON=/opt/sage-10.9/bin/python sagedoc GF / PolynomialRing / FractionField / matrix",
+      "result": "Availability established and exact documentation retained in round4-leandoc.json and round4-sagedoc.json. Actual compiler/source probes used for unindexed methods. Documentation is not execution or proof evidence."
+    },
+    {
+      "command": "/opt/sage-10.9/bin/python Proofs/Sorry/Mining/Graphs/round4_experiment.py > Proofs/Sorry/Mining/Graphs/round4-experiment.log 2>&1",
+      "result": "ROUND4 integrated PASS, Sage10.9/Python3.14.7,1.3674985339748673s. Exact actual evaluation kernels, shadows, reductions and all-variable socles; independent local exact Gauss-Jordan rank checks. All P1(F2) and P1(F3),all7 six-point subsets P2(F2) generic, selected6/full7 analyzed, d1 coordinate thresholds checked. No-common-original-chart certified. Degrees eval/reduction0..5,shadow/socle0..4; all-degree GP only for these witnesses via interpolation propagation. No universal bridge proved."
+    },
+    {
+      "command": "python3 Programs/ConjectureMining/ledger.py --repo . validate --json; python3 Programs/ConjectureMining/ledger.py --repo . merge --output Proofs/Sorry/Mining/Graphs/round4-merged-ledger.json",
+      "result": "ROUND4 final post-edit cumulative validation PASS exit0 diagnostics=[] across3 manifests; merge PASS exit0, actual nonempty round4-merged-ledger.json produced. Repository-wide totals48 formalized_sorry,37 blocked,12 duplicate,1 refuted,0 proved (NOT Graphs totals). Separate Graphs accounting7 formalized_sorry+15 blocked,0 proved;2 recovered full-domain encodings,0 target coverage blockers,0 source proofs. Exact outputs round4-ledger-validation.json and round4-ledger-merge.log. Schema/text-only checks, not semantic proof."
+    },
+    {
+      "command": "python3 Proofs/Sorry/Mining/Graphs/round4_preservation.py > Proofs/Sorry/Mining/Graphs/round4-preservation-check.json",
+      "result": "ROUND4 final preservation/accounting PASS exit0:38 accepted files byte-identical; all source statements, prior notes/checks/edges/frontier history and old chart artifacts retained; no new paper/seed; exact two independently authorized transitions; README/Research append-only; accepted code exceptions exact canonical import and auditor path/environment correction only. Current bytes checked directly; stored-jj-snapshot scope caveat explicit. Graphs7 formalized_sorry+15 blocked;2 recovered encodings,0 source proofs. Evidence round4-preservation-check.json."
     }
   ]
 }

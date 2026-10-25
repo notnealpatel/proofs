@@ -1,0 +1,176 @@
+{
+  "availability": "/home/exedev/go/bin/leandoc available; documentation is not elaboration evidence",
+  "concept_query": {
+    "query": "rational function polynomial coefficient embedding injective",
+    "mode": "search",
+    "match_count": 26627,
+    "retained_matches": [
+      {
+        "name": "RatFunc.algebraMap_injective",
+        "kind": "theorem",
+        "signature": "theorem algebraMap_injective : Function.Injective (algebraMap K[X] K\u27eeX\u27ef)",
+        "file": "mathlib/Mathlib/FieldTheory/RatFunc/Basic.lean",
+        "line": 624
+      },
+      {
+        "name": "Polynomial.finsetSum_coeff",
+        "kind": "theorem",
+        "signature": "theorem finsetSum_coeff {\u03b9 : Type*} (s : Finset \u03b9) (f : \u03b9 \u2192 R[X]) (n : \u2115) : coeff (\u2211 b \u2208 s, f b) n = \u2211 b \u2208 s, coeff (f b) n",
+        "file": "mathlib/Mathlib/Algebra/Polynomial/Coeff.lean",
+        "line": 90
+      },
+      {
+        "name": "Polynomial.coeff_C_mul_X_pow",
+        "kind": "theorem",
+        "signature": "theorem coeff_C_mul_X_pow (x : R) (k n : \u2115) : coeff (C x * X ^ k : R[X]) n = if n = k then x else 0",
+        "file": "mathlib/Mathlib/Algebra/Polynomial/Coeff.lean",
+        "line": 147
+      }
+    ],
+    "full_result": "/tmp/yah/spill/01a17150-ed55-71aa-ab8a-e84987b5d2e7/bash-wGdjemf.txt"
+  },
+  "exact_queries": [
+    {
+      "query": "RatFunc.algebraMap_injective",
+      "result": {
+        "mode": "exact",
+        "matches": [
+          {
+            "name": "RatFunc.algebraMap_injective",
+            "kind": "theorem",
+            "signature": "theorem algebraMap_injective : Function.Injective (algebraMap K[X] K\u27eeX\u27ef)",
+            "body": "theorem algebraMap_injective : Function.Injective (algebraMap K[X] K\u27eeX\u27ef) := by\n  rw [\u2190 ofFractionRing_comp_algebraMap]\n  exact ofFractionRing_injective.comp (IsFractionRing.injective _ _)",
+            "file": "mathlib/Mathlib/FieldTheory/RatFunc/Basic.lean",
+            "line": 624
+          }
+        ]
+      }
+    },
+    {
+      "query": "Polynomial.coeff_C_mul_X_pow",
+      "result": {
+        "mode": "exact",
+        "matches": [
+          {
+            "name": "Polynomial.coeff_C_mul_X_pow",
+            "kind": "theorem",
+            "signature": "theorem coeff_C_mul_X_pow (x : R) (k n : \u2115) : coeff (C x * X ^ k : R[X]) n = if n = k then x else 0",
+            "body": "theorem coeff_C_mul_X_pow (x : R) (k n : \u2115) :\n    coeff (C x * X ^ k : R[X]) n = if n = k then x else 0 := by\n  rw [C_mul_X_pow_eq_monomial, coeff_monomial]\n  simp [eq_comm]",
+            "file": "mathlib/Mathlib/Algebra/Polynomial/Coeff.lean",
+            "line": 147
+          }
+        ]
+      }
+    },
+    {
+      "query": "Polynomial.finsetSum_coeff",
+      "result": {
+        "mode": "exact",
+        "matches": [
+          {
+            "name": "Polynomial.finsetSum_coeff",
+            "kind": "theorem",
+            "signature": "theorem finsetSum_coeff {\u03b9 : Type*} (s : Finset \u03b9) (f : \u03b9 \u2192 R[X]) (n : \u2115) : coeff (\u2211 b \u2208 s, f b) n = \u2211 b \u2208 s, coeff (f b) n",
+            "body": "theorem finsetSum_coeff {\u03b9 : Type*} (s : Finset \u03b9) (f : \u03b9 \u2192 R[X]) (n : \u2115) :\n    coeff (\u2211 b \u2208 s, f b) n = \u2211 b \u2208 s, coeff (f b) n :=\n  map_sum (lcoeff R n) _ _",
+            "file": "mathlib/Mathlib/Algebra/Polynomial/Coeff.lean",
+            "line": 90
+          }
+        ]
+      }
+    },
+    {
+      "query": "MvPolynomial.IsHomogeneous.eval\u2082_smul",
+      "result": {
+        "mode": "miss",
+        "matches": [],
+        "candidates": [
+          "Polynomial.eval\u2082_smul"
+        ]
+      }
+    },
+    {
+      "query": "MvPolynomial.IsHomogeneous.eval_smul",
+      "result": {
+        "mode": "miss",
+        "matches": [],
+        "candidates": [
+          "HahnEmbedding.Partial.eval_smul",
+          "Mathlib.Tactic.Module.NF.eval_smul",
+          "PolynomialModule.eval_smul",
+          "eval_smul",
+          "Polynomial.eval_smul"
+        ]
+      }
+    },
+    {
+      "query": "RatFunc.algebraMap_ne_zero",
+      "result": {
+        "mode": "exact",
+        "matches": [
+          {
+            "name": "RatFunc.algebraMap_ne_zero",
+            "kind": "theorem",
+            "signature": "theorem algebraMap_ne_zero {x : K[X]} (hx : x \u2260 0) : algebraMap K[X] K\u27eeX\u27ef x \u2260 0",
+            "body": "theorem algebraMap_ne_zero {x : K[X]} (hx : x \u2260 0) : algebraMap K[X] K\u27eeX\u27ef x \u2260 0 := by\n  simpa",
+            "file": "mathlib/Mathlib/FieldTheory/RatFunc/Basic.lean",
+            "line": 700
+          }
+        ]
+      }
+    },
+    {
+      "query": "Fin.sum_univ_succ",
+      "result": {
+        "mode": "exact",
+        "matches": [
+          {
+            "name": "Fin.sum_univ_succ",
+            "kind": "generated",
+            "file": "Mathlib/Algebra/BigOperators/Fin.lean",
+            "line": 0
+          }
+        ]
+      }
+    },
+    {
+      "query": "map_div\u2080",
+      "result": {
+        "mode": "exact",
+        "matches": [
+          {
+            "name": "map_div\u2080",
+            "kind": "theorem",
+            "signature": "theorem map_div\u2080 : f (a / b) = f a / f b",
+            "body": "theorem map_div\u2080 : f (a / b) = f a / f b :=\n  map_div' f (map_inv\u2080 f) a b",
+            "file": "mathlib/Mathlib/Algebra/GroupWithZero/Units/Lemmas.lean",
+            "line": 117
+          }
+        ]
+      }
+    },
+    {
+      "query": "GGR1984.Forms",
+      "result": {
+        "mode": "miss",
+        "matches": []
+      }
+    },
+    {
+      "query": "Submodule.finrank_quotient_add_finrank",
+      "result": {
+        "mode": "exact",
+        "matches": [
+          {
+            "name": "Submodule.finrank_quotient_add_finrank",
+            "kind": "lemma",
+            "signature": "lemma Submodule.finrank_quotient_add_finrank [Module.Finite R M] (N : Submodule R M) : finrank R (M \u29f8 N) + finrank R N = finrank R M",
+            "docstring": "Rank-nullity theorem using `finrank`.",
+            "body": "lemma Submodule.finrank_quotient_add_finrank [Module.Finite R M] (N : Submodule R M) :\n    finrank R (M \u29f8 N) + finrank R N = finrank R M := by\n  rw [\u2190 Nat.cast_inj (R := Cardinal), Module.finrank_eq_rank, Nat.cast_add, Module.finrank_eq_rank,\n    Submodule.finrank_eq_rank]\n  exact HasRankNullity.rank_quotient_add_rank _",
+            "file": "mathlib/Mathlib/LinearAlgebra/Dimension/RankNullity.lean",
+            "line": 248
+          }
+        ]
+      }
+    }
+  ]
+}

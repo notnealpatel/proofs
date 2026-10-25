@@ -226,3 +226,66 @@ for the full reading's genuine deletion-isomorphism errors. Those proof errors
 are **not** silently repaired or imported as verified supporting proofs.
 
 ROUND3 COVERAGE CAUTION: independent review passes the chart-specialized statements, not full arbitrary-field projective equivalence. Finite-field threshold examples may have no chart representative (all3 points of P¹(F₂),n=1,s=3,d=2). This is an explicit remaining formalization blocker, not a refutation or a source proof. See Round3Review.md and the projective-coverage frontier.
+
+## ROUND4 — two full-projective threshold encodings recovered
+
+This section supersedes the preceding round3 **coverage status for the two
+historical equality thresholds only**. It does not erase that correction or
+claim to prove the source results. No new seed/paper is selected.
+
+`GGR1984Projective.lean` covers arbitrary fields, nonzero pairwise
+nonproportional projective representatives, original all-degree generic
+s-position, `n≥1`, `s>n`, least cutoff `d`, and `s=choose(d+n,n)`.
+A common hyperplane over `K(T)` handles finite configurations with no chart over
+K; its normalization and elementary geometry support are proved. Conclusions
+use the genuine ORIGINAL ideal quotient `I/(Σ_i X_i I)` and ORIGINAL-ring
+Koszul `H_n`, not just selected graded dimensions. Finite-dimensionality is an
+explicit requirement with admitted proofs. Structural and invariant-comparison
+bridges are explicit theorem-body admissions, never admitted definitions.
+
+Independent exact-final-code review authorized both recoveries only after an
+initial review had rejected missing actual-invariant statements. See
+`Round4Design.md`, `Round4Review.md`, and `Round4Lean.md`. The completed full-source
+encodings (NOT proofs) are:
+
+* `GGR1984.Projective.threshold_generator_count`;
+* `GGR1984.Projective.threshold_cohen_macaulay_type`.
+
+**Current cumulative Graphs source status:22 claims =7 formalized_sorry +15
+blocked; proved=0. Round4 completes2 encodings, leaves0 of its two targets
+blocked, and proves0 source assertions.** Generic strict IGC/CMT and both
+qualitative GGR entries remain blocked; four round3 chart admissions remain
+separate partial artifacts.
+
+Final exact axiom audit passes:39 new theorems split24 admission-free support,
+10 local admitted bridges,3 derived admission-dependent numerical lemmas,2
+admission-dependent source assertions;32 new objects are admission-free.
+Together with the older modules,65 support theorems are audited admission-free
+(28 graph+13 chart+24 projective). This support count is not a source-completion
+count. Normal canonical Lake builds and both legacy audits pass. Reproduce:
+
+```sh
+python3 Proofs/Sorry/Mining/Graphs/audit_round4_axioms.py
+lake build Sorry.Mining.Graphs.GGR1984 Sorry.Mining.Graphs.GGR1984Projective
+python3 Proofs/Sorry/Mining/Graphs/audit_round3_axioms.py
+python3 Proofs/Sorry/Mining/Graphs/audit_axioms.py
+/opt/sage-10.9/bin/python Proofs/Sorry/Mining/Graphs/round4_experiment.py
+python3 Proofs/Sorry/Mining/Graphs/round4_preservation.py
+python3 Programs/ConjectureMining/ledger.py --repo . validate --json
+python3 Programs/ConjectureMining/ledger.py --repo . merge --output Proofs/Sorry/Mining/Graphs/round4-merged-ledger.json
+```
+
+Exact Sage10.9/Gauss–Jordan finite checks include all P¹(F₂), a six-point subset
+of P²(F₂) (all7 such subsets checked generic), all P¹(F₃), and `d=1`
+thresholds; no-common-chart obstructions and true quotient/socle computations
+pass. These bounded checks do not discharge any universal Lean bridge.
+See `Round4Experiments.md` and the complete code/results/log.
+
+All accepted files retain mathematical content. The only authorized accepted
+code exceptions are the canonical Sorry import in `GGR1984.lean` and the matching
+round3 auditor import-path/Lake-environment fix, with checks unchanged. The
+preservation script verifies those exact exceptions, unchanged statements and
+history, no new seed/paper, two reviewed status transitions and subtree scope;
+its jj stored-snapshot caveat is explicit. New proof work should target the
+named scalar-extension, total-generator, finiteness, regular-reduction and
+Koszul/socle bridges rather than claiming the numerical results are proved.

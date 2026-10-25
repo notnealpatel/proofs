@@ -1,0 +1,47 @@
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:103:8: warning: automatically included section variable(s) unused in theorem `MonomialGraphs.mem_independentSets`:
+  [DecidableEq V]
+  [DecidableRel G.Adj]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [DecidableRel G.Adj] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:107:8: warning: automatically included section variable(s) unused in theorem `MonomialGraphs.empty_isIndependent`:
+  [Fintype V]
+  [DecidableEq V]
+  [DecidableRel G.Adj]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] [DecidableRel G.Adj] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:187:8: warning: automatically included section variable(s) unused in theorem `MonomialGraphs.mem_dominatingSets`:
+  [DecidableEq V]
+  [DecidableRel G.Adj]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [DecidableRel G.Adj] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:201:8: warning: automatically included section variable(s) unused in theorem `MonomialGraphs.mem_independentDominatingSets`:
+  [DecidableEq V]
+  [DecidableRel G.Adj]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [DecidableRel G.Adj] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:310:0: warning: automatically included section variable(s) unused in theorem `MonomialGraphs.isMaximalIndependent_iff_isIndependentDominating`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:374:8: warning: declaration uses `sorry`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:380:8: warning: declaration uses `sorry`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:386:8: warning: declaration uses `sorry`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:391:8: warning: declaration uses `sorry`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:402:8: warning: declaration uses `sorry`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/GGR1984.lean:1:0: error: object file '/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/.lake/build/lib/lean/Sorry/Mining/Graphs/MonomialGraphs.olean' of module Sorry.Mining.Graphs.MonomialGraphs does not exist
+Traceback (most recent call last):
+  File "/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/audit_round3_axioms.py", line 37, in <module>
+    subprocess.run(command + [str(SOURCE)], cwd=ROOT, env=env, check=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['lake', 'env', 'lean', '-DautoImplicit=false', '/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/GGR1984.lean']' returned non-zero exit status 1.

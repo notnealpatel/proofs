@@ -1,0 +1,58 @@
+⚠ [8694/8696] Built Sorry.Mining.Graphs.MonomialGraphs (5.1s)
+warning: Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:103:8: automatically included section variable(s) unused in theorem `MonomialGraphs.mem_independentSets`:
+  [DecidableEq V]
+  [DecidableRel G.Adj]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [DecidableRel G.Adj] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:107:8: automatically included section variable(s) unused in theorem `MonomialGraphs.empty_isIndependent`:
+  [Fintype V]
+  [DecidableEq V]
+  [DecidableRel G.Adj]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] [DecidableRel G.Adj] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:187:8: automatically included section variable(s) unused in theorem `MonomialGraphs.mem_dominatingSets`:
+  [DecidableEq V]
+  [DecidableRel G.Adj]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [DecidableRel G.Adj] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:201:8: automatically included section variable(s) unused in theorem `MonomialGraphs.mem_independentDominatingSets`:
+  [DecidableEq V]
+  [DecidableRel G.Adj]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [DecidableRel G.Adj] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:310:0: automatically included section variable(s) unused in theorem `MonomialGraphs.isMaximalIndependent_iff_isIndependentDominating`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:374:8: declaration uses `sorry`
+warning: Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:380:8: declaration uses `sorry`
+warning: Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:386:8: declaration uses `sorry`
+warning: Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:391:8: declaration uses `sorry`
+warning: Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:402:8: declaration uses `sorry`
+⚠ [8695/8696] Built Sorry.Mining.Graphs.GGR1984 (7.3s)
+warning: Proofs/Sorry/Mining/Graphs/GGR1984.lean:349:8: declaration uses `sorry`
+warning: Proofs/Sorry/Mining/Graphs/GGR1984.lean:358:8: declaration uses `sorry`
+warning: Proofs/Sorry/Mining/Graphs/GGR1984.lean:367:8: declaration uses `sorry`
+warning: Proofs/Sorry/Mining/Graphs/GGR1984.lean:377:8: declaration uses `sorry`
+⚠ [8696/8696] Built Sorry.Mining.Graphs.GGR1984Projective (7.5s)
+warning: Proofs/Sorry/Mining/Graphs/GGR1984Projective.lean:292:8: declaration uses `sorry`
+warning: Proofs/Sorry/Mining/Graphs/GGR1984Projective.lean:310:8: declaration uses `sorry`
+warning: Proofs/Sorry/Mining/Graphs/GGR1984Projective.lean:337:8: declaration uses `sorry`
+warning: Proofs/Sorry/Mining/Graphs/GGR1984Projective.lean:434:8: declaration uses `sorry`
+warning: Proofs/Sorry/Mining/Graphs/GGR1984Projective.lean:446:8: declaration uses `sorry`
+warning: Proofs/Sorry/Mining/Graphs/GGR1984Projective.lean:453:8: declaration uses `sorry`
+warning: Proofs/Sorry/Mining/Graphs/GGR1984Projective.lean:462:8: declaration uses `sorry`
+warning: Proofs/Sorry/Mining/Graphs/GGR1984Projective.lean:473:8: declaration uses `sorry`
+warning: Proofs/Sorry/Mining/Graphs/GGR1984Projective.lean:525:8: declaration uses `sorry`
+warning: Proofs/Sorry/Mining/Graphs/GGR1984Projective.lean:542:8: declaration uses `sorry`
+Build completed successfully (8696 jobs).

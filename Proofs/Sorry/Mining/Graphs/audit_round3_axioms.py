@@ -26,11 +26,16 @@ assert len(names) == len(set(names))
 assert text.count('  sorry\n') == 4
 assert not re.search(r'^axiom\b|\badmit\b|native_decide|implemented_by', text, re.M)
 env = os.environ.copy()
-env['LEAN_PATH'] = str(ROOT) + (':' + env['LEAN_PATH'] if env.get('LEAN_PATH') else '')
-command = ['lake', 'env', 'lean', '-DautoImplicit=false']
+# Resolve Lake's package environment once, then prepend temporary imports AFTER
+# that resolution. `lake env lean` would prepend the workspace build directory
+# again and can shadow the temporary canonical Sorry module with a missing olean.
+env['LEAN_PATH'] = subprocess.check_output(
+    ['lake', 'env', 'printenv', 'LEAN_PATH'], cwd=ROOT, text=True).strip()
+lean = subprocess.check_output(['lake', 'env', 'which', 'lean'], cwd=ROOT, text=True).strip()
+command = [lean, '-DautoImplicit=false']
 with tempfile.TemporaryDirectory(prefix='ggr1984-axioms-') as tmp:
     env['LEAN_PATH'] = tmp + ':' + env['LEAN_PATH']
-    dependency = Path(tmp) / 'Proofs/Sorry/Mining/Graphs/MonomialGraphs.olean'
+    dependency = Path(tmp) / 'Sorry/Mining/Graphs/MonomialGraphs.olean'
     dependency.parent.mkdir(parents=True)
     subprocess.run(command + ['-o', str(dependency), str(HERE / 'MonomialGraphs.lean')],
                    cwd=ROOT, env=env, check=True)

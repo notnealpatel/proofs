@@ -321,3 +321,54 @@ All changes are confined to Proofs/Sorry/Mining/Graphs; no new paper is selected
 in this wind-down. Cumulative provenance/frontier text from earlier rounds is
 retained. The next bounded action is the already-recorded full-projective and
 source-invariant coverage gap, not another discovery expansion.
+
+## ROUND4 bounded continuation — equality thresholds only
+
+No new source or seed was selected. The accepted round3 projective-coverage
+frontier was followed for BOTH historical equality thresholds, not for strict
+generic IGC/CMT. The primary remains the ten-page GGR1984 announcement, not the
+1986 full-proof paper; source statement fields and historical provenance remain
+unchanged.
+
+Design-before-writer and exact-code review were consequential: the first actual
+implementation handled all projective configurations via K(T), but independent
+review rejected recovery because the total-generator and original type
+identifications existed only in prose. A separately approved corrective design
+then introduced the actual homogeneous ideal, full generator quotient, original
+coordinate ring and correct last Koszul homology. The final reviewer inspected
+exact output ea0921f2fc5fc11cc1d46dfa9ae31fec0572d656 and authorized both
+blocked→formalized_sorry transitions. See Round4Review.md for the rejected
+version, corrective design and final gate, including n1/d1/char2 checks.
+
+Representation now has transparent actual algebra. The ideal is the intersection
+of kernels to K[z], Xi↦a_ji z; the generator invariant is I/(ΣXiI) on ALL ideal
+elements. Original source type is dim_K H_n(x0,...,xn;R/I), with genuine final
+differentials and a proved composite-zero/corestriction. Explicit finite-module
+instances prevent default-zero finrank. Ideal-piece, every-degree vanishing,
+actual degree-d+1 generation, total-count comparison, finiteness, scalar-extension,
+regular-reduction and full-socle/type bridge proofs remain admissions, openly
+listed by audit. Such admitted statements are not formal proofs.
+
+**Cumulative source accounting after ROUND4:22 claims =7 formalized_sorry +15
+blocked,0 proved. Round4:2 completed full-domain encodings,0 remaining target
+coverage blockers,0 source proofs.** The original5 graph admissions,4 chart
+partial admissions,10 new local bridges,3 derived admitted numerical lemmas,
+and2 source assertions have distinct roles. Clean support is65 theorems
+(28+13+24); all32 new objects are admission-free. Neither declaration counts
+nor bridge statements are counted as extra source claims.
+
+Exact integrated auditor and both canonical Lake targets passed; old auditors
+also reran successfully. Full command/output/axiom evidence is retained in the
+round4 logs. Exact deterministic Sage10.9 tests, independently re-ranked by local
+Gauss–Jordan arithmetic, pass finite fields F2/F3 and K(z), including configurations
+with no rational original chart and exceptional small thresholds. These do not
+prove a universal bridge. Cumulative ledger validation/merge and preservation
+checks are separate schema/provenance evidence, not mathematics.
+
+**Next concrete obligations:** prove the10 named local bridges in
+GGR1984Projective.lean, starting with projectiveIdeal_piece and finite generator
+quotient; show the coordinate/field-extension invariants and all-degree reduction
+shape, then discharge original Koszul/full-socle comparison. Generic strict
+IGC/CMT still need a faithful full-projective nonempty-open bridge; nothing in
+this equality-only round resolves those quantifiers. Existing retrieval frontiers
+remain unselected: no extra source is mined in this closeout.

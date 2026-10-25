@@ -1,0 +1,591 @@
+Round4 exact source SHA256: c798fbcf15f9456691683dbe2c26e8ece01f78958c457042585072be91986f20
+Old source preserved byte-identically except authorized canonical import.
+$ /home/exedev/.elan/toolchains/leanprover--lean4---v4.33.0-rc1/bin/lean --version
+Lean (version 4.33.0-rc1, x86_64-unknown-linux-gnu, commit 62eed1db4d67327ec8120be05f1a1b0847d74561, Release)
+$ /home/exedev/.elan/toolchains/leanprover--lean4---v4.33.0-rc1/bin/lean -DautoImplicit=false -o /tmp/ggr1984-round4-axioms-h2o861is/Sorry/Mining/Graphs/MonomialGraphs.olean /home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:103:8: warning: automatically included section variable(s) unused in theorem `MonomialGraphs.mem_independentSets`:
+  [DecidableEq V]
+  [DecidableRel G.Adj]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [DecidableRel G.Adj] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:107:8: warning: automatically included section variable(s) unused in theorem `MonomialGraphs.empty_isIndependent`:
+  [Fintype V]
+  [DecidableEq V]
+  [DecidableRel G.Adj]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] [DecidableRel G.Adj] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:187:8: warning: automatically included section variable(s) unused in theorem `MonomialGraphs.mem_dominatingSets`:
+  [DecidableEq V]
+  [DecidableRel G.Adj]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [DecidableRel G.Adj] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:201:8: warning: automatically included section variable(s) unused in theorem `MonomialGraphs.mem_independentDominatingSets`:
+  [DecidableEq V]
+  [DecidableRel G.Adj]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [DecidableRel G.Adj] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:310:0: warning: automatically included section variable(s) unused in theorem `MonomialGraphs.isMaximalIndependent_iff_isIndependentDominating`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:374:8: warning: declaration uses `sorry`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:380:8: warning: declaration uses `sorry`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:386:8: warning: declaration uses `sorry`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:391:8: warning: declaration uses `sorry`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/MonomialGraphs.lean:402:8: warning: declaration uses `sorry`
+$ /home/exedev/.elan/toolchains/leanprover--lean4---v4.33.0-rc1/bin/lean -DautoImplicit=false -o /tmp/ggr1984-round4-axioms-h2o861is/Sorry/Mining/Graphs/GGR1984.olean /home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/GGR1984.lean
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/GGR1984.lean:349:8: warning: declaration uses `sorry`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/GGR1984.lean:358:8: warning: declaration uses `sorry`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/GGR1984.lean:367:8: warning: declaration uses `sorry`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/GGR1984.lean:377:8: warning: declaration uses `sorry`
+$ /home/exedev/.elan/toolchains/leanprover--lean4---v4.33.0-rc1/bin/lean -DautoImplicit=false -o /tmp/ggr1984-round4-axioms-h2o861is/Sorry/Mining/Graphs/GGR1984Projective.olean /home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/GGR1984Projective.lean
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/GGR1984Projective.lean:292:8: warning: declaration uses `sorry`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/GGR1984Projective.lean:310:8: warning: declaration uses `sorry`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/GGR1984Projective.lean:337:8: warning: declaration uses `sorry`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/GGR1984Projective.lean:434:8: warning: declaration uses `sorry`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/GGR1984Projective.lean:446:8: warning: declaration uses `sorry`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/GGR1984Projective.lean:453:8: warning: declaration uses `sorry`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/GGR1984Projective.lean:462:8: warning: declaration uses `sorry`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/GGR1984Projective.lean:473:8: warning: declaration uses `sorry`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/GGR1984Projective.lean:525:8: warning: declaration uses `sorry`
+/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-XkolzrP/Proofs/Sorry/Mining/Graphs/GGR1984Projective.lean:542:8: warning: declaration uses `sorry`
+$ /home/exedev/.elan/toolchains/leanprover--lean4---v4.33.0-rc1/bin/lean -DautoImplicit=false /tmp/ggr1984-round4-axioms-h2o861is/Audit.lean
+'GGR1984.Projective.Configuration' does not depend on any axioms
+'GGR1984.Projective.Proportional' depends on axioms: [propext, Quot.sound]
+'GGR1984.Projective.IsConfiguration' depends on axioms: [propext, Quot.sound]
+'GGR1984.Projective.evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.evaluation_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.pointRelations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.mem_pointRelations_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.GenericPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.coefficientPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.coefficientPolynomial_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.coefficientPolynomial_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.coefficientPolynomial_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.denominator_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.normalizeVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.hyperplaneCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.forwardCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.inverseCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.inverse_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.forward_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.forwardCoordinates_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.polynomialMap_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.denominator_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.normalizedHomogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.forward_normalizedHomogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.proportional_of_map_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.proportional_of_normalizeVector_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.normalize_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.coefficientPolynomial_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.denominator_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.normalizeVector_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.normalizeVector_eq_of_proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.normalize_eq_of_proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.normalize_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.pointPieceFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.pointQuotientFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.normalization_quotient_finrank' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GGR1984.Projective.normalization_genericPosition' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GGR1984.Projective.normalization_generatorCount' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GGR1984.Projective.projectiveType' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.projectiveType_eq_of_proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.threshold_reduction_shape' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GGR1984.Projective.threshold_cutoff_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.threshold_generatorCount' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GGR1984.Projective.threshold_projectiveType' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GGR1984.Projective.PolynomialRing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.projectiveEvaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.projectiveIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.PointRing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.totalIdealMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.totalIdealShadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.TotalGeneratorSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.totalGeneratorSpace_finite' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GGR1984.Projective.totalGeneratorNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.projectiveIdeal_piece' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GGR1984.Projective.threshold_projectiveIdeal_vanishes' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'GGR1984.Projective.threshold_projectiveIdeal_span' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GGR1984.Projective.threshold_totalGeneratorNumber_eq_generatorCount' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'GGR1984.Projective.pointVariable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.topBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.KoszulPairs' does not depend on any axioms
+'GGR1984.Projective.nextBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.nextBoundary_topBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.topBoundaryToKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.SourceKoszulHomology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.sourceKoszulHomology_finite' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GGR1984.Projective.sourceType' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Projective.threshold_sourceType_eq_projectiveType' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'GGR1984.Projective.threshold_generator_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GGR1984.Projective.threshold_cohen_macaulay_type' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GGR1984.Forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.formsAddCommGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.formsModule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.formsFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.vertexExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.vertexExponent_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.vertexForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.mulVar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.mulVar_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.mulVar_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.idealRelations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Configuration' does not depend on any axioms
+'GGR1984.chartPoint' depends on axioms: [propext, Quot.sound]
+'GGR1984.evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.pointRelations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.evaluation_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.point_mul_x0_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.GenericPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Cutoff' does not depend on any axioms
+'GGR1984.strict_cutoff_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.idealMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.generatorCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.IdealMaxRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.generatorCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.idealMaxRank_generator_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.reductionRelations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.reduction_mul_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.Reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.reductionMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.reductionMul_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.reductionSocle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.mem_reductionSocle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.pointType' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.TypeMaxRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.typeMaxRank_type_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.GradedQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.quotientMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.gradedSocle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.HomogeneousIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.ArtinianHilbertShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.SatisfiesIGC0D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.artinianType' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.SatisfiesCMT0D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.GenericallyOnChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.generic_certificate_has_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.IGCTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.CMTTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.ideal_generation_conjecture' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GGR1984.cohen_macaulay_type_conjecture' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GGR1984.threshold_generator_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GGR1984.threshold_cohen_macaulay_type' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GGR1984.GradedRelations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.GradedRelations.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.GradedRelations.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GGR1984.GradedRelations.mul_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+GGR1984.Projective.Configuration : Type u_1 → ℕ → ℕ → Type u_1
+@GGR1984.Projective.Proportional : {K : Type u_1} → [Field K] → {n : ℕ} → (Fin (n + 1) → K) → (Fin (n + 1) → K) → Prop
+@GGR1984.Projective.IsConfiguration : {K : Type u_1} →
+  [Field K] → {n s : ℕ} → GGR1984.Projective.Configuration K n s → Prop
+@GGR1984.Projective.evaluation : {K : Type u_1} →
+  [inst : Field K] →
+    {n s : ℕ} → GGR1984.Projective.Configuration K n s → (t : ℕ) → ↥(GGR1984.Forms K (n + 1) t) →ₗ[K] Fin s → K
+@GGR1984.Projective.evaluation_apply : ∀ {K : Type u_1} [inst : Field K] {n s t : ℕ}
+  (a : GGR1984.Projective.Configuration K n s) (f : ↥(GGR1984.Forms K (n + 1) t)) (j : Fin s),
+  (GGR1984.Projective.evaluation a t) f j = (MvPolynomial.aeval (a j)) ↑f
+@GGR1984.Projective.pointRelations : {K : Type u_1} →
+  [inst : Field K] → {n s : ℕ} → GGR1984.Projective.Configuration K n s → GGR1984.GradedRelations K (n + 1)
+@GGR1984.Projective.mem_pointRelations_iff : ∀ {K : Type u_1} [inst : Field K] {n s t : ℕ}
+  (a : GGR1984.Projective.Configuration K n s) (f : ↥(GGR1984.Forms K (n + 1) t)),
+  f ∈ (GGR1984.Projective.pointRelations a).piece t ↔ ∀ (j : Fin s), (MvPolynomial.aeval (a j)) ↑f = 0
+@GGR1984.Projective.GenericPosition : {K : Type u_1} →
+  [Field K] → {n s : ℕ} → GGR1984.Projective.Configuration K n s → Prop
+@GGR1984.Projective.coefficientPolynomial : {K : Type u_1} →
+  [inst : Field K] → {n : ℕ} → (Fin (n + 1) → K) → Polynomial K
+@GGR1984.Projective.coefficientPolynomial_coeff : ∀ {K : Type u_1} [inst : Field K] {n : ℕ} (v : Fin (n + 1) → K)
+  (i : Fin (n + 1)), (GGR1984.Projective.coefficientPolynomial v).coeff ↑i = v i
+@GGR1984.Projective.coefficientPolynomial_injective : ∀ {K : Type u_1} [inst : Field K] {n : ℕ},
+  Function.Injective GGR1984.Projective.coefficientPolynomial
+@GGR1984.Projective.coefficientPolynomial_ne_zero : ∀ {K : Type u_1} [inst : Field K] {n : ℕ} (v : Fin (n + 1) → K),
+  v ≠ 0 → GGR1984.Projective.coefficientPolynomial v ≠ 0
+@GGR1984.Projective.denominator : {K : Type u_1} → [inst : Field K] → {n : ℕ} → (Fin (n + 1) → K) → RatFunc K
+@GGR1984.Projective.denominator_ne_zero : ∀ {K : Type u_1} [inst : Field K] {n : ℕ} (v : Fin (n + 1) → K),
+  v ≠ 0 → GGR1984.Projective.denominator v ≠ 0
+@GGR1984.Projective.normalizeVector : {K : Type u_1} →
+  [inst : Field K] → {n : ℕ} → (Fin (n + 1) → K) → Fin n → RatFunc K
+@GGR1984.Projective.normalize : {K : Type u_1} →
+  [inst : Field K] → {n s : ℕ} → GGR1984.Projective.Configuration K n s → GGR1984.Configuration n s
+@GGR1984.Projective.hyperplaneCoefficient : {K : Type u_1} → [inst : Field K] → ℕ → RatFunc K
+@GGR1984.Projective.forwardCoordinates : {K : Type u_1} →
+  [inst : Field K] → {n : ℕ} → (Fin (n + 1) → RatFunc K) → Fin (n + 1) → RatFunc K
+@GGR1984.Projective.inverseCoordinates : {K : Type u_1} →
+  [inst : Field K] → {n : ℕ} → (Fin (n + 1) → RatFunc K) → Fin (n + 1) → RatFunc K
+@GGR1984.Projective.inverse_forward : ∀ {K : Type u_1} [inst : Field K] {n : ℕ} (x : Fin (n + 1) → RatFunc K),
+  GGR1984.Projective.inverseCoordinates (GGR1984.Projective.forwardCoordinates x) = x
+@GGR1984.Projective.forward_inverse : ∀ {K : Type u_1} [inst : Field K] {n : ℕ} (x : Fin (n + 1) → RatFunc K),
+  GGR1984.Projective.forwardCoordinates (GGR1984.Projective.inverseCoordinates x) = x
+@GGR1984.Projective.forwardCoordinates_injective : ∀ {K : Type u_1} [inst : Field K] {n : ℕ},
+  Function.Injective GGR1984.Projective.forwardCoordinates
+@GGR1984.Projective.polynomialMap_C : ∀ {K : Type u_1} [inst : Field K] (c : K),
+  (algebraMap (Polynomial K) (RatFunc K)) (Polynomial.C c) = (algebraMap K (RatFunc K)) c
+@GGR1984.Projective.denominator_expansion : ∀ {K : Type u_1} [inst : Field K] {n : ℕ} (v : Fin (n + 1) → K),
+  GGR1984.Projective.denominator v =
+    (algebraMap K (RatFunc K)) (v 0) +
+      ∑ i, GGR1984.Projective.hyperplaneCoefficient (↑i + 1) * (algebraMap K (RatFunc K)) (v i.succ)
+@GGR1984.Projective.normalizedHomogeneous : {K : Type u_1} →
+  [inst : Field K] → {n : ℕ} → (Fin (n + 1) → K) → Fin (n + 1) → RatFunc K
+@GGR1984.Projective.forward_normalizedHomogeneous : ∀ {K : Type u_1} [inst : Field K] {n : ℕ} (v : Fin (n + 1) → K),
+  v ≠ 0 →
+    GGR1984.Projective.forwardCoordinates (GGR1984.Projective.normalizedHomogeneous v) = fun i =>
+      Fin.cases 1 (GGR1984.Projective.normalizeVector v) i
+@GGR1984.Projective.proportional_of_map_smul : ∀ {K : Type u_1} [inst : Field K] {n : ℕ} (v w : Fin (n + 1) → K),
+  w ≠ 0 →
+    ∀ (c : RatFunc K),
+      c ≠ 0 →
+        ((fun i => (algebraMap K (RatFunc K)) (v i)) = c • fun i => (algebraMap K (RatFunc K)) (w i)) →
+          GGR1984.Projective.Proportional v w
+@GGR1984.Projective.proportional_of_normalizeVector_eq : ∀ {K : Type u_1} [inst : Field K] {n : ℕ}
+  (v w : Fin (n + 1) → K),
+  v ≠ 0 →
+    w ≠ 0 →
+      GGR1984.Projective.normalizeVector v = GGR1984.Projective.normalizeVector w → GGR1984.Projective.Proportional v w
+@GGR1984.Projective.normalize_injective : ∀ {K : Type u_1} [inst : Field K] {n s : ℕ}
+  (a : GGR1984.Projective.Configuration K n s),
+  GGR1984.Projective.IsConfiguration a → Function.Injective (GGR1984.Projective.normalize a)
+@GGR1984.Projective.coefficientPolynomial_smul : ∀ {K : Type u_1} [inst : Field K] {n : ℕ} (v : Fin (n + 1) → K)
+  (c : K),
+  GGR1984.Projective.coefficientPolynomial (c • v) = Polynomial.C c * GGR1984.Projective.coefficientPolynomial v
+@GGR1984.Projective.denominator_smul : ∀ {K : Type u_1} [inst : Field K] {n : ℕ} (v : Fin (n + 1) → K) (c : K),
+  GGR1984.Projective.denominator (c • v) = (algebraMap K (RatFunc K)) c * GGR1984.Projective.denominator v
+@GGR1984.Projective.normalizeVector_smul : ∀ {K : Type u_1} [inst : Field K] {n : ℕ} (v : Fin (n + 1) → K) (c : K),
+  c ≠ 0 → GGR1984.Projective.normalizeVector (c • v) = GGR1984.Projective.normalizeVector v
+@GGR1984.Projective.normalizeVector_eq_of_proportional : ∀ {K : Type u_1} [inst : Field K] {n : ℕ}
+  (v w : Fin (n + 1) → K),
+  GGR1984.Projective.Proportional v w → GGR1984.Projective.normalizeVector v = GGR1984.Projective.normalizeVector w
+@GGR1984.Projective.normalize_eq_of_proportional : ∀ {K : Type u_1} [inst : Field K] {n s : ℕ}
+  (a b : GGR1984.Projective.Configuration K n s),
+  (∀ (j : Fin s), GGR1984.Projective.Proportional (a j) (b j)) →
+    GGR1984.Projective.normalize a = GGR1984.Projective.normalize b
+@GGR1984.Projective.normalize_regular : ∀ {K : Type u_1} [inst : Field K] {n s t : ℕ}
+  (a : GGR1984.Projective.Configuration K n s) (f : ↥(GGR1984.Forms (RatFunc K) (n + 1) t)),
+  (GGR1984.mulVar (RatFunc K) (n + 1) t 0) f ∈ (GGR1984.pointRelations (GGR1984.Projective.normalize a)).piece (t + 1) ↔
+    f ∈ (GGR1984.pointRelations (GGR1984.Projective.normalize a)).piece t
+@GGR1984.Projective.pointPieceFinite : ∀ {K : Type u_1} [inst : Field K] {n s : ℕ}
+  (a : GGR1984.Projective.Configuration K n s) (t : ℕ),
+  FiniteDimensional K ↥((GGR1984.Projective.pointRelations a).piece t)
+@GGR1984.Projective.pointQuotientFinite : ∀ {K : Type u_1} [inst : Field K] {n s : ℕ}
+  (a : GGR1984.Projective.Configuration K n s) (t : ℕ),
+  FiniteDimensional K (↥(GGR1984.Forms K (n + 1) t) ⧸ (GGR1984.Projective.pointRelations a).piece t)
+@GGR1984.Projective.normalization_quotient_finrank : ∀ {K : Type u_1} [inst : Field K] {n s : ℕ}
+  (a : GGR1984.Projective.Configuration K n s),
+  GGR1984.Projective.IsConfiguration a →
+    ∀ (t : ℕ),
+      Module.finrank (RatFunc K)
+          (↥(GGR1984.Forms (RatFunc K) (n + 1) t) ⧸ (GGR1984.pointRelations (GGR1984.Projective.normalize a)).piece t) =
+        Module.finrank K (↥(GGR1984.Forms K (n + 1) t) ⧸ (GGR1984.Projective.pointRelations a).piece t)
+@GGR1984.Projective.normalization_genericPosition : ∀ {K : Type u_1} [inst : Field K] {n s : ℕ}
+  (a : GGR1984.Projective.Configuration K n s),
+  GGR1984.Projective.IsConfiguration a →
+    GGR1984.Projective.GenericPosition a → GGR1984.GenericPosition (GGR1984.Projective.normalize a)
+@GGR1984.Projective.normalization_generatorCount : ∀ {K : Type u_1} [inst : Field K] {n s : ℕ}
+  (a : GGR1984.Projective.Configuration K n s),
+  GGR1984.Projective.IsConfiguration a →
+    ∀ (d : ℕ),
+      GGR1984.generatorCount (GGR1984.Projective.pointRelations a) d =
+        GGR1984.generatorCount (GGR1984.pointRelations (GGR1984.Projective.normalize a)) d
+@GGR1984.Projective.projectiveType : {K : Type u_1} →
+  [Field K] → {n s : ℕ} → GGR1984.Projective.Configuration K n s → ℕ → ℕ
+@GGR1984.Projective.projectiveType_eq_of_proportional : ∀ {K : Type u_1} [inst : Field K] {n s : ℕ}
+  (a b : GGR1984.Projective.Configuration K n s),
+  (∀ (j : Fin s), GGR1984.Projective.Proportional (a j) (b j)) →
+    ∀ (d : ℕ), GGR1984.Projective.projectiveType a d = GGR1984.Projective.projectiveType b d
+@GGR1984.Projective.threshold_reduction_shape : ∀ {K : Type u_1} [inst : Field K] (n s d : ℕ),
+  1 ≤ n →
+    n < s →
+      GGR1984.Cutoff n s d →
+        s = (d + n).choose n →
+          ∀ (a : GGR1984.Configuration n s),
+            GGR1984.GenericPosition a →
+              (∀ (t : ℕ),
+                  Module.finrank K (GGR1984.Reduction (GGR1984.pointRelations a) 0 t) =
+                    if t ≤ d then (t + n - 1).choose (n - 1) else 0) ∧
+                (∀ (t : ℕ), t ≠ d → GGR1984.reductionSocle (GGR1984.pointRelations a) 0 t = ⊥) ∧
+                  GGR1984.reductionSocle (GGR1984.pointRelations a) 0 d = ⊤
+@GGR1984.Projective.threshold_cutoff_pos : ∀ {n s d : ℕ}, 1 ≤ n → n < s → s = (d + n).choose n → 1 ≤ d
+@GGR1984.Projective.threshold_generatorCount : ∀ {K : Type u_1} [inst : Field K] (n s d : ℕ),
+  1 ≤ n →
+    n < s →
+      GGR1984.Cutoff n s d →
+        s = (d + n).choose n →
+          ∀ (a : GGR1984.Projective.Configuration K n s),
+            GGR1984.Projective.IsConfiguration a →
+              GGR1984.Projective.GenericPosition a →
+                GGR1984.generatorCount (GGR1984.Projective.pointRelations a) d = (d + n).choose (n - 1)
+@GGR1984.Projective.threshold_projectiveType : ∀ {K : Type u_1} [inst : Field K] (n s d : ℕ),
+  1 ≤ n →
+    n < s →
+      GGR1984.Cutoff n s d →
+        s = (d + n).choose n →
+          ∀ (a : GGR1984.Projective.Configuration K n s),
+            GGR1984.Projective.IsConfiguration a →
+              GGR1984.Projective.GenericPosition a → GGR1984.Projective.projectiveType a d = (d + n - 1).choose (n - 1)
+GGR1984.Projective.PolynomialRing : (K : Type u_1) → [Field K] → ℕ → Type u_1
+@GGR1984.Projective.projectiveEvaluation : {K : Type u_1} →
+  [inst : Field K] → {n : ℕ} → (Fin (n + 1) → K) → GGR1984.Projective.PolynomialRing K n →+* Polynomial K
+@GGR1984.Projective.projectiveIdeal : {K : Type u_1} →
+  [inst : Field K] → {n s : ℕ} → GGR1984.Projective.Configuration K n s → Ideal (GGR1984.Projective.PolynomialRing K n)
+@GGR1984.Projective.PointRing : {K : Type u_1} →
+  [Field K] → {n s : ℕ} → GGR1984.Projective.Configuration K n s → Type u_1
+@GGR1984.Projective.totalIdealMul : {K : Type u_1} →
+  [inst : Field K] →
+    {n s : ℕ} →
+      (a : GGR1984.Projective.Configuration K n s) →
+        Fin (n + 1) → ↥(GGR1984.Projective.projectiveIdeal a) →ₗ[K] ↥(GGR1984.Projective.projectiveIdeal a)
+@GGR1984.Projective.totalIdealShadow : {K : Type u_1} →
+  [inst : Field K] →
+    {n s : ℕ} → (a : GGR1984.Projective.Configuration K n s) → Submodule K ↥(GGR1984.Projective.projectiveIdeal a)
+@GGR1984.Projective.TotalGeneratorSpace : {K : Type u_1} →
+  [Field K] → {n s : ℕ} → GGR1984.Projective.Configuration K n s → Type u_1
+@GGR1984.Projective.totalGeneratorSpace_finite : ∀ {K : Type u_1} [inst : Field K] {n s : ℕ}
+  (a : GGR1984.Projective.Configuration K n s),
+  GGR1984.Projective.IsConfiguration a → Module.Finite K (GGR1984.Projective.TotalGeneratorSpace a)
+@GGR1984.Projective.totalGeneratorNumber : {K : Type u_1} →
+  [inst : Field K] →
+    {n s : ℕ} →
+      (a : GGR1984.Projective.Configuration K n s) → [Module.Finite K (GGR1984.Projective.TotalGeneratorSpace a)] → ℕ
+@GGR1984.Projective.projectiveIdeal_piece : ∀ {K : Type u_1} [inst : Field K] {n s t : ℕ}
+  (a : GGR1984.Projective.Configuration K n s) (f : ↥(GGR1984.Forms K (n + 1) t)),
+  ↑f ∈ GGR1984.Projective.projectiveIdeal a ↔ f ∈ (GGR1984.Projective.pointRelations a).piece t
+@GGR1984.Projective.threshold_projectiveIdeal_vanishes : ∀ {K : Type u_1} [inst : Field K] {n s d : ℕ},
+  GGR1984.Cutoff n s d →
+    s = (d + n).choose n →
+      ∀ (a : GGR1984.Projective.Configuration K n s),
+        GGR1984.Projective.GenericPosition a →
+          ∀ t ≤ d,
+            ∀ (f : GGR1984.Projective.PolynomialRing K n),
+              MvPolynomial.IsHomogeneous f t → f ∈ GGR1984.Projective.projectiveIdeal a → f = 0
+@GGR1984.Projective.threshold_projectiveIdeal_span : ∀ {K : Type u_1} [inst : Field K] {n s d : ℕ},
+  GGR1984.Cutoff n s d →
+    s = (d + n).choose n →
+      ∀ (a : GGR1984.Projective.Configuration K n s),
+        GGR1984.Projective.GenericPosition a →
+          Ideal.span {f | f ∈ GGR1984.Projective.projectiveIdeal a ∧ MvPolynomial.IsHomogeneous f (d + 1)} =
+            GGR1984.Projective.projectiveIdeal a
+@GGR1984.Projective.threshold_totalGeneratorNumber_eq_generatorCount : ∀ {K : Type u_1} [inst : Field K] {n s d : ℕ},
+  GGR1984.Cutoff n s d →
+    s = (d + n).choose n →
+      ∀ (a : GGR1984.Projective.Configuration K n s) (ha : GGR1984.Projective.IsConfiguration a),
+        GGR1984.Projective.GenericPosition a →
+          GGR1984.Projective.totalGeneratorNumber a = GGR1984.generatorCount (GGR1984.Projective.pointRelations a) d
+@GGR1984.Projective.pointVariable : {K : Type u_1} →
+  [inst : Field K] →
+    {n s : ℕ} → (a : GGR1984.Projective.Configuration K n s) → Fin (n + 1) → GGR1984.Projective.PointRing a
+@GGR1984.Projective.topBoundary : {K : Type u_1} →
+  [inst : Field K] →
+    {n s : ℕ} →
+      (a : GGR1984.Projective.Configuration K n s) →
+        GGR1984.Projective.PointRing a →ₗ[K] Fin (n + 1) → GGR1984.Projective.PointRing a
+GGR1984.Projective.KoszulPairs : ℕ → Type
+@GGR1984.Projective.nextBoundary : {K : Type u_1} →
+  [inst : Field K] →
+    {n s : ℕ} →
+      (a : GGR1984.Projective.Configuration K n s) →
+        (Fin (n + 1) → GGR1984.Projective.PointRing a) →ₗ[K]
+          GGR1984.Projective.KoszulPairs n → GGR1984.Projective.PointRing a
+@GGR1984.Projective.nextBoundary_topBoundary : ∀ {K : Type u_1} [inst : Field K] {n s : ℕ}
+  (a : GGR1984.Projective.Configuration K n s) (u : GGR1984.Projective.PointRing a),
+  (GGR1984.Projective.nextBoundary a) ((GGR1984.Projective.topBoundary a) u) = 0
+@GGR1984.Projective.topBoundaryToKernel : {K : Type u_1} →
+  [inst : Field K] →
+    {n s : ℕ} →
+      (a : GGR1984.Projective.Configuration K n s) →
+        GGR1984.Projective.PointRing a →ₗ[K] ↥(GGR1984.Projective.nextBoundary a).ker
+@GGR1984.Projective.SourceKoszulHomology : {K : Type u_1} →
+  [Field K] → {n s : ℕ} → GGR1984.Projective.Configuration K n s → Type u_1
+@GGR1984.Projective.sourceKoszulHomology_finite : ∀ {K : Type u_1} [inst : Field K] {n s : ℕ},
+  1 ≤ n →
+    n < s →
+      ∀ (a : GGR1984.Projective.Configuration K n s),
+        GGR1984.Projective.IsConfiguration a → Module.Finite K (GGR1984.Projective.SourceKoszulHomology a)
+@GGR1984.Projective.sourceType : {K : Type u_1} →
+  [inst : Field K] →
+    {n s : ℕ} →
+      (a : GGR1984.Projective.Configuration K n s) → [Module.Finite K (GGR1984.Projective.SourceKoszulHomology a)] → ℕ
+@GGR1984.Projective.threshold_sourceType_eq_projectiveType : ∀ {K : Type u_1} [inst : Field K] {n s d : ℕ} (hn : 1 ≤ n)
+  (hs : n < s),
+  GGR1984.Cutoff n s d →
+    s = (d + n).choose n →
+      ∀ (a : GGR1984.Projective.Configuration K n s) (ha : GGR1984.Projective.IsConfiguration a),
+        GGR1984.Projective.GenericPosition a → GGR1984.Projective.sourceType a = GGR1984.Projective.projectiveType a d
+@GGR1984.Projective.threshold_generator_count : ∀ {K : Type u_1} [inst : Field K] (n s d : ℕ),
+  1 ≤ n →
+    n < s →
+      GGR1984.Cutoff n s d →
+        s = (d + n).choose n →
+          ∀ (a : GGR1984.Projective.Configuration K n s) (ha : GGR1984.Projective.IsConfiguration a),
+            GGR1984.Projective.GenericPosition a → GGR1984.Projective.totalGeneratorNumber a = (d + n).choose (n - 1)
+@GGR1984.Projective.threshold_cohen_macaulay_type : ∀ {K : Type u_1} [inst : Field K] (n s d : ℕ) (hn : 1 ≤ n)
+  (hs : n < s),
+  GGR1984.Cutoff n s d →
+    s = (d + n).choose n →
+      ∀ (a : GGR1984.Projective.Configuration K n s) (ha : GGR1984.Projective.IsConfiguration a),
+        GGR1984.Projective.GenericPosition a → GGR1984.Projective.sourceType a = (d + n - 1).choose (n - 1)
+def GGR1984.Projective.IsConfiguration.{u_1} : {K : Type u_1} →
+  [Field K] → {n s : ℕ} → GGR1984.Projective.Configuration K n s → Prop :=
+fun {K} [Field K] {n s} a =>
+  (∀ (j : Fin s), a j ≠ 0) ∧ ∀ (j k : Fin s), j ≠ k → ¬GGR1984.Projective.Proportional (a j) (a k)
+def GGR1984.Projective.Proportional.{u_1} : {K : Type u_1} →
+  [Field K] → {n : ℕ} → (Fin (n + 1) → K) → (Fin (n + 1) → K) → Prop :=
+fun {K} [Field K] {n} v w => ∃ c, c ≠ 0 ∧ v = c • w
+def GGR1984.Projective.GenericPosition.{u_1} : {K : Type u_1} →
+  [Field K] → {n s : ℕ} → GGR1984.Projective.Configuration K n s → Prop :=
+fun {K} [Field K] {n s} a =>
+  ∀ (t : ℕ),
+    Module.finrank K (↥(GGR1984.Forms K (n + 1) t) ⧸ (GGR1984.Projective.pointRelations a).piece t) =
+      min ((t + n).choose n) s
+def GGR1984.Projective.pointRelations.{u_1} : {K : Type u_1} →
+  [inst : Field K] → {n s : ℕ} → GGR1984.Projective.Configuration K n s → GGR1984.GradedRelations K (n + 1) :=
+fun {K} [Field K] {n s} a => { piece := fun t => (GGR1984.Projective.evaluation a t).ker, mul_mem := ⋯ }
+def GGR1984.Projective.denominator.{u_1} : {K : Type u_1} →
+  [inst : Field K] → {n : ℕ} → (Fin (n + 1) → K) → RatFunc K :=
+fun {K} [Field K] {n} v => (algebraMap (Polynomial K) (RatFunc K)) (GGR1984.Projective.coefficientPolynomial v)
+def GGR1984.Projective.normalizeVector.{u_1} : {K : Type u_1} →
+  [inst : Field K] → {n : ℕ} → (Fin (n + 1) → K) → Fin n → RatFunc K :=
+fun {K} [Field K] {n} v i => (algebraMap K (RatFunc K)) (v i.succ) / GGR1984.Projective.denominator v
+def GGR1984.Projective.projectiveType.{u_1} : {K : Type u_1} →
+  [Field K] → {n s : ℕ} → GGR1984.Projective.Configuration K n s → ℕ → ℕ :=
+fun {K} [Field K] {n s} a d => GGR1984.pointType (GGR1984.Projective.normalize a) d
+def GGR1984.Projective.projectiveEvaluation.{u_1} : {K : Type u_1} →
+  [inst : Field K] → {n : ℕ} → (Fin (n + 1) → K) → GGR1984.Projective.PolynomialRing K n →+* Polynomial K :=
+fun {K} [Field K] {n} v => MvPolynomial.eval₂Hom Polynomial.C fun i => Polynomial.C (v i) * Polynomial.X
+def GGR1984.Projective.projectiveIdeal.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    {n s : ℕ} → GGR1984.Projective.Configuration K n s → Ideal (GGR1984.Projective.PolynomialRing K n) :=
+fun {K} [Field K] {n s} a => ⨅ j, RingHom.ker (GGR1984.Projective.projectiveEvaluation (a j))
+def GGR1984.Projective.totalIdealMul.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    {n s : ℕ} →
+      (a : GGR1984.Projective.Configuration K n s) →
+        Fin (n + 1) → ↥(GGR1984.Projective.projectiveIdeal a) →ₗ[K] ↥(GGR1984.Projective.projectiveIdeal a) :=
+fun {K} [Field K] {n s} a i => { toFun := fun f => ⟨MvPolynomial.X i * ↑f, ⋯⟩, map_add' := ⋯, map_smul' := ⋯ }
+def GGR1984.Projective.totalIdealShadow.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    {n s : ℕ} → (a : GGR1984.Projective.Configuration K n s) → Submodule K ↥(GGR1984.Projective.projectiveIdeal a) :=
+fun {K} [Field K] {n s} a => ⨆ i, (GGR1984.Projective.totalIdealMul a i).range
+def GGR1984.Projective.totalGeneratorNumber.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    {n s : ℕ} →
+      (a : GGR1984.Projective.Configuration K n s) → [Module.Finite K (GGR1984.Projective.TotalGeneratorSpace a)] → ℕ :=
+fun {K} [Field K] {n s} a [Module.Finite K (GGR1984.Projective.TotalGeneratorSpace a)] =>
+  Module.finrank K (GGR1984.Projective.TotalGeneratorSpace a)
+def GGR1984.Projective.pointVariable.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    {n s : ℕ} → (a : GGR1984.Projective.Configuration K n s) → Fin (n + 1) → GGR1984.Projective.PointRing a :=
+fun {K} [Field K] {n s} a i => (Ideal.Quotient.mk (GGR1984.Projective.projectiveIdeal a)) (MvPolynomial.X i)
+def GGR1984.Projective.topBoundary.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    {n s : ℕ} →
+      (a : GGR1984.Projective.Configuration K n s) →
+        GGR1984.Projective.PointRing a →ₗ[K] Fin (n + 1) → GGR1984.Projective.PointRing a :=
+fun {K} [Field K] {n s} a =>
+  { toFun := fun u i => GGR1984.Projective.pointVariable a i * u, map_add' := ⋯, map_smul' := ⋯ }
+def GGR1984.Projective.nextBoundary.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    {n s : ℕ} →
+      (a : GGR1984.Projective.Configuration K n s) →
+        (Fin (n + 1) → GGR1984.Projective.PointRing a) →ₗ[K]
+          GGR1984.Projective.KoszulPairs n → GGR1984.Projective.PointRing a :=
+fun {K} [Field K] {n s} a =>
+  {
+    toFun := fun b p =>
+      GGR1984.Projective.pointVariable a (↑p).1 * b (↑p).2 - GGR1984.Projective.pointVariable a (↑p).2 * b (↑p).1,
+    map_add' := ⋯, map_smul' := ⋯ }
+def GGR1984.Projective.topBoundaryToKernel.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    {n s : ℕ} →
+      (a : GGR1984.Projective.Configuration K n s) →
+        GGR1984.Projective.PointRing a →ₗ[K] ↥(GGR1984.Projective.nextBoundary a).ker :=
+fun {K} [Field K] {n s} a =>
+  LinearMap.codRestrict (GGR1984.Projective.nextBoundary a).ker (GGR1984.Projective.topBoundary a) ⋯
+def GGR1984.Projective.sourceType.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    {n s : ℕ} →
+      (a : GGR1984.Projective.Configuration K n s) →
+        [Module.Finite K (GGR1984.Projective.SourceKoszulHomology a)] → ℕ :=
+fun {K} [Field K] {n s} a [Module.Finite K (GGR1984.Projective.SourceKoszulHomology a)] =>
+  Module.finrank K (GGR1984.Projective.SourceKoszulHomology a)
+{
+  "new_theorems": 39,
+  "new_objects": 32,
+  "admission_free_support_theorems": [
+    "evaluation_apply",
+    "mem_pointRelations_iff",
+    "coefficientPolynomial_coeff",
+    "coefficientPolynomial_injective",
+    "coefficientPolynomial_ne_zero",
+    "denominator_ne_zero",
+    "inverse_forward",
+    "forward_inverse",
+    "forwardCoordinates_injective",
+    "polynomialMap_C",
+    "denominator_expansion",
+    "forward_normalizedHomogeneous",
+    "proportional_of_map_smul",
+    "proportional_of_normalizeVector_eq",
+    "normalize_injective",
+    "coefficientPolynomial_smul",
+    "denominator_smul",
+    "normalizeVector_smul",
+    "normalizeVector_eq_of_proportional",
+    "normalize_eq_of_proportional",
+    "normalize_regular",
+    "projectiveType_eq_of_proportional",
+    "threshold_cutoff_pos",
+    "nextBoundary_topBoundary"
+  ],
+  "locally_admitted_bridges": [
+    "normalization_generatorCount",
+    "normalization_quotient_finrank",
+    "projectiveIdeal_piece",
+    "sourceKoszulHomology_finite",
+    "threshold_projectiveIdeal_span",
+    "threshold_projectiveIdeal_vanishes",
+    "threshold_reduction_shape",
+    "threshold_sourceType_eq_projectiveType",
+    "threshold_totalGeneratorNumber_eq_generatorCount",
+    "totalGeneratorSpace_finite"
+  ],
+  "derived_bridge_inheriting_sorryAx": [
+    "normalization_genericPosition",
+    "threshold_generatorCount",
+    "threshold_projectiveType"
+  ],
+  "full_source_assertions_not_proved": [
+    "threshold_cohen_macaulay_type",
+    "threshold_generator_count"
+  ],
+  "inherited_chart_admissions": [
+    "cohen_macaulay_type_conjecture",
+    "ideal_generation_conjecture",
+    "threshold_cohen_macaulay_type",
+    "threshold_generator_count"
+  ],
+  "old_named_declarations_audited": 56,
+  "custom_axioms": [],
+  "native_execution": false,
+  "source_invariant_identifications": "actual objects/statements present; bridge proofs admitted"
+}
+AUDIT PASS: exact final module checked with -DautoImplicit=false; all new objects and named admission-free support are sorryAx-free; explicit local structural/finiteness bridges, derived numerical lemmas, and 2 full assertions depend on sorryAx. The full assertions are NOT proved. Old four chart admissions preserved; no custom axioms.
