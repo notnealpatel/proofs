@@ -1,0 +1,30 @@
+Nat.primeFactors_prod {s : Finset ℕ} (hs : ∀ p ∈ s, Nat.Prime p) : (∏ p ∈ s, p).primeFactors = s
+Nat.prime_of_mem_primeFactors {n p : ℕ} (hp : p ∈ n.primeFactors) : Nat.Prime p
+Nat.dvd_of_mem_primeFactors {n p : ℕ} (hp : p ∈ n.primeFactors) : p ∣ n
+Nat.Coprime.disjoint_primeFactors {a b : ℕ} (hab : a.Coprime b) : Disjoint a.primeFactors b.primeFactors
+Nat.coprime_self_add_right {m n : ℕ} : m.Coprime (m + n) ↔ m.Coprime n
+Nat.coprime_one_right (n : ℕ) : n.Coprime 1
+Finset.prod_union.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s₁ s₂ : Finset ι} [CommMonoid M] {f : ι → M} [DecidableEq ι]
+  (h : Disjoint s₁ s₂) : ∏ x ∈ s₁ ∪ s₂, f x = (∏ x ∈ s₁, f x) * ∏ x ∈ s₂, f x
+Nat.prod_primeFactors_of_squarefree {n : ℕ} (hn : Squarefree n) : ∏ p ∈ n.primeFactors, p = n
+Finset.prod_range_succ.{u_4} {M : Type u_4} [CommMonoid M] (f : ℕ → M) (n : ℕ) :
+  ∏ x ∈ Finset.range (n + 1), f x = (∏ x ∈ Finset.range n, f x) * f n
+def MullinSecondClaims.sylvester : ℕ → ℕ :=
+fun x => Nat.brecOn x sylvester._f
+def MullinSecondClaims.sylvesterPrimeSet : ℕ → Finset ℕ :=
+fun x => Nat.brecOn x sylvesterPrimeSet._f
+MullinSecondClaims.sylvester_eq_one_add_prod (n : ℕ) : sylvester n = 1 + (Finset.range n).prod sylvester
+MullinSecondClaims.prime_of_mem_sylvesterPrimeSet {n p : ℕ} (hp : p ∈ sylvesterPrimeSet n) : Nat.Prime p
+MullinSecondClaims.primeFactors_prod_sylvesterPrimeSet (n : ℕ) :
+  ((sylvesterPrimeSet n).prod id).primeFactors = sylvesterPrimeSet n
+MullinSecondClaims.sylvesterPrimeSet_disjoint_next (n : ℕ) :
+  Disjoint (sylvesterPrimeSet n) ((sylvesterPrimeSet n).prod id + 1).primeFactors
+MullinSecondClaims.sylvesterPrimeSet_prod_eq_sylvester_prefix (n : ℕ)
+  (hsquarefree : ∀ i < n, Squarefree (sylvester i)) : (sylvesterPrimeSet n).prod id = (Finset.range n).prod sylvester
+MullinSecondClaims.sylvesterPrimeSet_prod_eq_of_all_squarefree (hsquarefree : ∀ (i : ℕ), Squarefree (sylvester i))
+  (n : ℕ) : (sylvesterPrimeSet n).prod id = (Finset.range n).prod sylvester
+MullinSecondClaims.mem_sylvesterPrimeSet_imp_dvd_sylvester (n p : ℕ) (hsquarefree : ∀ i < n, Squarefree (sylvester i))
+  (hp : p ∈ sylvesterPrimeSet n) : ∃ i < n, p ∣ sylvester i
+[(0, [false, false, false, false, false, false], 1, 1), (1, [true, false, false, false, false, false], 2, 2),
+  (2, [true, true, false, false, false, false], 6, 6), (3, [true, true, true, false, false, false], 42, 42),
+  (4, [true, true, true, false, true, false], 1806, 1806), (5, [true, true, true, true, true, true], 3263442, 3263442)]

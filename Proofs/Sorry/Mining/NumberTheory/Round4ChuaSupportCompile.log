@@ -1,0 +1,26 @@
+'EuclidMullinClaims.prime_not_dvd_divisor_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.prime_not_dvd_factorProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.coprime_factorProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.chuaProduct_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.chuaProduct_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.chua_not_dvd_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.chua_dvd_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.chua_ne_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.chua_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.squarefree_mem_divisors_iff_subset_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EuclidMullinClaims.chua_primeFactors_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.chuaProduct_primeFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.chua_subset_product_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.chua_subset_product_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.chua_mem_divisors_iff_subset_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.chua_mem_divisors_iff_unique_subset_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EuclidMullinClaims.chua_complement_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.chua_subset_product_boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.factorProduct_chua_eq_subset_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.chua_dvd_subset_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.chua_le_prime_dvd_subset_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.chua_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

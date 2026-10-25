@@ -1,0 +1,21 @@
+EuclidMullin : 11 sorryAx-free supports; 5 intentional admissions
+ChuaSupport : 22 sorryAx-free supports; 0 intentional admissions
+GraphClaims : 13 sorryAx-free supports; 17 intentional admissions
+GraphSupport : 15 sorryAx-free supports; 0 intentional admissions
+MullinSecondClaims : 8 sorryAx-free supports; 4 intentional admissions
+SylvesterSupport : 6 sorryAx-free supports; 0 intentional admissions
+WooleyClaims : 8 sorryAx-free supports; 6 intentional admissions
+Canonical repository-wide ledger: 3 manifests; empty diagnostics; merged NumberTheory claims exact
+Final evidence SHA256 Round4Outcome.md bf83c602079957417b25ca2434f6695a8a6b1faed39b78ee8d0180a1906c1523
+Final evidence SHA256 Round4SourceReview.md fc38d0cd6634b3ae6e2fd264874ecdf4d7022c582ed7f63dc2153ae4e0fea0da
+Final evidence SHA256 WooleySourceAudit.md 9aa4975a1004db2f61143f17c57b52aad8a55601efd9248c8dc606ea03dd2fbd
+Final evidence SHA256 SylvesterSupportAudit.md e49cd3878c3e9a2e08e5d3715741567f9fe2bc6c9996a0c98dd71eb84d61d9b0
+Final evidence SHA256 manifest.json f48ed00e896c4ee9e3b78b7d460f078be24e9b23a18ba5062f4010298dc460da
+Final evidence SHA256 Round4Receipt.json f86159c8cdcb3af69bdc88733f1d11b7ce41323f71dfb9ddb1b5978e4dabc11b
+Final evidence SHA256 Round4Validate.py baccd814c3abca46e756d0dde62dbff2a6d228c088e6bb7e49438f4c3fa0bb5e
+Final evidence SHA256 Round4ScopeAudit.py 5ca689aad5538f5a939364142b0b879436506428d7dd32076289e11b21d84495
+Final evidence SHA256 Round4SourceAdditions.json a2b0c7fa498bc5f061d96f9e56fd7d3765658e23ed6de120fec8ec4cb1945732
+All accepted artifacts and cumulative array prefixes retained exactly
+Cumulative: 83 sorryAx-free supports / 32 intentional admissions
+Inventory: 62 {'formalized_sorry': 32, 'duplicate': 10, 'blocked': 20}
+Round4 evidence consistency PASS (not a substitute for source fidelity, elaboration, or universal proof)

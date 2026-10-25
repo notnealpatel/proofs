@@ -1,0 +1,22 @@
+Proofs/Sorry/Mining/NumberTheory/MullinSecondClaims.lean:101:8: warning: declaration uses `sorry`
+Proofs/Sorry/Mining/NumberTheory/MullinSecondClaims.lean:109:8: warning: declaration uses `sorry`
+Proofs/Sorry/Mining/NumberTheory/MullinSecondClaims.lean:127:8: warning: declaration uses `sorry`
+Proofs/Sorry/Mining/NumberTheory/MullinSecondClaims.lean:163:8: warning: declaration uses `sorry`
+'MullinSecondClaims.two_mem_knownPrimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MullinSecondClaims.cvCandidate_prime_ne_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MullinSecondClaims.largestTerm_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MullinSecondClaims.largestTerm_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MullinSecondClaims.largestTerm_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MullinSecondClaims.prefix_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MullinSecondClaims.sylvester_two_le' depends on axioms: [propext, Quot.sound]
+'MullinSecondClaims.sylvester_eq_one_add_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MullinSecondClaims.infinitely_many_descents' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'MullinSecondClaims.cv_method_eventually_excludes_every_omitted_prime' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MullinSecondClaims.largest_range_has_prime_density_zero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MullinSecondClaims.all_sylvester_numbers_squarefree' depends on axioms: [propext, sorryAx]

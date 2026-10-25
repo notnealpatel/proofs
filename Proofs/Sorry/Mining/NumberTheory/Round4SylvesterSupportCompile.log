@@ -1,0 +1,10 @@
+'MullinSecondClaims.prime_of_mem_sylvesterPrimeSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MullinSecondClaims.primeFactors_prod_sylvesterPrimeSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MullinSecondClaims.sylvesterPrimeSet_disjoint_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MullinSecondClaims.sylvesterPrimeSet_prod_eq_sylvester_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MullinSecondClaims.sylvesterPrimeSet_prod_eq_of_all_squarefree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MullinSecondClaims.mem_sylvesterPrimeSet_imp_dvd_sylvester' depends on axioms: [propext, Classical.choice, Quot.sound]

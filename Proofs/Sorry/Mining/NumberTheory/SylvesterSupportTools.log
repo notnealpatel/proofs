@@ -1,0 +1,18 @@
+$ command -v leandoc
+/home/exedev/go/bin/leandoc
+$ leandoc Nat.prod_primeFactors_of_squarefree
+{"mode":"exact","matches":[{"name":"Nat.prod_primeFactors_of_squarefree","kind":"lemma","signature":"lemma prod_primeFactors_of_squarefree (hn : Squarefree n) : ∏ p ∈ n.primeFactors, p = n","body":"lemma prod_primeFactors_of_squarefree (hn : Squarefree n) : ∏ p ∈ n.primeFactors, p = n := by\n  rw [← toFinset_factors, List.prod_toFinset _ hn.nodup_primeFactorsList,\n    List.map_id', Nat.prod_primeFactorsList hn.ne_zero]","file":"mathlib/Mathlib/Data/Nat/Squarefree.lean","line":365}]}
+$ leandoc Nat.Coprime.disjoint_primeFactors
+{"mode":"exact","matches":[{"name":"Nat.Coprime.disjoint_primeFactors","kind":"lemma","signature":"protected lemma Coprime.disjoint_primeFactors (hab : Coprime a b) : Disjoint a.primeFactors b.primeFactors","body":"protected lemma Coprime.disjoint_primeFactors (hab : Coprime a b) :\n    Disjoint a.primeFactors b.primeFactors :=\n  List.disjoint_toFinset_iff_disjoint.2 \u003c| coprime_primeFactorsList_disjoint hab","file":"mathlib/Mathlib/Data/Nat/PrimeFin.lean","line":115}]}
+$ lake env lean --version
+Lean (version 4.33.0-rc1, x86_64-unknown-linux-gnu, commit 62eed1db4d67327ec8120be05f1a1b0847d74561, Release)
+$ command -v sagedoc
+/home/exedev/bin/sagedoc
+$ command -v sage
+/home/exedev/.local/bin/sage
+$ /opt/sage-10.9/bin/python minimal import/version
+Sage 10.9
+proof.arithmetic True
+ZZ(2) 2
+$ SAGEDOC_PYTHON=/opt/sage-10.9/bin/python sagedoc factor (mode/name/signature projection)
+{'mode': 'exact', 'matches': [{'name': 'factor', 'signature': 'factor(n, proof=None, int_=False, algorithm=None, verbose=0, **kwds)'}]}

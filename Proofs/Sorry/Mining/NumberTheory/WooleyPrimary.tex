@@ -1,0 +1,280 @@
+\documentclass[12pt,reqno]{amsart}
+\usepackage{amsmath, amsthm, amssymb,booktabs}
+%\usepackage{amsmath, amsthm, amssymb, stmaryrd}
+%\usepackage{fullpage}
+
+\topmargin 1cm
+\advance \topmargin by -\headheight
+\advance \topmargin by -\headsep
+     
+\setlength{\paperheight}{270mm}%
+\setlength{\paperwidth}{192mm}%
+\textheight 22.5cm
+\oddsidemargin 1cm
+\evensidemargin \oddsidemargin
+\marginparwidth 1.25cm
+\textwidth 14cm
+\setlength{\parskip}{0.05cm}
+\renewcommand{\baselinestretch}{1}
+
+\newtheorem{maintheorem}{Theorem}
+\newtheorem{theorem}{Theorem}%[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{xca}[theorem]{Exercise}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\mmod}[1]{\,\,(\text{mod}\,\,#1)}
+\newcommand{\blankbox}[2]{%
+  \parbox{\columnwidth}{\centering
+    \setlength{\fboxsep}{0pt}%
+    \fbox{\raisebox{0pt}[#2]{\hspace{#1}}}%
+  }%
+}
+
+\def\bfa{{\mathbf a}}
+\def\bfb{{\mathbf b}}
+\def\bfc{{\mathbf c}}
+\def\bfd{{\mathbf d}} \def\bfe{{\mathbf e}} 
+\def\bff{{\mathbf f}} \def\bfF{{\mathbf F}}
+\def\bfg{{\mathbf g}}
+\def\bfh{{\mathbf h}}
+\def\bfi{{\mathbf i}}
+\def\bfj{{\mathbf j}}
+\def\bfm{{\mathbf m}}
+\def\bfn{{\mathbf n}}
+\def\bfp{{\mathbf p}}
+\def\bfq{{\mathbf q}}
+\def\bft{{\mathbf t}}
+\def\bfu{{\mathbf u}}
+\def\bfv{{\mathbf v}}
+\def\bfw{{\mathbf w}}
+\def\bfx{{\mathbf x}}
+\def\bfy{{\mathbf y}}
+\def\bfz{{\mathbf z}}
+
+
+\def\calA{{\mathcal A}} \def\calAbar{{\overline \calA}} 
+\def\calAtil{{\widetilde \calA}}
+\def\calB{{\mathcal B}} \def\calBtil{{\widetilde \calB}}
+\def\calC{{\mathcal C}} \def\calCbar{{\overline \calC}}
+\def\calCtil{{\widetilde \calC}}
+\def\calD{{\mathcal D}}
+\def\calE{{\mathcal E}}
+\def\calF{{\mathcal F}}
+\def\cG{{\mathcal G}}
+\def\cH{{\mathcal H}}
+\def\calI{{\mathcal I}}
+\def\calJ{{\mathcal J}}
+\def\calL{{\mathcal L}}
+\def\calK{{\mathcal K}} \def\Ktil{{\widetilde K}}
+\def\calM{{\mathcal M}}
+\def\calN{{\mathcal N}}
+\def\calO{{\mathcal O}}
+\def\calP{{\mathcal P}}
+\def\calQ{{\mathcal Q}}
+\def\calR{{\mathcal R}} \def\calRbar{{\overline \calR}}
+\def\calS{{\mathcal S}}
+\def\calT{{\mathcal T}}
+\def\calU{{\mathcal U}}
+\def\calV{{\mathcal V}}
+\def\calX{{\mathcal X}}
+\def\calZ{{\mathcal Z}}
+
+\def\setmin{{\setminus\!\,}}
+
+\def\gtil{\tilde{g}}\def\ghat{\hat g}
+\def\tx{\tilde{x}}\def\ty{\tilde{y}}
+\def\tz{\tilde{z}}\def\tw{\tilde{w}}
+\def\tbz{\tilde{\z}}\def\tbw{\tilde{\w}}
+\def\tS{\tilde{S}}\def\tT{\tilde{T}}
+\def\tq{\tilde{q}}\def\tp{\tilde{p}}
+\def\tu{\tilde{u}}\def\tv{\tilde{v}}
+\def\tM{\tilde{M}}\def\tH{\tilde{H}}
+\def\tC{\tilde{C}}\def\tQ{\tilde{Q}}
+\def\th{\tilde{h}}
+\def\dtil{\widetilde{d}}\def\te{\tilde{e}}
+\def\tc{\tilde{c}}\def\tb{\tilde{b}}
+\def\tF{\tilde{F}}\def\ftil{\widetilde{f}}
+\def\Gtil{\widetilde G}\def\Itil{\widetilde I}\def\Ktil{\widetilde K}
+\def\ctA{\tilde{{\cal A}}}\def\ctB{\tilde{{\cal B}}}
+
+\def\dbC{{\mathbb C}}\def\dbD{{\mathbb D}}
+\def\dbF{{\mathbb F}}\def\dbN{{\mathbb N}}\def\dbP{{\mathbb P}}
+\def\dbR{{\mathbb R}}\def\dbT{{\mathbb T}}
+\def\dbZ{{\mathbb Z}}\def\dbQ{{\mathbb Q}}
+
+\def\gra{{\mathfrak a}}\def\grA{{\mathfrak A}}
+\def\bfgra{{\boldsymbol \gra}}
+\def\grb{{\mathfrak b}}\def\grB{{\mathfrak B}}
+\def\bfgrb{{\boldsymbol \grb}}
+\def\grc{{\mathfrak c}}\def\grC{{\mathfrak C}}
+\def\grd{{\mathfrak d}}\def\grD{{\mathfrak D}}
+\def\grf{{\mathfrak f}}\def\grF{{\mathfrak F}}
+\def\grg{{\mathfrak g}}
+ \def\grG{{\mathfrak G}}
+\def\grH{{\mathfrak H}}
+\def\grJ{{\mathfrak J}}
+\def\grl{{\mathfrak l}}\def\grL{{\mathfrak L}}
+\def\grm{{\mathfrak m}}\def\grM{{\mathfrak M}}\def\grN{{\mathfrak N}}
+\def\grn{{\mathfrak n}}\def\grS{{\mathfrak S}}\def\grP{{\mathfrak P}}
+\def\grW{{\mathfrak W}}\def\grB{{\mathfrak B}}\def\grC{{\mathfrak C}}
+\def\grK{{\mathfrak K}}\def\grL{{\mathfrak L}}\def\grp{{\mathfrak p}}
+\def\grs{{\mathfrak s}}\def\grT{{\mathfrak T}}\def\grt{{\mathfrak t}}
+\def\grx{{\mathfrak x}} \def\grX{{\mathfrak X}}
+\def\gru{{\mathfrak u}}\def\grU{{\mathfrak U}}
+\def\grv{{\mathfrak v}}\def\grV{{\mathfrak V}}
+\def\grw{{\mathfrak w}}\def\grW{{\mathfrak W}}
+
+\def\alp{{\alpha}} \def\bfalp{{\boldsymbol \alpha}}
+\def\bet{{\beta}}  \def\bfbet{{\boldsymbol \beta}}
+\def\gam{{\gamma}} \def\Gam{{\Gamma}}
+\def\del{{\delta}} \def\Del{{\Delta}}
+\def\zet{{\zeta}} \def\bfzet{{\boldsymbol \zeta}} \def\zetbar{{\overline \zet}}
+\def\bfeta{{\boldsymbol \eta}} \def\Eta{{\mathrm H}}
+\def\tet{{\theta}} \def\bftet{{\boldsymbol \theta}} \def\Tet{{\Theta}}
+\def\kap{{\kappa}}
+\def\lam{{\lambda}} \def\Lam{{\Lambda}} \def\Lamtil{{\widetilde \Lambda}}
+\def\bfnu{{\boldsymbol \nu}}
+\def\bfxi{{\boldsymbol \xi}}
+\def\Mu{{\mathrm M}}
+\def\Nu{{\mathrm N}}
+\def\sig{{\sigma}} \def\Sig{{\Sigma}} \def\bfsig{{\boldsymbol \sig}}
+\def\bftau{{\boldsymbol \tau}}
+\def\Ups{{\Upsilon}} \def\Upshat{{\widehat \Ups}}
+\def\bfpsi{{\boldsymbol \psi}}
+\def\ome{{\omega}} \def\Ome{{\Omega}}
+\def\d{{\partial}}
+\def\eps{\varepsilon}
+\def\implies{\Rightarrow}
+\def\l{\ell}
+\def\le{\leqslant} \def\ge{\geqslant} \def\pleq{\preccurlyeq} \def\ple{\prec}
+\def\cl{\mathrm{cl}}
+\def\cupp{\mathop{\cup}}
+\def\d{{\,{\rm d}}}
+
+\def\llbracket{\lbrack\;\!\!\lbrack} \def\rrbracket{\rbrack\;\!\!\rbrack}
+\newcommand{\rrbracketsub}[1]{\rrbracket_{\textstyle{_#1}}}
+
+\begin{document}
+\title[A superpowered Euclidean prime generator]{A superpowered Euclidean prime generator}
+\author[Trevor D. Wooley]{Trevor D. Wooley}
+\address{School of Mathematics, University of Bristol, University Walk, Clifton, 
+Bristol BS8 1TW, United Kingdom}
+\email{matdw@bristol.ac.uk}
+
+\begin{abstract} When $k\ge 1$ and $n$ is the product of the smallest $k$ primes, the 
+$(k+1)$-st smallest prime is the least divisor exceeding $1$ of $n^{n^n}-1$. This variant 
+of Euclid's prime generator is discussed with some of its brethren.
+\end{abstract}
+\maketitle
+
+When $\{p_1,\ldots ,p_k\}$ is a finite set of primes, the least divisor exceeding $1$ of 
+$p_1\cdots p_k+1$ is a prime distinct from $p_1,\ldots ,p_k$. In this way, as every 
+schoolchild knows, one sees that there are infinitely many primes: the assumption that 
+there are just finitely many leads to a contradiction. This is essentially the proof attributed 
+to Euclid, who observed that all primes dividing $p_1\cdots p_k+1$ are distinct from 
+$p_1,\ldots ,p_k$. But is {\it every} prime delivered by iterating this algorithm? To be 
+precise, if we put $p_1=2$ and then define
+$$p_{k+1}=\min \left\{ d>1:\text{$d$ divides $p_1\cdots p_k+1$}\right\}\quad (k\ge 1),
+$$
+is it the case that the sequence $(p_k)_{k=1}^{\infty}$ contains all the primes? 
+The widely held conjecture that the answer is in the affirmative remains open more than 
+half a century after Mullin \cite{Mul1963} posed this question. There are, however, variants 
+of Euclid's construction that do yield every prime. Given a set of primes 
+$\{p_1,\ldots ,p_k\}$, Pomerance \cite[\S1.1.3]{CP2005} defines $p_{k+1}$ 
+to be the least prime distinct from $p_1,\ldots ,p_k$ that divides a number of the form 
+$d+1$ for some divisor $d$ of $n=p_1\cdots p_k$. He shows that starting with $p_1=2$, 
+every prime is delivered by this iterative process, and moreover (by extensive 
+computations) that $p_k$ is the $k$-th smallest prime for $k\ge 5$. Booker 
+\cite{Boo2016} instead considers the prime divisors $p$ of the integers $d+n/d$, and 
+shows that at each stage in the iteration, choices for $d$ and $p$ may be made so that, 
+taking $p_{k+1}=p$, every prime is delivered.\par
+
+The iterative processes of Booker \cite{Boo2016} and Pomerance \cite{CP2005} involve 
+some kind of ambiguity, in the latter case involving a choice of the divisor $d$ 
+of $n=p_1\cdots p_k$, and in the former case a choice of both $d$ and the prime divisor 
+of $d+n/d$. In this note we present a variant of Euclid's prime generator 
+in which the sequence of primes is determined in order by a single choice of divisor.
+
+\begin{theorem}\label{theorem1} Let $p_1=2$, and when $k\ge 1$, define $p_{k+1}$ to 
+be the least divisor exceeding $1$ of $n^{n^n}-1$, where $n=p_1\cdots p_k$. 
+Then for each $k$, the integer $p_k$ is the $k$-th smallest prime.
+\end{theorem}
+
+This ``superpowered'' variant of Euclid's prime generator has computational value that can 
+only be described as rather less than nanoscopic. However, it has the merit of 
+succinctly delivering the $(k+1)$-st smallest prime in terms of the $k$ smallest primes. The 
+proof is immediate from the following lemma, the proof of which is reminiscent of the 
+argument underlying the Pollard $p-1$ factorization method (see \cite{Pol1974} and 
+\cite[\S5.4]{CP2005}).
+
+\begin{lemma}\label{lemma2} When $n$ is an integer exceeding $1$, the least prime 
+divisor of $n^{n^n}-1$ is the smallest prime not dividing $n$.
+\end{lemma}   
+
+\begin{proof} Let $\pi$ be the smallest prime not dividing $n$, and let the primes 
+dividing $n$ be $p_1,\ldots ,p_k$. Then one has $\pi\le p_1\cdots p_k+1\le n+1$, as 
+Euclid could have told us. Moreover, all prime divisors of $\pi-1$ lie in 
+$\{p_1,\ldots ,p_k\}$, and since $p_i^n\ge 2^n\ge n+1\ge \pi$ for each $i$, we find that 
+$\pi-1$ divides $(p_1\cdots p_k)^n$, and hence also $n^n$. But then, defining the integer 
+$\lam$ by writing $n^n=\lam (\pi-1)$, and noting that $\pi$ does not divide $n$, we find 
+from Fermat's Little Theorem that $n^{n^n}=(n^\lam)^{\pi-1}\equiv 1\mmod{\pi}$, 
+which is to say that $\pi$ divides $n^{n^n}-1$.
+\end{proof}
+
+The argument just described makes it apparent that less profligate exponents are viable. 
+The conclusion of Theorem \ref{theorem1} remains valid, for example, when 
+$n^{n^n}-1$ is replaced by $n^{n^m}-1$, in which 
+$m=\lceil (\log n)/(\log 2)\rceil$. In this context, we note 
+also that if $p_k$ denotes the $k$-th smallest prime for each $k$, and 
+$n=p_1\cdots p_k$, then the argument of the proof of Lemma \ref{lemma2} shows that 
+{\it all} of the primes $p$ with $p_{k+1}\le p<2p_{k+1}$ divide $n^{n^n}-1$.\par
+
+A Euclidean disciple even more orthodox than enthusiasts of Theorem \ref{theorem1} 
+might demand a means of obtaining the next prime without knowing a single one 
+of the previous (smaller) primes. Even zero-knowledge demands such as this can be 
+met by a direct consequence of Lemma \ref{lemma2}. 
+
+\begin{theorem}\label{theorem3} When $N$ is an integer exceeding $1$, the smallest 
+prime exceeding $N$ is the least divisor exceeding $1$ of $N!^{N!^{N!}}-1$.
+\end{theorem}
+
+For a proof, simply apply Lemma \ref{lemma2} with $n=N!$. We encourage readers to 
+entertain themselves by establishing that for each natural number $N$, the smallest prime 
+exceeding $N$ is the least divisor exceeding $1$ of $N!^{N!}-1$ (the author is grateful to 
+Andrew Booker and Andrew Granville for pointing out this refinement).
+
+%\bibliographystyle{amsbracket}
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\begin{thebibliography}{18}
+
+\bibitem{Boo2016}
+A. R. Booker, \emph{A variant of the Euclid-Mullin sequence containing every prime}, 
+arXiv:1605.08929v1.
+
+\bibitem{CP2005}
+R. Crandall and C. Pomerance, \emph{Prime numbers: a computational perspective}, 2nd 
+ed., Springer, New York, 2005.
+
+\bibitem{Mul1963}
+A. A. Mullin, \emph{Research Problem 8. Recursive function theory}, Bull. Amer. Math. Soc. 
+\textbf{69} (1963), no. 6, 737.
+
+\bibitem{Pol1974}
+J. M. Pollard, \emph{Theorems on factorization and primality testing}, Math. Proc. 
+Cambridge Philos. Soc. \textbf{76} (1974), no. 3, 521--528.
+
+\end{thebibliography}
+
+\end{document}

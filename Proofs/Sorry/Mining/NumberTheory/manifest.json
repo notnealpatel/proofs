@@ -1,5 +1,5 @@
 {
-  "round": 3,
+  "round": 4,
   "team": "number-theory",
   "seeds": [
     {
@@ -550,6 +550,125 @@
           "notes": "RESOLVED SOURCE THEOREM EXTENSION, NOT OPEN. Distinct actual minus-one recurrence, not silently identified with plus-one orbit. Proof not translated. Full pinned-source inventory and semantic mapping: MullinSecondSourceAudit.md."
         }
       ]
+    },
+    {
+      "id": "arXiv:1607.05267v1",
+      "title": "A superpowered Euclidean prime generator",
+      "url": "https://arxiv.org/abs/1607.05267v1",
+      "selection_reason": "Accepted unread Wooley frontier, citing-neighbor OpenAlex W2496477008 of accepted Booker W2412425634. Direct pinned primary read in full; bibliography262–264 confirms accepted arXiv1605.08929v1. Only new selected primary this round. WooleySourceAudit.md retains retrieval, complete inventory, semantic dedup and checked/admitted distinctions. 0 new open conjectures;6 admitted resolved-result translations.",
+      "inventory_complete": true,
+      "claims": [
+        {
+          "id": "wooley2016:W01",
+          "location": "Introduction, retained TeX182–187",
+          "kind": "problem",
+          "statement": "Euclid: every prime divisor of one plus a finite product of primes is absent from those factors; choosing the least divisor >1 yields a new prime and hence infinitely many primes.",
+          "status": "duplicate",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Historical resolved standard family, not new/open. Mathlib Nat.exists_infinite_primes proves the infinitude conclusion; accepted EuclidMullin supports treat the specific ordinary recurrence. Inventory retains general finite-set statement without claiming these supports alone prove it. No new admission."
+        },
+        {
+          "id": "wooley2016:W02",
+          "location": "Introduction, TeX187–193",
+          "kind": "conjecture",
+          "statement": "The fixed deterministic least-prime-factor Euclid–Mullin sequence starting at 2 contains every prime.",
+          "status": "duplicate",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/EuclidMullin.lean",
+          "lean_declaration": "EuclidMullinClaims.euclidMullin_covers_every_prime",
+          "notes": "Only explicit open conjecture in this paper. Exact accepted booker2016:C1 and booker2011:M01. Source index1=Lean0; no new admission."
+        },
+        {
+          "id": "wooley2016:W03",
+          "location": "Introduction, TeX194–198",
+          "kind": "problem",
+          "statement": "Pomerance sequence starts at 2 and repeatedly takes the least unused prime dividing d+1 for some divisor d of the prefix product; it contains every prime.",
+          "status": "duplicate",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Historical resolved, not new/open. Exact accepted booker2011:M19 / prior Booker source inventory. Freshness and all divisors are essential. No new admission; not Chua."
+        },
+        {
+          "id": "wooley2016:W04",
+          "location": "Introduction, TeX198–199",
+          "kind": "problem",
+          "statement": "Pomerance sequence of W03 has kth term equal to kth smallest prime for every k>=5 (one-indexed).",
+          "status": "duplicate",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Historical reported resolved side clause, accepted booker2011:M19. Zero-indexed threshold would be4; source describes extensive computation, no new certificate claimed."
+        },
+        {
+          "id": "wooley2016:W05",
+          "location": "Introduction, TeX200–208",
+          "kind": "problem",
+          "statement": "Booker complementary-divisor prime generation permits successive choices of d dividing n and p prime dividing d+n/d so as to deliver every prime.",
+          "status": "duplicate",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Historical resolved existence result already inventoried in BookerSourceAudit.md (accepted arXiv1605.08929v1 main theorem). Neither every allowed path nor the deterministic Chua choice. Follow-up ambiguity prose is not another numerical open conjecture. No new admission."
+        },
+        {
+          "id": "wooley2016:W06",
+          "location": "Theorem1, TeX210–213; abstract176–178; consequence217",
+          "kind": "problem",
+          "statement": "Start p1=2; for k>=1, n=product of p1 through pk and p(k+1)=least divisor >1 of n^(n^n)-1. Then every pk equals kth smallest prime.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/WooleyClaims.lean",
+          "lean_declaration": "WooleyClaims.superpowered_generator_in_prime_order",
+          "notes": "RESOLVED SOURCE THEOREM, NOT OPEN. New precise admitted translation; schema problem does not denote conjectural mathematical status. Actual prefix recursion starts at2; source1=Lean0; full order, not just coverage. Abstract formulation duplicate of this row."
+        },
+        {
+          "id": "wooley2016:W07",
+          "location": "Lemma2 and proof, TeX222–234",
+          "kind": "problem",
+          "statement": "For every integer n>1, least prime divisor of n^(n^n)-1 is smallest prime not dividing n.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/WooleyClaims.lean",
+          "lean_declaration": "WooleyClaims.tower_leastFactor_is_smallest_absent",
+          "notes": "RESOLVED SOURCE LEMMA, NOT OPEN. No squarefree/primorial restriction. Proof intermediates radical bound, factor inclusion, exponent divisibility and Fermat inventoried in WooleySourceAudit.md; not independently claimed proved. tower nontriviality and minFac/all-divisor bridge are proved supports."
+        },
+        {
+          "id": "wooley2016:W08",
+          "location": "Prose refinement, TeX236–239",
+          "kind": "problem",
+          "statement": "The generator of Theorem1 still gives primes in order when the integer factored is n^(n^m)-1 with m=ceil(log n/log 2).",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/WooleyClaims.lean",
+          "lean_declaration": "WooleyClaims.reduced_generator_in_prime_order",
+          "notes": "RESOLVED PRECISE PROSE RESULT, NOT OPEN. Same explicit seed and real prefix recursion; literal Real.log ceiling used, no assumed Nat.clog equivalence. New admitted translation."
+        },
+        {
+          "id": "wooley2016:W09",
+          "location": "Prose strengthening, TeX240–242",
+          "kind": "problem",
+          "statement": "For k>=1, let n be product of first k primes and q the (k+1)st prime; every prime p with q<=p<2q divides n^(n^n)-1.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/WooleyClaims.lean",
+          "lean_declaration": "WooleyClaims.interval_primes_dvd_tower",
+          "notes": "RESOLVED PRECISE PROSE RESULT, NOT OPEN. Reuses Candidates.A137328Refutation.primorialFirst, source1=Lean0 for prime indexing, lower nonstrict and upper strict. Does not assert that there are no other prime factors. New admitted translation."
+        },
+        {
+          "id": "wooley2016:W10",
+          "location": "Theorem3, TeX249–253",
+          "kind": "problem",
+          "statement": "For every integer N>1 the smallest prime strictly exceeding N is the least divisor >1 of (N!)^((N!)^(N!))-1.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/WooleyClaims.lean",
+          "lean_declaration": "WooleyClaims.factorial_tower_next_prime",
+          "notes": "RESOLVED SOURCE THEOREM, NOT OPEN. Explicit conjunction includes smallest-prime-above and all-divisor minimum. Right-associated exponents, N>1 retained. New admitted translation."
+        },
+        {
+          "id": "wooley2016:W11",
+          "location": "Affirmative reader exercise/refinement, TeX253–256",
+          "kind": "problem",
+          "statement": "For every natural N the smallest prime strictly exceeding N is the least divisor >1 of (N!)^(N!)-1.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/WooleyClaims.lean",
+          "lean_declaration": "WooleyClaims.factorial_refinement_next_prime",
+          "notes": "RESOLVED AFFIRMATIVE EXERCISE, NOT OPEN/POLARITY-FREE. Credits Booker and Granville. All Lean naturals including0 explicitly documented; N0/1 give integer0 whose least divisor >1 is2, proved in boundary support. No hidden N>1 restriction. New admitted translation."
+        }
+      ]
     }
   ],
   "edges": [
@@ -976,6 +1095,126 @@
         "W1872981680"
       ],
       "evidence": "Bounded OpenAlex citers returns accepted graph paper only,abstract missing,indexed count1 advisory/nonexhaustive,date-descending provider ordering. Confirms accepted graph-to-second-sequence citation, not exhaustive citer traversal. Round3Discovery.md."
+    },
+    {
+      "relation": "cites",
+      "nodes": [
+        "arXiv:1607.05267v1",
+        "arXiv:1605.08929v1"
+      ],
+      "evidence": "Pinned WooleyPrimary.tex bibliography262–264 explicitly cites Booker with arXiv1605.08929v1; prose200–202 restates complementary-divisor coverage result. Corroborates accepted bounded metadata citing-neighbor edge, not an exhaustive citation graph."
+    },
+    {
+      "relation": "shared_object",
+      "nodes": [
+        "wooley2016:W02",
+        "booker2016:C1"
+      ],
+      "evidence": "Same actual deterministic least-factor prefix recurrence and source seed2; p1=Lean0. Only explicit open conjecture in Wooley."
+    },
+    {
+      "relation": "shared_object",
+      "nodes": [
+        "wooley2016:W03",
+        "booker2011:M19"
+      ],
+      "evidence": "Same Pomerance least-unused-prime d+1 rule and prime coverage; historical resolved inventory."
+    },
+    {
+      "relation": "shared_object",
+      "nodes": [
+        "wooley2016:W04",
+        "booker2011:M19"
+      ],
+      "evidence": "Same kth-smallest-prime clause k>=5, source one-indexed."
+    },
+    {
+      "relation": "shared_object",
+      "nodes": [
+        "wooley2016:W05",
+        "arXiv:1605.08929v1"
+      ],
+      "evidence": "Previously accepted source main theorem permits choices of complementary-divisor prime transitions covering all primes. Not deterministic Chua C3 and not every allowed path."
+    },
+    {
+      "relation": "shared_object",
+      "nodes": [
+        "wooley2016:W09",
+        "Candidates.A137328Refutation.primorialFirst"
+      ],
+      "evidence": "Imported accepted actual product of first k Mathlib nth primes, compiler #print checked. No parallel primorial lookalike."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "wooley2016:W06",
+        "WooleyClaims.superpowered_generator_in_prime_order"
+      ],
+      "evidence": "WooleyClaims.lean autoImplicit=false compiled; full #print axioms includes sorryAx. Resolved source-result statement only, not a completed proof or new open conjecture."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "wooley2016:W07",
+        "WooleyClaims.tower_leastFactor_is_smallest_absent"
+      ],
+      "evidence": "WooleyClaims.lean autoImplicit=false compiled; full #print axioms includes sorryAx. Resolved source-result statement only, not a completed proof or new open conjecture."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "wooley2016:W08",
+        "WooleyClaims.reduced_generator_in_prime_order"
+      ],
+      "evidence": "WooleyClaims.lean autoImplicit=false compiled; full #print axioms includes sorryAx. Resolved source-result statement only, not a completed proof or new open conjecture."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "wooley2016:W09",
+        "WooleyClaims.interval_primes_dvd_tower"
+      ],
+      "evidence": "WooleyClaims.lean autoImplicit=false compiled; full #print axioms includes sorryAx. Resolved source-result statement only, not a completed proof or new open conjecture."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "wooley2016:W10",
+        "WooleyClaims.factorial_tower_next_prime"
+      ],
+      "evidence": "WooleyClaims.lean autoImplicit=false compiled; full #print axioms includes sorryAx. Resolved source-result statement only, not a completed proof or new open conjecture."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "wooley2016:W11",
+        "WooleyClaims.factorial_refinement_next_prime"
+      ],
+      "evidence": "WooleyClaims.lean autoImplicit=false compiled; full #print axioms includes sorryAx. Resolved source-result statement only, not a completed proof or new open conjecture."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker2011:M17",
+        "MullinSecondClaims.sylvesterPrimeSet_prod_eq_sylvester_prefix"
+      ],
+      "evidence": "Stronger finite-prefix theorem assumes exactly squarefreeness at i<n; actual S0 empty/union all primeFactors recurrence. SylvesterSupport.lean; parent Round4 compiler and full transitive axiom logs distinguish conditional proof from an unconditional squarefreeness claim."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker2011:M17",
+        "MullinSecondClaims.sylvesterPrimeSet_prod_eq_of_all_squarefree"
+      ],
+      "evidence": "FULL source-wide conditional M17 identity proved by specializing local theorem to an explicit global squarefreeness HYPOTHESIS; admitted global squarefreeness is never invoked. SylvesterSupport.lean; parent Round4 compiler and full transitive axiom logs distinguish conditional proof from an unconditional squarefreeness claim."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker2011:M17",
+        "MullinSecondClaims.mem_sylvesterPrimeSet_imp_dvd_sylvester"
+      ],
+      "evidence": "M17 concluding clause: each accumulated prime divides some Sylvester term i<n under explicit relevant prefix squarefreeness. SylvesterSupport.lean; parent Round4 compiler and full transitive axiom logs distinguish conditional proof from an unconditional squarefreeness claim."
     }
   ],
   "frontier": [
@@ -1088,6 +1327,26 @@
       "id": "round4:bounded-primary-choice",
       "reason": "No autonomous Round4 launched. Previously evidenced unread leads1607.05267,2601.21901,1511.00601 remain metadata/source-citation leads, not full-primary evidence. Round3 fully explored only1107.3318v2; books are background rather than automatically recommended mining targets.",
       "next_action": "Prefer one concrete unpaid CV or graph CRT bridge; if instead selecting a paper, choose exactly one retained lead, retrieve pinned primary and inventory fully before implementation. Preserve C2 ambiguity and all prior history."
+    },
+    {
+      "id": "arXiv:1607.05267",
+      "reason": "EXPLORED Round4: pinned v1 full available primary read280lines,11893bytes SHA2569161728d1e027bd5af518f8ab4ba37e12b86db3fa71085508baa6083613b84b3; WooleySourceAudit.md complete inventory. Accepted reason retained: citing neighbor W2496477008 from bounded Booker citers query.",
+      "next_action": "Do not reread as unread. Six resolved source-result proofs remain admitted; if selected for proof work start general n>1 Lemma2, then derive Theorem1/factorial tower. Literal ceil-log and interval/divisor clauses remain distinct obligations."
+    },
+    {
+      "id": "wooley2016:resolved-proof-obligations",
+      "reason": "ACTIONABLE proof frontier, NOT six new open conjectures. Eight support theorems independently checked; six faithful source-result translations intentionally depend on sorryAx.",
+      "next_action": "Prove radical/exponent divisibility and Fermat lemma without new axioms; then actual-orbit order. Prove ceil-log bridge rather than silently replace definition. Independently prove all-primes interval and factorial smaller-exponent refinement. Reaudit full transitive axioms."
+    },
+    {
+      "id": "wooley2016:historical-dedup",
+      "reason": "EXPLORED: sole open assertion exact C1; Pomerance coverage/order already accepted M19; Bookers existential choices already source-inventoried. No new OEIS or second primary.",
+      "next_action": "Retain original unresolved C1/C2 and other accepted unread leads; do not manufacture open conjectures from resolved exercises or use choice-path coverage for deterministic Chua."
+    },
+    {
+      "id": "booker2011:Sylvester-set-bridge:round4-completed",
+      "reason": "COMPLETED conditional M17 bridge and generated-prime clause for actual finite all-factor recurrence;6 support theorems. Original M17 blocked row and old action retained verbatim as historical Round3 inventory, superseded for this translation only. No proof of global squarefreeness, no greedy-density claim.",
+      "next_action": "Reuse SylvesterSupport.lean and its source-shaped global-hypothesis specialization. Finite-prefix theorem is stronger locally, not a substitute for proving all_sylvester_numbers_squarefree. The source conditional product/support clauses are discharged; unconditional squarefreeness and density transfers remain unpaid."
     }
   ],
   "checks": [
@@ -1210,6 +1469,58 @@
     {
       "command": "PYTHONDONTWRITEBYTECODE=1 python3 Proofs/Sorry/Mining/NumberTheory/Round3Validate.py",
       "result": "Prefinal exit0; repeated after all final docs/manifest edits. Round3Validate.log checks accepted artifacts/prefixes, source delta,95 axiom records=69sorryAx-free supports+26intentional admissions,51 inventory rows=26formalized_sorry/5duplicate/20blocked, final Lean hashes, probes, no oleans, script syntax and ledger diagnostics. Prints exact final manifest/evidence hashes. Final gate success recorded in Round3Finalization.log; no later substantive edits."
+    },
+    {
+      "command": "python3 -B Proofs/Sorry/Mining/NumberTheory/WooleyDedup.py",
+      "result": "Exit0;2002files32752696bytes screened across Proofs/Palomar selected extensions, excludes lane additions; logs retain actual hits/hashes. Semantic candidates inspected and duplicate relations in audit. Scoped nonduplication, not equivalence decision."
+    },
+    {
+      "command": "lake env bash -c 'export LEAN_PATH=/tmp/wooley-round4-lib:$LEAN_PATH; lean -DautoImplicit=false -o /tmp/wooley-round4-lib/Sorry/Mining/NumberTheory/WooleyClaims.olean Proofs/Sorry/Mining/NumberTheory/WooleyClaims.lean'",
+      "result": "Exit0;6 intentional sorry warnings;all14 theorem axiom prints retained WooleyCompile.log. Eight support proofs exclude sorryAx,six resolved translations include. Dependencies actual compiled into temporary overlay; parent separate normal Lake target pending."
+    },
+    {
+      "command": "lake env bash -c 'export LEAN_PATH=/tmp/wooley-round4-lib:$LEAN_PATH; lean -DautoImplicit=false Proofs/Sorry/Mining/NumberTheory/WooleyProbe.lean'",
+      "result": "Final exit0;actual #check/#print binders/definitions and all14 full axiom sets, boundary and actual initial value examples. Earlier minFacAux norm_num failure retained WooleyInitialProbe.log, corrected without admission."
+    },
+    {
+      "command": "/opt/sage-10.9/bin/python Proofs/Sorry/Mining/NumberTheory/WooleyExperiments.py",
+      "result": "Exit0;Sage10.9 proof.all(True),minimal_import True;runtime22.776431163947564s. Exact least-factor checks n2..200,reduced exponent same bounds,first5orbit primes,intervals first4primorials,factorial double N0..30/triple N0..10. Complete prime candidate enumeration and modular divisibility;finite evidence only. WooleyExperiments.log."
+    },
+    {
+      "command": "leandoc Nat.minFac (and nine exact followups); SAGEDOC_PYTHON=/opt/sage-10.9/bin/python sagedoc prime_range",
+      "result": "Available and succeeded;durable JSON records WooleyApiDiagnostics.log. Concept discovery spilled large objects and was followed by exact/actual compiler probes, not absence assertions."
+    },
+    {
+      "command": "bash Proofs/Sorry/Mining/NumberTheory/Round4Check.sh",
+      "result": "Exit0. Seven actual canonical Lake module targets/dependencies; Round4LakeBuild.log ends Build completed successfully (8701 jobs). All seven explicit autoImplicit=false compiler runs and five probes successful; full axiom outputs115=83supports without sorryAx+32intentional admissions. All support axiom sets limited to propext/Classical.choice/Quot.sound. Supersedes historical writer handoff pending-normal-Lake note; no unrelated root default build claimed."
+    },
+    {
+      "command": "/opt/sage-10.9/bin/python Proofs/Sorry/Mining/NumberTheory/WooleyExperiments.py > Proofs/Sorry/Mining/NumberTheory/Round4WooleyExperiments.log 2>&1",
+      "result": "Parent integrated rerun exit0, Sage10.9 proof.all(True),24.13092340203002s. n2..200,first5orbit primes,all interval primes for first4primorials,factorial double N0..30/triple N0..10. Exact finite evidence only; no universal proof."
+    },
+    {
+      "command": "Independent exact-revision full-source/type and fresh compiler review, r4-independent-review",
+      "result": "No actionable semantic defects. Full Wooley v1 primary and M17 source context independently read, all11 inventory rows/six resolved admissions and14support proofs checked. Exact reviewed module/probe/import hashes equal integrated bytes. Fresh autoImplicit=false local dependency/module/probe builds exit0; support full axioms exclude sorryAx. Round4SourceReview.md and copied Round4Independent* logs retain evidence."
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest Programs.ConjectureMining.test_ledger",
+      "result": "Exit0,12tests passed; Round4LedgerTests.log."
+    },
+    {
+      "command": "python3 -B Proofs/Sorry/Mining/NumberTheory/Round4ScopeAudit.py",
+      "result": "Final post-manifest run retained in Round4ScopeAudit.log. Compares every accepted tracked file byte-for-byte, including67NumberTheory files; unchanged accepted math/history, original array prefixes, exact base and NumberTheory-only retained diff. Original M17 blocker remains historical; appended edges/frontier record conditional completion."
+    },
+    {
+      "command": "python3 -B Programs/ConjectureMining/ledger.py --repo \"$PWD\" validate --json",
+      "result": "Actual canonical repository-wide validation after final manifest edits, retained in Round4LedgerValidate.json with stderr in Round4LedgerValidate.stderr.log; final gate requires3manifests and empty diagnostics. Not an unsupported single-manifest positional/--root invocation."
+    },
+    {
+      "command": "python3 -B Programs/ConjectureMining/ledger.py --repo \"$PWD\" merge --output Proofs/Sorry/Mining/NumberTheory/Round4LedgerMerge.json",
+      "result": "Actual canonical repository-wide merge after final manifest edits; Round4LedgerMerge.json and Round4LedgerMerge.log. Final gate checks all3manifest paths, status counts and exact NumberTheory claim records against current files. No trunk adoption or root artifact mutation."
+    },
+    {
+      "command": "python3 -B Proofs/Sorry/Mining/NumberTheory/Round4Validate.py",
+      "result": "Final integrated receipt/count/source-prefix/full-transitive-axiom/probe/hash/history/schema validator; Round4Validate.log and Round4Finalization.log determine successful completion, not this declarative command row."
     }
   ]
 }

@@ -1,0 +1,32 @@
+jacobiSym (a : ℤ) (b : ℕ) : ℤ
+ComputablePred.{u_1} {α : Type u_1} [Primcodable α] (p : α → Prop) : Prop
+def ComputablePred.{u_1} : {α : Type u_1} → [Primcodable α] → (α → Prop) → Prop :=
+fun {α} [Primcodable α] p => ∃ x, Computable fun a => decide (p a)
+EuclidMullinGraphClaims.rightmostNode : ℕ → ℕ
+EuclidMullinGraphClaims.largestPrimeFactor_spec (N : ℕ) (hN : 1 < N) :
+  Nat.Prime (EuclidMullinGraphClaims.largestPrimeFactor N) ∧ EuclidMullinGraphClaims.largestPrimeFactor N ∣ N
+def MullinSecondClaims.largestTerm : ℕ → ℕ :=
+fun n => EuclidMullinGraphClaims.largestPrimeFactor (EuclidMullinGraphClaims.rightmostNode n + 1)
+def MullinSecondClaims.cvCandidates : ℕ → (q : ℕ) → Finset (Fin (q + 1)) :=
+fun N q => {p | Nat.Prime ↑p ∧ ↑p ∉ MullinSecondClaims.knownPrimes N}
+def MullinSecondClaims.cvParityConsistent : ℕ → ℕ → Prop :=
+fun N q =>
+  ∃ e,
+    MullinSecondClaims.cvSignProduct N q (-4) e = -1 ∧
+      ∀ i < N,
+        MullinSecondClaims.largestTerm i ≠ 2 →
+          MullinSecondClaims.cvSignProduct N q
+              (MullinSecondClaims.signedPrimeDiscriminant (MullinSecondClaims.largestTerm i)) e =
+            1
+def MullinSecondClaims.cvExclusionCertificate : ℕ → ℕ → Prop :=
+fun N q => 1 ≤ N ∧ q ∉ MullinSecondClaims.knownPrimes N ∧ ¬MullinSecondClaims.cvParityConsistent N q
+MullinSecondClaims.infinitely_many_descents :
+  {n | MullinSecondClaims.largestTerm (n + 1) < MullinSecondClaims.largestTerm n}.Infinite
+MullinSecondClaims.cv_method_eventually_excludes_every_omitted_prime (q : ℕ) :
+  Nat.Prime q → ¬MullinSecondClaims.largestOccurs q → ∃ N, MullinSecondClaims.cvExclusionCertificate N q
+MullinSecondClaims.largest_range_has_prime_density_zero :
+  Filter.Tendsto (fun B => ↑(MullinSecondClaims.occurringPrimeCount B) / ↑(MullinSecondClaims.primeCount B))
+    Filter.atTop (nhds 0)
+MullinSecondClaims.all_sylvester_numbers_squarefree (n : ℕ) : Squarefree (MullinSecondClaims.sylvester n)
+MullinSecondClaims.firstMembershipIsRecursive : Prop
+MullinSecondClaims.secondMembershipIsRecursive : Prop

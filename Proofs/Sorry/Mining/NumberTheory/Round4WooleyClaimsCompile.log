@@ -1,0 +1,20 @@
+Proofs/Sorry/Mining/NumberTheory/WooleyClaims.lean:105:8: warning: declaration uses `sorry`
+Proofs/Sorry/Mining/NumberTheory/WooleyClaims.lean:111:8: warning: declaration uses `sorry`
+Proofs/Sorry/Mining/NumberTheory/WooleyClaims.lean:118:8: warning: declaration uses `sorry`
+Proofs/Sorry/Mining/NumberTheory/WooleyClaims.lean:125:8: warning: declaration uses `sorry`
+Proofs/Sorry/Mining/NumberTheory/WooleyClaims.lean:133:8: warning: declaration uses `sorry`
+Proofs/Sorry/Mining/NumberTheory/WooleyClaims.lean:143:8: warning: declaration uses `sorry`
+'WooleyClaims.generatedProduct_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WooleyClaims.generatedProduct_eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WooleyClaims.generatedPrime_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WooleyClaims.towerMinusOne_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WooleyClaims.towerLeastFactor_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WooleyClaims.minFac_is_leastDivisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WooleyClaims.minFac_boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WooleyClaims.factorialRefinement_boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WooleyClaims.superpowered_generator_in_prime_order' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'WooleyClaims.tower_leastFactor_is_smallest_absent' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'WooleyClaims.reduced_generator_in_prime_order' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'WooleyClaims.interval_primes_dvd_tower' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'WooleyClaims.factorial_tower_next_prime' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'WooleyClaims.factorial_refinement_next_prime' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
