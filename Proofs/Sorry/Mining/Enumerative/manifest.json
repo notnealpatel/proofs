@@ -1,11 +1,16 @@
 {
-  "round": 3,
+  "round": 4,
   "team": "enumerative",
   "seeds": [
     {
       "oeis_id": "A346160",
       "url": "https://oeis.org/A346160",
       "novelty_evidence": "Before adding this batch, searched Proofs/ and Palomar/ for A346160, related power-partition identifiers A001156/A003108/A046042, power/square-partition terminology, numerical cutoffs, and log-concavity/unimodality statements. No equivalent power-partition least-cutoff or square multiplicativity-classification statement was found in that inspected scope. Existing PartitionPerfectPower files concern ordinary partition numbers being perfect powers, not partitions into perfect-power parts. Existing BirchErdosQaryPartition.qary counts m-ary partitions, so that subsidiary family is explicitly overlap, not a second new seed. Identifier absence alone is not the novelty argument; Research.md records semantic comparisons. This is scoped repository evidence, not exhaustive semantic or literature novelty. OEIS internal revision #55 Apr 05 2024 defines the sequence but does not label a comment Conjecture; the selected primary paper explicitly labels the listed least cutoffs conjectural. OEIS examples have cutoff inconsistencies; the formalization follows the paper's n>N convention."
+    },
+    {
+      "oeis_id": "A211480",
+      "url": "https://oeis.org/A211480/internal",
+      "novelty_evidence": "Fresh bounded ROUND4 seed attempt: canonical internal revision44 Jun10 2023, corrected offset0,2, Beck Mar23 2023 explicitly conjectures equality between signed ordered triples in [-n,n]^3 with w+2x+3y=1 and unordered positive partitions of4n+2 into exactly3 parts. Exact identifier and equivalent-equation/three-part searches in requested Enumerative paths then file-type-scoped Proofs/Palomar widening found no equivalent assertion; PartitionConjugation generic infrastructure is not this equality. Source record and SHA256, alternatives A182372/A239657, actual explicit conjecture, independent exact checks n0..100 and stale separate minus-sign formula defect retained in Round4OEIS.md/Round4Experiments.py. This is a genuine scoped new seed, not a selected second paper, universal proof or claim of literature novelty. ROUND3 negative IDs not re-retrieved."
     }
   ],
   "papers": [
@@ -101,10 +106,10 @@
           "location": "paper.tex lines 48-51, historical introduction",
           "kind": "conjecture",
           "statement": "Chen's historical conjecture that the ordinary partition sequence is log-concave for n>25, reported here as proved by DeSalvo-Pak.",
-          "status": "blocked",
-          "lean_file": null,
-          "lean_declaration": null,
-          "notes": "Historical/resolved, not counted among the three current conjectures and not presented as mathematically open. Blocked records no proof transcribed in this batch, not lack of an external proof. Ordinary counts at exponent1 are identified in the Lean support theorem, but no theorem about the ordinary least cutoff is claimed."
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/Enumerative/Round4Checks.lean",
+          "lean_declaration": "Mining.Enumerative.Round4Checks.ordinary_logConcave_tail",
+          "notes": "Historical/resolved, not counted among the three current conjectures and not presented as mathematically open. Blocked records no proof transcribed in this batch, not lack of an external proof. Ordinary counts at exponent1 are identified in the Lean support theorem, but no theorem about the ordinary least cutoff is claimed. [ROUND4 RECOVERY: exact original n>25 ordinary tail now encoded on the reused actual Fintype.card Nat.Partition count; checked wrapper ordinary_logConcave_tail projects HeimNeuhauserClaims.ordinary_minimal_center_cutoff, itself derived from the separately admitted correct odd1..25 failure classification. Publisher DOI10.1007/s40993-025-00684-0 Section4 p7 explicitly gives odd1..25 exceptions and N_infinity26. Its earlier n>=25-or-even iff is false at25 and retained only as a separate Prop, never used here. Historical/resolved literature status unchanged; wrapper has transitive sorryAx, not a new proof. Original ID/text/location/kind and previous notes preserved.]"
         },
         {
           "id": "H2-colored-partition-logconcavity",
@@ -312,7 +317,7 @@
           "status": "formalized_sorry",
           "lean_file": "Proofs/Sorry/Mining/Enumerative/CraigPunClaims.lean",
           "lean_declaration": "Mining.Enumerative.CraigPunClaims.kregular_jensen_minimal_table",
-          "notes": "Exact source-local cell (k,d,N)=(2,2,32); table graph membership is compiler-checked. Generic theorem kregular_jensen_minimal_table specializes to this cell, all12 retained; IsLeast includes infinite tail and excludes EVERY smaller natural cutoff (0 allowed). Source numbers are conjectural in v4; later DongJi verification assertions are recorded separately, current literature not exhaustively checked. All finite checks are bounded through shift600, including predecessor failure, not a proof of global leastness. For k2 d2/3, minimum claim strengthens old cp1 which states only sufficient weak q tails (Euler bridge not proved); degree4 row not present among DongJi six minima. No analogous exact claim found in inspected corpus; this is scoped, not exhaustive novelty."
+          "notes": "Exact source-local cell (k,d,N)=(2,2,32); table graph membership is compiler-checked. Generic theorem kregular_jensen_minimal_table specializes to this cell, all12 retained; IsLeast includes infinite tail and excludes EVERY smaller natural cutoff (0 allowed). Source numbers are conjectural in v4; later DongJi verification assertions are recorded separately, current literature not exhaustively checked. All finite checks are bounded through shift600, including predecessor failure, not a proof of global leastness. For k2 d2/3, minimum claim strengthens old cp1 which states only sufficient weak q tails (Euler bridge not proved); degree4 row not present among DongJi six minima. No analogous exact claim found in inspected corpus; this is scoped, not exhaustive novelty. [ROUND4 RESOLUTION EVIDENCE: Heim-Neuhauser publisher DOI10.1007/s40993-025-00684-0 Section4 p7 reports Dong-Ji proved k2 log-concavity; its center minimum33 corresponds to accepted Jensen shift32. Round4Bridge now proves degree2 hyperbolicity iff weak LC center shift+1 on actual kRegularCount, independently of admissions. No tail/minimum proof is completed; original status and all historical fields remain unchanged.]"
         },
         {
           "id": "CP-T-d2-k3",
@@ -483,6 +488,75 @@
           "lean_file": null,
           "lean_declaration": null,
           "notes": "Explicit inventory boundary: out-of-enumerative-scope background famous conjecture, not new proposal of selected source, and no zeta-derived object modeled in this batch. The all-conjecture source inventory mentions it rather than silently dropping the name; encoding coverage here concerns partition claims. No statement reconstructed from metadata, no RH theorem claimed."
+        }
+      ]
+    },
+    {
+      "id": "10.1007/s40993-025-00684-0",
+      "title": "Inequalities for k-regular partitions (Heim-Neuhauser, publisher2026; online2025)",
+      "url": "https://link.springer.com/article/10.1007/s40993-025-00684-0",
+      "selection_reason": "Continues accepted R4-CP-later-kregular and incoming OpenAlex W7115929451 lead; canonical full10-page PDF available, hash1e6258038100488c57852a7950caff115b69b47f3222eb341e7078c51e9b5af8. Full selected primary read including all27references, every table/proof/prose clause. Actual Craig-Pun[7]/[8], Dong-Ji[11], Roy[27] citations and identical no-divisible-parts object verified. Exactly one new selected paper; Larson-Wagner fallback not used. Complete inventory includes established source facts and false wording separately because ledger kinds exclude theorem/corollary/observation.",
+      "inventory_complete": true,
+      "claims": [
+        {
+          "id": "HN-C1-LC-stabilization-30",
+          "location": "Publisher DOI10.1007/s40993-025-00684-0 Section4 p7, unnumbered Conjecture",
+          "kind": "conjecture",
+          "statement": "For every natural k>=30, the least inclusive positive-center cutoff for weak log-concavity of the actual no-part-divisible-by-k partition count is26, the ordinary cutoff.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/Enumerative/HeimNeuhauserClaims.lean",
+          "lean_declaration": "Mining.Enumerative.HeimNeuhauserClaims.logConcavity_stabilization_conjecture",
+          "notes": "New explicit conjecture in this source version; global tail and exclusion of every smaller natural cutoff both retained. Stronger effective degree2 refinement, not duplicate of CP-P1 unspecified fixed-degree eventual stability. One direct admission, not finite-test proof. Conditional Corollary encoded separately with explicit premise in corollary_exception_sets/corollary_explicit_exception_set; these depend transitively on admitted correct ordinary classification. Cutoff30 is sufficient, not asserted least in k. Tables2/3 and k3 prose are bounded statement definitions only. Complete source facts, historical theorems, table1 classifications, abstract iff, printed false25 endpoint and all unencoded auxiliary support facts retained in HeimNeuhauserInventory.md rather than mislabelled open conjectures."
+        },
+        {
+          "id": "HN-H-CP-eventual",
+          "location": "Same publisher Section4 p7, Craig-Pun[7] eventuality sentence",
+          "kind": "conjecture",
+          "statement": "For each fixed natural k>=2 and degree d>=1 there exists a positive threshold depending on k and d beyond which every actual k-regular Jensen polynomial is hyperbolic.",
+          "status": "duplicate",
+          "lean_file": "Proofs/Sorry/Mining/Enumerative/HeimNeuhauserClaims.lean",
+          "lean_declaration": "Mining.Enumerative.HeimNeuhauserClaims.craigPun_higherOrder_historical",
+          "notes": "Historical/resolved source-local occurrence; same mathematical eventuality as CP-C1. Reuses admitted accepted kregular_jensen_eventual, not a new independent proof. All roots real, multiplicities allowed; no uniform-in-degree threshold. Source cites distinct conference2020 item[7], not journal2021 item[8]; full conference text not independently retrieved."
+        },
+        {
+          "id": "HN-H-CP-d2-k2",
+          "location": "Same publisher Section4 p7, [8] Remark1.3 numeric-minimum sentence",
+          "kind": "conjecture",
+          "statement": "Historical Craig-Pun conjecture: the least inclusive weak log-concavity center cutoff for actual 2-regular partition counts is33.",
+          "status": "duplicate",
+          "lean_file": "Proofs/Sorry/Mining/Enumerative/HeimNeuhauserClaims.lean",
+          "lean_declaration": "Mining.Enumerative.HeimNeuhauserClaims.craigPun_degreeTwo_historical",
+          "notes": "Clause k2 in grouped actual-count HistoricalCraigPunDegreeTwo. Semantic duplicate of CP-T-d2-k2, Jensen shift32 reindexed to center33; proved admission-free Round4Bridge supplies local degree2 equivalence, not minimum-tail proof. Direct grouped admission remains. Source reports Dong-Ji resolution of k2; literature status is not Lean proof."
+        },
+        {
+          "id": "HN-H-CP-d2-k3",
+          "location": "Same publisher Section4 p7, [8] Remark1.3 numeric-minimum sentence",
+          "kind": "conjecture",
+          "statement": "Historical Craig-Pun conjecture: the least inclusive weak log-concavity center cutoff for actual 3-regular partition counts is58.",
+          "status": "duplicate",
+          "lean_file": "Proofs/Sorry/Mining/Enumerative/HeimNeuhauserClaims.lean",
+          "lean_declaration": "Mining.Enumerative.HeimNeuhauserClaims.craigPun_degreeTwo_historical",
+          "notes": "Clause k3 in grouped actual-count HistoricalCraigPunDegreeTwo. Semantic duplicate of CP-T-d2-k3, Jensen shift57 reindexed to center58; proved admission-free Round4Bridge supplies local degree2 equivalence, not minimum-tail proof. Direct grouped admission remains. Also overlaps recovered LC component of DJ-H4-CraigPun-kregular-minima; historical claimed verification/details-omitted history preserved, not newly open conjecture."
+        },
+        {
+          "id": "HN-H-CP-d2-k4",
+          "location": "Same publisher Section4 p7, [8] Remark1.3 numeric-minimum sentence",
+          "kind": "conjecture",
+          "statement": "Historical Craig-Pun conjecture: the least inclusive weak log-concavity center cutoff for actual 4-regular partition counts is17.",
+          "status": "duplicate",
+          "lean_file": "Proofs/Sorry/Mining/Enumerative/HeimNeuhauserClaims.lean",
+          "lean_declaration": "Mining.Enumerative.HeimNeuhauserClaims.craigPun_degreeTwo_historical",
+          "notes": "Clause k4 in grouped actual-count HistoricalCraigPunDegreeTwo. Semantic duplicate of CP-T-d2-k4, Jensen shift16 reindexed to center17; proved admission-free Round4Bridge supplies local degree2 equivalence, not minimum-tail proof. Direct grouped admission remains. Also overlaps recovered LC component of DJ-H4-CraigPun-kregular-minima; historical claimed verification/details-omitted history preserved, not newly open conjecture."
+        },
+        {
+          "id": "HN-H-DJ-two-regular",
+          "location": "Same publisher Section4 p7, Dong-Ji[11] resolution sentence; abstract p1",
+          "kind": "conjecture",
+          "statement": "Resolved historical two-regular log-concavity conjecture: every center n>=33 satisfies the weak inequality for the actual no-even-part partition count.",
+          "status": "duplicate",
+          "lean_file": "Proofs/Sorry/Mining/Enumerative/HeimNeuhauserClaims.lean",
+          "lean_declaration": "Mining.Enumerative.HeimNeuhauserClaims.dongJi_two_regular_historical",
+          "notes": "LC component of DJ-H3-CraigPun-cp1 and prior CP k2 history. Checked projection of admitted direct-count minimum clause; no Euler/Glaisher cardinality bridge or identification of distinct/odd object types assumed. Historical resolution is separate from Lean admission status; not cubic, strict LC or a new minimum proof."
         }
       ]
     }
@@ -871,6 +945,126 @@
         "10.1016/j.jnt.2025.10.010"
       ],
       "evidence": "OpenAlex provider-indexed incoming citation lead W4416423991, plane overpartitions; five newest of17 indexed citers returned by publication_date desc, provider-defined ties and cap5/truncated. Metadata association to canonical publisher workW3119633726, not primary-content verified; neighbor NOT retrieved/inventoried and no resolution/shared-object claim inferred. See Round3Research.md."
+    },
+    {
+      "relation": "cites",
+      "nodes": [
+        "10.1007/s40993-025-00684-0",
+        "arXiv:1911.05264v4"
+      ],
+      "evidence": "ROUND4 full publisher PDF bibliography p10 [8],2021 journal item and Section4 p7 Remark1.3; distinct [7]2020 conference item retained. Primary-content verified; does not erase older metadata-only incoming edge evidence."
+    },
+    {
+      "relation": "cites",
+      "nodes": [
+        "10.1007/s40993-025-00684-0",
+        "arXiv:2303.05243v1"
+      ],
+      "evidence": "ROUND4 full publisher PDF bibliography p10 [11],2024 journal version of accepted Dong-Ji primary; Section4 p7 explicit k2 resolution. Primary-content verified; does not erase older metadata-only incoming edge evidence."
+    },
+    {
+      "relation": "cites",
+      "nodes": [
+        "10.1007/s40993-025-00684-0",
+        "arXiv:2404.03153v4"
+      ],
+      "evidence": "ROUND4 full publisher PDF bibliography p10 [27],Roy preprint as printed bibliography. Primary-content verified; does not erase older metadata-only incoming edge evidence."
+    },
+    {
+      "relation": "shared_object",
+      "nodes": [
+        "10.1007/s40993-025-00684-0",
+        "arXiv:1911.05264v4"
+      ],
+      "evidence": "ROUND4 primary p1 and CPv4 main.tex851 define actual unordered partitions of size n with no part divisible by k, k>=2; bounded-multiplicity version equinumerous only. Reuses accepted kRegularCount. Four shared printed references exactly: CP3=HN10,CP5=HN14,CP6=HN15,CP8=HN24; full27/12item bibliographies, not bounded OpenAlex output."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "HN-C1-LC-stabilization-30",
+        "Mining.Enumerative.HeimNeuhauserClaims.logConcavity_stabilization_conjecture"
+      ],
+      "evidence": "ROUND4 source-local occurrence encoded; status and transitive admitted dependencies retained, duplicate relationships in notes. No proof inferred from elaboration."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "HN-H-CP-eventual",
+        "Mining.Enumerative.HeimNeuhauserClaims.craigPun_higherOrder_historical"
+      ],
+      "evidence": "ROUND4 source-local occurrence encoded; status and transitive admitted dependencies retained, duplicate relationships in notes. No proof inferred from elaboration."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "HN-H-CP-d2-k2",
+        "Mining.Enumerative.HeimNeuhauserClaims.craigPun_degreeTwo_historical"
+      ],
+      "evidence": "ROUND4 source-local occurrence encoded; status and transitive admitted dependencies retained, duplicate relationships in notes. No proof inferred from elaboration."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "HN-H-CP-d2-k3",
+        "Mining.Enumerative.HeimNeuhauserClaims.craigPun_degreeTwo_historical"
+      ],
+      "evidence": "ROUND4 source-local occurrence encoded; status and transitive admitted dependencies retained, duplicate relationships in notes. No proof inferred from elaboration."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "HN-H-CP-d2-k4",
+        "Mining.Enumerative.HeimNeuhauserClaims.craigPun_degreeTwo_historical"
+      ],
+      "evidence": "ROUND4 source-local occurrence encoded; status and transitive admitted dependencies retained, duplicate relationships in notes. No proof inferred from elaboration."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "HN-H-DJ-two-regular",
+        "Mining.Enumerative.HeimNeuhauserClaims.dongJi_two_regular_historical"
+      ],
+      "evidence": "ROUND4 source-local occurrence encoded; status and transitive admitted dependencies retained, duplicate relationships in notes. No proof inferred from elaboration."
+    },
+    {
+      "relation": "cites",
+      "nodes": [
+        "10.1007/s40993-025-00684-0",
+        "10.1090/cbms/102"
+      ],
+      "evidence": "ROUND4 first5 of24 indexed references in OpenAlex provider order, truncated; also directly present in full publisher bibliography: Ono book[25]. Neighbor primary NOT fetched/inspected/selected this round. Metadata abstract mostly unavailable; no conjecture or resolution reconstructed from title."
+    },
+    {
+      "relation": "cites",
+      "nodes": [
+        "10.1007/s40993-025-00684-0",
+        "10.1007/s00026-015-0289-2"
+      ],
+      "evidence": "ROUND4 first5 of24 indexed references in OpenAlex provider order, truncated; also directly present in full publisher bibliography: Bessenrodt-Ono[4], arXiv1403.3352. Neighbor primary NOT fetched/inspected/selected this round. Metadata abstract mostly unavailable; no conjecture or resolution reconstructed from title."
+    },
+    {
+      "relation": "cites",
+      "nodes": [
+        "10.1007/s40993-025-00684-0",
+        "10.1007/s00026-016-0309-x"
+      ],
+      "evidence": "ROUND4 first5 of24 indexed references in OpenAlex provider order, truncated; also directly present in full publisher bibliography: Beckwith-Bessenrodt[3]. Neighbor primary NOT fetched/inspected/selected this round. Metadata abstract mostly unavailable; no conjecture or resolution reconstructed from title."
+    },
+    {
+      "relation": "cites",
+      "nodes": [
+        "10.1007/s40993-025-00684-0",
+        "10.1090/S0002-9947-1939-0000410-9"
+      ],
+      "evidence": "ROUND4 first5 of24 indexed references in OpenAlex provider order, truncated; also directly present in full publisher bibliography: Lehmer[21]. Neighbor primary NOT fetched/inspected/selected this round. Metadata abstract mostly unavailable; no conjecture or resolution reconstructed from title."
+    },
+    {
+      "relation": "cites",
+      "nodes": [
+        "10.1007/s40993-025-00684-0",
+        "10.1007/s11139-014-9599-y"
+      ],
+      "evidence": "ROUND4 first5 of24 indexed references in OpenAlex provider order, truncated; also directly present in full publisher bibliography: DeSalvo-Pak[10], arXiv1310.7982. Neighbor primary NOT fetched/inspected/selected this round. Metadata abstract mostly unavailable; no conjecture or resolution reconstructed from title."
     }
   ],
   "frontier": [
@@ -957,17 +1151,42 @@
     {
       "id": "R4-CP-later-kregular",
       "reason": "UNINSPECTED provider-indexed incoming edge W7115929451, Inequalities for k-regular partitions, DOI10.1007/s40993-025-00684-0; title/metadata not evidence of resolution.",
-      "next_action": "If selected in next one-paper round, fetch direct primary locator, verify actual CraigPun citation and shared object, then read full text and inventory every precise conjecture including resolved historical claims. Compare all12 CP minima and vague unified-method prompt; do not assume it resolves either from its title. Alternative indexed distinct-part lead DOI10.1515/forum-2025-0238 also not inspected."
+      "next_action": "If selected in next one-paper round, fetch direct primary locator, verify actual CraigPun citation and shared object, then read full text and inventory every precise conjecture including resolved historical claims. Compare all12 CP minima and vague unified-method prompt; do not assume it resolves either from its title. Alternative indexed distinct-part lead DOI10.1515/forum-2025-0238 also not inspected. [ROUND4 EXPLORED: canonical full publisher primary available, selected and fully read/inventoried; citations/shared object primary-verified. One new effective k>=30 degree2 conjecture formalized with admission, all historical duplicates and source defects retained. See HN frontiers; this action no longer uninspected. Alternative distinct-part source still uninspected.]"
     },
     {
       "id": "R4-CP-trends",
       "reason": "ACTIONABLE mathematical frontier: fixed-degree large-k cutoff stability and fixed-k bounded ratio/qualified possible convergence are precise source proposals, not proven by finite windows. Vague grow-like wording has no specified asymptotic equality.",
-      "next_action": "Challenge eventual stability by exact small-degree computations with genuine all-tail cutoff certification; examine source ordinary minimum normalization. For ratios keep fixed k and d→infinity, k-dependent constants, no invented limit1. Distinguish hedged convergence candidate from firm conjecture and retain vague prompt blocked."
+      "next_action": "Challenge eventual stability by exact small-degree computations with genuine all-tail cutoff certification; examine source ordinary minimum normalization. For ratios keep fixed k and d→infinity, k-dependent constants, no invented limit1. Distinguish hedged convergence candidate from firm conjecture and retain vague prompt blocked. [ROUND4 OUTCOME: effective degree2 conjecture k>=30 and center26 now encoded; full source computation window replicated exactly. No universal tail, high-degree ratio or convergence proof; original trend frontiers remain actionable.]"
     },
     {
       "id": "R4-OEIS-negative-attempt",
       "reason": "EXPLORED ROUND3: A000009 already appears in accepted research; related absent IDs A000726/A001935/A035959 have no conjecture in retrieved entries. No eligible absent-ID conjecture seed found in bounded search.",
-      "next_action": "Retain negative evidence and revisions in Round3Research.md. If searching again, require both an actual precise conjecture comment and semantic nonduplication, not merely unused ID. A000009 Sun comments are different arithmetic conjectures and not the selected CraigPun source; do not pretend Sloane appears in retrieved OEIS comments."
+      "next_action": "Retain negative evidence and revisions in Round3Research.md. If searching again, require both an actual precise conjecture comment and semantic nonduplication, not merely unused ID. A000009 Sun comments are different arithmetic conjectures and not the selected CraigPun source; do not pretend Sloane appears in retrieved OEIS comments. [ROUND4 EXPLORED fresh attempt: actual Beck conjecture A211480 revision44 is semantically unused in inspected scope, retained as next bounded formalization frontier. No prohibited negative ID recycled; A182372/A239657 alternatives retained, not selected.]"
+    },
+    {
+      "id": "R5-HN-tail30",
+      "reason": "ACTIONABLE: HN-C1 least inclusive center26 for every k>=30 remains admitted; finite k<=100,n<=1000 test is not global.",
+      "next_action": "Prove infinite weak-LC tail using accepted actual kRegularCount and rigorous error bounds; p25 failure plus below-k equality discharges leastness after tail. Preserve sufficient k30 versus least k threshold and no degree-uniform extension."
+    },
+    {
+      "id": "R5-HN-ordinary-original",
+      "reason": "ACTIONABLE original-source recovery: HN p7 prints false >=25 iff, correct later exceptions give26; H1 old n>25 statement recovered without history loss.",
+      "next_action": "If selecting next bounded primary, direct arXiv1310.7982 / DOI10.1007/s11139-014-9599-y DeSalvo-Pak (HN[10],CP[3]) can settle original historical endpoint. Full original NOT read this round. Do not silently repair false printed Prop or confuse finite refutation with Lean theorem."
+    },
+    {
+      "id": "R5-HN-BO-proof",
+      "reason": "ACTIONABLE: full BO Table1 classifications and abstract iff encoded, admitted established theorems; no proof of universal sorted-domain classification.",
+      "next_action": "Use primary HN pp4-7 recurrence/injection argument with certified finite base cases, or next direct Bessenrodt-Ono arXiv1403.3352 / DOI10.1007/s00026-015-0289-2 source. Preserve infinite k2 row, all equality/failure/residual clauses, sorted or min/max-symmetric convention."
+    },
+    {
+      "id": "R5-HN-window-certification",
+      "reason": "ACTIONABLE: exact1530 printed cells and k3 finite report fully encoded as propositions and checked externally; no Lean finite-window proofs.",
+      "next_action": "Prove universal actual-count-to-algorithm bridge before kernel-certified bounded evaluation. Degree2 Jensen-to-weakLC bridge completed admission-free in Round4Bridge; Euler odd/distinct-count bridge still unpaid. No inference of global least cutoff from finite last failure."
+    },
+    {
+      "id": "R5-OEIS-A211480",
+      "reason": "ACTIONABLE genuine unused-ID conjecture seed, canonical revision44 Beck2023, corrected offset0; independent n0..100 enumerations pass.",
+      "next_action": "Next bounded round may formalize signed integer-box triple cardinality = Nat.Partition(4*n+2) filtered to exactly3 positive parts for all natural n incl0, reusing PartitionConjugation infrastructure. Entry separate floor((2*n-1)^2/3) formula is stale and false at1; do not import it. No additional primary selected/Lean claim invented this round."
     }
   ],
   "checks": [
@@ -1058,6 +1277,34 @@
     {
       "command": "python3 Proofs/Sorry/Mining/Enumerative/Round3Validate.py --lean-log /tmp/enumerative-round3-partition-lean.log --lean-log /tmp/enumerative-round3-dongji-lean.log --lean-log /tmp/enumerative-round3-craigpun-lean.log --semantic-log /tmp/enumerative-round3-semantic-lean.log --experiment-log /tmp/enumerative-round3-craigpun-sage.log --ledger-log /tmp/enumerative-round3-ledger.json --merged /tmp/enumerative-round3-merged.json --source /tmp/yah/dl/01a17150-ed55-71aa-ab8a-e84987b5d2e7/arXiv-1911-05264/main.tex",
       "result": "exit0: all15accepted nonmanifest artifacts byte-identical; all23old claim IDs/text/location/kind/note history and old graph/check/frontier prefixes preserved with4explicit status recoveries; cumulative counts exact; all52theorem axiom reports and7definitions classified; actual semantic logs and12finite boundary profiles checked; actual schema/merge outputs consumed; primary bytes/hash verified. Initial supplement failed only wc-l988 versus splitlines989(no terminal newline), bytehash unchanged; inspected and fixed, original failure retained. Supplement is not schema authority, compiler execution or primary-source review."
+    },
+    {
+      "command": "ROUND4 full canonical10-page publisher PDF/HTML retrieval, primary reading, source-to-definition audit and semantic dedup",
+      "result": "Exactly1 new paper; HeimNeuhauserInventory.md retains every new/historical conjecture, conditional corollary, complete BO/LC tables, all established/support facts and unencoded identities. One newly proposed conjecture plus5 duplicate historical conjecture occurrences added to schema; established theorems/false historical formulation/observations remain source-fact inventory, not falsely new open conjectures. Original45 records retained; H1 encoding recovery plus CP-k2 resolution-note append only."
+    },
+    {
+      "command": "Integrated lake env lean -DautoImplicit=false PartitionClaims,DongJiClaims,CraigPunClaims,HeimNeuhauserClaims,Round4Bridge; Round3Checks,HeimNeuhauserChecks,Round4Checks",
+      "result": "All8 final modules/checks exit0;17old+6new expected sorry warnings only in source modules. New HN31declarations=18defs+13theorems (6direct admissions,7transitively admitted); historical H1 wrapper1additional transitively admitted. Bridge3support theorems independent of admissions, axioms only propext/Classical.choice/Quot.sound. Total69named theorems:34admission-free,23explicit admissions,12additional dependent. Zero new source conjecture proofs. Initial parent constant-sequence smoke coercion error fixed using simpa; failed log retained /tmp/r4-initial-round4-failed.log."
+    },
+    {
+      "command": "/opt/sage-10.9/bin/python Proofs/Sorry/Mining/Enumerative/Round4Experiments.py",
+      "result": "Exit0 Sage10.9 exact arithmetic,2.912853s. Literal small partition enumeration and empty objects match;1530published LC cells agree; independent divisor recurrence k0,2,3,4,10,29,30,100 n0..150 matches DP.231660regular sorted BO pairs k2..100,a2..40,b=a..80 plus k2a2b2..500 and ordinary pairs agree. Full k2..100 center1..1000 executed with neighbor1001; no k>=30 tail counterexample within window, p25 signed difference-2936. A211480 independent enumerations n0..100 pass, stale separate formula fails at1. No universal tail/minimum inferred. Initial experiment parser omitted symbolic k9 OrdinaryFailureRow alias; actual source row correct, parser fixed; failed log retained /tmp/r4-initial-experiments-failed.log."
+    },
+    {
+      "command": "Fresh canonical OEIS seed discovery and scoped semantic dedup",
+      "result": "Round4OEIS.md preserves A211480 Beck explicit conjecture/internal revision44/hash, corrected offset0,2 and exact domains, plus A182372/A239657 rejected candidate records. No prohibited ROUND3 ID re-retrieved. Added seed/frontier, not second selected paper; no claimed Lean proof or literature novelty."
+    },
+    {
+      "command": "Independent final read-only source-to-code review of frozen integrated ROUND4 snapshot",
+      "result": "PASS no actionable acceptance-changing defects. Reviewer directly read full original PDF, fresh extraction matched retained text and all39snapshot hashes matched. Confirmed actual no-divisible-parts objects, complete conjecture/history inventory, sorted and symmetric BO clauses including infinite k2 row, false25 endpoint only Prop, exact H1 n>25 recovery, allk>=30 least inclusive center26, conditional premise, binomial weights1,2,1 and center shift+1, repeated roots and positive lead. Confirmed69theorems=34independent+23direct admissions+12additional dependent;3new support proofs and0source-conjecture proofs. All45old record identity/text/location/kind/note-prefix histories preserved. Reviewer did not rerun compiler/experiments; evidence limits and exact mathematical hashes retained in Round4Review.md. Reviewed manifest SHA2562b98a18ebd412559104b6e2637b022aab869231f3944b3ecde2a48a7ee358054; subsequent changes append completion checks only."
+    },
+    {
+      "command": "env -u LEAN_PATH lake build +Sorry.Mining.Enumerative.HeimNeuhauserClaims +Sorry.Mining.Enumerative.Round4Bridge +Sorry.Mining.Enumerative.HeimNeuhauserChecks +Sorry.Mining.Enumerative.Round4Checks",
+      "result": "Exit0 Build completed successfully (8699 jobs); actual canonical modules freshly built in5.2/4.0s accepted dependencies,7.7s HN,9.0s bridge,6.6s HNchecks,4.8s Round4checks.21expected sorry warnings (3DongJi+12CP+6HN), no error/unexpected warning. Ordinary Lake resolution used with LEAN_PATH removed, root autoImplicit=false setting; no config changes. Byte comparison to assigned base verifies lakefile.toml,lake-manifest.json,lean-toolchain unchanged. No source-local olean/ilean/__pycache__ remains; ordinary ignored .lake build products are not source deliverables."
+    },
+    {
+      "command": "python3 Proofs/Sorry/Mining/Enumerative/Round4Validate.py with six final Lean logs,three semantic logs,final experiment/ledger/merge outputs,canonical Lake log and exact primary PDF",
+      "result": "PASS first actual supplement execution verifies all24accepted nonmanifest files byte-identical, old45record and graph/frontier/check history preservation with explicit recovery, full69theorem transitive audit, source/support separation, bounded experiment outputs and actual ledger merge claim retention. Final supplement additionally requires successful normal canonical Lake build and source-artifact cleanup. Final post-completion-record ledger validate+merge and supplement are executed after this last manifest edit; exact command/output retained in Round4Review.md. This is an evidence/preservation supplement, not a proof of universal source conjectures or semantic fidelity by itself."
     }
   ]
 }
