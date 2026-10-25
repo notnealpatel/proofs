@@ -1,3 +1,54 @@
+# Graphs cumulative campaign — rounds 1–2
+
+## Current round-2 result
+
+* Followed the accepted arXiv:1109.5847 frontier and completely inventoried
+  **v2 (2013-05-28)**, *Revisiting the spreading and covering numbers*.
+* **No new precise conjectural assertion** was invented. Six new source items
+  are blocked: one ambiguous explicit question, one named-only historical
+  conjecture, and four underspecified prose directions. The explicit-bijection
+  question confuses a family of maximal sets with an optimum size; literal
+  family readings fail at degree one. Its intended explanatory meaning remains
+  unresolved, so the source question itself is **not marked refuted**.
+* Reused the existing exponent graph and attained extrema. Added the proved
+  chain `dominationNumber ≤ independentDominationNumber ≤ independenceNumber`,
+  an inclusion-maximal predicate, maximum-implies-maximal, and the
+  maximal-independent / independent-dominating equivalence.
+* **Cumulative: 16 inventory items = 5 formalized with `sorry` + 11 blocked;
+  28 proved support theorems = 24 accepted + 4 new.** The original five source
+  assertions and their types are unchanged; none is claimed proved.
+* Verified one new primary repository OEIS seed **A053307** and canonical
+  auxiliary A000330/A006527 records, including offsets and parity shifts.
+  A297557 counts optimizers; A053307 is an optimum size / matrix-orbit count.
+* Exact Sage enumeration for `n=4`, degrees `0..3` is independently checked
+  against every vertex subset. This is bounded diagnostic evidence, not an
+  infinite proof. Actual integrated Lean elaboration, all-theorem `sorryAx`
+  audit, and independent source-to-Lean review pass.
+
+Round-2 artifacts:
+
+* `Round2SourceInventory.md`: complete primary-text inventory, source map,
+  all blocked clauses and competing interpretations.
+* `Round2Novelty.md`: bounded corpus statement/ID searches and canonical OEIS
+  definitions, offsets, links, retrieval paths/hashes, and substantive near hits.
+* `Round2Support.md`, `Round2Review.md`: actual compiler/API evidence and
+  independent semantic/dependency review.
+* `round2_experiment.py`, `round2-experiment-results.json`,
+  `round2-experiment.log`: exact executable checks and complete finite witnesses.
+* `round2-sagedoc.json`, `round2-openalex.json`: documentation and bounded
+  citation-neighborhood evidence, including a primary/index discrepancy.
+* `round2-lean-check.log`: final explicit-autoImplicit Lean/axiom diagnostics.
+* `manifest.json`, `Research.md`: cumulative records with all round-1
+  provenance retained and an actionable round-3 frontier.
+
+Round 3's selected, **not yet read**, neighbor is Carlini–Ha–Van Tuyl,
+*Computing the spreading and covering numbers*, DOI
+`10.1081/agb-100107953`. It is evidenced by both the primary citation and the
+bounded index return. Retrieve and completely inventory it before choosing a
+new formalization; no conjecture in it is presumed.
+
+## Accepted round-1 record (historical, retained below)
+
 # Graphs campaign — round 1
 
 ## Deliverable

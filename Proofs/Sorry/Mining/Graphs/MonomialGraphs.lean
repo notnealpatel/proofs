@@ -269,6 +269,80 @@ theorem independentDominationNumber_le_card (s : Finset V)
   exact Finset.mem_image.mpr
     ⟨s, (mem_independentDominatingSets G s).2 hs, rfl⟩
 
+/-- Requiring a dominating set to be independent cannot decrease its minimum
+cardinality. -/
+theorem dominationNumber_le_independentDominationNumber :
+    dominationNumber G ≤ independentDominationNumber G := by
+  rcases independentDominationNumber_attained G with ⟨s, hs, hcard⟩
+  rw [← hcard]
+  exact dominationNumber_le_card G s hs.2
+
+/-- A maximum independent set witnesses that independent domination is no
+larger than the independence number. -/
+theorem independentDominationNumber_le_independenceNumber :
+    independentDominationNumber G ≤ independenceNumber G := by
+  rcases maximumIndependentSets_nonempty G with ⟨s, hs⟩
+  have hsSpec := (mem_maximumIndependentSets G s).1 hs
+  calc
+    independentDominationNumber G ≤ s.card :=
+      independentDominationNumber_le_card G s
+        ⟨hsSpec.1, maximumIndependentSet_isDominating G s hs⟩
+    _ = independenceNumber G := hsSpec.2
+
+/-- An independent set maximal under inclusion.  This differs from a
+maximum-cardinality independent set. -/
+def IsMaximalIndependent (s : Finset V) : Prop :=
+  IsIndependent G s ∧
+    ∀ t, IsIndependent G t → s ⊆ t → t = s
+
+/-- Every maximum-cardinality independent set is inclusion-maximal. -/
+theorem maximumIndependentSet_isMaximalIndependent (s : Finset V)
+    (hs : s ∈ maximumIndependentSets G) : IsMaximalIndependent G s := by
+  have hsSpec := (mem_maximumIndependentSets G s).1 hs
+  refine ⟨hsSpec.1, ?_⟩
+  intro t ht hst
+  have htCard : t.card ≤ independenceNumber G := independent_card_le G t ht
+  have htCard' : t.card ≤ s.card := by simpa [hsSpec.2] using htCard
+  exact (Finset.eq_of_subset_of_card_le hst htCard').symm
+
+/-- For a finite simple graph, inclusion-maximal independent sets are exactly
+independent dominating sets. -/
+theorem isMaximalIndependent_iff_isIndependentDominating (s : Finset V) :
+    IsMaximalIndependent G s ↔ IsIndependentDominating G s := by
+  constructor
+  · intro hs
+    refine ⟨hs.1, ?_⟩
+    intro v
+    by_cases hv : v ∈ s
+    · exact Or.inl hv
+    right
+    by_contra hneighbor
+    push Not at hneighbor
+    have hinsert : IsIndependent G (insert v s) := by
+      intro x hx y hy hxy
+      simp only [Finset.mem_insert] at hx hy
+      rcases hx with rfl | hx
+      · rcases hy with rfl | hy
+        · exact G.irrefl hxy
+        · exact hneighbor y hy (G.adj_symm hxy)
+      · rcases hy with rfl | hy
+        · exact hneighbor x hx hxy
+        · exact hs.1 x hx y hy hxy
+    have heq : insert v s = s :=
+      hs.2 (insert v s) hinsert (Finset.subset_insert v s)
+    have : v ∈ s := by
+      rw [← heq]
+      exact Finset.mem_insert_self v s
+    exact hv this
+  · intro hs
+    refine ⟨hs.1, ?_⟩
+    intro t ht hst
+    apply Finset.Subset.antisymm ?_ hst
+    intro v hvt
+    rcases hs.2 v with hsv | ⟨u, hu, huv⟩
+    · exact hsv
+    · exact (ht u (hst hu) v hvt huv).elim
+
 end FiniteGraph
 
 /-! ## The graph sequences in the paper -/

@@ -16,12 +16,12 @@ text = source.read_text()
 names = re.findall(r'^(?:@\[simp\] )?theorem (\w+)', text, re.M)
 assert len(names) == len(set(names))
 assert len(re.findall(r'^  sorry$', text, re.M)) == 5
-subprocess.run(['lake', 'env', 'lean', str(source)], check=True)
+subprocess.run(['lake', 'env', 'lean', '-DautoImplicit=false', str(source)], check=True)
 with tempfile.TemporaryDirectory(prefix='graphs-axioms-') as tmp:
     driver = Path(tmp) / 'Audit.lean'
     driver.write_text(text + '\n' + '\n'.join(
         f'#print axioms MonomialGraphs.{name}' for name in names) + '\n')
-    proc = subprocess.run(['lake', 'env', 'lean', str(driver)],
+    proc = subprocess.run(['lake', 'env', 'lean', '-DautoImplicit=false', str(driver)],
                           text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     print(proc.stdout, end='')
     proc.check_returncode()

@@ -31,3 +31,231 @@ Natural-number degree includes zero. The principal conjectures restrict `n >= 1`
 `leandoc` and `sagedoc` are installed. Focused `leandoc SimpleGraph.IsIndepSet` returned the real signature and source (`Mathlib/Combinatorics/SimpleGraph/Clique.lean:845`); `leandoc SimpleGraph` returned the symmetric irreflexive relation structure. Concept search was extremely verbose, so subsequent API work uses focused exact lookups and compiler probes. `leandoc --help` is treated as an exact identifier miss, not a CLI diagnostic or evidence of tool unavailability. `SAGEDOC_PYTHON` was initially unset; `SAGEDOC_PYTHON=/opt/sage-10.9/bin/python sagedoc Graph` returns an exact JSON envelope with the Graph constructor and its full documentation. Computation details and actual interpreter identity are recorded separately.
 
 Lean toolchain is `leanprover/lean4:v4.33.0-rc1`; project `lakefile.toml` already disables `autoImplicit`. New modules also set `autoImplicit false` explicitly. No build umbrella or root configuration changes belong to this batch.
+
+---
+
+# Round 2 continuation: spreading/covering neighbor
+
+## Frontier followed, source identity, and complete coverage
+
+Round 2 began with the accepted frontier above, not a new topical search.
+`tool_arxiv 1109.5847` directly retrieved Ben Babcock and Adam Van Tuyl,
+*Revisiting the spreading and covering numbers*. The canonical landing page
+<https://arxiv.org/abs/1109.5847> returned HTTP 200 and identifies the selected
+text as **v2, 28 May 2013** (v1: 27 September 2011). It describes v2 as a
+substantial rewrite; the arXiv identifier's 2011 year is not the selected
+version date. The entire extracted `paper.tex`, lines 1–633, was read in order,
+including proof, pseudocode, tables, unsuccessful attack, and bibliography.
+SHA256: `685978c60c95a756b3f03500c1308a46ef7a7f3d5674d48d1ee54b0476dc0ac2`.
+`Round2SourceInventory.md` retains the detailed coverage and exact locations.
+
+This text has **one explicit question (Section 3, Question 3.2)** and no used
+`conjecture` environment. We conservatively inventory six items: that question,
+a historical Ideal Generation Conjecture that is **named but not stated**, and
+four prose research directions. All six are blocked for absent specifications
+or source ambiguity. This is a complete inventory of this selected v2 text,
+not a full literature survey, and not a claim that every historical item
+remains open today. No second new question-bearing paper is inventoried in
+this round.
+
+## Meaning, reuse, and why no new conjectural theorem was manufactured
+
+The paper's `S_n(d)` is exactly the accepted `MonomialGraphs.graph n d`:
+labelled exponent vectors of total degree `d`, adjacent when their LCM degree
+is `d+1`. Its spreading number `alpha_n(d)` is
+`MonomialGraphs.independenceNumber (MonomialGraphs.graph n d)`. It is **not**
+`MonomialGraphs.a n d`, which counts maximum independent sets. The source
+Lemma 2.3 identifies spreading with the size of a largest inclusion-maximal
+independent set, hence the usual independence number. Covering `rho_n(d+1)`
+uses degree-`d` monomials/upward cliques covering degree `d+1`; it is not the
+round-1 domination number.
+
+The source proves a numerical theorem: `alpha_4(d)` equals the number of
+nonnegative-integer `2×2` matrices of entry sum `d`, modulo independent row
+and column permutations. It then asks for an **explicit bijection** but says
+“the maximal independent sets” (a plural family) and “the number” of matrices
+rather than specifying the types to be bijected. Maximal was explicitly
+defined as inclusion-maximal. Neither the family of maximal sets nor the
+family of maximum sets has the required cardinality: at `d=1`, the graph is
+`K_4`, there are four sets in either family, and only one matrix orbit.
+Repairing this to vertices of one maximum set changes the question, and bare
+existence of an equivalence already follows from the numerical theorem; it
+would erase “explicit” rather than formalize the requested explanation.
+A canonical independent orbit-transversal repair is also false at `d=2`.
+Consequently Question 3.2 remains **blocked**, not silently weakened, not
+asserted with `sorry`, and not declared refuted as an intended research
+question. The known numerical theorem is not relabeled an open conjecture.
+
+The accepted module receives only focused reusable support, before
+`end FiniteGraph`, with all old bytes retained:
+
+* `dominationNumber_le_independentDominationNumber`;
+* `independentDominationNumber_le_independenceNumber`;
+* `IsMaximalIndependent`, explicitly inclusion-maximal;
+* `maximumIndependentSet_isMaximalIndependent`;
+* `isMaximalIndependent_iff_isIndependentDominating`.
+
+There are four new support **theorems** and one predicate. The support is
+about actual finite `SimpleGraph`/`Finset` objects, uses the accepted attained
+optima, and introduces no axioms or `sorry`. This clarifies precisely the
+maximal-versus-maximum distinction that blocks the source question. Existing
+five conjecture types and proofs are unchanged.
+
+## Actual indexed citation neighborhood and its limitation
+
+For selected OpenAlex work `W1495488601`, the references query returned the
+first five valid distinct IDs in provider order, advisory count **5**,
+`truncated=false`. That is a bounded index result, **not** evidence that it
+matches every reference in every version:
+
+1. `W1990461097`, DOI `10.1006/jsco.1998.0247`, *An Algorithm to Calculate
+   Optimal Homogeneous Systems of Parameters* — **metadata-only discrepancy**:
+   this title is not in the selected v2 bibliography.
+2. `W2003036858`, DOI `10.1081/agb-100107953`, *Computing the spreading and
+   covering numbers* — work confirmed in the primary introduction and
+   bibliography (the DOI comes from the index).
+3. `W2027742133`, DOI `10.1016/s0022-4049(97)00215-6`, *Generating monomials
+   in dimensions three and four* — named in the primary bibliography.
+4. `W2053808198`, DOI `10.1016/0022-4049(86)90029-0`, *Monomial ideals and
+   points in projective space* — primary bibliography and historical IGC lead.
+5. `W2133811822`, DOI `10.1016/0022-4049(94)00131-3`, *A combinatorial problem
+   involving monomial ideals* — named in the primary bibliography.
+
+The primary bibliography actually has seven entries (including software,
+OEIS, and Villarreal's book). The indexed extra is not promoted to a verified
+physical citation. The newest-first citers query, limit five, returned one
+work, `W3094248273`, the already accepted Machacek paper, with the selected
+seed in its indexed reference list; advisory count **1**. Neither this return
+nor any empty neighborhood establishes the absence of later resolutions.
+`round2-openalex.json` retains a bounded query summary with IDs, typed
+retrieval locators, ordering, counts, and coverage. Historical round-1 edges
+in the cumulative manifest retain their original retrieval-time evidence;
+new round-2 edges distinguish primary confirmation from metadata.
+
+## Exact finite challenge and tooling
+
+`SAGEDOC_PYTHON=/opt/sage-10.9/bin/python sagedoc Graph` succeeded; its exact
+JSON envelope is `round2-sagedoc.json`. The actual method probe reports
+`Graph.cliques_maximal(self, algorithm='native')`, an exhaustive maximal-clique
+list, not a heuristic independent-set optimizer. `round2_experiment.py`
+constructs the labelled graphs directly and compares native maximal cliques
+in their complements with an elementary checker of **every** vertex subset.
+It independently enumerates all matrix compositions and four row/column
+transforms, validates the orbit partition, and does not quotient by transpose.
+
+| d | vertices | edges | alpha | maximal sets | maximum sets | matrix orbits |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 1 | 0 | 1 | 1 | 1 | 1 |
+| 1 | 4 | 6 | 1 | 4 | 4 | 1 |
+| 2 | 10 | 24 | 4 | 10 | 1 | 4 |
+| 3 | 20 | 60 | 5 | 178 | 80 | 5 |
+
+The run checked 2, 16, 1024, and 1048576 subsets respectively, using Python
+3.14.7 / SageMath 10.9, in 0.33253430103650317 seconds.
+`round2-experiment-results.json` retains every maximal-set witness and matrix
+representative, domains, exact counts, software identity, and diagnostics;
+`round2-experiment.log` retains stdout. These checks diagnose literal readings
+only; they are not infinite proofs or a resolution of the intended question.
+
+`leandoc` is installed, but this round's attempted exact query
+`leandoc Finset.min'_le` was harness-blocked with “the harness must never invoke
+the yah binary from a tool; do not retry this command.” It was **not retried**.
+This is a documentation-tool limitation, not evidence of API absence. The
+writer used the accepted API and an actual compiler probe for
+`Finset.eq_of_subset_of_card_le` instead; `Round2Support.md` records it.
+
+The integrated command `python3 Proofs/Sorry/Mining/Graphs/audit_axioms.py`
+passes. It now supplies `-DautoImplicit=false` to both actual Lean invocations,
+compiles the exact final module, and appends `#print axioms` for all **33** named
+theorems to an exact source copy. Exactly the original five assertions depend
+on `sorryAx`; all **28** support results, including the four new ones, do not.
+Full diagnostics are retained in `round2-lean-check.log`; warnings are the five
+expected admits and unused-section-variable lints, not elaboration errors.
+
+## Selected round-3 action
+
+Because this complete paper inventory yields no new **precise conjectural
+statement**, the next selected source is the evidenced neighbor **Carlini,
+Ha, and Van Tuyl, Computing the spreading and covering numbers** (2001), DOI
+<https://doi.org/10.1081/agb-100107953>, OpenAlex `W2003036858`. It is selected
+for the next bounded round, **not claimed read or conjecture-bearing**.
+Retrieve that known DOI directly, try its indexed CiteSeerX locator if needed,
+read the whole primary text, and inventory all explicit questions before
+implementation. Its simplicial-complex interpretation of the same alpha/rho
+objects is primary-source evidence for selection. Also retain, rather than
+overwrite, the older Wagon, rainbow-coloring, and source-error frontiers.
+Question 3.2 clarification and the OpenAlex version discrepancy are separate
+blocked/frontier actions, not reasons to invent a bijection specification.
+
+## Novelty, OEIS, independent review, and cumulative disposition
+
+The independent novelty auditor searched the accepted-base `Proofs/` and
+`Palomar/` corpus by IDs, invariant definitions, weak-composition/LCM graph,
+fixed-total matrix action, parity formulas, generating function, initial terms,
+and bijection equivalents. The graph and independence-number object already
+exist; no matrix-orbit count or bridge statement was found in that inspected
+scope. A053307 had only an incidental mention in round-1 search prose.
+`Round2Novelty.md` records exact scope and substantive near hits, including
+an unrelated private rational sum-of-squares lemma (A000330 arithmetic overlap),
+positive-entry determinant matrices, and strong-shift-equivalence matrices.
+The parent independently inspected those representative near hits. Absence
+of an identifier is not used as absence of a mathematical statement.
+
+Direct canonical OEIS `/internal` fetches all returned HTTP 200:
+
+* **A053307:** fixed-sum nonnegative `2×2` matrices under row/column
+  permutations; offset `0,3`; terms `1,1,4,5,11,14,24,30,...`;
+  `%C` explicitly identifies `alpha_4(d)` and the parity interleaving;
+  `%H` links the selected primary and accepted Machacek paper.
+* **A000330:** square pyramidal numbers `n(n+1)(2n+1)/6`, offset `0,3`,
+  beginning `0,1,5,14,...`, with a selected-primary link.
+* **A006527:** `(n^3+2n)/3`, offset `0,3`, beginning `0,1,4,11,...`,
+  with a selected-primary link.
+
+The parent read the actual downloaded canonical `%N/%O/%C/%H` fields.
+The correct shifts are
+`alpha_4(2q+1)=A000330(q+1)` and `alpha_4(2q)=A006527(q+1)`.
+Only **A053307** is added as a new primary repository mining seed;
+A000330/A006527 are retained as verified auxiliaries, not inflated into two
+additional conjectures. Source line 303's `A053007` is a typo, not a seed.
+These claims are scoped repository novelty only, not new mathematics or a
+claim of no later bijection.
+
+A separate read-only reviewer independently compared the complete primary
+inventory and precise meanings with the Lean additions, compiled the module,
+and ran the all-theorem axiom audit. It found no actionable defect and
+confirmed the six-item block, finite/empty cases, attained extrema, and
+maximal-versus-maximum distinction. `Round2Review.md` records the scope and
+actual commands. Parent integration preserves that reviewed Lean file exactly.
+
+Final cumulative inventory for Graphs: **2 inventoried papers, 2 primary OEIS
+seeds, 16 source items (5 formalized_sorry, 11 blocked, 0 proved source claims,
+0 refuted source claims, 0 duplicate-status items)**. Round 2 contributes six
+blocked items and four proved support theorems; the support total is **28**.
+No source assertion is promoted to proved merely because it elaborates.
+The known source numerical theorem is not recast as an open conjecture.
+
+## Final integrated validation and state
+
+`python3 Programs/ConjectureMining/ledger.py --repo . validate --json` passes,
+with no error/warning diagnostics. It sees one present manifest and confirms
+`formalized_sorry=5`, `blocked=11`, and zeros for proved/refuted/duplicate source
+claims. The only information diagnostics are absent unrelated Enumerative and
+NumberTheory manifests. Exact output: `round2-ledger-validation.json`.
+
+An integration-time Python comparison verifies that original seeds, paper,
+all ten claims, citation edges, and checks are unchanged; all original
+frontier field text remains as a prefix, with round-2 outcomes appended.
+Original Research text remains a prefix and the original README remains a
+verbatim historical suffix. The accepted Lean file is preserved by a single
+support insertion before `end FiniteGraph`; the final file is byte-identical
+to the independently reviewed support artifact. The audit-script change is
+only the two explicit `-DautoImplicit=false` flags. Final Lean SHA256:
+`54f4c65cbf7aa6b9d41891ca5e3bd3a440a8399dc1b681542e9b6fae6b48655c`.
+
+All changes are left in the assigned working copy under
+`Proofs/Sorry/Mining/Graphs/`; no root import, build registration, or other
+team file is changed. The remaining blocker is source specification, not a
+failed elaboration. Round 3 should follow the selected direct citation,
+while preserving the bijection ambiguity and metadata discrepancy as visible,
+separate actions.
