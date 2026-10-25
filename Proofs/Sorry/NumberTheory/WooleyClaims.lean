@@ -1,16 +1,18 @@
+import NumberTheory.WooleyFactorial
 import Sorry.NumberTheory.EuclidMullin
 import NumberComplexity.A137328Refutation
 
 /-!
-# Wooley: resolved prime-generator statements, with Lean proofs still admitted
+# Wooley: prime generators and the proved factorial refinement
 
 Primary source: Trevor D. Wooley, *A superpowered Euclidean prime generator*,
 arXiv:1607.05267v1 (17 July 2016); journal DOI 10.4169/amer.math.monthly.124.4.351.
 The available v1 TeX was read completely. Domains below follow that primary text;
 the journal version was not compared. Source anchors are Theorem 1, Lemma 2 and its
 proof, the three following observations, Theorem 3, and the final reader exercise.
-The six admitted declarations translate **resolved source results**, including that
-affirmative exercise, not new conjectures or completed Lean proofs. The sole open
+Five admitted declarations translate resolved source results; the affirmative final
+exercise has been proved and promoted to `NumberTheory.WooleyFactorial`, imported
+above with its original declaration name and statement. The sole open
 conjecture in this paper is the imported ordinary deterministic coverage assertion
 `EuclidMullinClaims.euclidMullin_covers_every_prime`, which is not re-admitted here.
 
@@ -56,7 +58,9 @@ needs new exponent bounds from the literal ceiling, or a proved bridge to an int
 logarithm, rather than a definitional substitution. The full interval observation
 requires its primorial-specific extension of the exponent argument. The last
 `(N!)^(N!)-1` refinement is a distinct smaller-exponent theorem, not automatic from
-the triple tower by replacing its exponent. These proofs all remain admitted.
+the triple tower by replacing its exponent. The five tower/sequence proofs remain
+admitted here; the distinct final factorial refinement is proved independently using
+Bertrand's postulate and Fermat's little theorem in `NumberTheory.WooleyFactorial`.
 
 ## Related results and evidence limits
 
@@ -69,9 +73,11 @@ choices is not coverage by every path. The finite-seed ambiguity documented in
 `EuclidMullin` is unchanged. Historical Euclid infinitude, reported results, and the
 paper's computational-value rhetoric are not additional open conjectures.
 
-All other named theorems below are completed support/boundary proofs. Existing focused
-Lean 4.33.0-rc1 checks reported those supports free of transitive `sorryAx` and all six
-source translations dependent on it; in-file axiom commands permit renewed inspection.
+All other named theorems below are completed support/boundary proofs. Earlier focused
+Lean 4.33.0-rc1 checks reported those supports free of transitive `sorryAx`; the five
+remaining source translations are still admitted. The promoted factorial refinement
+has independent kernel and axiom checks in its production module; in-file axiom
+commands here permit renewed inspection.
 Finite modular checks of small inputs, initial prime lists, or factorial boundaries
 are not universal proofs. In particular, agreement of an integer bit-length formula
 with the real-log ceiling on tested inputs does not supply its missing Lean bridge.
@@ -100,18 +106,9 @@ def generatedPrime (F : ℕ → ℕ) : ℕ → ℕ
   | 0 => 2
   | k + 1 => Nat.minFac (F (generatedProduct F k))
 
-/-- Least divisor exceeding one. This explicitly includes composite competitors,
-and still makes sense for the integer 0 (whose least such divisor is 2). -/
-def leastDivisorOverOne (a p : ℕ) : Prop :=
-  1 < p ∧ p ∣ a ∧ ∀ d : ℕ, 1 < d → d ∣ a → p ≤ d
-
 /-- The exact prime-domain minimum, not merely a fresh prime. -/
 def smallestPrimeNotDividing (n p : ℕ) : Prop :=
   Nat.Prime p ∧ ¬ p ∣ n ∧ ∀ q : ℕ, Nat.Prime q → ¬ q ∣ n → p ≤ q
-
-/-- Strictly exceeding N; all competing primes are quantified explicitly. -/
-def smallestPrimeAbove (N p : ℕ) : Prop :=
-  Nat.Prime p ∧ N < p ∧ ∀ q : ℕ, Nat.Prime q → N < q → p ≤ q
 
 /-! ## Independent support, no source-result admission used -/
 
@@ -160,7 +157,7 @@ theorem factorialRefinement_boundaries :
   · exact ⟨Nat.prime_two, by omega, fun q hq _ => hq.two_le⟩
   · exact ⟨Nat.prime_two, by omega, fun q hq _ => hq.two_le⟩
 
-/-! ## Six resolved source assertions: admitted translations, NOT completed proofs -/
+/-! ## Five remaining resolved source assertions: admitted translations -/
 
 /-- Source Theorem 1. The actual recursively generated prime at source index k+1
 is the (k+1)-st smallest prime. -/
@@ -199,14 +196,8 @@ theorem factorial_tower_next_prime :
           (Nat.minFac (towerMinusOne (Nat.factorial N))) := by
   sorry
 
-/-- Final affirmative reader exercise, credited to Booker and Granville.
-The source says EVERY natural N; no N>1 restriction is silently added. At 0 and 1
-the integer is 0 and 2 is genuinely its least divisor exceeding one, as proved above. -/
-theorem factorial_refinement_next_prime :
-    ∀ N : ℕ,
-      let a := Nat.factorial N ^ Nat.factorial N - 1
-      smallestPrimeAbove N (Nat.minFac a) ∧ leastDivisorOverOne a (Nat.minFac a) := by
-  sorry
+/- The final reader exercise is proved in `NumberTheory.WooleyFactorial`.
+Its original statement and namespace are preserved by the import above. -/
 
 #print axioms generatedProduct_pos
 #print axioms generatedProduct_eq_prod
