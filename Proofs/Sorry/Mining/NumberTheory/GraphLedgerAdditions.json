@@ -1,0 +1,479 @@
+{
+  "round": 2,
+  "team": "number-theory",
+  "seeds": [],
+  "papers": [
+    {
+      "id": "arXiv:1508.03039v2",
+      "title": "The Euclid–Mullin graph",
+      "url": "https://arxiv.org/abs/1508.03039v2",
+      "selection_reason": "Follow accepted arXiv:1508.03039 frontier and explicit ordinary-Euclid shared object/citation. Complete 1758-line/72498-byte v2 primary TeX read, SHA256 26419bfa6c19b964e1bf4f8f13e68121734d0708fdd63d603d482e201da25861. Missing external graphics not inspected; captions and all TeX prose/proofs/tables/bibliography read. One selected new primary paper. 26 inventory rows:17 intentional admissions,3 duplicate/reformulation rows,6 blocked questions/heuristics; source-local numbered conjectures2.6,2.17. Not a current-literature status assertion.",
+      "inventory_complete": true,
+      "claims": [
+        {
+          "id": "booker-irvine2016:I01",
+          "location": "§1 ¶1, “question for the first sequence remains open”, 63–72",
+          "kind": "question",
+          "statement": "Does the fixed least-factor Euclid–Mullin sequence contain every prime? Duplicate booker2016:C1, declaration EuclidMullinClaims.euclidMullin_covers_every_prime. The historical largest-factor question is answered negatively, not a new open assertion.",
+          "status": "duplicate",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/EuclidMullin.lean",
+          "lean_declaration": "EuclidMullinClaims.euclidMullin_covers_every_prime",
+          "notes": "Pinned arXiv:1508.03039v2. Full available primary text inventoried in GraphSourceAudit.md; semantics, representation bridges and axiom status in GraphLeanAudit.md. Retained inventory item, no new claimed theorem."
+        },
+        {
+          "id": "booker-irvine2016:G01",
+          "location": "§1 ¶2, “does the graph contain every prime?”, 74–82; §4 bullet 1, 1511–1515",
+          "kind": "question",
+          "statement": "Every prime occurs as an edge somewhere in G_1. Authors say very likely; finite verification below 10^9 is not a proof. Admission graph_contains_every_prime quantifies a reachable parent node n with p | n+1. This does not assert a single path covers all primes.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean",
+          "lean_declaration": "EuclidMullinGraphClaims.graph_contains_every_prime",
+          "notes": "Pinned arXiv:1508.03039v2. Full available primary text inventoried in GraphSourceAudit.md; semantics, representation bridges and axiom status in GraphLeanAudit.md. Intentional sorry, not a proved conjecture."
+        },
+        {
+          "id": "booker-irvine2016:G02",
+          "location": "§1 ¶3, “how the number of nodes grows at each level (or ... if it does grow!)”, 84–87",
+          "kind": "question",
+          "statement": "Duplicate umbrella question, refined in §4 into G13/G14/G15. Not promoted to monotonicity, which is not asserted.",
+          "status": "duplicate",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Pinned arXiv:1508.03039v2. Full available primary text inventoried in GraphSourceAudit.md; semantics, representation bridges and axiom status in GraphLeanAudit.md. Retained inventory item, no new claimed theorem."
+        },
+        {
+          "id": "booker-irvine2016:G03",
+          "location": "§1 after Theorem 1.1, “we suspect that any node of lower level ... unique path”, 133–138",
+          "kind": "conjecture",
+          "statement": "Every node of level strictly less than 21 has a unique root path. Admission unique_paths_below_level_twenty_one; one legal path has length <21, and all other paths to the same endpoint must equal it. Root's empty path included.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean",
+          "lean_declaration": "EuclidMullinGraphClaims.unique_paths_below_level_twenty_one",
+          "notes": "Pinned arXiv:1508.03039v2. Full available primary text inventoried in GraphSourceAudit.md; semantics, representation bridges and axiom status in GraphLeanAudit.md. Intentional sorry, not a proved conjecture."
+        },
+        {
+          "id": "booker-irvine2016:G04",
+          "location": "§2.1.2 “By standard conjectures (Schinzel's Hypothesis) ...”, 624–630",
+          "kind": "conjecture",
+          "statement": "Infinitely many positive integers x simultaneously make x²+x+1, x²+1, x³+x²+2x+1 prime. Admission infinitely_many_simultaneous_prime_values. Schinzel is context, not a new universal hypothesis added to the statement.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean",
+          "lean_declaration": "EuclidMullinGraphClaims.infinitely_many_simultaneous_prime_values",
+          "notes": "Pinned arXiv:1508.03039v2. Full available primary text inventoried in GraphSourceAudit.md; semantics, representation bridges and axiom status in GraphLeanAudit.md. Intentional sorry, not a proved conjecture."
+        },
+        {
+          "id": "booker-irvine2016:G05",
+          "location": "Conjecture 2.6, 631–633",
+          "kind": "conjecture",
+          "statement": "Infinitely many ordered distinct-prime triples have multiplicity >1. Admission infinitely_many_multiple_triples, using actual equivalent path tuples; not replaced by unbounded integer triples.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean",
+          "lean_declaration": "EuclidMullinGraphClaims.infinitely_many_multiple_triples",
+          "notes": "Pinned arXiv:1508.03039v2. Full available primary text inventoried in GraphSourceAudit.md; semantics, representation bridges and axiom status in GraphLeanAudit.md. Intentional sorry, not a proved conjecture."
+        },
+        {
+          "id": "booker-irvine2016:G06",
+          "location": "paragraph after Conjecture 2.6, 634–642",
+          "kind": "conjecture",
+          "statement": "For a fixed c>0, number of multiple ordered triples with strict modulus <X equals (c+o(1)) X^(1/7)/(log X)^3 as real X→∞. Admission multiple_triples_asymptotic. Ratio tends to an existential positive fixed c; the exponent is not rounded. G06 strengthens G05, not a duplicate statement.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean",
+          "lean_declaration": "EuclidMullinGraphClaims.multiple_triples_asymptotic",
+          "notes": "Pinned arXiv:1508.03039v2. Full available primary text inventoried in GraphSourceAudit.md; semantics, representation bridges and axiom status in GraphLeanAudit.md. Intentional sorry, not a proved conjecture."
+        },
+        {
+          "id": "booker-irvine2016:G07",
+          "location": "§2.4 “nodes of the right-most branch ... each residue class ... equal frequency”, 1387–1397",
+          "kind": "conjecture",
+          "statement": "Nodes of the genuine largest-factor branch equidistribute among units modulo the fixed 115908845. Admission rightmost_branch_equidistribution: for each canonical unit representative the prefix-visit frequency tends to 1/φ(M). It is not a claim for all moduli or all graph branches.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean",
+          "lean_declaration": "EuclidMullinGraphClaims.rightmost_branch_equidistribution",
+          "notes": "Pinned arXiv:1508.03039v2. Full available primary text inventoried in GraphSourceAudit.md; semantics, representation bridges and axiom status in GraphLeanAudit.md. Intentional sorry, not a proved conjecture."
+        },
+        {
+          "id": "booker-irvine2016:G08",
+          "location": "same paragraph, 1397–1400",
+          "kind": "conjecture",
+          "statement": "Four listed classes jointly occur with frequency 4/φ(115908845)=1/19008000. Duplicate consequence/specialization of G07; retain this numerical clause, do not count a separate admitted assertion.",
+          "status": "duplicate",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Pinned arXiv:1508.03039v2. Full available primary text inventoried in GraphSourceAudit.md; semantics, representation bridges and axiom status in GraphLeanAudit.md. Retained inventory item, no new claimed theorem."
+        },
+        {
+          "id": "booker-irvine2016:G09",
+          "location": "Conjecture 2.17, 1401–1403",
+          "kind": "conjecture",
+          "statement": "G_1 contains infinitely many loops. Admission infinitely_many_loops concerns the infinite set of actual reachable based irreducible path pairs, not merely infinitely many arbitrary roots in other graphs G_n.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean",
+          "lean_declaration": "EuclidMullinGraphClaims.infinitely_many_loops",
+          "notes": "Pinned arXiv:1508.03039v2. Full available primary text inventoried in GraphSourceAudit.md; semantics, representation bridges and axiom status in GraphLeanAudit.md. Intentional sorry, not a proved conjecture."
+        },
+        {
+          "id": "booker-irvine2016:G10",
+          "location": "§2.4 after Table 2.3, “each of the residue classes N(P) ... met infinitely often”, 1431–1434",
+          "kind": "conjecture",
+          "statement": "Every one of the 42 progressions under 18 moduli in Table 2.3 contains infinitely many distinct nodes of G_1. Admission table_progressions_met_infinitely_often; the full table is literally stored in tableProgressions. No strengthening to every possible N(P).",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean",
+          "lean_declaration": "EuclidMullinGraphClaims.table_progressions_met_infinitely_often",
+          "notes": "Pinned arXiv:1508.03039v2. Full available primary text inventoried in GraphSourceAudit.md; semantics, representation bridges and axiom status in GraphLeanAudit.md. Intentional sorry, not a proved conjecture."
+        },
+        {
+          "id": "booker-irvine2016:G11",
+          "location": "same paragraph, “roughly one out of every million nodes ...”, 1438–1443",
+          "kind": "conjecture",
+          "statement": "A rough probability on “the sub-graph of nodes co-prime to 2813785”. Blocked: no distribution/exhaustion of graph nodes or precise limiting density is specified; do not select an arbitrary ordering. Exact density of the two unit residue classes is motivating arithmetic, not a graph-density theorem.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Pinned arXiv:1508.03039v2. Full available primary text inventoried in GraphSourceAudit.md; semantics, representation bridges and axiom status in GraphLeanAudit.md. Retained inventory item, no new claimed theorem."
+        },
+        {
+          "id": "booker-irvine2016:G12",
+          "location": "§3 Table 3.1, TeX1454–1473; numerical expectations, TeX1488–1494",
+          "kind": "conjecture",
+          "statement": "The total distinct-node counts of G1 on levels0..17 are at most4357759, and on levels0..16 at most857458.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean",
+          "lean_declaration": "EuclidMullinGraphClaims.computed_level_count_upper_bounds",
+          "notes": "Derived restatement: source-known totals3357759/807458 plus expected unseen upper bounds1000000/50000; table≤4 contributes one node at each level0..4. Does not certify the partial source dataset. Independent review corrected initial overblocking: missing certification prevents a proof, not encoding a precise admitted claim. Unquantified side clauses separately retained asG12q."
+        },
+        {
+          "id": "booker-irvine2016:G12q",
+          "location": "§3 numerical expectations, TeX1491–1500",
+          "kind": "question",
+          "statement": "Fewer still of the unseen nodes are coprime to5 and13; it seems unlikely any yields a lower loop.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Qualitative residual ofG12: no explicit coprime bound/probability. Structural no-lower-loop expectation overlapsG03; no new polarity/probability invented. Source computation not certified."
+        },
+        {
+          "id": "booker-irvine2016:G13",
+          "location": "§4 bullet 2, “leads to the conjecture that ...”, 1558–1560",
+          "kind": "conjecture",
+          "statement": "X_(k+1)/X_k = (1+o(1)) sqrt(2k), k→∞. Admission level_count_ratio_asymptotic, using exact finite distinct-node level counts. Positivity levelCount_pos is proved, so division is not hiding an empty-level degeneracy.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean",
+          "lean_declaration": "EuclidMullinGraphClaims.level_count_ratio_asymptotic",
+          "notes": "Pinned arXiv:1508.03039v2. Full available primary text inventoried in GraphSourceAudit.md; semantics, representation bridges and axiom status in GraphLeanAudit.md. Intentional sorry, not a proved conjecture."
+        },
+        {
+          "id": "booker-irvine2016:G14",
+          "location": "same sentence, “or equivalently ...”, 1560–1561",
+          "kind": "conjecture",
+          "statement": "log X_k = k/2 * (log(2k/e)+o(1)). Admission log_level_count_asymptotic states the printed error limit exactly. Not actually equivalent in general to G13: a small cumulative/logarithmic error need not control successive ratios. We retain both printed assertions, do not prove or assume a false reverse implication, and do not misencode the weaker log X_k ~ (k/2)log(2k/e) instead.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean",
+          "lean_declaration": "EuclidMullinGraphClaims.log_level_count_asymptotic",
+          "notes": "Pinned arXiv:1508.03039v2. Full available primary text inventoried in GraphSourceAudit.md; semantics, representation bridges and axiom status in GraphLeanAudit.md. Intentional sorry, not a proved conjecture."
+        },
+        {
+          "id": "booker-irvine2016:G15",
+          "location": "following paragraph, “not even known that X_k is unbounded”, 1562–1564",
+          "kind": "question",
+          "statement": "Explicitly open weaker question: unbounded distinct level sizes. Admission level_counts_unbounded. It is a weaker target of G13, not equivalent to that asymptotic and not automatically implied by infinitude of the whole graph.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean",
+          "lean_declaration": "EuclidMullinGraphClaims.level_counts_unbounded",
+          "notes": "Pinned arXiv:1508.03039v2. Full available primary text inventoried in GraphSourceAudit.md; semantics, representation bridges and axiom status in GraphLeanAudit.md. Intentional sorry, not a proved conjecture."
+        },
+        {
+          "id": "booker-irvine2016:G16",
+          "location": "§4 bullet 3 heading, 1569–1571",
+          "kind": "question",
+          "statement": "Arbitrarily long finite chains of nodes each with one child. Admission arbitrarily_long_one_child_chains. Length counts edges/initial nodes; the last endpoint is unrestricted.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean",
+          "lean_declaration": "EuclidMullinGraphClaims.arbitrarily_long_one_child_chains",
+          "notes": "Pinned arXiv:1508.03039v2. Full available primary text inventoried in GraphSourceAudit.md; semantics, representation bridges and axiom status in GraphLeanAudit.md. Intentional sorry, not a proved conjecture."
+        },
+        {
+          "id": "booker-irvine2016:G17",
+          "location": "same bullet, “One ... conceivable way ... fail ... n+1 is prime for every node ... sufficiently large level along the path”; “All numerics ... pathology does not occur over Z”, 1572–1583",
+          "kind": "conjecture",
+          "statement": "Tentative numerical expectation: no actual infinite root path eventually has n+1 prime at every node. Admission no_eventually_prime_successor_path spells out ∀ path, ∀ K, ∃ k≥K with a nonprime successor. Not a claim that every node has composite successor, and not implied merely by G16/G18. The analogous phenomenon over F_p[x] is reported to occur, not conjectured away.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean",
+          "lean_declaration": "EuclidMullinGraphClaims.no_eventually_prime_successor_path",
+          "notes": "Pinned arXiv:1508.03039v2. Full available primary text inventoried in GraphSourceAudit.md; semantics, representation bridges and axiom status in GraphLeanAudit.md. Intentional sorry, not a proved conjecture."
+        },
+        {
+          "id": "booker-irvine2016:G18",
+          "location": "same bullet, “interesting question whether ... chains ... n such that n+1 is prime”, 1582–1584; positive expectation 1595–1598",
+          "kind": "question",
+          "statement": "Arbitrarily long prime-successor chains. Admission arbitrarily_long_prime_successor_chains. Kept separate from G16 because a node can have one child when n+1 is a proper prime power, not necessarily prime. The source's numerical/probability discussion blurs this distinction; our types do not.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean",
+          "lean_declaration": "EuclidMullinGraphClaims.arbitrarily_long_prime_successor_chains",
+          "notes": "Pinned arXiv:1508.03039v2. Full available primary text inventoried in GraphSourceAudit.md; semantics, representation bridges and axiom status in GraphLeanAudit.md. Intentional sorry, not a proved conjecture."
+        },
+        {
+          "id": "booker-irvine2016:G19",
+          "location": "same bullet, “might expect ℓ as large as about ...”, 1598–1599",
+          "kind": "conjecture",
+          "statement": "Longest-chain scale about sqrt(k log k/log 2) at level k. Blocked: “as large as about” specifies neither a maximum nor limsup/equality/one-sided error. Likewise “typical” node size and independent random θ_k prose do not define a distribution on the actual deterministic graph.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Pinned arXiv:1508.03039v2. Full available primary text inventoried in GraphSourceAudit.md; semantics, representation bridges and axiom status in GraphLeanAudit.md. Retained inventory item, no new claimed theorem."
+        },
+        {
+          "id": "booker-irvine2016:G20",
+          "location": "§4 bullet 4, “Is G_1 planar?”, 1614–1623",
+          "kind": "question",
+          "statement": "Blocked polarity-free question. Definition graphIsPlanar gives the genuine existence-of-plane-drawing proposition (simple continuous arcs meeting only at shared endpoints). We do not invent an admitted assertion of it or its negation.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Pinned arXiv:1508.03039v2. Full available primary text inventoried in GraphSourceAudit.md; semantics, representation bridges and axiom status in GraphLeanAudit.md. Retained inventory item, no new claimed theorem."
+        },
+        {
+          "id": "booker-irvine2016:G21",
+          "location": "same bullet side clause, 1619–1621",
+          "kind": "question",
+          "statement": "Is divisibility of the modulus by 6 necessary for progressions producing nonplanar G_n? Blocked: interrogative with no proposed polarity, and the class/normalization of all “progressions ... leading to non-planar graphs” is not defined. It would be unfaithful to pick one universal condition and answer it.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Pinned arXiv:1508.03039v2. Full available primary text inventoried in GraphSourceAudit.md; semantics, representation bridges and axiom status in GraphLeanAudit.md. Retained inventory item, no new claimed theorem."
+        },
+        {
+          "id": "booker-irvine2016:G22",
+          "location": "§4 final bullet heading, 1624–1625",
+          "kind": "question",
+          "statement": "Ask asymptotic growth of number of irreducible pairs of modulus ≤X. Blocked unspecific question: no formula for this pair-count is proposed. It must not be silently equated to G23's count of distinct moduli. We define the actual pair count for G24, but leave the unspecified growth problem open.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Pinned arXiv:1508.03039v2. Full available primary text inventoried in GraphSourceAudit.md; semantics, representation bridges and axiom status in GraphLeanAudit.md. Retained inventory item, no new claimed theorem."
+        },
+        {
+          "id": "booker-irvine2016:G23",
+          "location": "§4 final bullet, (4.2) and “perhaps asymptotic to c X^(5/8)”, 1626–1635",
+          "kind": "conjecture",
+          "statement": "Number of distinct positive moduli q≤X admitting at least one irreducible pair is asymptotic to c X^(5/8) for some fixed c>0. Admission irreducible_moduli_asymptotic; irreducibleModulusCount follows the displayed set in (4.2), despite the pair-count wording of the heading.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean",
+          "lean_declaration": "EuclidMullinGraphClaims.irreducible_moduli_asymptotic",
+          "notes": "Pinned arXiv:1508.03039v2. Full available primary text inventoried in GraphSourceAudit.md; semantics, representation bridges and axiom status in GraphLeanAudit.md. Intentional sorry, not a proved conjecture."
+        },
+        {
+          "id": "booker-irvine2016:G24",
+          "location": "final bullet last sentence, 1635–1638",
+          "kind": "conjecture",
+          "statement": "Almost all irreducible pairs, counted up to modulus X, have even modulus. Admission almost_all_irreducible_pairs_even, ratio of ordered even-modulus pairs to all ordered pairs tends to 1. No swap to counting moduli, and no numerical rate invented.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean",
+          "lean_declaration": "EuclidMullinGraphClaims.almost_all_irreducible_pairs_even",
+          "notes": "Pinned arXiv:1508.03039v2. Full available primary text inventoried in GraphSourceAudit.md; semantics, representation bridges and axiom status in GraphLeanAudit.md. Intentional sorry, not a proved conjecture."
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "relation": "cites",
+      "nodes": [
+        "arXiv:1605.08929v1",
+        "arXiv:1508.03039v2"
+      ],
+      "evidence": "Accepted round-1 frontier; direct reference to Booker-Irvine graph paper in Booker 2016 primary source, plus shared ordinary Euclid graph object. Primary v2 selected and fully read in round 2."
+    },
+    {
+      "relation": "shared_object",
+      "nodes": [
+        "booker-irvine2016:I01",
+        "booker2016:C1"
+      ],
+      "evidence": "Same fixed least-prime-factor coverage question; source duplicate retained, not counted as new."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker-irvine2016:G01",
+        "EuclidMullinGraphClaims.graph_contains_every_prime"
+      ],
+      "evidence": "Explicit meaningful type in Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean; compiles with autoImplicit=false, intentional sorryAx. Source inventory in GraphSourceAudit.md."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker-irvine2016:G03",
+        "EuclidMullinGraphClaims.unique_paths_below_level_twenty_one"
+      ],
+      "evidence": "Explicit meaningful type in Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean; compiles with autoImplicit=false, intentional sorryAx. Source inventory in GraphSourceAudit.md."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker-irvine2016:G04",
+        "EuclidMullinGraphClaims.infinitely_many_simultaneous_prime_values"
+      ],
+      "evidence": "Explicit meaningful type in Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean; compiles with autoImplicit=false, intentional sorryAx. Source inventory in GraphSourceAudit.md."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker-irvine2016:G05",
+        "EuclidMullinGraphClaims.infinitely_many_multiple_triples"
+      ],
+      "evidence": "Explicit meaningful type in Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean; compiles with autoImplicit=false, intentional sorryAx. Source inventory in GraphSourceAudit.md."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker-irvine2016:G06",
+        "EuclidMullinGraphClaims.multiple_triples_asymptotic"
+      ],
+      "evidence": "Explicit meaningful type in Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean; compiles with autoImplicit=false, intentional sorryAx. Source inventory in GraphSourceAudit.md."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker-irvine2016:G07",
+        "EuclidMullinGraphClaims.rightmost_branch_equidistribution"
+      ],
+      "evidence": "Explicit meaningful type in Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean; compiles with autoImplicit=false, intentional sorryAx. Source inventory in GraphSourceAudit.md."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker-irvine2016:G09",
+        "EuclidMullinGraphClaims.infinitely_many_loops"
+      ],
+      "evidence": "Explicit meaningful type in Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean; compiles with autoImplicit=false, intentional sorryAx. Source inventory in GraphSourceAudit.md."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker-irvine2016:G10",
+        "EuclidMullinGraphClaims.table_progressions_met_infinitely_often"
+      ],
+      "evidence": "Explicit meaningful type in Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean; compiles with autoImplicit=false, intentional sorryAx. Source inventory in GraphSourceAudit.md."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker-irvine2016:G13",
+        "EuclidMullinGraphClaims.level_count_ratio_asymptotic"
+      ],
+      "evidence": "Explicit meaningful type in Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean; compiles with autoImplicit=false, intentional sorryAx. Source inventory in GraphSourceAudit.md."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker-irvine2016:G14",
+        "EuclidMullinGraphClaims.log_level_count_asymptotic"
+      ],
+      "evidence": "Explicit meaningful type in Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean; compiles with autoImplicit=false, intentional sorryAx. Source inventory in GraphSourceAudit.md."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker-irvine2016:G15",
+        "EuclidMullinGraphClaims.level_counts_unbounded"
+      ],
+      "evidence": "Explicit meaningful type in Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean; compiles with autoImplicit=false, intentional sorryAx. Source inventory in GraphSourceAudit.md."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker-irvine2016:G16",
+        "EuclidMullinGraphClaims.arbitrarily_long_one_child_chains"
+      ],
+      "evidence": "Explicit meaningful type in Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean; compiles with autoImplicit=false, intentional sorryAx. Source inventory in GraphSourceAudit.md."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker-irvine2016:G17",
+        "EuclidMullinGraphClaims.no_eventually_prime_successor_path"
+      ],
+      "evidence": "Explicit meaningful type in Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean; compiles with autoImplicit=false, intentional sorryAx. Source inventory in GraphSourceAudit.md."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker-irvine2016:G18",
+        "EuclidMullinGraphClaims.arbitrarily_long_prime_successor_chains"
+      ],
+      "evidence": "Explicit meaningful type in Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean; compiles with autoImplicit=false, intentional sorryAx. Source inventory in GraphSourceAudit.md."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker-irvine2016:G23",
+        "EuclidMullinGraphClaims.irreducible_moduli_asymptotic"
+      ],
+      "evidence": "Explicit meaningful type in Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean; compiles with autoImplicit=false, intentional sorryAx. Source inventory in GraphSourceAudit.md."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker-irvine2016:G24",
+        "EuclidMullinGraphClaims.almost_all_irreducible_pairs_even"
+      ],
+      "evidence": "Explicit meaningful type in Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean; compiles with autoImplicit=false, intentional sorryAx. Source inventory in GraphSourceAudit.md."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker-irvine2016:G12",
+        "EuclidMullinGraphClaims.computed_level_count_upper_bounds"
+      ],
+      "evidence": "Both explicit numerical expectations from Table3.1/TeX1488–1494 preserved as a source-derived conjunction of actual total-level bounds. Final integrated GraphClaims.lean compiles with autoImplicit=false; intentionally sorryAx-dependent. Reported partial source dataset is not certified. Independently reviewed exact cutoffs and constants; see GraphSemanticReview.md."
+    }
+  ],
+  "frontier": [
+    {
+      "id": "arXiv:1508.03039",
+      "reason": "Original round-1 reason retained: selected Booker2016 paper cites graph source, direct OEIS/OpenAlex W1872981680 locator. EXPLORED round2: complete available pinned v2 text read, all26 inventory rows retained. Outcome17 admitted source assertions/3 duplicates/6 blocked; no C2 empty-seed covering-path clarification.",
+      "next_action": "Do not reselect as unread. Reuse the completed independent review in GraphSemanticReview.md. Prove the explicit kernel bridges and seek source-backed precise formulations for blocked questions; do not treat finite checks or admissions as proofs."
+    },
+    {
+      "id": "booker-irvine2016:kernel-bridges",
+      "reason": "Actionable support frontier: actual path/level membership bridge proved, but source Lemma2.2 CRT converse and finite enumeration completeness are not yet kernel-translated.",
+      "next_action": "Prove nodup prime-label and seed-coprimality invariants, product-length path identity, congruence-to-path equivalence, and bounded count completeness. Do not use conjectural declarations to discharge support obligations."
+    },
+    {
+      "id": "arXiv:1511.00601",
+      "reason": "Unselected source-cited frontier: source bibliography cites Booker-Browning Square-free values of reducible polynomials, supporting Lemma2.14. Parent bounded OpenAlex traversal also found this neighbor; metadata not full-text evidence.",
+      "next_action": "If selected later, fetch direct arXiv locator, pin version, read complete primary text and inventory every explicit open claim before formalization."
+    },
+    {
+      "id": "booker-irvine2016:planarity",
+      "reason": "Blocked polarity-free planarity and modulo6 questions at §4. Genuine plane-drawing proposition defined without asserting either answer.",
+      "next_action": "Find primary-source evidence of a conjectured polarity, or retain as a research question. Specify normalized progression domain before encoding the modulo6 necessity question."
+    },
+    {
+      "id": "booker2016:C2-seed-scope",
+      "reason": "Original existential finite-seed claim preserved. New graph paper concerns union-of-path edge coverage and does not assert one infinite empty-seed path containing every prime.",
+      "next_action": "If seed clarification is sought, inspect primary Mullin/Shanks texts rather than inferring common-path coverage from graph coverage."
+    }
+  ],
+  "checks": [
+    {
+      "command": "lake env lean -DautoImplicit=false -o /tmp/graph-lean-lib/Sorry/Mining/NumberTheory/EuclidMullin.olean Proofs/Sorry/Mining/NumberTheory/EuclidMullin.lean; then LEAN_PATH=/tmp/graph-lean-lib:$LEAN_PATH lake env lean -DautoImplicit=false Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean",
+      "result": "Historical writer dependency build and third graph build exit0 before G12 review correction. Historical /tmp/graph-third-check.log had exactly16 intentional sorry warnings,13 sorryAx-free support declarations and16 source assertions containing sorryAx. That earlier16-admission result is superseded for the final module by the parent integrated17-admission compile in GraphCompile.log, not presented as a current log. Commands/development history retained in GraphLeanAudit.md."
+    },
+    {
+      "command": "Complete pinned arXiv:1508.03039v2 source inspection; SHA256; all-Proofs alias/constants and scoped semantic screens",
+      "result": "Full1758-line primary inspection; final inventory26 rows after independent review separated both precise G12 bounds from qualitative G12q. Final17 admissions,3 duplicates/reformulations,6 blocked. Screen scope/results/limits in GraphSourceAudit.md; scoped novelty only, not exhaustive global semantic absence."
+    },
+    {
+      "command": "Independent complete-primary-text and final-integrated-type semantic review by source-review; parent metadata reconciliation",
+      "result": "Qualified pass with no remaining actionable semantic defect in scope after two corrections: seeded coverage excludes seed edge labels, and both precise G12 bounds are admitted. Final graph module SHA256 baec93dc5d5bf9154f8db40bbcd3fa7e918c598fb3e453a320b5ebbf8d283975; final log SHA256 38092beedc9dc6193d9543b414384a50a258c54faea222c5e5b347063bd796cb. Independent report and separately labeled parent addendum in GraphSemanticReview.md. Reviewer inspected parent compilation output, did not independently compile final module. No source conjecture proved."
+    },
+    {
+      "command": "/opt/sage-10.9/bin/python Proofs/Sorry/Mining/NumberTheory/GraphExperiments.py",
+      "result": "Exit0; GraphExperiments.log records interpreter/import, Sage10.9, proof.all=True, explicit certified primality/factorization, levels0..8, roots19/29, all42 concrete Table2.3 progression path witnesses/endpoints, first6 largest labels and elapsed0.011388s. Does not establish root reachability from1, infinite recurrence or asymptotics."
+    },
+    {
+      "command": "lake env bash -c 'LEAN_PATH=Proofs:$LEAN_PATH lean -DautoImplicit=false Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean'",
+      "result": "Parent integrated check exit0; GraphCompile.log preserves exactly17 intentional source admissions and13 support declarations; every support transitively sorryAx-free. Total cumulative46 support proofs,22 source admissions; no source conjecture proved/refuted. No root build edits."
+    }
+  ]
+}

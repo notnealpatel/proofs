@@ -1,0 +1,11 @@
+{
+  "diagnostics": [],
+  "manifest_count": 3,
+  "status_counts": {
+    "blocked": 21,
+    "duplicate": 3,
+    "formalized_sorry": 29,
+    "proved": 0,
+    "refuted": 1
+  }
+}

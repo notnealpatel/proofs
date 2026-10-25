@@ -1,0 +1,35 @@
+Read-only base comparison: eed2b273e2c9c9dce77e70481b1387e4d62d192a
+Owned-subtree baseline tracked files: 8
+UNCHANGED Proofs/Sorry/Mining/NumberTheory/BookerSourceAudit.md
+UNCHANGED Proofs/Sorry/Mining/NumberTheory/EuclidMullin.lean
+UNCHANGED Proofs/Sorry/Mining/NumberTheory/Experiments.md
+UNCHANGED Proofs/Sorry/Mining/NumberTheory/Experiments.py
+UNCHANGED Proofs/Sorry/Mining/NumberTheory/LeanAudit.md
+UNCHANGED Proofs/Sorry/Mining/NumberTheory/Research.md
+UNCHANGED Proofs/Sorry/Mining/NumberTheory/SemanticReview.md
+MODIFIED Proofs/Sorry/Mining/NumberTheory/manifest.json sha256 9ac723179c30e1225fca1b3549860f0350022043cda468ac5e7568deb7db3abf
+ADDED Proofs/Sorry/Mining/NumberTheory/ChuaBaseCompile.log
+ADDED Proofs/Sorry/Mining/NumberTheory/ChuaProbe.lean
+ADDED Proofs/Sorry/Mining/NumberTheory/ChuaProbe.log
+ADDED Proofs/Sorry/Mining/NumberTheory/ChuaSageDiagnostic.log
+ADDED Proofs/Sorry/Mining/NumberTheory/ChuaSupport.lean
+ADDED Proofs/Sorry/Mining/NumberTheory/ChuaSupportAudit.md
+ADDED Proofs/Sorry/Mining/NumberTheory/ChuaSupportCompile.log
+ADDED Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean
+ADDED Proofs/Sorry/Mining/NumberTheory/GraphCompile.log
+ADDED Proofs/Sorry/Mining/NumberTheory/GraphExperiments.log
+ADDED Proofs/Sorry/Mining/NumberTheory/GraphExperiments.py
+ADDED Proofs/Sorry/Mining/NumberTheory/GraphLeanAudit.md
+ADDED Proofs/Sorry/Mining/NumberTheory/GraphLedgerAdditions.json
+ADDED Proofs/Sorry/Mining/NumberTheory/GraphSemanticReview.md
+ADDED Proofs/Sorry/Mining/NumberTheory/GraphSourceAudit.md
+ADDED Proofs/Sorry/Mining/NumberTheory/Round2Discovery.md
+ADDED Proofs/Sorry/Mining/NumberTheory/Round2LedgerMerge.log
+ADDED Proofs/Sorry/Mining/NumberTheory/Round2LedgerTests.log
+ADDED Proofs/Sorry/Mining/NumberTheory/Round2LedgerValidate.log
+ADDED Proofs/Sorry/Mining/NumberTheory/Round2Outcome.md
+ADDED Proofs/Sorry/Mining/NumberTheory/Round2ScopeAudit.log
+ADDED Proofs/Sorry/Mining/NumberTheory/Round2Validate.log
+ADDED Proofs/Sorry/Mining/NumberTheory/Round2Validate.py
+PASS: original seven nonmanifest artifacts unchanged; cumulative manifest extended; no generated .olean/.ilean/.pyc in owned subtree.
+Scope: this comparison inventories only the assigned subtree, not unrelated repository content. No root build edits were made.
