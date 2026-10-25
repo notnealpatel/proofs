@@ -1,0 +1,323 @@
+{
+  "round": 3,
+  "team": "number-theory",
+  "seeds": [],
+  "papers": [
+    {
+      "id": "arXiv:1107.3318v2",
+      "title": "On Mullin's second sequence of primes",
+      "url": "https://arxiv.org/abs/1107.3318v2",
+      "selection_reason": "Follow accepted graph reference frontier W2050171281 / DOI10.1515/integers-2012-0034. Complete available616-line/26922-byte pinned v2 TeX read, SHA25624e3fe38b64f08461f6925717f6e6a8d00d2603bcf335404e9624062369a24a1. No new source beyond this paper selected; no journal/v1 comparison or current-literature survey.20 rows:4 new admitted conjectures,2 duplicate/heuristic,14 blocked rows explicitly separating historical-resolved and conditional results from polarity-free/qualitative questions. A000946 canonical entry checked but mathematical orbit already accepted; no new seed appended.",
+      "inventory_complete": true,
+      "claims": [
+        {
+          "id": "booker2011:M01",
+          "location": "§1 TeX60–71; §2 item1 TeX132–144",
+          "kind": "question",
+          "statement": "The fixed least-prime-factor Euclid–Mullin sequence contains every prime.",
+          "status": "duplicate",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/EuclidMullin.lean",
+          "lean_declaration": "EuclidMullinClaims.euclidMullin_covers_every_prime",
+          "notes": "Exact duplicate booker2016:C1; source index1=Lean0. No new admission. Full pinned-source inventory and semantic mapping: MullinSecondSourceAudit.md."
+        },
+        {
+          "id": "booker2011:M02",
+          "location": "§1 TeX60–63,71–95",
+          "kind": "question",
+          "statement": "Does the fixed largest-prime-factor sequence contain every prime?",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "RESOLVED HISTORICAL, NOT OPEN: Theorem1 answers no, indeed infinitely many omissions. Already textual in accepted audits. Schema blocked means no new proof translation, not unresolved source truth. Full pinned-source inventory and semantic mapping: MullinSecondSourceAudit.md."
+        },
+        {
+          "id": "booker2011:M03",
+          "location": "§1 TeX60–63,68–71",
+          "kind": "question",
+          "statement": "If the first sequence does not cover primes, is membership recursive?",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Polarity-free question. Genuine ComputablePred proposition firstMembershipIsRecursive defined, but no answer asserted. C1 would imply prime-range computability; not a proof of C1. Full pinned-source inventory and semantic mapping: MullinSecondSourceAudit.md."
+        },
+        {
+          "id": "booker2011:M04",
+          "location": "§1 TeX60–63,92–95",
+          "kind": "question",
+          "statement": "Is membership in the fixed second (largest-factor) sequence recursive?",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Explicitly still open in source; no polarity asserted. Proposition secondMembershipIsRecursive uses actual ComputablePred, not merely DecidablePred. Full pinned-source inventory and semantic mapping: MullinSecondSourceAudit.md."
+        },
+        {
+          "id": "booker2011:M05",
+          "location": "§1 footnote TeX63–67; table TeX48–56",
+          "kind": "question",
+          "statement": "Is the second sequence monotonic, hence recursive?",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "RESOLVED HISTORICAL, NOT OPEN: Naur answered negatively. Source table P9>P10 witnesses one descent, not infinitely many. Proof not translated. Full pinned-source inventory and semantic mapping: MullinSecondSourceAudit.md."
+        },
+        {
+          "id": "booker2011:M06",
+          "location": "§1 footnote TeX66–67",
+          "kind": "question",
+          "statement": "Infinitely many source indices n≥1 satisfy P_n>P_(n+1).",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/MullinSecondClaims.lean",
+          "lean_declaration": "MullinSecondClaims.infinitely_many_descents",
+          "notes": "Infinite set of genuine zero-indexed descent positions; source n=Lean n+1. Intentional sorry, not a proof. Full pinned-source inventory and semantic mapping: MullinSecondSourceAudit.md."
+        },
+        {
+          "id": "booker2011:M07",
+          "location": "§1 TeX71–76",
+          "kind": "problem",
+          "statement": "All primes below53 except2,3,7,43 are omitted; source says computation extends exclusion to all remaining primes below79.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "RESOLVED/REPORTED finite exclusions from CV method plus Wagstaff data. Dataset and proof not certified by this lane; not a conjectural admission. Full pinned-source inventory and semantic mapping: MullinSecondSourceAudit.md."
+        },
+        {
+          "id": "booker2011:M08",
+          "location": "§1 TeX77–91, Theorem1",
+          "kind": "conjecture",
+          "statement": "Infinitely many primes are omitted by the largest-factor sequence.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "RESOLVED HISTORICAL conjecture: main Theorem1 proves it. Already recorded in accepted source audits. Proof not translated; do not count as newly open or proved Lean. Full pinned-source inventory and semantic mapping: MullinSecondSourceAudit.md."
+        },
+        {
+          "id": "booker2011:M09",
+          "location": "§1 TeX77–80; actual CV system §3 TeX193–226",
+          "kind": "conjecture",
+          "statement": "For every omitted prime q, there is a finite computed prefix for which the original CV parity-character constraints for absent primes≤q are inconsistent.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/MullinSecondClaims.lean",
+          "lean_declaration": "MullinSecondClaims.cv_method_eventually_excludes_every_omitted_prime",
+          "notes": "Source always-decides conjecture: occurring primes have finite orbit witnesses. Certificate uses−4 and signed odd known-prime fundamental-discriminant rows, all candidate primes≤q, Boolean exponent parities. N≥1 removes2, proved. Finite computability/F2 equivalence/character identities/exclusion soundness/implication to recursive membership are unpaid kernel bridges; no use of generalized modulo-Pi method. Intentional sorry. Full pinned-source inventory and semantic mapping: MullinSecondSourceAudit.md."
+        },
+        {
+          "id": "booker2011:M10",
+          "location": "§1 TeX79–80",
+          "kind": "problem",
+          "statement": "At least one of the CV conjectures (infinitely many omissions or universal method termination) is true.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "RESOLVED/REPORTED theorem relation, not an open disjunction. Infinitely many omissions is now proved by source Theorem1. Not translated. Full pinned-source inventory and semantic mapping: MullinSecondSourceAudit.md."
+        },
+        {
+          "id": "booker2011:M11",
+          "location": "Theorem1 TeX83–91; proof TeX320–354",
+          "kind": "problem",
+          "statement": "For increasing omitted primes Q_n, limsup log Q_(n+1)/log(Q_1⋯Q_n)≤1/(4√e−1); proof gives Q_(r+1)≪ε(Q_1⋯Q_r)^(1/(4√e−1)+ε).",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "RESOLVED SOURCE THEOREM, NOT OPEN; retains quantitative side clause and ε dependence, r=0 starts with empty product1. Proof not translated. Full pinned-source inventory and semantic mapping: MullinSecondSourceAudit.md."
+        },
+        {
+          "id": "booker2011:M12",
+          "location": "§1 TeX103–110",
+          "kind": "problem",
+          "statement": "GRH for quadratic Dirichlet L-functions implies Q_(n+1)=O(log²(Q_1⋯Q_n)) and hence #{n:Q_n≤x}≫√x/log x for sufficiently large x.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "CONDITIONAL SOURCE RESULT, NOT unconditional conjecture. Fixed GRH hypothesis and constants independent of varying n/x; increasing omitted-prime enumeration as M11. Proof not translated. Full pinned-source inventory and semantic mapping: MullinSecondSourceAudit.md."
+        },
+        {
+          "id": "booker2011:M13",
+          "location": "§1 TeX110–113",
+          "kind": "conjecture",
+          "statement": "The occurring largest-factor primes have natural density0 relative to all primes.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/MullinSecondClaims.lean",
+          "lean_declaration": "MullinSecondClaims.largest_range_has_prime_density_zero",
+          "notes": "Ratio of distinct occurring primes≤B to all primes≤B tends0 as integer B→∞, not ordinary integer density, logarithmic density, node equidistribution, or visit frequency. Actual imported orbit; no cutoff truncation of membership. Intentional sorry. Full pinned-source inventory and semantic mapping: MullinSecondSourceAudit.md."
+        },
+        {
+          "id": "booker2011:M14",
+          "location": "Theorem2 TeX116–125; proof TeX484–548",
+          "kind": "problem",
+          "statement": "If second-sequence membership is nonrecursive, its logarithmic density in primes is0; upper natural prime density≤∏i(1−1/P_i)≤0.277056 from table1.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "CONDITIONAL SOURCE THEOREM and end-of-proof side clauses, NOT unconditional M13. Does not assert existence of natural density. Reciprocal-prime sums define the logarithmic quotient. Proof not translated. Full pinned-source inventory and semantic mapping: MullinSecondSourceAudit.md."
+        },
+        {
+          "id": "booker2011:M15",
+          "location": "§2 item1 TeX133–144",
+          "kind": "conjecture",
+          "statement": "Shanks models prefix products as random invertible residues modulo a fixed prime until that prime occurs, motivating first-sequence coverage.",
+          "status": "duplicate",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Motivating heuristic/duplicate M01, not a separately specified stochastic theorem. Polynomial analogue is reported false in general. Do not assert universal equidistribution or a seeded-path strengthening. Full pinned-source inventory and semantic mapping: MullinSecondSourceAudit.md."
+        },
+        {
+          "id": "booker2011:M16",
+          "location": "§2 item2 TeX154–159",
+          "kind": "conjecture",
+          "statement": "Every Sylvester number s_n is squarefree, with s_0=2 and s_(n+1)=1+s_n(s_n−1).",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/MullinSecondClaims.lean",
+          "lean_declaration": "MullinSecondClaims.all_sylvester_numbers_squarefree",
+          "notes": "All indices including0; genuine deterministic recurrence. Positivity/subtraction and prefix-product recurrence bridge proved independently. Source initial displayed index label is inconsistent but explicit s0=2 resolves convention. Intentional sorry. Full pinned-source inventory and semantic mapping: MullinSecondSourceAudit.md."
+        },
+        {
+          "id": "booker2011:M17",
+          "location": "§2 item2 TeX145–163",
+          "kind": "problem",
+          "statement": "If all Sylvester numbers are squarefree, then for S_0=∅ and S_(n+1)=S_n∪primeDivisors(1+∏S_n), ∏S_n=∏_(i<n)s_i; hence each generated prime divides a Sylvester number.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "CONDITIONAL SOURCE IDENTITY, NOT an unconditional equivalence or a new open theorem. Complete empty/full product clause retained. Actual set-recurrence/Sylvester bridge not formalized here. Full pinned-source inventory and semantic mapping: MullinSecondSourceAudit.md."
+        },
+        {
+          "id": "booker2011:M18",
+          "location": "§2 item2 TeX164–170",
+          "kind": "problem",
+          "statement": "Odoni reportedly proves the Sylvester prime-divisor set has density0; greedy all-factor variant likely yields a very thin prime subset.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Reported resolved theorem plus QUALITATIVE expectation. No arbitrary precision assigned to very thin or unconditional greedy density claim without M17 bridge. Retained blocked rather than disappearing. Full pinned-source inventory and semantic mapping: MullinSecondSourceAudit.md."
+        },
+        {
+          "id": "booker2011:M19",
+          "location": "§2 item3 TeX171–179",
+          "kind": "problem",
+          "statement": "Pomerance’s fresh-prime divisor-of-d+1 greedy sequence covers every prime and its nth term is nth prime for n≥5.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "RESOLVED/REPORTED theorem, NOT OPEN. Proper divisors allowed, new primes required; not Chua or this largest-factor orbit. Proof not translated. Full pinned-source inventory and semantic mapping: MullinSecondSourceAudit.md."
+        },
+        {
+          "id": "booker2011:M20",
+          "location": "§2 item4 TeX180–188",
+          "kind": "problem",
+          "statement": "Selfridge minus-one largest-factor sequence starts3 and omits primes; Theorem1 remains true for it, including infinite omissions and omitted-prime growth bound.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "RESOLVED SOURCE THEOREM EXTENSION, NOT OPEN. Distinct actual minus-one recurrence, not silently identified with plus-one orbit. Proof not translated. Full pinned-source inventory and semantic mapping: MullinSecondSourceAudit.md."
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "relation": "cites",
+      "nodes": [
+        "arXiv:1508.03039v2",
+        "arXiv:1107.3318v2"
+      ],
+      "evidence": "Accepted graph reference frontier OpenAlex W2050171281 / DOI10.1515/integers-2012-0034, confirmed primary shared largest-factor object; this round selects only pinned1107.3318v2."
+    },
+    {
+      "relation": "shared_object",
+      "nodes": [
+        "A000946",
+        "EuclidMullinGraphClaims.rightmostNode"
+      ],
+      "evidence": "Canonical OEIS offset1 and recurrence directly inspected; accepted node orbit is exact semantic duplicate. New label/product bridge proved in MullinSecondClaims; NOT a mathematically new seed."
+    },
+    {
+      "relation": "shared_object",
+      "nodes": [
+        "booker2011:M01",
+        "booker2016:C1"
+      ],
+      "evidence": "Same fixed least-factor prime coverage assertion; semantic duplicate, no new declaration."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker2011:M06",
+        "MullinSecondClaims.infinitely_many_descents"
+      ],
+      "evidence": "Explicit meaningful full-domain type in Proofs/Sorry/Mining/NumberTheory/MullinSecondClaims.lean; autoImplicit=false final compile exit0, intentional sorryAx. Source map and unpaid bridges in MullinSecondSourceAudit.md."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker2011:M09",
+        "MullinSecondClaims.cv_method_eventually_excludes_every_omitted_prime"
+      ],
+      "evidence": "Explicit meaningful full-domain type in Proofs/Sorry/Mining/NumberTheory/MullinSecondClaims.lean; autoImplicit=false final compile exit0, intentional sorryAx. Source map and unpaid bridges in MullinSecondSourceAudit.md."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker2011:M13",
+        "MullinSecondClaims.largest_range_has_prime_density_zero"
+      ],
+      "evidence": "Explicit meaningful full-domain type in Proofs/Sorry/Mining/NumberTheory/MullinSecondClaims.lean; autoImplicit=false final compile exit0, intentional sorryAx. Source map and unpaid bridges in MullinSecondSourceAudit.md."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker2011:M16",
+        "MullinSecondClaims.all_sylvester_numbers_squarefree"
+      ],
+      "evidence": "Explicit meaningful full-domain type in Proofs/Sorry/Mining/NumberTheory/MullinSecondClaims.lean; autoImplicit=false final compile exit0, intentional sorryAx. Source map and unpaid bridges in MullinSecondSourceAudit.md."
+    }
+  ],
+  "frontier": [
+    {
+      "id": "arXiv:1107.3318v2:round3-explored",
+      "reason": "EXPLORED: fully read selected pinned paper; original reference reason retained in cumulative manifest.20 inventory rows and4 precise admitted conjectures; largest orbit already accepted, reused.",
+      "next_action": "Do not select as unread or count A000946 as mathematically new. Reuse source audit and exact label/product bridge; preserve resolved-vs-open distinction."
+    },
+    {
+      "id": "booker2011:CV-certificate-bridges",
+      "reason": "ACTIONABLE: actual finite CV parity system defined, with proved prime/non2 boundary and concrete finite Sage checks. Kernel F2 equivalence/finite-computability/character identities/exclusion soundness remain unpaid.",
+      "next_action": "Prove soundness and finite algorithm completeness before deriving secondMembershipIsRecursive from admitted universal termination. Do not use conjectural termination to prove soundness; do not substitute generalized modulo-Pi strategy."
+    },
+    {
+      "id": "booker2011:four-open-assertions",
+      "reason": "M06 infinite descents, M09 CV termination, M13 relative prime density0, M16 Sylvester squarefreeness all faithfully stated but admitted. Full-domain source-v2 claims, not current-status survey.",
+      "next_action": "Keep admissions explicit. Any proof attempt must attack actual definitions; finite agreement is not proof. M03/M04 remain polarity-free computability questions."
+    },
+    {
+      "id": "booker2011:Sylvester-set-bridge",
+      "reason": "M17 conditional squarefree-to-all-factor product identity retained with S0 empty; only Sylvester prefix-product recurrence bridge currently kernel-proved.",
+      "next_action": "If pursued, define actual finite prime-factor set recurrence and prove conditional identity. Do not assume greedy density0 or erase squarefreeness hypothesis."
+    },
+    {
+      "id": "booker2016:C2-seed-scope:round3-retained",
+      "reason": "UNRESOLVED retained: selected source defines specific empty-prefix orbits but does not settle original Mullin finite-seed convention.",
+      "next_action": "Preserve accepted C2 existential-seed interpretation. Do not infer covering paths from graph coverage or this paper."
+    }
+  ],
+  "checks": [
+    {
+      "command": "tool_arxiv1107.3318v2; complete primary TeX read; wc/sha256sum",
+      "result": "Complete616lines/26922bytes, SHA25624e3fe38b64f08461f6925717f6e6a8d00d2603bcf335404e9624062369a24a1. All prose/footnote/proofs/bibliography read;20-row inventory in MullinSecondSourceAudit.md."
+    },
+    {
+      "command": "Canonical OEIS A000946 internal/json/b-file/page retrieval and entire Proofs/Palomar scoped semantic screens",
+      "result": "Canonical offset1 recurrence confirmed; JSON revision143,12displayed terms,b-file14. Exact largest-factor orbit already accepted rightmostNode; no equivalent four new conjectures found among inspected candidates. Reproducible commands/counts/hash/limitations in Round3SeedAudit.md. NOT a new mathematical seed."
+    },
+    {
+      "command": "lake env bash -c 'LEAN_PATH=/tmp/mullinsecond-lib:$LEAN_PATH lean -DautoImplicit=false -o /tmp/mullinsecond-lib/Sorry/Mining/NumberTheory/MullinSecondClaims.olean Proofs/Sorry/Mining/NumberTheory/MullinSecondClaims.lean'; then same environment Lean MullinSecondProbe.lean",
+      "result": "Final both exit0, Lean4.33.0-rc1, four intentional sorry warnings,12 printed transitive axiom records:8 supports exclude sorryAx,4 source assertions include it. No enlarged trust mechanism. Logs MullinSecondCompile.log/MullinSecondProbe.log. Imported dependencies rebuilt in/tmp; accepted files unchanged."
+    },
+    {
+      "command": "/opt/sage-10.9/bin/python Proofs/Sorry/Mining/NumberTheory/MullinSecondExperiments.py",
+      "result": "Final exit0, Sage10.9, proof.all=True and proof-enabled exact factorization/integer primality. First6largest labels match; all parity assignments for5targets≤19 checked at prefix6; Sylvester0..6 squarefree. Data/log retained,0.0016155000193975866s. No universal proof. Initial public is_prime proof-keyword failure corrected to integer method and rerun."
+    },
+    {
+      "command": "leandoc jacobiSym/ComputablePred exact and concepts; SAGEDOC_PYTHON=/opt/sage-10.9/bin/python sagedoc kronecker_symbol; actual compiler/interpreter probes",
+      "result": "Available actual documentation and execution diagnostics; decisive names/binders verified in new probe. Oversized concept output parsed from spill; no absence inferred. CV finite-computability and soundness still unpaid."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+import Sorry.Mining.NumberTheory.MullinSecondClaims
+set_option autoImplicit false
+#check jacobiSym
+#check ComputablePred
+#print ComputablePred
+#check EuclidMullinGraphClaims.rightmostNode
+#check EuclidMullinGraphClaims.largestPrimeFactor_spec
+#print MullinSecondClaims.largestTerm
+#print MullinSecondClaims.cvCandidates
+#print MullinSecondClaims.cvParityConsistent
+#print MullinSecondClaims.cvExclusionCertificate
+#check MullinSecondClaims.infinitely_many_descents
+#check MullinSecondClaims.cv_method_eventually_excludes_every_omitted_prime
+#check MullinSecondClaims.largest_range_has_prime_density_zero
+#check MullinSecondClaims.all_sylvester_numbers_squarefree
+#check MullinSecondClaims.firstMembershipIsRecursive
+#check MullinSecondClaims.secondMembershipIsRecursive

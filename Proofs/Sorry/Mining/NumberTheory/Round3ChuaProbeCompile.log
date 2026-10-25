@@ -1,0 +1,75 @@
+Nat.coprime_of_squarefree_mul {m n : ℕ} (h : Squarefree (m * n)) : m.Coprime n
+Nat.squarefree_mul_iff {m n : ℕ} : Squarefree (m * n) ↔ m.Coprime n ∧ Squarefree m ∧ Squarefree n
+Nat.Prime.dvd_mul {p m n : ℕ} (pp : Nat.Prime p) : p ∣ m * n ↔ p ∣ m ∨ p ∣ n
+Nat.Prime.coprime_iff_not_dvd {p n : ℕ} (pp : Nat.Prime p) : p.Coprime n ↔ ¬p ∣ n
+Prime.squarefree.{u_1} {R : Type u_1} [CommMonoidWithZero R] [IsCancelMulZero R] {x : R} (h : Prime x) : Squarefree x
+Nat.dvd_add_iff_left {k m n : ℕ} (h : k ∣ n) : k ∣ m ↔ k ∣ m + n
+Nat.dvd_add_iff_right {k m n : ℕ} (h : k ∣ m) : k ∣ n ↔ k ∣ m + n
+Prime.dvd_finsetProd_iff.{u_3, u_4} {M₀ : Type u_3} {M : Type u_4} [CommMonoidWithZero M] {S : Finset M₀} {p : M}
+  (pp : Prime p) (g : M₀ → M) : p ∣ S.prod g ↔ ∃ a ∈ S, p ∣ g a
+Finset.dvd_prod_of_mem.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [CommMonoid M] (f : ι → M) {a : ι} {s : Finset ι}
+  (ha : a ∈ s) : f a ∣ ∏ i ∈ s, f i
+Nat.mul_div_cancel' {n m : ℕ} (H : n ∣ m) : n * (m / n) = m
+Nat.div_mul_cancel {n m : ℕ} (H : n ∣ m) : m / n * n = m
+Nat.div_eq_of_eq_mul_left {n m k : ℕ} (H1 : 0 < n) (H2 : m = k * n) : m / n = k
+Nat.coprime_of_dvd {m n : ℕ} (H : ∀ (k : ℕ), Nat.Prime k → k ∣ m → ¬k ∣ n) : m.Coprime n
+Finset.prod_sdiff.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s₁ s₂ : Finset ι} [CommMonoid M] {f : ι → M} [DecidableEq ι]
+  (h : s₁ ⊆ s₂) : (∏ x ∈ s₂ \ s₁, f x) * ∏ x ∈ s₁, f x = ∏ x ∈ s₂, f x
+Finset.prod_dvd_prod_of_subset.{u_7, u_8} {ι : Type u_7} {M : Type u_8} [CommMonoid M] (s t : Finset ι) (f : ι → M)
+  (h : s ⊆ t) : ∏ i ∈ s, f i ∣ ∏ i ∈ t, f i
+Nat.squarefree_iff_prime_squarefree {n : ℕ} : Squarefree n ↔ ∀ (x : ℕ), Nat.Prime x → ¬x * x ∣ n
+Nat.prod_primeFactors_of_squarefree {n : ℕ} (hn : Squarefree n) : ∏ p ∈ n.primeFactors, p = n
+Nat.primeFactors_prod {s : Finset ℕ} (hs : ∀ p ∈ s, Nat.Prime p) : (∏ p ∈ s, p).primeFactors = s
+Nat.primeFactors_mono {m n : ℕ} (hmn : m ∣ n) (hn : n ≠ 0) : m.primeFactors ⊆ n.primeFactors
+Squarefree.squarefree_of_dvd.{u_1} {R : Type u_1} [Monoid R] {x y : R} (hdvd : x ∣ y) (hsq : Squarefree y) :
+  Squarefree x
+Finset.prod_image.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [CommMonoid M] {f : ι → M}
+  [DecidableEq ι] {s : Finset κ} {g : κ → ι} : Set.InjOn g ↑s → ∏ x ∈ Finset.image g s, f x = ∏ x ∈ s, f (g x)
+Finset.image_injective.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq β] {f : α → β}
+  (hf : Function.Injective f) : Function.Injective (Finset.image f)
+Finset.subset_image_iff.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq β] {s : Finset α} {t : Finset β}
+  {f : α → β} : t ⊆ Finset.image f s ↔ ∃ s' ⊆ s, Finset.image f s' = t
+Finset.prod_bij.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [CommMonoid M] {s : Finset ι}
+  {t : Finset κ} {f : ι → M} {g : κ → M} (i : (a : ι) → a ∈ s → κ) (hi : ∀ (a : ι) (ha : a ∈ s), i a ha ∈ t)
+  (i_inj : ∀ (a₁ : ι) (ha₁ : a₁ ∈ s) (a₂ : ι) (ha₂ : a₂ ∈ s), i a₁ ha₁ = i a₂ ha₂ → a₁ = a₂)
+  (i_surj : ∀ b ∈ t, ∃ a, ∃ (ha : a ∈ s), i a ha = b) (h : ∀ (a : ι) (ha : a ∈ s), f a = g (i a ha)) :
+  ∏ x ∈ s, f x = ∏ x ∈ t, g x
+def EuclidMullinClaims.chua : ℕ → ℕ :=
+fun n => (factorProduct (chuaProduct n)).minFac
+def EuclidMullinClaims.chuaProduct : ℕ → ℕ :=
+fun x => Nat.brecOn x chuaProduct._f
+def EuclidMullinClaims.factorProduct : ℕ → ℕ :=
+fun N => ∏ d ∈ N.divisors, (d + N / d)
+EuclidMullinClaims.prime_not_dvd_divisor_sum {N p d : ℕ} (hN : Squarefree N) (hp : Nat.Prime p) (hpN : p ∣ N)
+  (hd : d ∣ N) : ¬p ∣ d + N / d
+EuclidMullinClaims.prime_not_dvd_factorProduct {N p : ℕ} (hN : Squarefree N) (hp : Nat.Prime p) (hpN : p ∣ N) :
+  ¬p ∣ factorProduct N
+EuclidMullinClaims.coprime_factorProduct {N : ℕ} (hN : Squarefree N) : N.Coprime (factorProduct N)
+EuclidMullinClaims.chuaProduct_succ (n : ℕ) : chuaProduct (n + 1) = chuaProduct n * chua n
+EuclidMullinClaims.chuaProduct_squarefree (n : ℕ) : Squarefree (chuaProduct n)
+EuclidMullinClaims.chua_not_dvd_prefix (n : ℕ) : ¬chua n ∣ chuaProduct n
+EuclidMullinClaims.chua_dvd_prefix {i n : ℕ} (hi : i < n) : chua i ∣ chuaProduct n
+EuclidMullinClaims.chua_ne_of_lt {i j : ℕ} (hij : i < j) : chua i ≠ chua j
+EuclidMullinClaims.chua_injective : Function.Injective chua
+EuclidMullinClaims.squarefree_mem_divisors_iff_subset_product {N d : ℕ} (hN : Squarefree N) :
+  d ∈ N.divisors ↔ ∃ s ⊆ N.primeFactors, s.prod id = d
+EuclidMullinClaims.chua_primeFactors_prod (s : Finset ℕ) : (s.prod chua).primeFactors = Finset.image chua s
+EuclidMullinClaims.chuaProduct_primeFactors (n : ℕ) : (chuaProduct n).primeFactors = Finset.image chua (Finset.range n)
+EuclidMullinClaims.chua_subset_product_injective : Function.Injective fun s => s.prod chua
+EuclidMullinClaims.chua_subset_product_pos (s : Finset ℕ) : 0 < s.prod chua
+EuclidMullinClaims.chua_mem_divisors_iff_subset_product (n d : ℕ) :
+  d ∈ (chuaProduct n).divisors ↔ ∃ s ⊆ Finset.range n, s.prod chua = d
+EuclidMullinClaims.chua_mem_divisors_iff_unique_subset_product (n d : ℕ) :
+  d ∈ (chuaProduct n).divisors ↔ ∃! s, s ⊆ Finset.range n ∧ s.prod chua = d
+EuclidMullinClaims.chua_complement_product (n : ℕ) {s : Finset ℕ} (hs : s ⊆ Finset.range n) :
+  (Finset.range n \ s).prod chua = chuaProduct n / s.prod chua
+EuclidMullinClaims.chua_subset_product_boundaries (n : ℕ) :
+  ∅.prod chua = 1 ∧
+    (Finset.range n).prod chua = chuaProduct n ∧ chuaProduct n / 1 = chuaProduct n ∧ chuaProduct n / chuaProduct n = 1
+EuclidMullinClaims.factorProduct_chua_eq_subset_product (n : ℕ) :
+  factorProduct (chuaProduct n) = ∏ s ∈ (Finset.range n).powerset, (s.prod chua + (Finset.range n \ s).prod chua)
+EuclidMullinClaims.chua_dvd_subset_choice (n : ℕ) :
+  ∃ s ⊆ Finset.range n, chua n ∣ s.prod chua + (Finset.range n \ s).prod chua
+EuclidMullinClaims.chua_le_prime_dvd_subset_choice (n p : ℕ) (hp : Nat.Prime p) {s : Finset ℕ} (hs : s ⊆ Finset.range n)
+  (hd : p ∣ s.prod chua + (Finset.range n \ s).prod chua) : chua n ≤ p
+EuclidMullinClaims.chua_zero : chua 0 = 2

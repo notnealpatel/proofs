@@ -1,0 +1,120 @@
+FINAL dependency 1: EuclidMullin.lean
+Proofs/Sorry/Mining/NumberTheory/EuclidMullin.lean:77:8: warning: declaration uses `sorry`
+Proofs/Sorry/Mining/NumberTheory/EuclidMullin.lean:104:8: warning: declaration uses `sorry`
+Proofs/Sorry/Mining/NumberTheory/EuclidMullin.lean:169:8: warning: declaration uses `sorry`
+Proofs/Sorry/Mining/NumberTheory/EuclidMullin.lean:186:8: warning: declaration uses `sorry`
+Proofs/Sorry/Mining/NumberTheory/EuclidMullin.lean:204:8: warning: declaration uses `sorry`
+'EuclidMullinClaims.ordinaryProduct_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.euclidMullin_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.ordinaryProduct_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.ordinaryProduct_eq_prod_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.euclidMullin_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.euclidMullin_le_prime_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.euclidMullin_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.one_lt_factorProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.chuaProduct_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.chua_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.chuaProduct_eq_prod_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinClaims.euclidMullin_covers_every_prime' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'EuclidMullinClaims.exists_ordinaryEuclid_path_covering_every_prime' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'EuclidMullinClaims.chua_covers_every_prime' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'EuclidMullinClaims.alekseyev_least_quadratic_residue_prime' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'EuclidMullinClaims.booker_Sq_covers_all_units' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+EuclidMullin compile exit 0
+FINAL dependency 2: GraphClaims.lean
+Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean:52:8: warning: declaration uses `sorry`
+Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean:97:8: warning: declaration uses `sorry`
+Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean:103:8: warning: declaration uses `sorry`
+Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean:109:8: warning: declaration uses `sorry`
+Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean:116:8: warning: declaration uses `sorry`
+Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean:123:8: warning: declaration uses `sorry`
+Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean:128:8: warning: declaration uses `sorry`
+Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean:148:8: warning: declaration uses `sorry`
+Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean:177:8: warning: declaration uses `sorry`
+Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean:183:8: warning: declaration uses `sorry`
+Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean:191:8: warning: declaration uses `sorry`
+Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean:198:8: warning: declaration uses `sorry`
+Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean:209:8: warning: declaration uses `sorry`
+Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean:220:8: warning: declaration uses `sorry`
+Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean:227:8: warning: declaration uses `sorry`
+Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean:243:8: warning: declaration uses `sorry`
+Proofs/Sorry/Mining/NumberTheory/GraphClaims.lean:264:8: warning: declaration uses `sorry`
+'EuclidMullinGraphClaims.edgePath_endpoint_pos' depends on axioms: [propext]
+'EuclidMullinGraphClaims.endpoint_append' depends on axioms: [propext]
+'EuclidMullinGraphClaims.edgePath_append' depends on axioms: [propext]
+'EuclidMullinGraphClaims.ordinaryProduct_mem_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinGraphClaims.largestPrimeFactor_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinGraphClaims.rightmostNode_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinGraphClaims.rightmostNode_mem_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinGraphClaims.levelCount_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinGraphClaims.table_progression_counts' depends on axioms: [propext]
+'EuclidMullinGraphClaims.reachable_self' depends on axioms: [propext]
+'EuclidMullinGraphClaims.endpoint_cons' depends on axioms: [propext]
+'EuclidMullinGraphClaims.edgePath_pos' depends on axioms: [propext]
+'EuclidMullinGraphClaims.mem_level_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinGraphClaims.computed_level_count_upper_bounds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'EuclidMullinGraphClaims.infinitely_many_simultaneous_prime_values' depends on axioms: [propext, sorryAx]
+'EuclidMullinGraphClaims.infinitely_many_multiple_triples' depends on axioms: [propext, sorryAx]
+'EuclidMullinGraphClaims.multiple_triples_asymptotic' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'EuclidMullinGraphClaims.unique_paths_below_level_twenty_one' depends on axioms: [propext, sorryAx]
+'EuclidMullinGraphClaims.graph_contains_every_prime' depends on axioms: [propext, sorryAx]
+'EuclidMullinGraphClaims.infinitely_many_loops' depends on axioms: [propext, sorryAx]
+'EuclidMullinGraphClaims.rightmost_branch_equidistribution' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'EuclidMullinGraphClaims.table_progressions_met_infinitely_often' depends on axioms: [propext, sorryAx]
+'EuclidMullinGraphClaims.level_count_ratio_asymptotic' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'EuclidMullinGraphClaims.log_level_count_asymptotic' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'EuclidMullinGraphClaims.level_counts_unbounded' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'EuclidMullinGraphClaims.arbitrarily_long_one_child_chains' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'EuclidMullinGraphClaims.arbitrarily_long_prime_successor_chains' depends on axioms: [propext, sorryAx]
+'EuclidMullinGraphClaims.no_eventually_prime_successor_path' depends on axioms: [propext, sorryAx]
+'EuclidMullinGraphClaims.irreducible_moduli_asymptotic' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'EuclidMullinGraphClaims.almost_all_irreducible_pairs_even' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+GraphClaims compile exit 0
+FINAL support: GraphSupport.lean
+'EuclidMullinGraphClaims.edgePath_prime' depends on axioms: [propext, Quot.sound]
+'EuclidMullinGraphClaims.edgePath_coprime_prod' depends on axioms: [propext, Quot.sound]
+'EuclidMullinGraphClaims.edgePath_label_coprime_root' depends on axioms: [propext, Quot.sound]
+'EuclidMullinGraphClaims.edgePath_label_not_dvd_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinGraphClaims.edgePath_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinGraphClaims.edgePath_primeTuple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinGraphClaims.edgePath_get_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinGraphClaims.root_dvd_endpoint' does not depend on any axioms
+'EuclidMullinGraphClaims.reachable_root_dvd' depends on axioms: [propext]
+'EuclidMullinGraphClaims.reachable_seed_prime_not_dvd_succ' depends on axioms: [propext]
+'EuclidMullinGraphClaims.edgePath_prod_eq_of_endpoint_eq' depends on axioms: [propext]
+'EuclidMullinGraphClaims.edgePath_perm_of_endpoint_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinGraphClaims.edgePath_length_eq_of_endpoint_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinGraphClaims.edgePath_length_eq_of_mem_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EuclidMullinGraphClaims.level_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GraphSupport compile exit 0
+Generated EuclidMullin/GraphClaims/GraphSupport olean files removed.

@@ -1,0 +1,64 @@
+DIAGNOSTICS: leandoc executable
+/home/exedev/go/bin/leandoc
+{"mode":"exact","matches":[{"name":"Nat.Coprime.of_dvd_right","kind":"lemma","signature":"lemma Coprime.of_dvd_right (hb : b₁ ∣ b₂) (h : Coprime a b₂) : Coprime a b₁","body":"lemma Coprime.of_dvd_right (hb : b₁ ∣ b₂) (h : Coprime a b₂) : Coprime a b₁ :=\n  h.coprime_dvd_right hb","file":"mathlib/Mathlib/Data/Nat/GCD/Basic.lean","line":171}]}
+{"mode":"exact","matches":[{"name":"List.nodup_iff_injective_get","kind":"theorem","signature":"theorem nodup_iff_injective_get {l : List α} : Nodup l ↔ Function.Injective l.get","body":"theorem nodup_iff_injective_get {l : List α} : Nodup l ↔ Function.Injective l.get :=\n  nodup_iff_injective_getElem","file":"mathlib/Mathlib/Data/List/Nodup.lean","line":82}]}
+{"mode":"exact","matches":[{"name":"perm_of_prod_eq_prod","kind":"theorem","signature":"theorem perm_of_prod_eq_prod : ∀ {l₁ l₂ : List M}, l₁.prod = l₂.prod → (∀ p ∈ l₁, Prime p) → (∀ p ∈ l₂, Prime p) → Perm l₁ l₂ | [], [], _, _, _ =\u003e Perm.nil | [], a :: l, h₁, _, h₃ =\u003e have ha : a ∣ 1","body":"theorem perm_of_prod_eq_prod :\n    ∀ {l₁ l₂ : List M}, l₁.prod = l₂.prod → (∀ p ∈ l₁, Prime p) → (∀ p ∈ l₂, Prime p) → Perm l₁ l₂\n  | [], [], _, _, _ =\u003e Perm.nil\n  | [], a :: l, h₁, _, h₃ =\u003e\n    have ha : a ∣ 1 := prod_nil (α := M) ▸ h₁.symm ▸ (prod_cons (l := l)).symm ▸ dvd_mul_right _ _\n    absurd ha (Prime.not_dvd_one (h₃ a mem_cons_self))\n  | a :: l, [], h₁, h₂, _ =\u003e\n    have ha : a ∣ 1 := prod_nil (α := M) ▸ h₁ ▸ (prod_cons (l := l)).symm ▸ dvd_mul_right _ _\n    absurd ha (Prime.not_dvd_one (h₂ a mem_cons_self))\n  | a :: l₁, b :: l₂, h, hl₁, hl₂ =\u003e by\n    classical\n      have hl₁' : ∀ p ∈ l₁, Prime p := fun p hp =\u003e hl₁ p (mem_cons_of_mem _ hp)\n      have hl₂' : ∀ p ∈ (b :: l₂).erase a, Prime p := fun p hp =\u003e hl₂ p (mem_of_mem_erase hp)\n      have ha : a ∈ b :: l₂ :=\n        mem_list_primes_of_dvd_prod (hl₁ a mem_cons_self) hl₂\n          (h ▸ by rw [prod_cons]; exact dvd_mul_right _ _)\n      have hb : b :: l₂ ~ a :: (b :: l₂).erase a := perm_cons_erase ha\n      have hl : prod l₁ = prod ((b :: l₂).erase a) :=\n        (mul_right_inj' (hl₁ a mem_cons_self).ne_zero).1 \u003c| by\n          rwa [← prod_cons, ← prod_cons, ← hb.prod_eq]\n      exact Perm.trans ((perm_of_prod_eq_prod hl hl₁' hl₂').cons _) hb.symm","file":"mathlib/Mathlib/Data/List/Prime.lean","line":58}]}
+
+Lean version:
+Lean (version 4.33.0-rc1, x86_64-unknown-linux-gnu, commit 62eed1db4d67327ec8120be05f1a1b0847d74561, Release)
+
+FINAL compiler probes:
+Nat.coprime_self_add_right {m n : ℕ} : m.Coprime (m + n) ↔ m.Coprime n
+Nat.coprime_one_right (n : ℕ) : n.Coprime 1
+Nat.Coprime.coprime_dvd_right {n m k : ℕ} (H1 : n ∣ m) (H2 : k.Coprime m) : k.Coprime n
+Nat.Coprime.coprime_mul_right {m k n : ℕ} (H : (m * k).Coprime n) : m.Coprime n
+Nat.Coprime.coprime_mul_left {k m n : ℕ} (H : (k * m).Coprime n) : m.Coprime n
+Nat.Coprime.mul_right {k m n : ℕ} (H1 : k.Coprime m) (H2 : k.Coprime n) : k.Coprime (m * n)
+Nat.Coprime.of_dvd_right {a b₁ b₂ : ℕ} (hb : b₁ ∣ b₂) (h : a.Coprime b₂) : a.Coprime b₁
+Nat.Prime.coprime_iff_not_dvd {p n : ℕ} (pp : Nat.Prime p) : p.Coprime n ↔ ¬p ∣ n
+Nat.Prime.not_dvd_one {p : ℕ} (pp : Nat.Prime p) : ¬p ∣ 1
+Nat.dvd_add_iff_right {k m n : ℕ} (h : k ∣ m) : k ∣ n ↔ k ∣ m + n
+Nat.mul_left_cancel {n m k : ℕ} (np : 0 < n) (h : n * m = n * k) : m = k
+Nat.prime_iff {p : ℕ} : Nat.Prime p ↔ Prime p
+List.dvd_prod.{u_4} {M : Type u_4} [CommMonoid M] {a : M} {l : List M} (ha : a ∈ l) : a ∣ l.prod
+List.nodup_cons.{u_1} {α : Type u_1} {a : α} {l : List α} : (a :: l).Nodup ↔ a ∉ l ∧ l.Nodup
+perm_of_prod_eq_prod.{u_1} {M : Type u_1} [CommMonoidWithZero M] [IsCancelMulZero M] [Subsingleton Mˣ]
+  {l₁ l₂ : List M} : l₁.prod = l₂.prod → (∀ p ∈ l₁, Prime p) → (∀ p ∈ l₂, Prime p) → l₁.Perm l₂
+List.Perm.prod_eq.{u_4} {M : Type u_4} [CommMonoid M] {l₁ l₂ : List M} (h : l₁.Perm l₂) : l₁.prod = l₂.prod
+List.Perm.length_eq.{u_1} {α : Type u_1} {l₁ l₂ : List α} (p : l₁.Perm l₂) : l₁.length = l₂.length
+List.nodup_iff_injective_get.{u} {α : Type u} {l : List α} : l.Nodup ↔ Function.Injective l.get
+Finset.disjoint_left.{u_2} {α : Type u_2} {s t : Finset α} : Disjoint s t ↔ ∀ ⦃a : α⦄, a ∈ s → a ∉ t
+def EuclidMullinGraphClaims.edgePath : ℕ → List ℕ → Prop :=
+fun x x_1 => List.brecOn (motive := fun x => ℕ → Prop) x_1 EuclidMullinGraphClaims.edgePath._f x
+def EuclidMullinGraphClaims.endpoint : ℕ → List ℕ → ℕ :=
+fun n P => n * P.prod
+def EuclidMullinGraphClaims.primeTuple : List ℕ → Prop :=
+fun P => P.Nodup ∧ ∀ p ∈ P, Nat.Prime p
+EuclidMullinGraphClaims.edgePath_pos (n : ℕ) (P : List ℕ) (h : EuclidMullinGraphClaims.edgePath n P) : 0 < n
+EuclidMullinGraphClaims.mem_level_iff (k m : ℕ) :
+  m ∈ EuclidMullinGraphClaims.level k ↔
+    ∃ P, P.length = k ∧ EuclidMullinGraphClaims.edgePath 1 P ∧ EuclidMullinGraphClaims.endpoint 1 P = m
+EuclidMullinGraphClaims.edgePath_prime (n : ℕ) (P : List ℕ) (h : edgePath n P) (p : ℕ) : p ∈ P → Nat.Prime p
+EuclidMullinGraphClaims.edgePath_coprime_prod (n : ℕ) (P : List ℕ) (h : edgePath n P) : n.Coprime P.prod
+EuclidMullinGraphClaims.edgePath_label_coprime_root (n : ℕ) (P : List ℕ) (h : edgePath n P) (p : ℕ) (hp : p ∈ P) :
+  p.Coprime n
+EuclidMullinGraphClaims.edgePath_label_not_dvd_root (n : ℕ) (P : List ℕ) (h : edgePath n P) (p : ℕ) (hp : p ∈ P) :
+  ¬p ∣ n
+EuclidMullinGraphClaims.edgePath_nodup (n : ℕ) (P : List ℕ) (h : edgePath n P) : P.Nodup
+EuclidMullinGraphClaims.edgePath_primeTuple (n : ℕ) (P : List ℕ) (h : edgePath n P) : primeTuple P
+EuclidMullinGraphClaims.edgePath_get_injective (n : ℕ) (P : List ℕ) (h : edgePath n P) : Function.Injective P.get
+EuclidMullinGraphClaims.root_dvd_endpoint (n : ℕ) (P : List ℕ) : n ∣ endpoint n P
+EuclidMullinGraphClaims.reachable_root_dvd (n m : ℕ) (h : reachable n m) : n ∣ m
+EuclidMullinGraphClaims.reachable_seed_prime_not_dvd_succ (n m p : ℕ) (h : reachable n m) (hp : Nat.Prime p)
+  (hpn : p ∣ n) : ¬p ∣ m + 1
+EuclidMullinGraphClaims.edgePath_prod_eq_of_endpoint_eq (n : ℕ) (P Q : List ℕ) (hP : edgePath n P)
+  (he : endpoint n P = endpoint n Q) : P.prod = Q.prod
+EuclidMullinGraphClaims.edgePath_perm_of_endpoint_eq (n : ℕ) (P Q : List ℕ) (hP : edgePath n P) (hQ : edgePath n Q)
+  (he : endpoint n P = endpoint n Q) : P.Perm Q
+EuclidMullinGraphClaims.edgePath_length_eq_of_endpoint_eq (n : ℕ) (P Q : List ℕ) (hP : edgePath n P) (hQ : edgePath n Q)
+  (he : endpoint n P = endpoint n Q) : P.length = Q.length
+EuclidMullinGraphClaims.edgePath_length_eq_of_mem_level (P : List ℕ) (hP : edgePath 1 P) (k : ℕ)
+  (hm : endpoint 1 P ∈ level k) : P.length = k
+EuclidMullinGraphClaims.level_disjoint (i j : ℕ) (hij : i ≠ j) : Disjoint (level i) (level j)
+
+GraphSupportProbe compile exit 0
