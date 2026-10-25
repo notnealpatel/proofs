@@ -1,0 +1,271 @@
+{
+  "round": 1,
+  "team": "enumerative",
+  "seeds": [
+    {
+      "oeis_id": "A346160",
+      "url": "https://oeis.org/A346160",
+      "novelty_evidence": "Before adding this batch, searched Proofs/ and Palomar/ for A346160, related power-partition identifiers A001156/A003108/A046042, power/square-partition terminology, numerical cutoffs, and log-concavity/unimodality statements. No equivalent power-partition least-cutoff or square multiplicativity-classification statement was found in that inspected scope. Existing PartitionPerfectPower files concern ordinary partition numbers being perfect powers, not partitions into perfect-power parts. Existing BirchErdosQaryPartition.qary counts m-ary partitions, so that subsidiary family is explicitly overlap, not a second new seed. Identifier absence alone is not the novelty argument; Research.md records semantic comparisons. This is scoped repository evidence, not exhaustive semantic or literature novelty. OEIS internal revision #55 Apr 05 2024 defines the sequence but does not label a comment Conjecture; the selected primary paper explicitly labels the listed least cutoffs conjectural. OEIS examples have cutoff inconsistencies; the formalization follows the paper's n>N convention."
+    }
+  ],
+  "papers": [
+    {
+      "id": "arXiv:2404.03153v4",
+      "title": "Log-concavity And The Multiplicative Properties of Restricted Partition Functions",
+      "url": "https://arxiv.org/abs/2404.03153v4",
+      "selection_reason": "Directly linked from A346160; contains an explicit numerical least-log-concavity-cutoff conjecture, a complete square-partition multiplicativity conjecture, and a subsidiary m-ary table that can be tested and preserved even if false. One coherent primary source was selected rather than treating additional downloaded leads as inspected papers.",
+      "inventory_complete": true,
+      "claims": [
+        {
+          "id": "C1-square-table",
+          "location": "paper.tex lines 466-484, active label p^k(n)_conj, Table 2",
+          "kind": "conjecture",
+          "statement": "For all positive n>=m, the sign of p^2(m)p^2(n)-p^2(m+n), where p^2 counts unordered partitions into positive squares, is classified completely by the printed equality and failure rows; all other admissible pairs are strict successes. All rows, including infinite complement-style failures for m=1,2,3, are in PaperInventory.md and Table2EqualityRows/Table2FailureRows.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/Enumerative/PartitionClaims.lean",
+          "lean_declaration": "Mining.Enumerative.PartitionClaims.square_table_conjecture",
+          "notes": "Full equality iff table and strict-failure iff table are encoded over actual finite partition counts, with positive ordered header domain. Arithmetic trichotomy supplies the residual strict clause. This theorem uses sorryAx. Exact Sage classification agrees for all 31375 pairs 1<=m<=n<=250; finite agreement is not a universal proof."
+        },
+        {
+          "id": "C2-power-minimal-cutoffs",
+          "location": "paper.tex lines 486-499, conjecture following p^k(n)_conj, Table 3",
+          "kind": "conjecture",
+          "statement": "For k=2,3,4,5,6 respectively, 1041,15655,637854,2507860,35577568 is the least natural N such that p^k(n)^2>=p^k(n-1)p^k(n+1) for every integer n>N; p^k counts partitions into positive kth-power parts.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/Enumerative/PartitionClaims.lean",
+          "lean_declaration": "Mining.Enumerative.PartitionClaims.powerPartition_minimalCutoffs",
+          "notes": "All five displayed rows and leastness over natural cutoffs are encoded, not merely an eventual upper bound. Weak neighbor inequality has positive-index guard. Actual cardinality is not replaced by an arbitrary sequence or an unproved recurrence. Theorem uses sorryAx. Source prose says k<=6, but table gives k=2..6; k=0 is not defined and ordinary k=1 is historical, not silently added. Exact tests: k2 centers1..2041 last failure1041; k3 centers1..16655 last failure15655; next1000 centers pass in each case. No universal cutoff is proved, and k4..6 large cutoffs were not tested."
+        },
+        {
+          "id": "C3-literal-mary-table",
+          "location": "paper.tex lines 558-602, active label m-ary partition, table mary_table (Table 4)",
+          "kind": "conjecture",
+          "statement": "For bases m=2,3,4,5 and all positive beta>=alpha, the printed equality/failure rows classify b^m(alpha)b^m(beta) versus b^m(alpha+beta), where b^m counts partitions into m^e for e>=0; all unlisted admissible pairs are strict successes.",
+          "status": "refuted",
+          "lean_file": "Proofs/Sorry/Mining/Enumerative/PartitionClaims.lean",
+          "lean_declaration": "Mining.Enumerative.PartitionClaims.not_maryTableClaim",
+          "notes": "The actual source proposition remains as maryTableClaim; raw Table4EqualityRows/Table4FailureRows retain all printed entries, including out-of-order base3 rows and false base5 rectangle. Header-restricted predicates do not symmetrize or repair them. Admission-free theorem proves negation at (m,alpha,beta)=(2,1,1): count at1 is1 and at2 is greater than1, while the binary failure column omits this pair. Sage independently computes exact counts1,1,2. Axiom audit for the refutation: propext, Classical.choice, Quot.sound only; no sorryAx. This is a refutation of the complete printed classification, not of eventual abundance. The m-ary object is already present elsewhere in the repository and is not another new seed."
+        },
+        {
+          "id": "Q1-condition1-deficient",
+          "location": "paper.tex lines 617-619, Question 1; Condition 1 at lines 69-72",
+          "kind": "question",
+          "statement": "Does there exist a sequence that is neither log-concave nor log-convex, yet satisfies Condition 1 and is deficient?",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Exact question retained in PaperInventory.md and LeanChecks.md. Paper defines log properties eventually. Condition1 uses an N previously supplied as an eventual-log-concavity threshold: exists k>=0, x_(N+k)^(N+k+1)>=x_(N+k+1)^(N+k). Here no such N is supplied or quantified for a sequence having neither eventual shape. Global/eventual/finitely-exceptional deficiency and index origin also need clarification. No convenient existential/universal N or arbitrary natural-valued replacement sequence was silently chosen. Blocked means translation ambiguity, not a claim of mathematical impossibility or unresolved literature status."
+        },
+        {
+          "id": "Q2-condition2-abundant",
+          "location": "paper.tex lines 622-624, Question 2; Condition 2 at lines 204-207",
+          "kind": "question",
+          "statement": "Does there exist a sequence that is neither log-concave nor log-convex, yet satisfies Condition 2 and is abundant?",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Exact question retained in PaperInventory.md and LeanChecks.md. Condition2 reverses the Condition1 inequality and originally takes N>0. Neither N's origin/quantification nor global versus eventual abundance is fixed in the final question. Context is positive-real sequences, not specified partition counts. No weakening or arbitrary sequence definition substitutes for the source question."
+        },
+        {
+          "id": "P1-least-cutoff-problem",
+          "location": "paper.tex lines 442-445; power/fractional/multiset subsections lines 445-518",
+          "kind": "problem",
+          "statement": "Determine the smallest eventual-log-concavity cutoff for the restricted-partition sequences in the next three subsections: power partitions, fractional partition coefficients and multiset partitions.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "C2 encodes the precise displayed power-partition candidates, so that portion overlaps C2 and is not counted as a separate discovery. Remaining prompt supplies no candidate values or clean uniform parameter domain. Prose uses n>=N while C2 uses n>N. Fractional generating function is printed with positive exponent (q;q)_infinity^alpha, a sign-convention issue; external multiset hypotheses are omitted. Full blockers and exact source wording are inventoried; no broad invented cutoff theorem was asserted."
+        },
+        {
+          "id": "P2-general-mary-pattern",
+          "location": "paper.tex lines 554-557; prospective formulas at lines 587-601 are comments",
+          "kind": "problem",
+          "statement": "Investigate the apparent abundance and regular all-base equality/failure pattern of m-ary partitions, including congruence behavior below the base and a regular pattern for m>=6.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Informal research direction, not a complete quantified formula. Its prose subclause asserting no failures when alpha>=m already conflicts with the base2 failure (alpha,beta)=(3,3) listed in its own active Table4. General eventual abundance is not refuted by the isolated table counterexample. Commented candidate formulas are recorded but not promoted to active conjectures; no repaired all-base statement is attributed to the source."
+        },
+        {
+          "id": "P3-seventh-type-classification",
+          "location": "paper.tex line 626, final remarks",
+          "kind": "problem",
+          "statement": "Categorize exactly those sequences that are neither eventually log-concave nor eventually log-convex, satisfy neither Condition 1 nor Condition 2, and are neither abundant nor deficient.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Source asserts existence and asks for further classification; this is not another existence conjecture. No classification invariant/domain is specified, and the Condition1/2 N-quantifier issues persist. Preserved as an open-ended direction rather than translated to a tautological predicate."
+        },
+        {
+          "id": "H1-ordinary-partition-logconcavity",
+          "location": "paper.tex lines 48-51, historical introduction",
+          "kind": "conjecture",
+          "statement": "Chen's historical conjecture that the ordinary partition sequence is log-concave for n>25, reported here as proved by DeSalvo-Pak.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Historical/resolved, not counted among the three current conjectures and not presented as mathematically open. Blocked records no proof transcribed in this batch, not lack of an external proof. Ordinary counts at exponent1 are identified in the Lean support theorem, but no theorem about the ordinary least cutoff is claimed."
+        },
+        {
+          "id": "H2-colored-partition-logconcavity",
+          "location": "paper.tex lines 260-263, historical discussion",
+          "kind": "conjecture",
+          "statement": "Chern-Fu-Tang's historical k-colored-partition log-concavity conjecture, reported here as proved by Bringmann-Kane-Rolen-Tripp.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Historical/resolved mention only; precise threshold and full hypotheses are not stated here. Recover original source before any transcription; no assertion reconstructed from a bibliographic title. Excluded from current-open count."
+        },
+        {
+          "id": "H3-plane-partition-logconcavity",
+          "location": "paper.tex lines 263-264, historical discussion",
+          "kind": "conjecture",
+          "statement": "Heim-Neuhauser-Troger's historical plane-partition log-concavity conjecture, reported here as proved by Ono-Pujahari-Rolen in 2022.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Historical/resolved mention, not new open material. Exact parameter/threshold theorem is absent in this source and was not guessed; external primary proof was not inventoried."
+        },
+        {
+          "id": "H4a-necessity-abundance",
+          "location": "paper.tex line 226 and following periodic/Fibonacci examples",
+          "kind": "question",
+          "statement": "Are the displayed log-shape-plus-condition sufficient hypotheses also necessary for abundance?",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Rhetorical question answered negatively by the source's following examples; not an unanswered final question. No separate Lean example theorem was transcribed. Example summaries later reverse abundance/deficiency directions, so those summaries cannot settle final-question semantics."
+        },
+        {
+          "id": "H4b-necessity-deficiency",
+          "location": "paper.tex line 243 and following examples",
+          "kind": "question",
+          "statement": "Are the displayed log-shape-plus-condition sufficient hypotheses also necessary for deficiency?",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Answered motivation, not counted as a current open question; source gives counterexamples. Blocked means this batch did not transcribe that separate proof. Positive-index conventions for Fibonacci reciprocals require care."
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "relation": "seed_paper",
+      "nodes": [
+        "A346160",
+        "arXiv:2404.03153v4"
+      ],
+      "evidence": "OEIS internal revision #55 links arXiv2404.03153; selected paper lines486-499 identifies A346160 and gives the five conjectural least cutoffs. OEIS attribution is older than the selected sole-author v4."
+    },
+    {
+      "relation": "cites",
+      "nodes": [
+        "arXiv:2404.03153v4",
+        "A346160"
+      ],
+      "evidence": "Selected paper active citation and bibliography bibitem[A346160] explicitly point to https://oeis.org/A346160. Direction is paper cites OEIS; not an OpenAlex neighbor inference."
+    },
+    {
+      "relation": "shared_object",
+      "nodes": [
+        "arXiv:2404.03153v4:C3-literal-mary-table",
+        "Proofs/Enumerative/BirchErdosQaryPartition.lean:BirchErdosQaryPartition.qary"
+      ],
+      "evidence": "Source b^m(n) counts unordered partitions into m^e, e>=0. Existing IsQPow/qary filters Nat.Partition by the same allowed parts; its recurrence, bijection and monotonicity are not the new multiplicativity classification. No imported equivalence theorem is claimed."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "arXiv:2404.03153v4:C1-square-table",
+        "Mining.Enumerative.PartitionClaims.square_table_conjecture"
+      ],
+      "evidence": "All literal Table2 rows and ordered positive domain encoded as two exhaustive sign biconditionals over actual square-partition counts. Explicit sorry proof; not proved."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "arXiv:2404.03153v4:C2-power-minimal-cutoffs",
+        "Mining.Enumerative.PartitionClaims.powerPartition_minimalCutoffs"
+      ],
+      "evidence": "All five fixed table rows map to actual kth-power partition cardinalities and least n>N weak-log-concavity cutoffs. Explicit sorry proof; finite experiments are separate."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "arXiv:2404.03153v4:C3-literal-mary-table",
+        "Mining.Enumerative.PartitionClaims.maryTableClaim"
+      ],
+      "evidence": "False printed proposition preserved, with raw table rows and header-restricted domain; not asserted by an admitted theorem. Its negation is independently proved as not_maryTableClaim."
+    }
+  ],
+  "frontier": [
+    {
+      "id": "F-cutoff-proof",
+      "reason": "C2 remains admitted. Executed finite tests cannot show the infinite tail, and k4..6 cutoffs were not tested.",
+      "next_action": "Read effective estimates in the primary power-partition references, including O'Sullivan, Detailed asymptotic expansions for partitions into powers (Int. J. Number Theory19(9),2163-2196,2023), cited in selected source. Derive an explicit rigorous tail bound; prove an actual-partition-count recurrence equivalence before using recurrence-based finite certification. Retain last-failure/minimality evidence separately from the universal tail."
+    },
+    {
+      "id": "F-square-proof",
+      "reason": "C1 is faithfully stated but admitted; bounded classifier agreement is not a proof.",
+      "next_action": "Develop actual-count inequalities for all large ordered pairs and handle the small first-coordinate infinite families plus exceptional finite pairs. Preserve every equality/failure and residual strict clause; do not weaken to eventual abundance."
+    },
+    {
+      "id": "F-source-correction",
+      "reason": "C3 is refuted as printed; base3 ordering and base5 rectangle also have defects.",
+      "next_action": "Check later journal version DOI10.1007/s00026-026-00847-5 and any corrigendum. If corrected data appear, inventory that version separately and give a new claim ID; do not overwrite maryTableClaim or its counterexample. Compare corrected classification against exact bounded tests before considering proof."
+    },
+    {
+      "id": "F-final-questions",
+      "reason": "Q1/Q2 leave N and eventual/global/finitely-exceptional meanings unspecified for neither-log-shaped sequences.",
+      "next_action": "Write explicitly marked editorial readings with positive-real domain, index origin, eventual log properties, abundance/deficiency quantifiers and fixed/existential/uniform N. Analyze examples under each reading; keep any answers to clarified variants separate from the source's unqualified questions."
+    },
+    {
+      "id": "F-fractional-cutoffs",
+      "reason": "P1 fractional coefficients have a printed generating-function sign issue and absent candidate thresholds.",
+      "next_action": "Retrieve Iskander-Jain-Talvola, Exact formulae for the fractional partition functions (Research in Number Theory6(2):20,2020), cited in source. Resolve reciprocal-versus-positive exponent and parameter restrictions before defining coefficients or a cutoff problem."
+    },
+    {
+      "id": "F-multiset-cutoffs",
+      "reason": "P1 imports unstated Gajdzica Theorem1.1 assumptions; repeated denominations may represent distinct kinds.",
+      "next_action": "Retrieve that cited primary theorem, record its full hypotheses, determine whether equal denominations are colored copies, and select a finite actual-object representation before claiming any count or cutoff."
+    },
+    {
+      "id": "F-unselected-Dong-Ji",
+      "reason": "arXiv2303.05243 (OpenAlex W4323925759) was downloaded as a discovery lead but not fully inspected or selected.",
+      "next_action": "If needed in another finite round, first check repository semantic coverage, then read the full fetched primary version and inventory its explicit claims. Do not count the present download or metadata search as paper coverage."
+    },
+    {
+      "id": "F-citation-coverage",
+      "reason": "OpenAlex references and citers for W4394007202 and W4323925759 returned zero indexed neighbors, each bounded to at most5 results; this establishes no absence.",
+      "next_action": "Use exact primary bibliography locators or another verified citation source for a new bounded neighborhood. Preserve direction and shared-object evidence. No exhaustive citation traversal or literature-novelty claim follows from the empty API outputs."
+    },
+    {
+      "id": "F-informal-classification",
+      "reason": "P2/P3 are open-ended prose directions without a complete classification invariant; P2 also contains an internally contradicted subclause.",
+      "next_action": "Keep the exact source inventory. Only formalize a separately named clarified all-base or sequence-classification statement after settling its domain and conditions; never present commented TeX formulas as active source claims."
+    }
+  ],
+  "checks": [
+    {
+      "command": "lake env lean -DautoImplicit=false Proofs/Sorry/Mining/Enumerative/PartitionClaims.lean",
+      "result": "Integrated active-workspace run passed, exit0. Only two declaration-uses-sorry warnings at lines209 and256. Embedded #print axioms confirms all proved support lemmas and not_maryTableClaim are free of sorryAx; exactly powerPartition_minimalCutoffs and square_table_conjecture depend on sorryAx. Raw output retained at /tmp/enumerative-round1-integrated-lean.log; durable summary in LeanChecks.md and Review.md."
+    },
+    {
+      "command": "SAGEDOC_PYTHON=/opt/sage-10.9/bin/python /opt/sage-10.9/bin/python Proofs/Sorry/Mining/Enumerative/Experiments.py",
+      "result": "Integrated active-workspace run passed, exit0, Sage10.9, executable identity matched, elapsed0.253168s. All217 DP-versus-object checks passed. Square table0 mismatches on31375 pairs; m-ary printed table refuted at binary(1,1), with125 omitted binary failures in bound. k2 last failure1041 through2041; k3 last failure15655 through16655. Full reproducible code and output in Experiments.py/Experiments.md; no universal tail inference."
+    },
+    {
+      "command": "Independent read-only review of finalized Lean output; lake env lean -DautoImplicit=false Proofs/Sorry/Mining/Enumerative/PartitionClaims.lean",
+      "result": "Passed. Reviewer checked original paper.tex hash and relevant source definitions/tables, used leandoc plus focused mathlib inspection, and independently compiled with the same two intended sorry warnings. No actionable semantic-fidelity or admission-dependency defects; not_maryTableClaim has no sorryAx. Review.md retains scope, result and limits. No file modifications by reviewer."
+    },
+    {
+      "command": "python /tmp/enumerative-round1-validate.py (full script retained in Review.md)",
+      "result": "Historical limited local assertions only, NOT the accepted integrated schema validation; this check failed to reject the unsupported paper field source_evidence. It passed artifact/cross-link/axiom checks but its schema coverage was incomplete. The accepted-validator correction is recorded separately in Review.md. Passed: eight expected artifacts; manifest fields/enums, 13 unique claim records and Lean declaration cross-links; 18 theorem declarations and all axiom reports, exactly 16 admission-free and two admitted; final Lean bytes match reviewed child; primary-source SHA256 matches."
+    },
+    {
+      "command": "python /home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/integration-tkzlJIv/Programs/ConjectureMining/ledger.py --repo /home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-LysBelJ validate --json",
+      "result": "Accepted integrated ledger validation passed, exit 0. One manifest; no schema errors or warnings. Only two informational absent-manifest notices for Graphs and NumberTheory, not present in this assigned workspace. Status counts: blocked10, duplicate0, formalized_sorry2, proved0, refuted1. Unsupported paper field source_evidence removed; full provenance preserved in Research.md. Lean unchanged."
+    }
+  ]
+}

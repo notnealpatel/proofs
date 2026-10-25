@@ -1,0 +1,275 @@
+{
+  "round": 1,
+  "team": "number-theory",
+  "seeds": [
+    {
+      "oeis_id": "A000945",
+      "url": "https://oeis.org/A000945",
+      "novelty_evidence": "No pre-existing identifier/alias in all Proofs; semantic least-factor and product-recurrence screen (60 Lean candidate files) found no equivalent family. Scope and reproducible searches in Research.md."
+    },
+    {
+      "oeis_id": "A167604",
+      "url": "https://oeis.org/A167604",
+      "novelty_evidence": "No pre-existing identifier/alias in all Proofs; semantic least-factor and product-recurrence screen (60 Lean candidate files) found no equivalent family. Scope and reproducible searches in Research.md."
+    }
+  ],
+  "papers": [
+    {
+      "id": "arXiv:1605.08929v1",
+      "title": "A variant of the Euclid–Mullin sequence containing every prime",
+      "url": "https://arxiv.org/abs/1605.08929v1",
+      "selection_reason": "Direct links from both new seeds; first result of refined topical OpenAlex search (W2412425634); accessible complete short primary TeX distinguishes five open claims from solved generalized variants. Complete 337-line source inspected, sha256 c6da2d97fc050109766a42112127cd8b31cf0dd54d136a52cb37958ed3aa8185. References/citers inspected only as bounded discovery metadata, not full neighboring papers.",
+      "inventory_complete": true,
+      "claims": [
+        {
+          "id": "booker2016:C1",
+          "location": "§1 Introduction ¶2, lines 44–49; “Does the Euclid–Mullin sequence contain every prime number?”",
+          "kind": "question",
+          "statement": "The deterministic sequence starting empty and always taking the least prime factor of one plus the accumulated product contains every prime.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/EuclidMullin.lean",
+          "lean_declaration": "EuclidMullinClaims.euclidMullin_covers_every_prime",
+          "notes": "Mullin question; Shanks conjectures yes. Lean uses index zero for source term one. See LeanAudit.md for full semantic and axiom audit."
+        },
+        {
+          "id": "booker2016:C2",
+          "location": "§1 Introduction ¶2, lines 47–49; “any Euclid sequence”",
+          "kind": "question",
+          "statement": "There exists an ordinary Euclid sequence containing every prime: a finite prime seed followed by successive prime divisors of one plus the product of all preceding primes.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/EuclidMullin.lean",
+          "lean_declaration": "EuclidMullinClaims.exists_ordinaryEuclid_path_covering_every_prime",
+          "notes": "Seed scope is not explicit in this sentence. Use literal existential finite prime seed, not universal seed; empty-seed reading separately documented. See LeanAudit.md for full semantic and axiom audit."
+        },
+        {
+          "id": "booker2016:C3",
+          "location": "§1 Introduction ¶5, lines 78–83; “whether Chua’s sequence itself contains every prime”",
+          "kind": "question",
+          "statement": "Chua’s deterministic sequence, starting empty and minimizing the next prime over all complementary-subset product sums, contains every prime.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/EuclidMullin.lean",
+          "lean_declaration": "EuclidMullinClaims.chua_covers_every_prime",
+          "notes": "Not the main theorem: existence of a covering generalized branch does not prove the greedy branch covers. See LeanAudit.md for full semantic and axiom audit."
+        },
+        {
+          "id": "booker2016:C4",
+          "location": "§1 Introduction ¶5, lines 84–90; Alekseyev parenthesis",
+          "kind": "conjecture",
+          "statement": "At each Chua stage the next prime is the smallest prime for which minus the product of preceding terms is a nonzero quadratic residue.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/EuclidMullin.lean",
+          "lean_declaration": "EuclidMullinClaims.alekseyev_least_quadratic_residue_prime",
+          "notes": "Original text writes Legendre symbol =1, undefined at initial denominator2. Odd-prime stages and a separately documented initial convention must not be conflated. OEIS PARI uses Kronecker. See LeanAudit.md for full semantic and axiom audit."
+        },
+        {
+          "id": "booker2016:C5",
+          "location": "§2 Proof opening, lines 109–123; definition of S_q and “seems likely”",
+          "kind": "conjecture",
+          "statement": "For every prime q other than 5 and 7, every nonzero residue mod q is represented by a positive divisor of the product of all primes below q.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/NumberTheory/EuclidMullin.lean",
+          "lean_declaration": "EuclidMullinClaims.booker_Sq_covers_all_units",
+          "notes": "Includes q=2,3. Source uses unit-group equality; natural representative encoding needs positivity and residue bounds. Exact experiments agree through1000; not a proof. See LeanAudit.md for full semantic and axiom audit."
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "relation": "seed_paper",
+      "nodes": [
+        "A000945",
+        "arXiv:1605.08929v1"
+      ],
+      "evidence": "Fetched OEIS %H explicitly links arXiv:1605.08929; primary paper explicitly names entry."
+    },
+    {
+      "relation": "seed_paper",
+      "nodes": [
+        "A167604",
+        "arXiv:1605.08929v1"
+      ],
+      "evidence": "Fetched OEIS %H explicitly links arXiv:1605.08929; primary paper explicitly names entry."
+    },
+    {
+      "relation": "shared_object",
+      "nodes": [
+        "A000945",
+        "A167604"
+      ],
+      "evidence": "Both iterate Euclid prime generation; Chua generalizes complementary subset choices. Distinct actual sequences: fourth terms43 and11."
+    },
+    {
+      "relation": "cites",
+      "nodes": [
+        "W2412425634",
+        "W1566235828"
+      ],
+      "evidence": "OpenAlex references(W2412425634), first five of six indexed references, truncated; provider identity match not independently certified, no theorem inferred."
+    },
+    {
+      "relation": "cites",
+      "nodes": [
+        "W2412425634",
+        "W1872981680"
+      ],
+      "evidence": "OpenAlex references(W2412425634), first five of six indexed references, truncated; provider identity match not independently certified, no theorem inferred."
+    },
+    {
+      "relation": "cites",
+      "nodes": [
+        "W2412425634",
+        "W2005936791"
+      ],
+      "evidence": "OpenAlex references(W2412425634), first five of six indexed references, truncated; provider identity match not independently certified, no theorem inferred."
+    },
+    {
+      "relation": "cites",
+      "nodes": [
+        "W2412425634",
+        "W2033301015"
+      ],
+      "evidence": "OpenAlex references(W2412425634), first five of six indexed references, truncated; provider identity match not independently certified, no theorem inferred."
+    },
+    {
+      "relation": "cites",
+      "nodes": [
+        "W2412425634",
+        "W2294721839"
+      ],
+      "evidence": "OpenAlex references(W2412425634), first five of six indexed references, truncated; provider identity match not independently certified, no theorem inferred."
+    },
+    {
+      "relation": "cited_by",
+      "nodes": [
+        "W2412425634",
+        "W4286239110"
+      ],
+      "evidence": "OpenAlex citers(W2412425634), two returned citing works, newest-first. Nonexhaustive provider metadata, not primary-text inspection."
+    },
+    {
+      "relation": "cited_by",
+      "nodes": [
+        "W2412425634",
+        "W2496477008"
+      ],
+      "evidence": "OpenAlex citers(W2412425634), two returned citing works, newest-first. Nonexhaustive provider metadata, not primary-text inspection."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker2016:C1",
+        "EuclidMullinClaims.euclidMullin_covers_every_prime"
+      ],
+      "evidence": "Explicit theorem type in Proofs/Sorry/Mining/NumberTheory/EuclidMullin.lean; intentional sorry, not a proved source conjecture. Source map in LeanAudit.md."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker2016:C2",
+        "EuclidMullinClaims.exists_ordinaryEuclid_path_covering_every_prime"
+      ],
+      "evidence": "Explicit theorem type in Proofs/Sorry/Mining/NumberTheory/EuclidMullin.lean; intentional sorry, not a proved source conjecture. Source map in LeanAudit.md."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker2016:C3",
+        "EuclidMullinClaims.chua_covers_every_prime"
+      ],
+      "evidence": "Explicit theorem type in Proofs/Sorry/Mining/NumberTheory/EuclidMullin.lean; intentional sorry, not a proved source conjecture. Source map in LeanAudit.md."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker2016:C4",
+        "EuclidMullinClaims.alekseyev_least_quadratic_residue_prime"
+      ],
+      "evidence": "Explicit theorem type in Proofs/Sorry/Mining/NumberTheory/EuclidMullin.lean; intentional sorry, not a proved source conjecture. Source map in LeanAudit.md."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "booker2016:C5",
+        "EuclidMullinClaims.booker_Sq_covers_all_units"
+      ],
+      "evidence": "Explicit theorem type in Proofs/Sorry/Mining/NumberTheory/EuclidMullin.lean; intentional sorry, not a proved source conjecture. Source map in LeanAudit.md."
+    }
+  ],
+  "frontier": [
+    {
+      "id": "arXiv:1508.03039",
+      "reason": "Selected paper cites the Euclid–Mullin graph; direct OEIS locator and OpenAlex reference W1872981680, abstract missing. Not selected or read this round.",
+      "next_action": "Fetch known arXiv locator directly, read full version, deduplicate new graph questions against this round before formalizing."
+    },
+    {
+      "id": "arXiv:1607.05267",
+      "reason": "Wooley citing neighbor W2496477008 from bounded OpenAlex citers query; only metadata inspected.",
+      "next_action": "Retrieve direct arXiv source and inventory full text if selected in a later round."
+    },
+    {
+      "id": "arXiv:2601.21901",
+      "reason": "Topical search lead on residue-class generalizations, not selected or read; no conjectures inferred from metadata.",
+      "next_action": "Fetch direct locator and inspect full text; compare actual conjectures with C1/C2 before expanding campaign."
+    },
+    {
+      "id": "booker2016:source-typo",
+      "reason": "Proof lines209–211 print Legendre(-n′/p)=1 after n′=pn, impossible because numerator divisible byp. Reader identifies likely intended denominatorq. No proof translation uses this typo.",
+      "next_action": "Compare journal article16.6.4 or obtain correction before formalizing the main proof."
+    },
+    {
+      "id": "booker2016:C1-C3",
+      "reason": "Three coverage/existence problems stated faithfully but admitted. Finite experiments cannot decide coverage. C2 literal existential-seed reading retains textual ambiguity.",
+      "next_action": "Keep as open statements; before any proof effort inspect cited primary Mullin and Shanks texts to settle ordinary empty-seed convention."
+    },
+    {
+      "id": "booker2016:C4-boundary",
+      "reason": "Odd-prime stages formalized with explicit n≥1. The initial forced term2 and OEIS Kronecker extension are described, not asserted to be ordinary Legendre symbol values.",
+      "next_action": "If full initial-stage quadratic-character conjecture is desired, state it as a separately labeled Kronecker extension and prove its equivalence on later odd prime stages; do not silently strengthen primary-source claim."
+    },
+    {
+      "id": "booker2016:Chua-equivalence",
+      "reason": "Actual displayed divisor-product recurrence implemented and prefix positivity/prime terms proved. Equivalence to complementary subsets rests on squarefree, distinct prefixes; not yet kernel-proved in this batch.",
+      "next_action": "Prove pairwise distinctness, squarefreeness, and divisor/subset-product correspondence from the recurrence before translating generalized-path arguments."
+    },
+    {
+      "id": "booker2016:C5",
+      "reason": "Faithful admitted full unit-coverage claim; exact residue DP checks all primes≤1000 outside5,7. Finite agreement is not proof.",
+      "next_action": "Investigate source Lemma1 (#S_q>(q−1)/2) as a proved partial target, after reviewing the complete argument and typo record; do not replace set coverage by the weaker bound."
+    }
+  ],
+  "checks": [
+    {
+      "command": "repository novelty screen: all-Proofs IDs/aliases and 60 minFac/least-prime-factor candidate Lean files; see Research.md",
+      "result": "No pre-existing selected IDs or equivalent prime-generation family found in inspected scope; not a decidable/exhaustive semantic nonduplication proof."
+    },
+    {
+      "command": "complete arXiv:1605.08929v1 source inspection, lines1–337; sha256sum paper.tex",
+      "result": "Complete available primary text read by source-audit agent and independently by semantic reviewer (qualified pass; explicit C2 seed/C4 symbol-boundary conventions); five open claims inventoried. SHA256 c6da2d97fc050109766a42112127cd8b31cf0dd54d136a52cb37958ed3aa8185."
+    },
+    {
+      "command": "/opt/sage-10.9/bin/python Proofs/Sorry/Mining/NumberTheory/Experiments.py",
+      "result": "Exit0 in integrated workspace; Sage10.9, exact proof-enabled arithmetic. First8 A000945 and16 A167604 match; least-Kronecker-prime checks agree16/16; all168 primes q≤1000 residue sets tested, only excluded5,7 lack residue4. Elapsed2.593831s. Not universal proof."
+    },
+    {
+      "command": "leandoc Nat.minFac; leandoc Nat.minFac_prime; leandoc Nat.minFac_dvd; leandoc Nat.minFac_le_of_dvd",
+      "result": "Available exact-hit JSON API discovery, followed by actual Lean compiler checks. leandoc --help behaves as exact miss, not usage; no API absence inferred."
+    },
+    {
+      "command": "SAGEDOC_PYTHON=/opt/sage-10.9/bin/python sagedoc factor (also is_prime, kronecker_symbol, divisors, next_prime)",
+      "result": "Available focused exact-hit documentation in selected Sage environment, independently validated by execution. sage -python wrapper failed unsupported; direct intended Python succeeded."
+    },
+    {
+      "command": "lake env lean -DautoImplicit=false Proofs/Sorry/Mining/NumberTheory/EuclidMullin.lean",
+      "result": "Parent integrated-workspace rerun exit0; exactly5 intentional sorry warnings. In-file #print axioms confirms all11 support theorems transitively sorryAx-free, all5 source conjectural claims contain sorryAx. Complete output retained in LeanAudit.md; no native_decide."
+    },
+    {
+      "command": "Python3 json.loads/ast.parse and declaration-link/#print-axioms log validation (artifact-validation task)",
+      "result": "Exit0. Manifest parses with2 seeds/1 paper/5 claims; experiment Python syntax valid; all5 declaration links resolve; exactly16 axiom records =11 sorry-free supports+5 intended admissions; exactly5 warnings and no errors."
+    },
+    {
+      "command": "Independent full-primary-text semantic review against EuclidMullin.lean definitions/theorem types",
+      "result": "Qualified pass: complete five-claim inventory, no actionable meaning defect or vacuity; existential-seed C2 and initial Legendre-domain C4 readings explicitly qualified. Durable review in SemanticReview.md. Proof-only rewrite corrections do not affect reviewed types."
+    }
+  ]
+}
