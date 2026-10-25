@@ -1,5 +1,5 @@
 {
-  "round": 1,
+  "round": 2,
   "team": "enumerative",
   "seeds": [
     {
@@ -147,6 +147,115 @@
           "notes": "Answered motivation, not counted as a current open question; source gives counterexamples. Blocked means this batch did not transcribe that separate proof. Positive-index conventions for Fibonacci reciprocals require care."
         }
       ]
+    },
+    {
+      "id": "arXiv:2303.05243v1",
+      "title": "Higher Order Turan Inequalities for the Distinct Partition Function",
+      "url": "https://arxiv.org/abs/2303.05243v1",
+      "selection_reason": "Continuation of accepted F-unselected-Dong-Ji, with actual Roy v4 citation [Dong] at active line153/bibliography708-712 and shared distinct-part partition object. Direct known arXiv retrieval gives accessible complete primary text and final precise novel-in-inspected-repo three-clause quartic positivity conjecture. Exactly one new paper selected; fractional alternative remains unselected. Complete sequential1294-line source inventory and exact hash/version association in DongJiInventory.md/Round2Research.md; journal version not inspected.",
+      "inventory_complete": true,
+      "claims": [
+        {
+          "id": "DJ-C1A-q-quartic-A",
+          "location": "arXiv:2303.05243v1 paper.tex section 6, final unlabeled con, clause A line 1196; definitions 1186-1188; q definition 131-139",
+          "kind": "conjecture",
+          "statement": "For every natural n>=230, A(q(n-1),q(n),q(n+1),q(n+2),q(n+3))>0, where q counts actual unordered partitions into distinct positive parts. A=a0*a4-4*a1*a3+3*a2^2, B=-a0*a2*a4+a2^3+a0*a3^2+a1^2*a4-2*a1*a2*a3, and I=A^3-27*B^2.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/Enumerative/DongJiClaims.lean",
+          "lean_declaration": "Mining.Enumerative.DongJiClaims.q_quarticA_pos",
+          "notes": "One of three clauses of the SAME source final conjecture DJ-C1, split for exact one-declaration ledger references; not three independent discoveries. All three clauses are formalized. Actual Nat.Partition n subtype with parts.Nodup; proved bridge to Nat.Partition.distincts, counts zero/one and positivity. Signed integer polynomial arithmetic before subtraction; inclusive threshold, strict inequality, exact five-term shift. Source does not assert threshold leastness. Explicit sorry body and transitive sorryAx, not a completed proof. No equivalent q-invariant positivity found in inspected Proofs/Palomar Lean corpus; scope and near-neighbors in Round2Research.md."
+        },
+        {
+          "id": "DJ-C1B-q-quartic-B",
+          "location": "arXiv:2303.05243v1 paper.tex section 6, final unlabeled con, clause B line 1197; definitions 1186-1188; q definition 131-139",
+          "kind": "conjecture",
+          "statement": "For every natural n>=272, B(q(n-1),q(n),q(n+1),q(n+2),q(n+3))>0, where q counts actual unordered partitions into distinct positive parts. A=a0*a4-4*a1*a3+3*a2^2, B=-a0*a2*a4+a2^3+a0*a3^2+a1^2*a4-2*a1*a2*a3, and I=A^3-27*B^2.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/Enumerative/DongJiClaims.lean",
+          "lean_declaration": "Mining.Enumerative.DongJiClaims.q_quarticB_pos",
+          "notes": "One of three clauses of the SAME source final conjecture DJ-C1, split for exact one-declaration ledger references; not three independent discoveries. All three clauses are formalized. Actual Nat.Partition n subtype with parts.Nodup; proved bridge to Nat.Partition.distincts, counts zero/one and positivity. Signed integer polynomial arithmetic before subtraction; inclusive threshold, strict inequality, exact five-term shift. Source does not assert threshold leastness. Explicit sorry body and transitive sorryAx, not a completed proof. No equivalent q-invariant positivity found in inspected Proofs/Palomar Lean corpus; scope and near-neighbors in Round2Research.md."
+        },
+        {
+          "id": "DJ-C1I-q-quartic-I",
+          "location": "arXiv:2303.05243v1 paper.tex section 6, final unlabeled con, clause I line 1198; definitions 1186-1188; q definition 131-139",
+          "kind": "conjecture",
+          "statement": "For every natural n>=267, I(q(n-1),q(n),q(n+1),q(n+2),q(n+3))>0, where q counts actual unordered partitions into distinct positive parts. A=a0*a4-4*a1*a3+3*a2^2, B=-a0*a2*a4+a2^3+a0*a3^2+a1^2*a4-2*a1*a2*a3, and I=A^3-27*B^2.",
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/Enumerative/DongJiClaims.lean",
+          "lean_declaration": "Mining.Enumerative.DongJiClaims.q_quarticI_pos",
+          "notes": "One of three clauses of the SAME source final conjecture DJ-C1, split for exact one-declaration ledger references; not three independent discoveries. All three clauses are formalized. Actual Nat.Partition n subtype with parts.Nodup; proved bridge to Nat.Partition.distincts, counts zero/one and positivity. Signed integer polynomial arithmetic before subtraction; inclusive threshold, strict inequality, exact five-term shift. Source does not assert threshold leastness. Explicit sorry body and transitive sorryAx, not a completed proof. No equivalent q-invariant positivity found in inspected Proofs/Palomar Lean corpus; scope and near-neighbors in Round2Research.md."
+        },
+        {
+          "id": "DJ-P1-unified-kregular-cutoffs",
+          "location": "arXiv:2303.05243v1 paper.tex section 6, line 1181, unified-way sentence; family/cutoffs lines 1174-1180",
+          "kind": "problem",
+          "statement": "Find a unified way to determine in terms of k the minimal eventual log-concavity cutoff N_k and cubic higher-Turan cutoff M_k for p_k(n), the number of partitions of n with no part divisible by k, using inclusive tails n>=N_k and n>=M_k.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Explicit prospective research prompt, not a numerical all-k conjecture or a uniform k-independent bound. General parameter domain not explicit (conventionally integer k>=2); unified method is not specified as a formal output. Preserve preceding omitted-verification claim and method-limitation wording. Do not replace by a vacuous existential choice of functions."
+        },
+        {
+          "id": "DJ-H1-Chen-p-cubic",
+          "location": "arXiv:2303.05243v1 paper.tex section 1, lines 127-128; hig-Turan lines 112-115",
+          "kind": "conjecture",
+          "statement": "Chen's historical conjecture that the ordinary partition count p(n) satisfies the displayed cubic higher-Turan inequality for every integer n>=95.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Source explicitly reports proof by Chen-Jia-Wang; historical/resolved, not new open material. Weak polynomial inequality, inclusive threshold, no printed leastness. External proof not retrieved/transcribed here; blocked records absence of a supplied Lean result, not mathematical nonresolution."
+        },
+        {
+          "id": "DJ-H2-ChenJiaWang-p-order-d",
+          "location": "arXiv:2303.05243v1 paper.tex section 1, lines 128-129; Jensen definition lines 117-124",
+          "kind": "conjecture",
+          "statement": "For every integer d>=4 there exists a positive integer N_p(d) such that for every integer n>=N_p(d), the Jensen polynomial J_p^(d,n-1)(X)=sum_(i=0)^d binom(d,i)*p(n-1+i)*X^i has only real roots.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Attributed to Chen-Jia-Wang and reported confirmed by Griffin-Ono-Rolen-Zagier. Historical/resolved in source. Quantifier order is forall d, exists positive N depending on d, forall n in tail; neither explicit nor least nor degree-uniform cutoff. No polynomial implementation or external proof transcribed."
+        },
+        {
+          "id": "DJ-H3-CraigPun-cp1",
+          "location": "arXiv:2303.05243v1 paper.tex section 1, lines 141-146, label cp-1; section 5 proof lines 1047-1171",
+          "kind": "conjecture",
+          "statement": "Craig-Pun's compound conjecture that distinct-part partition counts q(n) are log-concave for every integer n>=33 and satisfy the displayed cubic higher-Turan inequality for every integer n>=121.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Explicit historical con confirmed by Dong-Ji with supplied analytic proof; not a current open conjecture of this source. Weak original inequalities; proof claims strict normalized inequalities. No minimum assertion in cp-1. Finite verification ranges 33..1365 and 121..1365 asserted without data; not independently executed here. No Lean proof in this documentation-only assignment."
+        },
+        {
+          "id": "DJ-H4-CraigPun-kregular-minima",
+          "location": "arXiv:2303.05243v1 paper.tex section 6, lines 1177-1181; N display 1178, M display 1180",
+          "kind": "conjecture",
+          "statement": "For k=3,4,5 respectively the minimal cutoffs for log-concavity of the actual k-regular partition count p_k(n), valid for every n>=N_k, are N_k=58,17,42; the minimal cutoffs for its cubic higher-Turan inequality, valid for every n>=M_k, are M_k=185,64,137.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Historical Craig-Pun conjectures; Dong-Ji say they could show these values true by similar arguments and omit details. Record claimed verification/details omitted, not a supplied proof or an unqualified still-open status. Preserve all six minima, not merely sufficient bounds. Positive-index cutoff convention must be explicit; source gives no predecessor-failure certificates."
+        },
+        {
+          "id": "DJ-H5a-Chen-p-invariants",
+          "location": "arXiv:2303.05243v1 paper.tex section 6, lines 1183-1191, especially 1190-1191",
+          "kind": "conjecture",
+          "statement": "Chen's historical conjecture that ordinary partition counts p(n) satisfy the inequalities derived from quartic-binary-form invariants for sufficiently large n; this source reports them proved and explicitly states B(p(n-1),p(n),p(n+1),p(n+2),p(n+3))>0 for every n>=221 and A on the same window >0 for every n>=185.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Full original inequality family not reproduced, so no exact I_p clause/threshold reconstructed. Broad resolution attributed to Banerjee and Jia-Wang; explicit B result to both independently, A to Banerjee. Strict inclusive bounds, no minimality asserted. Absence of an explicit I display does not establish an open I_p case. Exact historical theorem type/external proof requires original source outside this inventory's scope."
+        },
+        {
+          "id": "DJ-H5b-Chen-spt-invariants",
+          "location": "arXiv:2303.05243v1 paper.tex section 6, line 1190; context/invariants lines 1183-1189",
+          "kind": "conjecture",
+          "statement": "Chen's historical conjecture that the spt-function satisfies inequalities derived from quartic-binary-form invariants for sufficiently large n.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Mentioned alongside p but no resolution for spt stated in this source. Current literature status not checked. spt definition referred externally to Andrews/Chen and exact original inequality family not reproduced; do not infer a complete A/B/I positivity theorem or thresholds from analogy. Quantification is eventual but precise thresholds/dependencies and full clauses cannot be reconstructed here."
+        }
+      ]
     }
   ],
   "edges": [
@@ -197,6 +306,62 @@
         "Mining.Enumerative.PartitionClaims.maryTableClaim"
       ],
       "evidence": "False printed proposition preserved, with raw table rows and header-restricted domain; not asserted by an admitted theorem. Its negation is independently proved as not_maryTableClaim."
+    },
+    {
+      "relation": "cites",
+      "nodes": [
+        "arXiv:2404.03153v4",
+        "arXiv:2303.05243v1"
+      ],
+      "evidence": "Roy active lines149-169 defines P_d and invokes Dong-Ji [Dong] at153; bibliography708-712 names authors, exact title and J.Number Theory260(2024)71-102. Dong-Ji arXiv landing page supplies matching title/authors/journal reference. Identifies arXiv counterpart of cited journal work, not byte equality or journal inventory. Direct primary citation, not inferred from empty OpenAlex output."
+    },
+    {
+      "relation": "shared_object",
+      "nodes": [
+        "arXiv:2404.03153v4:P_d",
+        "arXiv:2303.05243v1:q"
+      ],
+      "evidence": "Roy active line149 and Dong-Ji131 define the number of unordered distinct positive-part partitions of n. Unlike kth-power or m-ary restrictions. Existing accepted standard Nat.Partition representation reused with Nodup and formal bridge to mathlib distincts."
+    },
+    {
+      "relation": "cites",
+      "nodes": [
+        "arXiv:2303.05243v1",
+        "Craig-Pun-2021"
+      ],
+      "evidence": "Primary text141-143 attributes cp-1 to Craig-Pun, section6 lines1177-1181 attributes six k-regular minimal cutoffs, bibliography1228 gives William Craig and Anna Pun, A note on the higher order Turan inequalities for k-regular partitions, Research in Number Theory7(1)(2021)Article5. Cited primary not retrieved/inventoried; next-source lead only."
+    },
+    {
+      "relation": "cites",
+      "nodes": [
+        "arXiv:2303.05243v1",
+        "Chen-2017"
+      ],
+      "evidence": "Primary text1190 attributes historical p/spt invariant inequalities to Chen; bibliography1222 gives W.Y.C.Chen, The spt-function of Andrews, Surveys in Combinatorics2017, LMS Lecture Note Series440(2017)141-203. Exact full inequality family not reproduced; cited primary not inspected."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "arXiv:2303.05243v1:DJ-C1A-q-quartic-A",
+        "Mining.Enumerative.DongJiClaims.q_quarticA_pos"
+      ],
+      "evidence": "Final source conjecture clause mapped to actual distinct-part counts with inclusive threshold and strict signed-polynomial positivity; arXiv:2303.05243v1 paper.tex section 6, final unlabeled con, clause A line 1196; definitions 1186-1188; q definition 131-139. Explicit sorry, verified elaboration and transitive sorryAx; no universal proof."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "arXiv:2303.05243v1:DJ-C1B-q-quartic-B",
+        "Mining.Enumerative.DongJiClaims.q_quarticB_pos"
+      ],
+      "evidence": "Final source conjecture clause mapped to actual distinct-part counts with inclusive threshold and strict signed-polynomial positivity; arXiv:2303.05243v1 paper.tex section 6, final unlabeled con, clause B line 1197; definitions 1186-1188; q definition 131-139. Explicit sorry, verified elaboration and transitive sorryAx; no universal proof."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "arXiv:2303.05243v1:DJ-C1I-q-quartic-I",
+        "Mining.Enumerative.DongJiClaims.q_quarticI_pos"
+      ],
+      "evidence": "Final source conjecture clause mapped to actual distinct-part counts with inclusive threshold and strict signed-polynomial positivity; arXiv:2303.05243v1 paper.tex section 6, final unlabeled con, clause I line 1198; definitions 1186-1188; q definition 131-139. Explicit sorry, verified elaboration and transitive sorryAx; no universal proof."
     }
   ],
   "frontier": [
@@ -233,17 +398,42 @@
     {
       "id": "F-unselected-Dong-Ji",
       "reason": "arXiv2303.05243 (OpenAlex W4323925759) was downloaded as a discovery lead but not fully inspected or selected.",
-      "next_action": "If needed in another finite round, first check repository semantic coverage, then read the full fetched primary version and inventory its explicit claims. Do not count the present download or metadata search as paper coverage."
+      "next_action": "[EXPLORED ROUND 2: selected v1 and fully inventoried; three precise final clauses formalized with admissions, historical material and prose prompt retained separately. See new DJ frontiers. Original round-1 action retained:] If needed in another finite round, first check repository semantic coverage, then read the full fetched primary version and inventory its explicit claims. Do not count the present download or metadata search as paper coverage."
     },
     {
       "id": "F-citation-coverage",
       "reason": "OpenAlex references and citers for W4394007202 and W4323925759 returned zero indexed neighbors, each bounded to at most5 results; this establishes no absence.",
-      "next_action": "Use exact primary bibliography locators or another verified citation source for a new bounded neighborhood. Preserve direction and shared-object evidence. No exhaustive citation traversal or literature-novelty claim follows from the empty API outputs."
+      "next_action": "Use exact primary bibliography locators or another verified citation source for a new bounded neighborhood. Preserve direction and shared-object evidence. No exhaustive citation traversal or literature-novelty claim follows from the empty API outputs. [ROUND2 OUTCOME: repeated bounded references/citers W4323925759 each zero selected; direct Roy [Dong] citation and shared-object edge established from source. Empty index still not absence. Remaining primary bibliography locators actionable.]"
     },
     {
       "id": "F-informal-classification",
       "reason": "P2/P3 are open-ended prose directions without a complete classification invariant; P2 also contains an internally contradicted subclause.",
       "next_action": "Keep the exact source inventory. Only formalize a separately named clarified all-base or sequence-classification statement after settling its domain and conditions; never present commented TeX formulas as active source claims."
+    },
+    {
+      "id": "R3-DJ-quartic-tail-proofs",
+      "reason": "ACTIONABLE: all three exact DJ-C1 tails remain admitted; executed finite evidence does not prove any infinite range.",
+      "next_action": "Derive explicit rigorous error-controlled estimates for the signed A/B/I expressions using the inspected Dong-Ji q bounds. Track cancellation carefully: q-level asymptotic error need not suffice for invariant signs. Establish universal cardinality-to-algorithm equivalence before finite Lean certification. Preserve three different inclusive thresholds and no source-attributed leastness."
+    },
+    {
+      "id": "R3-DJ-count-algorithm",
+      "reason": "ACTIONABLE: q is already meaningful and admission-free support/bridge exists, but the experimental coefficient DP has no universal Lean equivalence proof.",
+      "next_action": "Import/reuse DongJiClaims.DistinctPartitions and q (not a new lookalike), prove distinct-part product-coefficient or include/exclude recurrence equivalence, then certify small boundaries. Preserve empty q0=1, no repeats and signed polynomial evaluation."
+    },
+    {
+      "id": "R3-DJ-kregular-unified",
+      "reason": "BLOCKED methodological task DJ-P1; no exact all-k formula printed. Six historical minima have claimed verification with details omitted, not new open findings.",
+      "next_action": "If selecting a later round source, follow verified bibliography Craig-Pun-2021: A note on the higher order Turan inequalities for k-regular partitions, Research in Number Theory7(1)(2021)Article5 (Dong-Ji1228). Retrieve exact accessible primary before inventing a formula or claiming present open status; inspect all hypotheses/minimum convention. Only one new primary may be selected per round if that restriction continues."
+    },
+    {
+      "id": "R3-DJ-Chen-spt-original",
+      "reason": "BLOCKED source fidelity for DJ-H5b: current source names spt and invariant-derived inequalities without definition/full clauses or resolution.",
+      "next_action": "Use Dong-Ji bibliography1222 Chen, The spt-function of Andrews, Surveys in Combinatorics2017, LMS440,141-203; or Andrews J.Reine Angew.Math624(2008)133-142 at1214. Choose one primary only when next round scope allows; recover exact conjecture and spt definition, check later resolutions separately. Do not infer an open I_p case from absent display."
+    },
+    {
+      "id": "R2-selection-complete",
+      "reason": "EXPLORED: recorded Dong-Ji lead is now one fully inspected new primary; exactly one new paper selected this round. Roy source and old counterexample unchanged.",
+      "next_action": "Continue from R3-DJ proof/algorithm directions or preserved F-fractional-cutoffs. Do not reread metadata as mathematical evidence or count historical conjectures as new open claims; retain source-version-specific inventories and cumulative ledger."
     }
   ],
   "checks": [
@@ -266,6 +456,34 @@
     {
       "command": "python /home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/integration-tkzlJIv/Programs/ConjectureMining/ledger.py --repo /home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-LysBelJ validate --json",
       "result": "Accepted integrated ledger validation passed, exit 0. One manifest; no schema errors or warnings. Only two informational absent-manifest notices for Graphs and NumberTheory, not present in this assigned workspace. Status counts: blocked10, duplicate0, formalized_sorry2, proved0, refuted1. Unsupported paper field source_evidence removed; full provenance preserved in Research.md. Lean unchanged."
+    },
+    {
+      "command": "lake env lean -DautoImplicit=false Proofs/Sorry/Mining/Enumerative/DongJiClaims.lean",
+      "result": "ROUND2 integrated parent-workspace check passed exit0; exactly3 expected sorry warnings at88:8,92:8,96:8. All8 transitive axiom reports inspected: q_eq_distincts_card/distinctPartitions_nonempty/q_pos/q_zero/q_one use only propext,Classical.choice,Quot.sound; exactly q_quarticA_pos/q_quarticB_pos/q_quarticI_pos include sorryAx. Raw log /tmp/enumerative-round2-new-lean.log; retained source map/API/compiler evidence DongJiLeanChecks.md. Lean SHA25678620c53f8656978c06a652e555b2b0792d9c22abc3a33b73825ff801ebc16c1."
+    },
+    {
+      "command": "lake env lean -DautoImplicit=false Proofs/Sorry/Mining/Enumerative/PartitionClaims.lean; SAGEDOC_PYTHON=/opt/sage-10.9/bin/python /opt/sage-10.9/bin/python Proofs/Sorry/Mining/Enumerative/Experiments.py",
+      "result": "ROUND2 unchanged round1 regression checks each passed exit0. Old Lean SHA2566fc4c5dd26a5adad4cdca65fbcfa225b0100de8cd9a8bfba6a5d2ca4c89ff48f; same2 warnings and18 axiom reports,16 admission-free, refutation still no sorryAx. Old Sage10.9 outputs agree:217 independent object comparisons, square31375 pairs no mismatch, binary(1,1) counterexample, k2/k3 finite cutoff windows. Elapsed0.282849s. Logs /tmp/enumerative-round2-old-lean.log and /tmp/enumerative-round2-old-sage.log."
+    },
+    {
+      "command": "Independent read-only original-source-to-Lean review of DongJiClaims.lean, then lake env lean -DautoImplicit=false Proofs/Sorry/Mining/Enumerative/DongJiClaims.lean",
+      "result": "PASS no actionable defects. Reviewer independently read source126-139 and1183-1201, verified primary and Lean hashes, inspected actual mathlib partition structure/Fintype/distincts, exact signed formulas, five-term shift, all3 inclusive strict tails and no leastness. Actual independent compilation exit0 with exactly3 intended warnings and all8 axiom reports; separate definition/signature probe exit0. Independent rerun documented Python finite test through500 also matched. Scope does not claim universal proof, journal coverage or manifest review."
+    },
+    {
+      "command": "Complete ordered primary-source inventory for arXiv2303.05243v1, plus bounded OpenAlex references/citers W4323925759",
+      "result": "All1294 lines including proofs/comments/bibliography read in order; legacy comments decoded as GB18030. Exactly2 active con environments (historical cp-1 and current final3-clause conjecture), one explicit unified-cutoff prose prompt, other historical mentions retained. Source hash d235195335f1ba8d7677d8a2e5415c354f1cbf70eb6768433ba9d085d7b31a64,72493 bytes; landing page v1 March9,2023. references/citers each zero selected in cap5 index response, not literature absence. Direct primary Roy [Dong] citation supplies actual continuation edge. See DongJiInventory.md and Round2Research.md."
+    },
+    {
+      "command": "SAGEDOC_PYTHON=/opt/sage-10.9/bin/python /opt/sage-10.9/bin/python Proofs/Sorry/Mining/Enumerative/DongJiExperiments.py",
+      "result": "ROUND2 integrated check passed exit0/statusPASS in Sage10.9, internal elapsed0.250177s. Exact q0..2003; hand objects0..5; actual Sage partition iteration and ZZ[x] coefficients0..35 all agree with descending DP. A230..2000,B272..2000,I267..2000 all strictly positive; last nonpositives in1..2000 are229,271,266 respectively; predecessor negative witnesses and exact boundary windows retained. No universal inference or Lean evaluation bridge. Script SHA256ea17d99f958ac2c40c68c71a838605e16124457a171121397f0028a4c3310d9f; diagnostics and reproduction in DongJiExperiments.md; full integration log /tmp/enumerative-round2-new-sage.log."
+    },
+    {
+      "command": "python Proofs/Sorry/Mining/Enumerative/Round2Validate.py --lean-log /tmp/enumerative-round2-old-lean.log --lean-log /tmp/enumerative-round2-new-lean.log --source /tmp/yah/dl/01a17150-ed55-71aa-ab8a-e84987b5d2e7/arXiv-2303-05243/paper.tex",
+      "result": "PASS exit0. Seven old nonmanifest artifacts byte-identical, old paper and13 claim records unchanged. Source hash/72493bytes/1294lines and new Lean hash match. Exactly26 theorem axiom reports,5 explicit/transitive admissions,21 admission-free facts; unchanged binary counterexample theorem excludes sorryAx. Cumulative23 records:5formalized_sorry,1refuted,17blocked. This extra preservation/dependency check is not a schema substitute. Log /tmp/enumerative-round2-preservation.log."
+    },
+    {
+      "command": "python Programs/ConjectureMining/ledger.py --repo \"$PWD\" validate --json",
+      "result": "ROUND2 actual repository ledger passed exit0, diagnostics[]. Repository-wide manifest_count3; global status counts blocked22,duplicate0,formalized_sorry15,proved0,refuted1 include other teams and are not our subtree counts. Local cumulative counts5formalized_sorry,1refuted,17blocked across2papers/23records. Full log /tmp/enumerative-round2-ledger-final.log; accepted schema only, no custom replacement."
     }
   ]
 }
