@@ -1,5 +1,5 @@
 {
-  "round": 5,
+  "round": 6,
   "team": "enumerative",
   "seeds": [
     {
@@ -592,10 +592,10 @@
           "location": "revision44 %F: Barker May15 2017, recurrence n>=5 within (Start)/(End)",
           "kind": "conjecture",
           "statement": "For every integer index n>=5, a(n)=2*a(n-1)-a(n-2)+a(n-3)-2*a(n-4)+a(n-5), where a(n) counts the actual signed triples in %N at corrected natural offset0.",
-          "status": "blocked",
-          "lean_file": null,
-          "lean_declaration": null,
-          "notes": "Complete exact recurrence, coefficients, subtraction and first legal index retained. No arbitrary recurrence sequence replaces the actual count. Exact finite recurrence tests are external evidence only. Universal actual-count recurrence not formalized/proved this round; a future statement should use signed integer arithmetic for differences, not Nat truncated subtraction. It is not refuted merely because the adjacent printed GF is shifted."
+          "status": "formalized_sorry",
+          "lean_file": "Proofs/Sorry/Mining/Enumerative/A211480Recurrence.lean",
+          "lean_declaration": "Mining.Enumerative.A211480.barker_recurrence",
+          "notes": "Complete exact recurrence, coefficients, subtraction and first legal index retained. No arbitrary recurrence sequence replaces the actual count. Exact finite recurrence tests are external evidence only. Universal actual-count recurrence not formalized/proved this round; a future statement should use signed integer arithmetic for differences, not Nat truncated subtraction. It is not refuted merely because the adjacent printed GF is shifted. [ROUND6 COVERAGE FIX, not a new mining round: prior blocked status was an encoding omission, not source imprecision. Literal universal recurrence now stated with explicit sorry over actual signedTripleCount, n:Nat and 5<=n; every count cast to Int before arithmetic, natural subtraction only for legal indices. No proof attempted. Old Round5 audit/counts/validator/evidence retained as snapshots; follow-up full37-declaration audit has28 theorems/lemmas,26 admission-free,2 direct admissions,9 definitions. See Round6Review.md and follow-up logs.]"
         },
         {
           "id": "A211480-Etienne-compound-formula",
@@ -1146,6 +1146,14 @@
         "PartitionConjugation.card_card_parts_eq_eq_card_sup_parts_eq"
       ],
       "evidence": "Actual Nat.Partition exact-part finite class already exists in repository. Reuse explicit conjugation equality for exactly3 parts versus largest part3; generic infrastructure not prior proof of signed-box equality."
+    },
+    {
+      "relation": "formalizes",
+      "nodes": [
+        "A211480-Barker-recurrence",
+        "Mining.Enumerative.A211480.barker_recurrence"
+      ],
+      "evidence": "ROUND6 coverage-only fix: literal revision44 HTML148 recurrence, coefficients 2,-1,1,-2,1 and inclusive n>=5, over actual signedTripleCount with Int arithmetic; explicit sorry, not proved. Round6Review.md records independent source-to-code review and actual gates."
     }
   ],
   "frontier": [
@@ -1277,7 +1285,7 @@
     {
       "id": "R6-A211480-source-recurrence",
       "reason": "ACTIONABLE Barker n>=5 recurrence retained; literal printed GF and Etienne formulas refuted at corrected offset, not erased.",
-      "next_action": "Prove signed actual-count recurrence with signed integer subtraction after actual count bridge. If studying GF, keep original false shifted formula and a separately justified corrected series; do not silently fix source. Hurt2014 nonconjectural ones-count and Etienne2017 interleaving comments remain inventoried but unformalized, not new conjectures."
+      "next_action": "Prove signed actual-count recurrence with signed integer subtraction after actual count bridge. If studying GF, keep original false shifted formula and a separately justified corrected series; do not silently fix source. Hurt2014 nonconjectural ones-count and Etienne2017 interleaving comments remain inventoried but unformalized, not new conjectures. [ROUND6 COVERAGE FIX: precise source statement now formalized_sorry as A211480.barker_recurrence in A211480Recurrence.lean. Encoding omission closed; proof remains actionable. No proof or new mining work attempted; retain literal coefficients/domain and actual-count Int arithmetic.]"
     },
     {
       "id": "R5-A211480-discovery-bounded",
@@ -1421,6 +1429,10 @@
     {
       "command": "Independent exact-file source-to-code review r5-final-review against full pinned OEIS rev44 and all six integrated Lean modules; independent Sage rerun",
       "result": "PASS no actionable semantic defects. Reviewer read original all261HTML lines and current all4source conjectural occurrences, both joined Etienne expressions, actual object/partition boundaries, source inventory, experiment code and all theorem types. Read final successful build/full36axiom logs, did not independently rerun Lean. Independently reran retained Sage script exit0,internal0.193412s. Explicitly confirmed universal main remains unproved; source refutations are separate. Reviewed six Lean hashes retained in Round5Review.md. Final ledger/preservation are separate administrative gates."
+    },
+    {
+      "command": "ROUND6 coverage-only source audit; normal eight-target Lake build; direct new-module Lean check; full integrated axiom audit; independent read-only child review; actual ledger validate/merge; Round6Validate.py",
+      "result": "Coverage correction only, not a new mining round. One prior blocked record becomes formalized_sorry; zero new source claims, zero completed proofs. All old nonmanifest artifacts preserved byte-identically and old manifest histories retained. Commands, exact evidence and independent review recorded in Round6Review.md and Round6*.log/json. Final ledger and preservation gates execute after this manifest edit."
     }
   ]
 }

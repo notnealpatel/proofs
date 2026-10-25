@@ -1,0 +1,18 @@
+Int.ofNat : ℕ → ℤ
+Mining.Enumerative.A211480.barker_recurrence (n : ℕ) (hn : 5 ≤ n) :
+  ↑(Mining.Enumerative.A211480.signedTripleCount n) =
+    2 * ↑(Mining.Enumerative.A211480.signedTripleCount (n - 1)) -
+            ↑(Mining.Enumerative.A211480.signedTripleCount (n - 2)) +
+          ↑(Mining.Enumerative.A211480.signedTripleCount (n - 3)) -
+        2 * ↑(Mining.Enumerative.A211480.signedTripleCount (n - 4)) +
+      ↑(Mining.Enumerative.A211480.signedTripleCount (n - 5))
+theorem Mining.Enumerative.A211480.barker_recurrence : ∀ (n : ℕ),
+  5 ≤ n →
+    ↑(Mining.Enumerative.A211480.signedTripleCount n) =
+      2 * ↑(Mining.Enumerative.A211480.signedTripleCount (n - 1)) -
+              ↑(Mining.Enumerative.A211480.signedTripleCount (n - 2)) +
+            ↑(Mining.Enumerative.A211480.signedTripleCount (n - 3)) -
+          2 * ↑(Mining.Enumerative.A211480.signedTripleCount (n - 4)) +
+        ↑(Mining.Enumerative.A211480.signedTripleCount (n - 5)) :=
+fun n hn => sorry
+'Mining.Enumerative.A211480.barker_recurrence' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
