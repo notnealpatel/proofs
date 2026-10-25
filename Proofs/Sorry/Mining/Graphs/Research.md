@@ -259,3 +259,65 @@ team file is changed. The remaining blocker is source specification, not a
 failed elaboration. Round 3 should follow the selected direct citation,
 while preserving the bijection ambiguity and metadata discrepancy as visible,
 separate actions.
+
+
+---
+
+# Round 3: recovered source statements, blocked full coverage
+
+Started at accepted round2 base38525c193b5a93778dde2b5f6411eeb44d1bdb8b and
+followed CHVT, not an unrelated search. `round3-openalex.json` and
+`Round3Novelty.md` preserve actual bounded query directions, IDs, provider
+limitations and metadata/primary distinctions. CHVT primary retrieval failed;
+it is not treated as conjecture-free. The only fallback GGR1984 canonical
+announcement was read completely, including OCR checks; it is distinct from
+GGR1986. Source locations, source historical status and non-target extraction
+limitations are preserved in `Round3SourceInventory.md`.
+
+The initial round3 manifest mistakenly counted chart-specialized encodings as
+formalized_sorry for four full projective claims. The resumed user's coverage
+audit rejected that accounting; this correction supersedes those completion
+claims rather than weakening the source statements. **All four GGR original
+claims are now blocked**, their full statement fields are unchanged, completed
+Lean pointers are null, and notes give exact partial module/declaration links.
+No full-source equivalence theorem exists for any of them. Four new formalizes
+edges were corrected to explicit shared_object/partial-artifact edges.
+The source has two further qualitative blocked items; 0D counterparts remain
+properties of actual ideals, not invented universally quantified conjectures.
+
+The useful partial module models homogeneous evaluation kernels, actual variable
+multiplication, Artinian reduction quotients and annihilated socles. Independent
+review approved its explicitly chart-specialized statements, not full-source
+coverage. It found a low-severity arbitrary-generatorCount comment overstatement,
+corrected without changing definitions or theorem types. Over finite fields a
+projective equality-threshold configuration may have no chart representative:
+all3 points of P¹(F₂),n1,s3,d2. Thus a blanket coordinate-change equivalence
+cannot pay this debt. Other missing bridges include minimal-resolution ranks,
+all generator/socle degrees, binomial dimensions and generic-open equivalence.
+See `Round3Review.md` and `Round3Lean.md` for exact evidence and blockers.
+
+**Cumulative source status:22 items =5 accepted formalized_sorry +17 blocked;
+round3 contributes zero completed original-source formalizations.** Separate
+Lean trust accounting:5 accepted source admissions +4 chart-specialization
+admissions;41 support theorems (28 accepted+13 new) and35 additional new objects
+are audited without inherited admissions. Accepted MonomialGraphs.lean remains
+byte-identical. Source inventory completion, restricted elaboration and proof
+completion are not conflated. Modern open/resolved status is not established.
+
+The integrated exact QQ experiment already passed18 witnesses with Sage10.9
+and independent Fraction arithmetic. leandoc's homogeneousSubmodule exact query
+succeeded; sagedoc's matrix query uses explicit SAGEDOC_PYTHON. The original
+pre-integration ledger failure (missing pending writer file) and premature
+post-comment rerun/final-ledger claims were not counted as success. Both auditors
+have now actually rerun after final Lean comments/accounting corrections: exit0.
+The actual final ledger validation also exited0, diagnostics=[], saved in
+round3-ledger-validation.json; its3-manifest totals are repository-wide, not
+Graphs counts. round3_preservation.py and its JSON verify Graphs5/17 statuses,
+all six unchanged GGR source statement fields,19 untouched accepted files,
+old record preservation and Graphs-only scope (with explicit jj snapshot caveat).
+The initial false completion accounting is superseded, not silently retained.
+
+All changes are confined to Proofs/Sorry/Mining/Graphs; no new paper is selected
+in this wind-down. Cumulative provenance/frontier text from earlier rounds is
+retained. The next bounded action is the already-recorded full-projective and
+source-invariant coverage gap, not another discovery expansion.

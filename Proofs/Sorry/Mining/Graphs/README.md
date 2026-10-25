@@ -1,3 +1,78 @@
+# Graphs cumulative campaign — round 3
+
+## Final coverage disposition
+
+Followed the recorded CHVT frontier and made bounded actual OpenAlex queries.
+Known primary retrieval routes failed: CHVT remains retrieval-blocked, not
+conjecture-free. The single fallback, GGR's Torino42(2) **1984** ten-page primary
+announcement, was completely inventoried; it is not the later1986 full paper.
+
+**Round3 completes zero new full-source formalizations.** Its four precise
+original source claims (IGC, CMT, two historical resolved threshold values) are
+**blocked**: no proved equivalence relates the retained chart specializations
+to the complete projective source statements. Their original statement fields
+are unchanged. Four specialized declarations in `GGR1984.lean` remain useful
+partial artifacts with explicit admissions, separately accounted from completed
+source coverage; no formalizes edge claims otherwise. Over finite fields the
+threshold gap is substantive: three points of P¹(F₂) cannot fit in an affine
+chart with only two rational points. See `Round3Review.md` and `Round3Lean.md`.
+
+* **Cumulative source inventory:22 items =5 accepted formalized_sorry +17 blocked**;
+  zero proved/refuted/duplicate source claims. Three papers completely
+  inventoried plus one retrieval exclusion. Two accepted OEIS seeds retained.
+* **Lean trust inventory:5 accepted source admissions +4 separate specialized
+  admissions;41 proved support theorems** (28 accepted +13 new). The new auditor
+  additionally checks35 named objects. No support fact depends on sorryAx.
+* `MonomialGraphs.lean` is byte-identical to the accepted base. New objects are
+  actual homogeneous evaluation kernels, variable-product shadows, quotient
+  reductions and socles; the missing source-invariant and chart bridges remain
+  explicit blockers, not assumed support theorems.
+* Exact Sage10.9/QQ experiments retain18 configurations and actual multiplication/
+  socle certificates independently checked with Fraction arithmetic. All pass;
+  finite witness evidence does not prove genericity, full coverage or any source
+  conjecture. The 0D source counterparts are properties, not universal claims.
+
+Key artifacts: `Round3SourceInventory.md`, `Round3Novelty.md`, `Round3Lean.md`,
+`Round3Experiments.md`, `Round3Review.md`, documentation/OpenAlex JSON evidence,
+`round3_experiment.py` and results/log, `audit_round3_axioms.py`, both round3 Lean
+logs, `round3-ledger-validation.json`, cumulative `manifest.json` and `Research.md`.
+Final execution outcomes are recorded below.
+
+```sh
+python3 Proofs/Sorry/Mining/Graphs/audit_round3_axioms.py
+python3 Proofs/Sorry/Mining/Graphs/audit_axioms.py
+/opt/sage-10.9/bin/python Proofs/Sorry/Mining/Graphs/round3_experiment.py
+python3 Programs/ConjectureMining/ledger.py --repo . validate --json
+```
+
+## Final observed validation
+
+Both Lean auditors were rerun **after** the comment/accounting corrections and
+exited0; full logs confirm the support/admission separation above. The actual
+ledger validator exited0 with **no diagnostics**; `round3-ledger-validation.json`
+contains repository-wide totals for3 manifests, not Graphs-only totals. The
+Graphs-specific preservation checker asserts5 formalized_sorry +17 blocked,
+checks all6 GGR source statement fields are unchanged from the pre-correction
+snapshot, and verifies accepted objects/records are preserved:
+
+```sh
+python3 Proofs/Sorry/Mining/Graphs/round3_preservation.py > Proofs/Sorry/Mining/Graphs/round3-preservation-check.json
+```
+
+All19 untouched accepted files are byte-identical, including MonomialGraphs.lean;
+old README text is retained verbatim and Research as a prefix. The one old BV
+note is only appended. New files and explicit writes are Graphs-only; the saved
+jj diff inspection explicitly records its --ignore-working-copy snapshot limit.
+JSON/Python syntax and absence of binary/cache deliverables were also checked.
+
+The finite round ends here without selecting further papers. Future work should
+address the explicit full-projective/invariant-bridge blockers; source retrieval
+leads remain frontier records, not work completed in this round. No root imports,
+configuration changes or trunk adoption are included. Historical records follow
+verbatim, with their own round-local counts and then-actionable frontiers.
+
+---
+
 # Graphs cumulative campaign — rounds 1–2
 
 ## Current round-2 result
@@ -149,3 +224,5 @@ sources and degree shifts; inspect the sole returned indexed citing paper on
 rainbow coloring before selecting it; and check published versions/corrigenda
 for the full reading's genuine deletion-isomorphism errors. Those proof errors
 are **not** silently repaired or imported as verified supporting proofs.
+
+ROUND3 COVERAGE CAUTION: independent review passes the chart-specialized statements, not full arbitrary-field projective equivalence. Finite-field threshold examples may have no chart representative (all3 points of P¹(F₂),n=1,s=3,d=2). This is an explicit remaining formalization blocker, not a refutation or a source proof. See Round3Review.md and the projective-coverage frontier.

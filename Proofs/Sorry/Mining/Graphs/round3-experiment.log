@@ -1,0 +1,271 @@
+{
+  "software": {
+    "interpreter": "/opt/sage-10.9/bin/python",
+    "python": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+    "sage": "10.9",
+    "platform": "Linux-6.12.113-x86_64-with-glibc2.39",
+    "exact_field": "Rational Field (QQ)",
+    "independent_checker": "stdlib fractions.Fraction Gauss-Jordan elimination"
+  },
+  "bounds": {
+    "n_to_s_inclusive": {
+      "2": [
+        4,
+        10
+      ],
+      "3": [
+        5,
+        15
+      ]
+    },
+    "requirements": "s>n and d>=2",
+    "coordinate_box": [
+      -9,
+      9
+    ],
+    "maximum_attempts_per_case": 50,
+    "degrees_materialized": "0 through d+1 inclusive"
+  },
+  "case_count": 18,
+  "total_attempts": 18,
+  "total_failures": 0,
+  "all_cases_passed": true,
+  "case_summaries": [
+    {
+      "n": 2,
+      "s": 4,
+      "d": 2,
+      "threshold": false,
+      "shadow_rank": 6,
+      "shadow_target": 6,
+      "nu": 2,
+      "type": 1,
+      "type_expected": 1,
+      "attempts": 1,
+      "elapsed_seconds": 0.01859366102144122
+    },
+    {
+      "n": 2,
+      "s": 5,
+      "d": 2,
+      "threshold": false,
+      "shadow_rank": 3,
+      "shadow_target": 3,
+      "nu": 3,
+      "type": 2,
+      "type_expected": 2,
+      "attempts": 1,
+      "elapsed_seconds": 0.009724385978188366
+    },
+    {
+      "n": 2,
+      "s": 6,
+      "d": 2,
+      "threshold": true,
+      "shadow_rank": 0,
+      "shadow_target": 0,
+      "nu": 4,
+      "type": 3,
+      "type_expected": 3,
+      "attempts": 1,
+      "elapsed_seconds": 0.007661120966076851
+    },
+    {
+      "n": 2,
+      "s": 7,
+      "d": 3,
+      "threshold": false,
+      "shadow_rank": 8,
+      "shadow_target": 8,
+      "nu": 3,
+      "type": 2,
+      "type_expected": 2,
+      "attempts": 1,
+      "elapsed_seconds": 0.018814439012203366
+    },
+    {
+      "n": 2,
+      "s": 8,
+      "d": 3,
+      "threshold": false,
+      "shadow_rank": 6,
+      "shadow_target": 6,
+      "nu": 3,
+      "type": 2,
+      "type_expected": 2,
+      "attempts": 1,
+      "elapsed_seconds": 0.01740130002144724
+    },
+    {
+      "n": 2,
+      "s": 9,
+      "d": 3,
+      "threshold": false,
+      "shadow_rank": 3,
+      "shadow_target": 3,
+      "nu": 4,
+      "type": 3,
+      "type_expected": 3,
+      "attempts": 1,
+      "elapsed_seconds": 0.017070418049115688
+    },
+    {
+      "n": 2,
+      "s": 10,
+      "d": 3,
+      "threshold": true,
+      "shadow_rank": 0,
+      "shadow_target": 0,
+      "nu": 5,
+      "type": 4,
+      "type_expected": 4,
+      "attempts": 1,
+      "elapsed_seconds": 0.015295071003492922
+    },
+    {
+      "n": 3,
+      "s": 5,
+      "d": 2,
+      "threshold": false,
+      "shadow_rank": 15,
+      "shadow_target": 15,
+      "nu": 5,
+      "type": 1,
+      "type_expected": 1,
+      "attempts": 1,
+      "elapsed_seconds": 0.027333543985150754
+    },
+    {
+      "n": 3,
+      "s": 6,
+      "d": 2,
+      "threshold": false,
+      "shadow_rank": 14,
+      "shadow_target": 14,
+      "nu": 4,
+      "type": 2,
+      "type_expected": 2,
+      "attempts": 1,
+      "elapsed_seconds": 0.02678331796778366
+    },
+    {
+      "n": 3,
+      "s": 7,
+      "d": 2,
+      "threshold": false,
+      "shadow_rank": 12,
+      "shadow_target": 12,
+      "nu": 4,
+      "type": 3,
+      "type_expected": 3,
+      "attempts": 1,
+      "elapsed_seconds": 0.026450783014297485
+    },
+    {
+      "n": 3,
+      "s": 8,
+      "d": 2,
+      "threshold": false,
+      "shadow_rank": 8,
+      "shadow_target": 8,
+      "nu": 6,
+      "type": 4,
+      "type_expected": 4,
+      "attempts": 1,
+      "elapsed_seconds": 0.02718075696611777
+    },
+    {
+      "n": 3,
+      "s": 9,
+      "d": 2,
+      "threshold": false,
+      "shadow_rank": 4,
+      "shadow_target": 4,
+      "nu": 8,
+      "type": 5,
+      "type_expected": 5,
+      "attempts": 1,
+      "elapsed_seconds": 0.023631604970432818
+    },
+    {
+      "n": 3,
+      "s": 10,
+      "d": 2,
+      "threshold": true,
+      "shadow_rank": 0,
+      "shadow_target": 0,
+      "nu": 10,
+      "type": 6,
+      "type_expected": 6,
+      "attempts": 1,
+      "elapsed_seconds": 0.021159322001039982
+    },
+    {
+      "n": 3,
+      "s": 11,
+      "d": 3,
+      "threshold": false,
+      "shadow_rank": 24,
+      "shadow_target": 24,
+      "nu": 9,
+      "type": 4,
+      "type_expected": 4,
+      "attempts": 1,
+      "elapsed_seconds": 0.19486478494945914
+    },
+    {
+      "n": 3,
+      "s": 12,
+      "d": 3,
+      "threshold": false,
+      "shadow_rank": 23,
+      "shadow_target": 23,
+      "nu": 8,
+      "type": 2,
+      "type_expected": 2,
+      "attempts": 1,
+      "elapsed_seconds": 0.1300364009803161
+    },
+    {
+      "n": 3,
+      "s": 13,
+      "d": 3,
+      "threshold": false,
+      "shadow_rank": 22,
+      "shadow_target": 22,
+      "nu": 7,
+      "type": 3,
+      "type_expected": 3,
+      "attempts": 1,
+      "elapsed_seconds": 0.13068668701453134
+    },
+    {
+      "n": 3,
+      "s": 14,
+      "d": 3,
+      "threshold": false,
+      "shadow_rank": 21,
+      "shadow_target": 21,
+      "nu": 6,
+      "type": 4,
+      "type_expected": 4,
+      "attempts": 1,
+      "elapsed_seconds": 0.14826080400962383
+    },
+    {
+      "n": 3,
+      "s": 15,
+      "d": 3,
+      "threshold": false,
+      "shadow_rank": 20,
+      "shadow_target": 20,
+      "nu": 5,
+      "type": 5,
+      "type_expected": 5,
+      "attempts": 1,
+      "elapsed_seconds": 0.15010840800823644
+    }
+  ],
+  "elapsed_seconds": 1.0139621349517256,
+  "result_file": "/home/exedev/.yah/jj/01a17150-ed55-71aa-ab8a-e84987b5d2e7/workspaces/dispatch-LrdTfdP/Proofs/Sorry/Mining/Graphs/round3-experiment-results.json"
+}

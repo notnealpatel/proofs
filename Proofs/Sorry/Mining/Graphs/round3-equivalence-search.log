@@ -1,0 +1,77 @@
+Proofs/Analysis/LogConcaveConvolutionPreserved.lean:4:Source: Fabrizio Zanello, *Log-concavity of level Hilbert functions and
+Proofs/Analysis/LogConcaveConvolutionPreserved.lean:11:quantifying over pure O-sequences or Hilbert functions. Their identification
+Proofs/Combinatorics/SallyThreeGeneratedHilbert.lean:13:nor minimality of the generators is assumed: the injection uses neither.
+Proofs/Combinatorics/SallyThreeGeneratedHilbert.lean:52:/-- The Hilbert function `H(k) = #{x ∈ S : ord(x) = k}` of the semigroup ring
+Proofs/Combinatorics/SallyThreeGeneratedHilbert.lean:251:Hilbert function `H(k) = #{x ∈ ⟨n₁, n₂, n₃⟩ : ord(x) = k}` satisfies
+Proofs/Combinatorics/SallyThreeGeneratedHilbert.lean:286:form: for positive integers `n₁ < n₂ < n₃` the Hilbert function
+Proofs/Combinatorics/SemigroupTreeStrongGeneratorsRefutation.lean:26:* Generators are minimal generators: nonzero elements that are not a sum
+Proofs/Combinatorics/SemigroupTreeStrongGeneratorsRefutation.lean:52:/-- `x` is a (minimal) generator of `S`: a nonzero element of `S` that is not
+Proofs/Erdos/Erdos142/WeightedCapacity.lean:115:/-- Satisfiability check for the generic and covered certificates: one point,
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:9:`t` counts pseudo-Frobenius numbers, and `ν` counts minimal generators.
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:59:/-- The minimal generators of `S`: the minimal elements of `S \ {0}` for the order
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:62:def minimalGenerators (S : AddSubmonoid ℕ) : Set ℕ :=
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:65:/-- The embedding dimension `ν(S)`: the number of minimal generators. -/
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:67:  (minimalGenerators S).ncard
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:165:/-- The minimal generators of `S` are at most `2 f + 2`, so there are finitely many. -/
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:166:theorem minimalGenerators_finite (hf : IsGreatest ((S : Set ℕ)ᶜ) f) :
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:167:    (minimalGenerators S).Finite := by
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:177:minimal generators. -/
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:203:  have hmgen : m ∈ minimalGenerators S := by
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:209:  have hxgen : x ∈ minimalGenerators S := by
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:217:  have hsub : ({m, x} : Set ℕ) ⊆ minimalGenerators S := by
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:222:  have hcard := Set.ncard_le_ncard hsub (minimalGenerators_finite hf)
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:244:minimal generators other than `m`, and `x ↦ x + m` maps the pseudo-Frobenius
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:330:/-- The multiplicity `m` is a minimal generator. -/
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:331:theorem mem_minimalGenerators_of_isLeast (hm : IsLeast {x | x ∈ S ∧ 0 < x} m) :
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:332:    m ∈ minimalGenerators S := by
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:339:/-- A minimal generator other than `m` is a nonzero Apéry element
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:341:theorem mem_aperyPos_of_mem_minimalGenerators (hf : IsGreatest ((S : Set ℕ)ᶜ) f)
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:342:    (hm : IsLeast {x | x ∈ S ∧ 0 < x} m) {x : ℕ} (hx : x ∈ minimalGenerators S)
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:355:/-- If `u ∈ Ap(S) \ {0}` is not a minimal generator, it is a sum `a + b` of two
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:359:    (hgen : u ∉ minimalGenerators S) :
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:404:  have hfin := minimalGenerators_finite hf
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:410:    exact hfin.mem_toFinset.2 (mem_minimalGenerators_of_isLeast hm)
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:414:    exact mem_aperyPos_of_mem_minimalGenerators hf hm hx.2 hx.1
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:429:  have hnongen : ∀ u ∈ A \ G, u ∈ A ∧ u ∉ minimalGenerators S := by
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:554:  have h : minimalGenerators S35 = ↑({3, 5} : Finset ℕ) := by
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:556:    simp only [minimalGenerators, mem_S35, Set.mem_ofPred_eq, Finset.coe_insert,
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:626:  have h : minimalGenerators S7 = ↑({7, 8, 10, 19} : Finset ℕ) := by
+Proofs/Combinatorics/FrobergGottliebHaggkvistWilf.lean:628:    simp only [minimalGenerators, mem_S7, Set.mem_ofPred_eq, Finset.coe_insert,
+Proofs/Sorry/Erdos/Erdos142/SpectralDeficit.lean:327:/-- Joint ground truth for the generic theorem: the eight-point set
+Proofs/Sorry/AlgComplexity/Vp2/Apolarity.lean:212:with BB's min-truncated Hilbert function [arXiv:1910.01944, Thm 1.2].
+Proofs/Sorry/AlgComplexity/Vp2/Apolarity.lean:430:the min-truncated Hilbert function — the test says nothing at huge
+Proofs/Sorry/Quarantine/GroupCount/DennisSurjectivity.lean:125:defined.  The minimality conjunct is *degenerate* at this index: `m < 1`
+Proofs/Sorry/ShearEC/ShearQuadraticRank.lean:189:  · rw [← mem_homogeneousSubmodule] at hL ⊢
+Proofs/Sorry/ShearEC/ShearQuadraticRank.lean:245:    rw [← mem_homogeneousSubmodule]
+Proofs/Sorry/ShearEC/ShearQuadraticRank.lean:247:      ((mem_homogeneousSubmodule _ _).mpr ((hℓ r).mul (hℓ' r)))
+Proofs/Sorry/ShearEC/ShearQuadraticRank.lean:249:    rw [← mem_homogeneousSubmodule]
+Proofs/Sorry/ShearEC/ShearQuadraticRank.lean:251:      ((mem_homogeneousSubmodule _ _).mpr ((hℓ r).mul (hℓ' r)))
+Proofs/Sorry/ShearEC/ShearQuadraticRank.lean:269:  · rw [← mem_homogeneousSubmodule]
+Proofs/Sorry/ShearEC/ShearQuadraticRank.lean:271:      (Submodule.smul_mem _ _ ((mem_homogeneousSubmodule _ _).mpr hLj))
+Proofs/Sorry/ShearEC/ShearQuadraticRank.lean:272:      (Submodule.smul_mem _ _ ((mem_homogeneousSubmodule _ _).mpr hLi))
+Proofs/Sorry/ShearEC/ShearQuadraticRank.lean:367:    rw [← mem_homogeneousSubmodule]
+Proofs/Sorry/ShearEC/ShearQuadraticRank.lean:368:    exact Submodule.smul_mem _ _ ((mem_homogeneousSubmodule _ _).mpr (h1 r))
+Proofs/Sorry/ShearEC/ShearQuadraticRank.lean:373:      ((mem_homogeneousSubmodule _ _).mpr (isHomogeneous_C _ a))]
+Proofs/Sorry/ShearEC/ShearQuadraticRank.lean:376:    rw [homogeneousComponent_of_mem ((mem_homogeneousSubmodule _ _).mpr hL)]
+Proofs/Sorry/ShearEC/ShearQuadraticRank.lean:382:        ((mem_homogeneousSubmodule _ _).mpr ((h1 r).mul (h2 r))))]
+Proofs/Sorry/ShearEC/ShearQuadraticRank.lean:746:    rw [homogeneousComponent_of_mem ((mem_homogeneousSubmodule _ _).mpr
+Proofs/Sorry/BilinearComplexity/NormalizedBinaryCoverageTargetData.lean:11:two-versus-three endpoint splits. It proves generically that a successfully
+Proofs/Sorry/BilinearComplexity/FieldFiveToFourRegressionContextWIP.lean:517:/-- The local endpoint trace of the generic computed two-step constructor. -/
+Proofs/Sorry/BilinearComplexity/FieldFiveToFourRegressionContextFullDraft.lean:538:/-- The local endpoint trace of the generic computed two-step constructor. -/
+Proofs/Sorry/BilinearComplexity/BinaryAmbientCircuitModels.lean:519:/-- The generic abstract model retains the exact relation's ordered endpoint
+Proofs/Sorry/BilinearComplexity/BorderApolaritySlip.lean:17:The full criterion needs multigraded Hilbert functions, Hilbert functors and
+Proofs/Sorry/BilinearComplexity/BorderApolaritySlip.lean:56:- **Remaining target:** formalize the full Buczyńska–Buczyński / Conner–Harper–Landsberg border-apolarity criterion, including multigraded Hilbert functions, the relevant Hilbert scheme and `Slip` component/smoothability membership, Borel-fixed reduction, and completeness/soundness of the finite search algorithm over its stated field hypotheses.
+Proofs/Sorry/BilinearComplexity/BorderApolaritySlip.lean:70:states it. Fix r ≥ 1 and the generic Hilbert function
+Proofs/Sorry/BilinearComplexity/BorderApolaritySlip.lean:89:these spans is dense in σ_r(X), by the source's generic-point/density
+Proofs/Enumerative/NumericalSemigroupLeafInternal.lean:64:/-- `x` is a minimal generator of `S`: `x ∈ S \ {0}` and `x` is not a sum of two
+Proofs/Enumerative/NumericalSemigroupLeafInternal.lean:66:def IsMinimalGenerator (S : AddSubmonoid ℕ) (x : ℕ) : Prop :=
+Proofs/Enumerative/NumericalSemigroupLeafInternal.lean:69:/-- `S` is a leaf: every minimal generator lies below some gap of `S`, i.e. no
+Proofs/Enumerative/NumericalSemigroupLeafInternal.lean:70:minimal generator exceeds the Frobenius number (`μ(S) = 0`).  See
+Proofs/Enumerative/NumericalSemigroupLeafInternal.lean:74:  ∀ x, IsMinimalGenerator S x → ∃ y, y ∉ S ∧ x < y
+Proofs/Enumerative/NumericalSemigroupLeafInternal.lean:91:/-- With Frobenius number `F`, `S` is a leaf iff every minimal generator is `≤ F`
+Proofs/Enumerative/NumericalSemigroupLeafInternal.lean:94:    IsLeaf S ↔ ∀ x, IsMinimalGenerator S x → x ≤ F := by
+Proofs/Enumerative/NumericalSemigroupLeafInternal.lean:181:  · -- the least `x > F` with `m ∤ x` is a minimal generator above every gap
+Proofs/Enumerative/NumericalSemigroupLeafInternal.lean:194:    have hgen : IsMinimalGenerator (D m F) x := by
+Proofs/Enumerative/NumericalSemigroupLeafInternal.lean:220:minimal generator above `F`. -/
+Proofs/Enumerative/NumericalSemigroupLeafInternal.lean:225:  have hgen : IsMinimalGenerator S (F + 2) := by
+Proofs/Enumerative/NumericalSemigroupLeafInternal.lean:246:  have hnotgen : ¬ IsMinimalGenerator S (F + 3) := by

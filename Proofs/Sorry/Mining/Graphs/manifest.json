@@ -1,5 +1,5 @@
 {
-  "round": 2,
+  "round": 3,
   "team": "graphs",
   "seeds": [
     {
@@ -138,7 +138,7 @@
           "status": "blocked",
           "lean_file": null,
           "lean_declaration": null,
-          "notes": "Named-only historical item; blocked because this source does not provide hypotheses, quantifiers, or a conclusion. Refers to Geramita–Gregory–Roberts Theorem 4.7; not reconstructed from the name. Original and current status not established."
+          "notes": "Named-only historical item; blocked because this source does not provide hypotheses, quantifiers, or a conclusion. Refers to Geramita–Gregory–Roberts Theorem 4.7; not reconstructed from the name. Original and current status not established. ROUND3: statement now recovered independently from GGR1984 pp2–3 (GGR84-IGC-1D); this source-local named-only item remains blocked rather than rewriting prior provenance."
         },
         {
           "id": "BV-2013-PROSE-EXACT-VALUES",
@@ -189,6 +189,83 @@
           "lean_file": null,
           "lean_declaration": null,
           "notes": "Future method direction with unspecified easier and unspecified target improvement. The dimension-drop lemma is a proved source theorem, not an open conjecture. No unconstrained surrogate or dummy existence predicate used."
+        }
+      ]
+    },
+    {
+      "id": "10.1081/agb-100107953",
+      "title": "Computing the spreading and covering numbers",
+      "url": "https://doi.org/10.1081/agb-100107953",
+      "selection_reason": "ROUND3 explored accepted frontier, but excluded because primary full text not recovered: publisher403, DOI corporate homepage, known author/mirror/CiteSeerX fail. No content inventory inferred from metadata. See Round3SourceInventory.md.",
+      "inventory_complete": false,
+      "claims": []
+    },
+    {
+      "id": "GGR-1984-TORINO-42-2",
+      "title": "Monomial ideals and points in projective space (1984 primary announcement)",
+      "url": "https://seminariomatematico.polito.it/rendiconti/cartaceo/42-2/Volume%2042-2%20(1984)%20-%2001%20-%20Monomial%20ideals%20and%20points%20in%20projective%20space.pdf",
+      "selection_reason": "ONE authorized fallback after CHVT retrieval failure. Same authors/title and mathematical program as evidenced GGR1986 cited neighbor, but distinct ten-page canonical primary announcement explicitly without proofs. Entire ten pages read; all conjectural families/historical thresholds inventoried. Not an inventory of1986 paper.",
+      "inventory_complete": true,
+      "claims": [
+        {
+          "id": "GGR84-IGC-1D",
+          "location": "Section1 pp2–3 equations(1.1),(1.2)",
+          "kind": "conjecture",
+          "statement": "For each infinite field k and admissible n,s,d in the strict least-degree case, generically among distinct projective points in generic s-position, dim(R1 I_d)=min((n+1)dim I_d,dim I_{d+1}); equivalently the stated minimal-generator formula holds.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Historical GOII conjecture recalled by primary1984 announcement. Affine chart (1,a), actual point evaluation ideals and multiplication, nonempty principal-open genericity; not universal over generic-s-position configurations. 0D equation(1.4) defines satisfaction by J and is modeled only as a property, not an extra quantified conjecture. No present-day status claimed. See Round3SourceInventory.md and Round3Lean.md. BLOCKED SOURCE COVERAGE (corrected on resumed round): No formal equivalence between the full projective nonempty-open source formulation and the affine-chart principal-open certificate is proved; identification of the concrete graded generator/type expressions with the source invariants is also unproved. Partial artifact only: Proofs/Sorry/Mining/Graphs/GGR1984.lean, `GGR1984.ideal_generation_conjecture`; its admitted statement is explicitly chart-specialized and is NOT counted as a completed source formalization. The four specialized admissions are tracked separately in Round3Lean.md/Round3Review.md and by audit_round3_axioms.py. No source statement or quantifier has been weakened in this record."
+        },
+        {
+          "id": "GGR84-CMT-1D",
+          "location": "Section1 pp4–5 equations(1.5),(1.6)",
+          "kind": "conjecture",
+          "statement": "For each infinite field k and admissible strict n,s,d, the multiplication-induced phi:B_(d-1)→Hom(B1,Bd) of the regular Artinian point-ideal reduction generically has maximum rank, equivalently the stated Cohen–Macaulay type formula.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Historical Roberts conjecture. Genuine quotient multiplication/socle, not arbitrary linear maps. Generic nonempty open, independently stated from IGC. 0D counterpart defines a property only. No source characteristic-zero restriction or modern status inferred. BLOCKED SOURCE COVERAGE (corrected on resumed round): No formal equivalence between the full projective nonempty-open source formulation and the affine-chart principal-open certificate is proved; identification of the concrete graded generator/type expressions with the source invariants is also unproved. Partial artifact only: Proofs/Sorry/Mining/Graphs/GGR1984.lean, `GGR1984.cohen_macaulay_type_conjecture`; its admitted statement is explicitly chart-specialized and is NOT counted as a completed source formalization. The four specialized admissions are tracked separately in Round3Lean.md/Round3Review.md and by audit_round3_axioms.py. No source statement or quantifier has been weakened in this record."
+        },
+        {
+          "id": "GGR84-HIST-THRESHOLD-GENERATORS",
+          "location": "Section1 p2 equality-threshold paragraph",
+          "kind": "conjecture",
+          "statement": "When s=choose(d+n,n), all configurations of distinct points in generic s-position have minimal homogeneous generator count choose(d+n,n-1).",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Historical conjectured value reported already resolved in this primary source. Lean proof admitted, not claimed reproved. Chart formulation and actual graded generator count, equality case distinct from strict I_d nonzero setting. BLOCKED SOURCE COVERAGE (corrected on resumed round): Full arbitrary-field projective configurations are not modeled; finite-field instances may have no chart representative, e.g. all three points of P¹(F₂), n=1,s=3,d=2. No formal total-generator/full-type identification or full-source equivalence is proved. Partial artifact only: Proofs/Sorry/Mining/Graphs/GGR1984.lean, `GGR1984.threshold_generator_count`; its admitted statement is explicitly chart-specialized and is NOT counted as a completed source formalization. The four specialized admissions are tracked separately in Round3Lean.md/Round3Review.md and by audit_round3_axioms.py. No source statement or quantifier has been weakened in this record."
+        },
+        {
+          "id": "GGR84-HIST-THRESHOLD-TYPE",
+          "location": "Section1 p2 equality-threshold paragraph",
+          "kind": "conjecture",
+          "statement": "When s=choose(d+n,n), all configurations of distinct points in generic s-position have Cohen–Macaulay type choose(d+n-1,n-1).",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Historical conjectured value reported already resolved in source. Lean proof admitted; actual Artinian reduction socle invariant. No current open claim. BLOCKED SOURCE COVERAGE (corrected on resumed round): Full arbitrary-field projective configurations are not modeled; finite-field instances may have no chart representative, e.g. all three points of P¹(F₂), n=1,s=3,d=2. No formal total-generator/full-type identification or full-source equivalence is proved. Partial artifact only: Proofs/Sorry/Mining/Graphs/GGR1984.lean, `GGR1984.threshold_cohen_macaulay_type`; its admitted statement is explicitly chart-specialized and is NOT counted as a completed source formalization. The four specialized admissions are tracked separately in Round3Lean.md/Round3Review.md and by audit_round3_axioms.py. No source statement or quantifier has been weakened in this record."
+        },
+        {
+          "id": "GGR84-QUAL-LIFTABILITY",
+          "location": "Section1 p5 before Theorem1.8",
+          "kind": "problem",
+          "statement": "The authors know of no ideal which is not liftable.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Knowledge report only, not a universal liftability conjecture. Definition1.7 and positive monomial lifting theorem do not justify inventing a quantified assertion."
+        },
+        {
+          "id": "GGR84-QUAL-UNCOMPUTED-INVARIANTS",
+          "location": "Section3 opening p8",
+          "kind": "problem",
+          "statement": "The authors report only inequalities for rho3 and scattered results for n>3.",
+          "status": "blocked",
+          "lean_file": null,
+          "lean_declaration": null,
+          "notes": "Historical computation program without supplied unknown-parameter formula or terminal range. Later BV reports rho3 solved; retain1984 source-local gap without claiming present-day openness."
         }
       ]
     }
@@ -364,6 +441,98 @@
         "arXiv:1109.5847v2"
       ],
       "evidence": "All three canonical OEIS records fetched HTTP200 and source-linked. A053307(2q+1)=A000330(q+1) and A053307(2q)=A006527(q+1), with each canonical offset 0. Source proves these formulas. A000330 has an unrelated private rational sum-of-squares lemma in the corpus, so its formula is partial overlap, not a wholly novel seed. No parity formula is admitted as an open conjecture."
+    },
+    {
+      "relation": "shared_object",
+      "nodes": [
+        "10.1016/0022-4049(86)90029-0",
+        "GGR-1984-TORINO-42-2"
+      ],
+      "evidence": "Same authors/title and graph-to-monomial-lift program;1984 canonical primary announces results with full proofs elsewhere. Not a claim of version identity or physical citation of later paper."
+    },
+    {
+      "relation": "shared_object",
+      "nodes": [
+        "GGR-1984-TORINO-42-2",
+        "MonomialGraphs.graph"
+      ],
+      "evidence": "Primary1984 Section2 uses degree-d exponent vectors with one-unit transfer adjacency, equivalent accepted LCM-degree graph; independence size alpha differs from optimizer count a. New claims concern actual point ideal multiplication and socle, not graph inequalities alone."
+    },
+    {
+      "relation": "cites",
+      "nodes": [
+        "10.1081/agb-100107953",
+        "10.1007/b139094"
+      ],
+      "evidence": "ROUND3 OpenAlex W2003036858 references first5 valid distinct provider-ordered IDs of6 advisory indexed references, truncated=true: W1515761639 Combinatorics and Commutative Algebra. Metadata-only because CHVT primary inaccessible; not an exhaustive bibliography. Full provider evidence round3-openalex.json."
+    },
+    {
+      "relation": "cites",
+      "nodes": [
+        "10.1081/agb-100107953",
+        "10.1016/s0022-4049(97)00215-6"
+      ],
+      "evidence": "ROUND3 OpenAlex W2003036858 references first5 valid distinct provider-ordered IDs of6 advisory indexed references, truncated=true: W2027742133 Generating monomials in dimensions three and four. Metadata-only because CHVT primary inaccessible; not an exhaustive bibliography. Full provider evidence round3-openalex.json."
+    },
+    {
+      "relation": "cites",
+      "nodes": [
+        "10.1081/agb-100107953",
+        "10.1016/s0022-4049(96)00035-7"
+      ],
+      "evidence": "ROUND3 OpenAlex W2003036858 references first5 valid distinct provider-ordered IDs of6 advisory indexed references, truncated=true: W2041242728 Computation of Hilbert-Poincaré series. Metadata-only because CHVT primary inaccessible; not an exhaustive bibliography. Full provider evidence round3-openalex.json."
+    },
+    {
+      "relation": "cites",
+      "nodes": [
+        "10.1081/agb-100107953",
+        "10.1016/0747-7171(92)90024-x"
+      ],
+      "evidence": "ROUND3 OpenAlex W2003036858 references first5 valid distinct provider-ordered IDs of6 advisory indexed references, truncated=true: W2052636077 Computation of Hilbert functions. Metadata-only because CHVT primary inaccessible; not an exhaustive bibliography. Full provider evidence round3-openalex.json."
+    },
+    {
+      "relation": "cites",
+      "nodes": [
+        "10.1081/agb-100107953",
+        "10.1016/0022-4049(86)90029-0"
+      ],
+      "evidence": "ROUND3 OpenAlex W2003036858 references first5 valid distinct provider-ordered IDs of6 advisory indexed references, truncated=true: W2053808198 Monomial ideals and points in projective space. Metadata-only because CHVT primary inaccessible; not an exhaustive bibliography. Full provider evidence round3-openalex.json."
+    },
+    {
+      "relation": "shared_object",
+      "nodes": [
+        "GGR-1984-TORINO-42-2",
+        "GGR84-IGC-1D",
+        "GGR1984.ideal_generation_conjecture"
+      ],
+      "evidence": "PARTIAL ARTIFACT ONLY, not a full-source formalization edge: source claim remains blocked; linked Lean declaration is an admitted affine-chart specialization using actual multiplication/socle objects. No proved full-source equivalence. See Round3Lean.md/Round3Review.md."
+    },
+    {
+      "relation": "shared_object",
+      "nodes": [
+        "GGR-1984-TORINO-42-2",
+        "GGR84-CMT-1D",
+        "GGR1984.cohen_macaulay_type_conjecture"
+      ],
+      "evidence": "PARTIAL ARTIFACT ONLY, not a full-source formalization edge: source claim remains blocked; linked Lean declaration is an admitted affine-chart specialization using actual multiplication/socle objects. No proved full-source equivalence. See Round3Lean.md/Round3Review.md."
+    },
+    {
+      "relation": "shared_object",
+      "nodes": [
+        "GGR-1984-TORINO-42-2",
+        "GGR84-HIST-THRESHOLD-GENERATORS",
+        "GGR1984.threshold_generator_count"
+      ],
+      "evidence": "PARTIAL ARTIFACT ONLY, not a full-source formalization edge: source claim remains blocked; linked Lean declaration is an admitted affine-chart specialization using actual multiplication/socle objects. No proved full-source equivalence. See Round3Lean.md/Round3Review.md."
+    },
+    {
+      "relation": "shared_object",
+      "nodes": [
+        "GGR-1984-TORINO-42-2",
+        "GGR84-HIST-THRESHOLD-TYPE",
+        "GGR1984.threshold_cohen_macaulay_type"
+      ],
+      "evidence": "PARTIAL ARTIFACT ONLY, not a full-source formalization edge: source claim remains blocked; linked Lean declaration is an admitted affine-chart specialization using actual multiplication/socle objects. No proved full-source equivalence. See Round3Lean.md/Round3Review.md."
     }
   ],
   "frontier": [
@@ -389,8 +558,8 @@
     },
     {
       "id": "10.1081/agb-100107953",
-      "reason": "ROUND3 SELECTED, NOT READ: Carlini–Ha–Van Tuyl, Computing the spreading and covering numbers (2001). Evidenced twice: primary 1109.5847v2 introduction/bibliography explicitly cites it, OpenAlex W1495488601 references returns W2003036858, and round1 also indexed it. Same alpha/rho objects and simplicial-complex reformulation; a stronger next edge than unrelated topical search.",
-      "next_action": "Retrieve the known DOI directly and locate an accessible complete primary text (indexed alternate CiteSeerX 10.1.1.607.9600). Inventory every explicit conjecture/question including historical clauses; compare against both accepted inventories. Verify precise degree shift for rho and distinguish alpha from maximum-set count. Current record does not imply this paper has conjectures."
+      "reason": "ROUND3 SELECTED, NOT READ: Carlini–Ha–Van Tuyl, Computing the spreading and covering numbers (2001). Evidenced twice: primary 1109.5847v2 introduction/bibliography explicitly cites it, OpenAlex W1495488601 references returns W2003036858, and round1 also indexed it. Same alpha/rho objects and simplicial-complex reformulation; a stronger next edge than unrelated topical search. ROUND3 EXPLORED/RETRIEVAL-BLOCKED: exact known DOI, publisher, author IP/current mirror and CiteSeerX failed to deliver full primary text; no absence-of-conjectures conclusion.",
+      "next_action": "Retrieve the known DOI directly and locate an accessible complete primary text (indexed alternate CiteSeerX 10.1.1.607.9600). Inventory every explicit conjecture/question including historical clauses; compare against both accepted inventories. Verify precise degree shift for rho and distinguish alpha from maximum-set count. Current record does not imply this paper has conjectures. ROUND3 OUTCOME: excluded candidate; one fallback GGR1984 read fully. Round4 retrieve CHVT only through a new evidenced accessible copy, not blind repetition of failed endpoints."
     },
     {
       "id": "BV-2013-Q-3.2-BIJECTION",
@@ -401,6 +570,21 @@
       "id": "BV-2013-INDEX-DISCREPANCY",
       "reason": "ROUND2 observed OpenAlex W1495488601 indexed reference W1990461097 (An Algorithm to Calculate Optimal Homogeneous Systems of Parameters), absent from the seven-entry v2 bibliography. Metadata and primary citation lists differ.",
       "next_action": "If following this edge, first inspect v1/published bibliography and verify a physical citation; do not treat current metadata-only edge as a source-confirmed citation or exhaustiveness evidence."
+    },
+    {
+      "id": "10.1016/0022-4049(86)90029-0",
+      "reason": "ROUND3 NEXT primary full-proof GGR1986, cited by accepted BV primary and CHVT index; selected1984 announcement explicitly says full proofs elsewhere. Same author/title is not textual identity.",
+      "next_action": "Retrieve known DOI/accessible author primary, verify1984–1986 statement differences and full inventory before selecting. Distinguish source historical status from modern resolution. Inspect theorem2.7 negative-degree conventions before graph-method formalization."
+    },
+    {
+      "id": "GGR84-ORIGINAL-IGC-CMT",
+      "reason": "GGR1984 pp2–4 directly attributes IGC to Geramita–Orecchia J.Algebra78(1982)36–57 and CMT to Roberts CRMathRepAcadSciCanadaIII(1981)43–48.",
+      "next_action": "Choose at most one original primary for next complete reading; verify generic field scope and modern resolved status. Do not infer generic s-position means all ranks constant; keep Artinian satisfaction definitions separate from new conjectures."
+    },
+    {
+      "id": "GGR84-PROJECTIVE-COVERAGE",
+      "reason": "ROUND3 BLOCKED full projective equivalence: four source assertions encoded in affine chart; generic infinite-field chart equivalence and algebra invariant bridges unpaid. Finite-field equality thresholds may have no chart representative (P¹(F₂),s3,d2); blanket coordinate-change is not valid. RESUMED ACCOUNTING: all four original claims now blocked, not formalized_sorry; partial declarations retained separately without full-formalization edges.",
+      "next_action": "Prioritize genuine projective point/evaluation model and scalar-extension/regular-linear-form socle invariant for finite fields, or explicitly restrict claimed coverage. Prove generator and full-socle identification bridges. Do not label chart-only elaboration as full source coverage."
     }
   ],
   "checks": [
@@ -475,6 +659,34 @@
     {
       "command": "ROUND2 python3 Programs/ConjectureMining/ledger.py --repo . validate --json",
       "result": "PASS: Graphs round2 schema and declaration references valid; one present manifest; cumulative status_counts formalized_sorry=5 blocked=11 proved=0 refuted=0 duplicate=0. No errors or warnings; informational absent-manifest notices for Enumerative and NumberTheory only. Exact output retained in round2-ledger-validation.json."
+    },
+    {
+      "command": "python3 Proofs/Sorry/Mining/Graphs/audit_round3_axioms.py",
+      "result": "ROUND3 final post-comment/accounting rerun PASS exit0, exact GGR1984.lean with explicit autoImplicit=false:17 theorems(13 support,4 chart-specialization admissions separately tracked),35 named objects; precisely the four specialized declarations depend on sorryAx; zero completed new original-source formalizations. Full round3-lean-check.log."
+    },
+    {
+      "command": "python3 Proofs/Sorry/Mining/Graphs/audit_axioms.py",
+      "result": "ROUND3 final post-correction rerun PASS exit0 on byte-identical accepted module:33 named theorems,28 support sorry-free,exactly original5 source admissions; round3-accepted-lean-check.log."
+    },
+    {
+      "command": "/opt/sage-10.9/bin/python Proofs/Sorry/Mining/Graphs/round3_experiment.py",
+      "result": "ROUND3 integrated PASS18 QQ configurations n2/s4..10 and n3/s5..15,18 attempts zero rejected; exact actual evaluation/product/quotient/socle and independent Fraction ranks. Threshold branches checked. Bounded witnesses only; full results/log."
+    },
+    {
+      "command": "/home/exedev/go/bin/leandoc MvPolynomial.homogeneousSubmodule",
+      "result": "ROUND3 integrated PASS exact-mode real signature/source/body, round3-leandoc.json; source inspection/compiler probes establish further APIs. Sagedoc matrix under explicit Sage interpreter also retained."
+    },
+    {
+      "command": "python3 Programs/ConjectureMining/ledger.py --repo . validate --json",
+      "result": "ROUND3 final corrected-accounting validation PASS exit0, diagnostics=[];3 repository manifests. Graphs counts (independently asserted by preservation check):5 formalized_sorry +17 blocked. Repository-wide counts (NOT Graphs counts):15 formalized_sorry,34 blocked,1 refuted,0 proved/duplicate. Exact final schema/text-only output round3-ledger-validation.json; no semantic-coverage or proof claim. Initial pre-integration missing-file failure is superseded by actual final success."
+    },
+    {
+      "command": "Independent read-only source-to-Lean review of bbe397bde085b39e67c5b978a4c3ebadace0d80e",
+      "result": "PASS for documented chart-specialized statements; no high/medium defects; low generic generatorCount comment corrected without changing definitions/types. Full projective coverage explicitly incomplete, especially finite fields. Reviewer reran auditor exit0; Round3Review.md."
+    },
+    {
+      "command": "python3 Proofs/Sorry/Mining/Graphs/round3_preservation.py",
+      "result": "ROUND3 PASS: all19 unchanged accepted Graphs files byte-identical, including MonomialGraphs.lean and audit_axioms.py; old README retained verbatim, Research prefix intact, accepted seeds/claims/edges/checks unchanged except appended BV IGC note, old frontier text preserved as prefixes. Source accounting asserts5 formalized_sorry+17 blocked, all6 new source items blocked, four partial admissions separate and zero new GGR formalizes edges. Stored jj diff and all explicit writes confined to Graphs; --ignore-working-copy snapshot caveat retained. round3-preservation-check.json."
     }
   ]
 }

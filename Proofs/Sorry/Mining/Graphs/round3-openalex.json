@@ -1,0 +1,4381 @@
+{
+  "references_raw": {
+    "canonical_id": "W2003036858",
+    "count_scope": "provider reference count and indexed referenced_works entries; advisory, not the paper bibliography or exhaustive coverage",
+    "limit": 5,
+    "metadata": {
+      "summary": "Seed work W2003036858 cites 5 resolved works from 6 indexed references; results include abstracts, identifiers, retrieval URLs, alternate locations, versions, access, citations, and provider provenance.",
+      "fields": [
+        {
+          "path": "/requested_id",
+          "description": "Requested DOI identifier"
+        },
+        {
+          "path": "/canonical_id",
+          "description": "Canonical OpenAlex work ID"
+        },
+        {
+          "path": "/seed/openalex_id",
+          "description": "Seed work OpenAlex ID"
+        },
+        {
+          "path": "/seed/abstract_state",
+          "description": "Seed abstract availability"
+        },
+        {
+          "path": "/seed/abstract",
+          "description": "Seed abstract text"
+        },
+        {
+          "path": "/results/0/retrieval_refs",
+          "description": "Typed retrieval URLs for first cited work"
+        },
+        {
+          "path": "/provider_responses/1/results/0/locations",
+          "description": "Alternate locations, versions, licenses, and provenance"
+        },
+        {
+          "path": "/provider_responses/1/results/2/referenced_works",
+          "description": "Citation relation list for a resolved cited work"
+        }
+      ]
+    },
+    "operation": "references",
+    "provider_count": 6,
+    "provider_responses": [
+      {
+        "meta": {
+          "count": 1,
+          "db_response_time_ms": 9,
+          "page": 1,
+          "per_page": 5,
+          "groups_count": null,
+          "x_query": {
+            "oql": "get works where DOI is https://doi.org/10.1081/agb-100107953",
+            "x_new_oql": "get works where DOI is https://doi.org/10.1081/agb-100107953",
+            "oqo": {
+              "get_rows": "works",
+              "filter_rows": [
+                {
+                  "column_id": "doi",
+                  "value": "https://doi.org/10.1081/agb-100107953"
+                }
+              ]
+            },
+            "url": "/works?filter=doi:https:%2F%2Fdoi.org%2F10.1081%2Fagb-100107953&per_page=5",
+            "order": "most cited (age-adjusted) first",
+            "order_default": true
+          },
+          "cost_usd": 0.0001
+        },
+        "results": [
+          {
+            "id": "https://openalex.org/W2003036858",
+            "doi": "https://doi.org/10.1081/agb-100107953",
+            "title": "COMPUTING THE SPREADING AND COVERING NUMBERS",
+            "display_name": "COMPUTING THE SPREADING AND COVERING NUMBERS",
+            "publication_year": 2001,
+            "publication_date": "2001-01-01",
+            "ids": {
+              "openalex": "https://openalex.org/W2003036858",
+              "doi": "https://doi.org/10.1081/agb-100107953",
+              "mag": "2003036858"
+            },
+            "language": "en",
+            "primary_location": {
+              "id": "doi:10.1081/agb-100107953",
+              "doi": "https://doi.org/10.1081/agb-100107953",
+              "is_oa": false,
+              "landing_page_url": "https://doi.org/10.1081/agb-100107953",
+              "pdf_url": null,
+              "source": {
+                "id": "https://openalex.org/S53865935",
+                "display_name": "Communications in Algebra",
+                "issn_l": "0092-7872",
+                "issn": [
+                  "0092-7872",
+                  "1532-4125"
+                ],
+                "is_oa": false,
+                "is_in_doaj": false,
+                "is_core": true,
+                "listed_in": [
+                  "cwts-core",
+                  "dongbi-b",
+                  "jufo-1",
+                  "norway-1",
+                  "poland-70",
+                  "russia-white-list-3"
+                ],
+                "host_organization": "https://openalex.org/P4310320547",
+                "host_organization_name": "Taylor & Francis",
+                "host_organization_lineage": [
+                  "https://openalex.org/P4310320547",
+                  "https://openalex.org/P4310320449"
+                ],
+                "host_organization_lineage_names": [
+                  "Taylor & Francis",
+                  "Informa"
+                ],
+                "type": "journal"
+              },
+              "license": null,
+              "license_id": null,
+              "version": "publishedVersion",
+              "is_accepted": true,
+              "is_published": true,
+              "raw_source_name": "Communications in Algebra",
+              "raw_type": "journal-article"
+            },
+            "volume": null,
+            "type": "article",
+            "indexed_in": [
+              "crossref"
+            ],
+            "open_access": {
+              "is_oa": false,
+              "oa_status": "closed",
+              "oa_url": null,
+              "any_repository_has_fulltext": false
+            },
+            "authorships": [
+              {
+                "author_position": "first",
+                "author": {
+                  "id": "https://openalex.org/A5074032970",
+                  "display_name": "Enrico Carlini",
+                  "orcid": "https://orcid.org/0000-0003-4091-2867",
+                  "observed_orcids": [
+                    "https://orcid.org/0000-0003-4091-2867"
+                  ]
+                },
+                "institutions": [
+                  {
+                    "id": "https://openalex.org/I25217355",
+                    "display_name": "University of Pavia",
+                    "ror": "https://ror.org/00s6t1f81",
+                    "country_code": "IT",
+                    "type": "education",
+                    "lineage": [
+                      "https://openalex.org/I25217355"
+                    ]
+                  }
+                ],
+                "countries": [
+                  "IT"
+                ],
+                "is_corresponding": false,
+                "raw_author_name": "Enrico Carlini",
+                "raw_affiliation_strings": [
+                  "Dipartimento di Matematica , Universit\u00e0 degli studi di Pavia , Via Ferrata 1, Pavia, 27100, Italy"
+                ],
+                "raw_orcid": null,
+                "affiliations": [
+                  {
+                    "raw_affiliation_string": "Dipartimento di Matematica , Universit\u00e0 degli studi di Pavia , Via Ferrata 1, Pavia, 27100, Italy",
+                    "institution_ids": [
+                      "https://openalex.org/I25217355"
+                    ]
+                  }
+                ]
+              },
+              {
+                "author_position": "middle",
+                "author": {
+                  "id": "https://openalex.org/A5065706599",
+                  "display_name": "Huy T\u00e0i H\u00e0",
+                  "orcid": "https://orcid.org/0000-0002-6002-3453",
+                  "observed_orcids": [
+                    "https://orcid.org/0000-0002-6002-3453"
+                  ]
+                },
+                "institutions": [
+                  {
+                    "id": "https://openalex.org/I4210148301",
+                    "display_name": "Institute of Mathematics",
+                    "ror": "https://ror.org/04jr71r83",
+                    "country_code": "VN",
+                    "type": "facility",
+                    "lineage": [
+                      "https://openalex.org/I4210148301",
+                      "https://openalex.org/I70349855"
+                    ]
+                  }
+                ],
+                "countries": [
+                  "VN"
+                ],
+                "is_corresponding": false,
+                "raw_author_name": "Huy H\u00e0",
+                "raw_affiliation_strings": [
+                  "Institute of Mathematics , Box 631, B\u00f2 H\u00f4, H\u00e0n\u00f4i, 10000, Vietnam"
+                ],
+                "raw_orcid": null,
+                "affiliations": [
+                  {
+                    "raw_affiliation_string": "Institute of Mathematics , Box 631, B\u00f2 H\u00f4, H\u00e0n\u00f4i, 10000, Vietnam",
+                    "institution_ids": [
+                      "https://openalex.org/I4210148301"
+                    ]
+                  }
+                ]
+              },
+              {
+                "author_position": "last",
+                "author": {
+                  "id": "https://openalex.org/A5025446621",
+                  "display_name": "Adam Van Tuyl",
+                  "orcid": "https://orcid.org/0000-0002-6799-6653",
+                  "observed_orcids": [
+                    "https://orcid.org/0000-0002-6799-6653"
+                  ]
+                },
+                "institutions": [
+                  {
+                    "id": "https://openalex.org/I204722609",
+                    "display_name": "Queen's University",
+                    "ror": "https://ror.org/02y72wh86",
+                    "country_code": "CA",
+                    "type": "education",
+                    "lineage": [
+                      "https://openalex.org/I204722609"
+                    ]
+                  }
+                ],
+                "countries": [
+                  "CA"
+                ],
+                "is_corresponding": false,
+                "raw_author_name": "Adam Tuyl",
+                "raw_affiliation_strings": [
+                  "Department of Mathematics and Statistics, Queen\u05f3s University, Kingston, ON K7L 3N6, Canada"
+                ],
+                "raw_orcid": null,
+                "affiliations": [
+                  {
+                    "raw_affiliation_string": "Department of Mathematics and Statistics, Queen\u05f3s University, Kingston, ON K7L 3N6, Canada",
+                    "institution_ids": [
+                      "https://openalex.org/I204722609"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "institutions": [],
+            "countries_distinct_count": 3,
+            "institutions_distinct_count": 3,
+            "corresponding_author_ids": [],
+            "corresponding_institution_ids": [],
+            "apc_list": null,
+            "apc_paid": null,
+            "fwci": 0.0,
+            "has_fulltext": false,
+            "cited_by_count": 3,
+            "citation_normalized_percentile": {
+              "value": 0.1519076,
+              "is_in_top_1_percent": false,
+              "is_in_top_10_percent": false
+            },
+            "cited_by_percentile_year": {
+              "min": 88,
+              "max": 94
+            },
+            "biblio": {
+              "volume": "29",
+              "issue": "12",
+              "first_page": "5687",
+              "last_page": "5699"
+            },
+            "is_retracted": false,
+            "is_paratext": false,
+            "is_xpac": false,
+            "primary_topic": {
+              "id": "https://openalex.org/T12069",
+              "display_name": "Commutative Algebra and Its Applications",
+              "score": 0.9779999852180481,
+              "subfield": {
+                "id": "https://openalex.org/subfields/2602",
+                "display_name": "Algebra and Number Theory"
+              },
+              "field": {
+                "id": "https://openalex.org/fields/26",
+                "display_name": "Mathematics"
+              },
+              "domain": {
+                "id": "https://openalex.org/domains/3",
+                "display_name": "Physical Sciences"
+              }
+            },
+            "topics": [
+              {
+                "id": "https://openalex.org/T12069",
+                "display_name": "Commutative Algebra and Its Applications",
+                "score": 0.9779999852180481,
+                "subfield": {
+                  "id": "https://openalex.org/subfields/2602",
+                  "display_name": "Algebra and Number Theory"
+                },
+                "field": {
+                  "id": "https://openalex.org/fields/26",
+                  "display_name": "Mathematics"
+                },
+                "domain": {
+                  "id": "https://openalex.org/domains/3",
+                  "display_name": "Physical Sciences"
+                }
+              },
+              {
+                "id": "https://openalex.org/T10948",
+                "display_name": "Advanced Combinatorial Mathematics",
+                "score": 0.019099999219179153,
+                "subfield": {
+                  "id": "https://openalex.org/subfields/2607",
+                  "display_name": "Discrete Mathematics and Combinatorics"
+                },
+                "field": {
+                  "id": "https://openalex.org/fields/26",
+                  "display_name": "Mathematics"
+                },
+                "domain": {
+                  "id": "https://openalex.org/domains/3",
+                  "display_name": "Physical Sciences"
+                }
+              },
+              {
+                "id": "https://openalex.org/T11435",
+                "display_name": "Polynomial and algebraic computation",
+                "score": 0.0010000000474974513,
+                "subfield": {
+                  "id": "https://openalex.org/subfields/1703",
+                  "display_name": "Computational Theory and Mathematics"
+                },
+                "field": {
+                  "id": "https://openalex.org/fields/17",
+                  "display_name": "Computer Science"
+                },
+                "domain": {
+                  "id": "https://openalex.org/domains/3",
+                  "display_name": "Physical Sciences"
+                }
+              }
+            ],
+            "keywords": [
+              {
+                "id": "https://openalex.org/keywords/covering-number",
+                "display_name": "covering number",
+                "score": 0.9990000128746033
+              },
+              {
+                "id": "https://openalex.org/keywords/polynomial-rings",
+                "display_name": "polynomial rings",
+                "score": 0.49000000953674316
+              },
+              {
+                "id": "https://openalex.org/keywords/simplicial-complex",
+                "display_name": "simplicial complexes",
+                "score": 0.9399999976158142
+              },
+              {
+                "id": "https://openalex.org/keywords/hilbert-functions",
+                "display_name": "Hilbert functions",
+                "score": 0.5509999990463257
+              },
+              {
+                "id": "https://openalex.org/keywords/monomial-ideals",
+                "display_name": "monomial ideals",
+                "score": 0.6660000085830688
+              }
+            ],
+            "concepts": [
+              {
+                "id": "https://openalex.org/C33923547",
+                "wikidata": "https://www.wikidata.org/wiki/Q395",
+                "display_name": "Mathematics",
+                "level": 0,
+                "score": 0.722857654094696
+              }
+            ],
+            "mesh": [],
+            "locations_count": 2,
+            "locations": [
+              {
+                "id": "doi:10.1081/agb-100107953",
+                "doi": "https://doi.org/10.1081/agb-100107953",
+                "is_oa": false,
+                "landing_page_url": "https://doi.org/10.1081/agb-100107953",
+                "pdf_url": null,
+                "source": {
+                  "id": "https://openalex.org/S53865935",
+                  "display_name": "Communications in Algebra",
+                  "issn_l": "0092-7872",
+                  "issn": [
+                    "0092-7872",
+                    "1532-4125"
+                  ],
+                  "is_oa": false,
+                  "is_in_doaj": false,
+                  "is_core": true,
+                  "listed_in": [
+                    "cwts-core",
+                    "dongbi-b",
+                    "jufo-1",
+                    "norway-1",
+                    "poland-70",
+                    "russia-white-list-3"
+                  ],
+                  "host_organization": "https://openalex.org/P4310320547",
+                  "host_organization_name": "Taylor & Francis",
+                  "host_organization_lineage": [
+                    "https://openalex.org/P4310320547",
+                    "https://openalex.org/P4310320449"
+                  ],
+                  "host_organization_lineage_names": [
+                    "Taylor & Francis",
+                    "Informa"
+                  ],
+                  "type": "journal"
+                },
+                "license": null,
+                "license_id": null,
+                "version": "publishedVersion",
+                "is_accepted": true,
+                "is_published": true,
+                "raw_source_name": "Communications in Algebra",
+                "raw_type": "journal-article"
+              },
+              {
+                "id": "pmh:oai:CiteSeerX.psu:10.1.1.607.9600",
+                "doi": null,
+                "is_oa": false,
+                "landing_page_url": "http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.607.9600",
+                "pdf_url": null,
+                "source": null,
+                "license": null,
+                "license_id": null,
+                "version": "submittedVersion",
+                "is_accepted": false,
+                "is_published": false,
+                "raw_source_name": "http://129.81.170.14/~tai/papers/sprdcvr4.pdf",
+                "raw_type": "text"
+              }
+            ],
+            "best_oa_location": null,
+            "sustainable_development_goals": [],
+            "sustainable_development_goals_aurora": [],
+            "study_designs": [],
+            "awards": [],
+            "funders": [],
+            "has_content": {
+              "grobid_xml": false,
+              "pdf": false
+            },
+            "content_urls": null,
+            "referenced_works_count": 6,
+            "referenced_works": [
+              "https://openalex.org/W1515761639",
+              "https://openalex.org/W2027742133",
+              "https://openalex.org/W2041242728",
+              "https://openalex.org/W2052636077",
+              "https://openalex.org/W2053808198",
+              "https://openalex.org/W2133811822"
+            ],
+            "related_works": [
+              "https://openalex.org/W1979597421",
+              "https://openalex.org/W2007980826",
+              "https://openalex.org/W4245490552",
+              "https://openalex.org/W4225152035",
+              "https://openalex.org/W2061531152",
+              "https://openalex.org/W3002753104",
+              "https://openalex.org/W2077600819",
+              "https://openalex.org/W1587224694",
+              "https://openalex.org/W2911598644",
+              "https://openalex.org/W2142036596"
+            ],
+            "abstract_inverted_index": {
+              "Abstract.": [
+                0
+              ],
+              "Let": [
+                1
+              ],
+              "S": [
+                2
+              ],
+              "=": [
+                3,
+                28,
+                38,
+                44,
+                53
+              ],
+              "k[x1,...,": [
+                4
+              ],
+              "xn],": [
+                5
+              ],
+              "d": [
+                6,
+                23
+              ],
+              "a": [
+                7
+              ],
+              "positive": [
+                8
+              ],
+              "integer,": [
+                9
+              ],
+              "and": [
+                10,
+                41,
+                58,
+                65
+              ],
+              "suppose": [
+                11
+              ],
+              "that": [
+                12,
+                77
+              ],
+              "Sd": [
+                13
+              ],
+              "is": [
+                14
+              ],
+              "the": [
+                15,
+                62
+              ],
+              "vector": [
+                16
+              ],
+              "space": [
+                17
+              ],
+              "of": [
+                18,
+                21,
+                34,
+                50
+              ],
+              "all": [
+                19
+              ],
+              "polynomials": [
+                20
+              ],
+              "degree": [
+                22
+              ],
+              "in": [
+                24
+              ],
+              "S.": [
+                25
+              ],
+              "Define": [
+                26
+              ],
+              "\u03b1n(d):": [
+                27
+              ],
+              "max{dimk": [
+                29
+              ],
+              "V": [
+                30,
+                46
+              ],
+              "|V": [
+                31,
+                47
+              ],
+              "monomial": [
+                32,
+                48
+              ],
+              "subspace": [
+                33,
+                49
+              ],
+              "Sd,": [
+                35,
+                51
+              ],
+              "dimk": [
+                36
+              ],
+              "S1V": [
+                37,
+                52
+              ],
+              "ndimk": [
+                39
+              ],
+              "V}": [
+                40
+              ],
+              "\u03c1n(d+": [
+                42
+              ],
+              "1):": [
+                43
+              ],
+              "min{dimk": [
+                45
+              ],
+              "Sd+1}.": [
+                54
+              ],
+              "The": [
+                55
+              ],
+              "numbers": [
+                56,
+                64,
+                76
+              ],
+              "\u03b1n(d)": [
+                57
+              ],
+              "\u03c1n(d+1)": [
+                59
+              ],
+              "are": [
+                60
+              ],
+              "called": [
+                61
+              ],
+              "spreading": [
+                63
+              ],
+              "cover-ing": [
+                66
+              ],
+              "numbers,": [
+                67
+              ],
+              "respectively.": [
+                68
+              ],
+              "We": [
+                69
+              ],
+              "describe": [
+                70
+              ],
+              "an": [
+                71
+              ],
+              "approach": [
+                72
+              ],
+              "to": [
+                73
+              ],
+              "calculate": [
+                74
+              ],
+              "these": [
+                75
+              ],
+              "uses": [
+                78
+              ],
+              "simplicial": [
+                79
+              ],
+              "complexes.": [
+                80
+              ],
+              "1.": [
+                81
+              ]
+            },
+            "counts_by_year": [
+              {
+                "year": 2021,
+                "cited_by_count": 1
+              },
+              {
+                "year": 2013,
+                "cited_by_count": 1
+              }
+            ],
+            "updated_date": "2026-08-26T07:47:46.906454",
+            "created_date": "2025-10-10T00:00:00"
+          }
+        ],
+        "group_by": []
+      },
+      {
+        "meta": {
+          "count": 5,
+          "db_response_time_ms": 10,
+          "page": 1,
+          "per_page": 5,
+          "groups_count": null,
+          "x_query": {
+            "oql": "get works where openalex id is (W1515761639 or W2027742133 or W2041242728 or W2052636077 or W2053808198)",
+            "x_new_oql": "get works where openalex id is (W1515761639 or W2027742133 or W2041242728 or W2052636077 or W2053808198)",
+            "oqo": {
+              "get_rows": "works",
+              "filter_rows": [
+                {
+                  "join": "or",
+                  "filters": [
+                    {
+                      "column_id": "ids.openalex",
+                      "value": "W1515761639"
+                    },
+                    {
+                      "column_id": "ids.openalex",
+                      "value": "W2027742133"
+                    },
+                    {
+                      "column_id": "ids.openalex",
+                      "value": "W2041242728"
+                    },
+                    {
+                      "column_id": "ids.openalex",
+                      "value": "W2052636077"
+                    },
+                    {
+                      "column_id": "ids.openalex",
+                      "value": "W2053808198"
+                    }
+                  ]
+                }
+              ]
+            },
+            "url": "/works?filter=ids.openalex:W1515761639|W2027742133|W2041242728|W2052636077|W2053808198&per_page=5",
+            "order": "most cited (age-adjusted) first",
+            "order_default": true
+          },
+          "cost_usd": 0.0001
+        },
+        "results": [
+          {
+            "id": "https://openalex.org/W1515761639",
+            "doi": "https://doi.org/10.1007/b139094",
+            "title": "Combinatorics and Commutative Algebra",
+            "display_name": "Combinatorics and Commutative Algebra",
+            "publication_year": 1996,
+            "publication_date": "1996-01-01",
+            "ids": {
+              "openalex": "https://openalex.org/W1515761639",
+              "doi": "https://doi.org/10.1007/b139094",
+              "mag": "1515761639"
+            },
+            "language": "en",
+            "primary_location": {
+              "id": "doi:10.1007/b139094",
+              "doi": "https://doi.org/10.1007/b139094",
+              "is_oa": false,
+              "landing_page_url": "https://doi.org/10.1007/b139094",
+              "pdf_url": null,
+              "source": {
+                "id": "https://openalex.org/S4306462921",
+                "display_name": "Birkh\u00e4user Boston eBooks",
+                "issn_l": null,
+                "issn": null,
+                "is_oa": false,
+                "is_in_doaj": false,
+                "is_core": false,
+                "listed_in": [],
+                "host_organization": null,
+                "host_organization_name": null,
+                "host_organization_lineage": [],
+                "host_organization_lineage_names": [],
+                "type": "ebook platform"
+              },
+              "license": null,
+              "license_id": null,
+              "version": "publishedVersion",
+              "is_accepted": true,
+              "is_published": true,
+              "raw_source_name": "Progress in Mathematics",
+              "raw_type": "book"
+            },
+            "volume": null,
+            "type": "book",
+            "indexed_in": [
+              "crossref"
+            ],
+            "open_access": {
+              "is_oa": false,
+              "oa_status": "closed",
+              "oa_url": null,
+              "any_repository_has_fulltext": false
+            },
+            "authorships": [
+              {
+                "author_position": "first",
+                "author": {
+                  "id": "https://openalex.org/A5079674634",
+                  "display_name": "Richard P. Stanley",
+                  "orcid": "https://orcid.org/0000-0003-3123-8241",
+                  "observed_orcids": [
+                    "https://orcid.org/0000-0003-3123-8241"
+                  ]
+                },
+                "institutions": [
+                  {
+                    "id": "https://openalex.org/I63966007",
+                    "display_name": "Massachusetts Institute of Technology",
+                    "ror": "https://ror.org/042nb2s44",
+                    "country_code": "US",
+                    "type": "education",
+                    "lineage": [
+                      "https://openalex.org/I63966007"
+                    ]
+                  }
+                ],
+                "countries": [
+                  "US"
+                ],
+                "is_corresponding": true,
+                "raw_author_name": "Stanley, Richard P. 1944-",
+                "raw_affiliation_strings": [
+                  "Department of Mathematics, Massachusetts Institute of Technology, Cambridge"
+                ],
+                "raw_orcid": null,
+                "affiliations": [
+                  {
+                    "raw_affiliation_string": "Department of Mathematics, Massachusetts Institute of Technology, Cambridge",
+                    "institution_ids": [
+                      "https://openalex.org/I63966007"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "institutions": [],
+            "countries_distinct_count": 1,
+            "institutions_distinct_count": 1,
+            "corresponding_author_ids": [
+              "https://openalex.org/A5079674634"
+            ],
+            "corresponding_institution_ids": [
+              "https://openalex.org/I63966007"
+            ],
+            "apc_list": null,
+            "apc_paid": null,
+            "fwci": 14.4731,
+            "has_fulltext": true,
+            "cited_by_count": 1204,
+            "citation_normalized_percentile": {
+              "value": 1.0,
+              "is_in_top_1_percent": true,
+              "is_in_top_10_percent": true
+            },
+            "cited_by_percentile_year": {
+              "min": 99,
+              "max": 100
+            },
+            "biblio": {
+              "volume": null,
+              "issue": null,
+              "first_page": null,
+              "last_page": null
+            },
+            "is_retracted": false,
+            "is_paratext": false,
+            "is_xpac": false,
+            "primary_topic": {
+              "id": "https://openalex.org/T12069",
+              "display_name": "Commutative Algebra and Its Applications",
+              "score": 0.725600004196167,
+              "subfield": {
+                "id": "https://openalex.org/subfields/2602",
+                "display_name": "Algebra and Number Theory"
+              },
+              "field": {
+                "id": "https://openalex.org/fields/26",
+                "display_name": "Mathematics"
+              },
+              "domain": {
+                "id": "https://openalex.org/domains/3",
+                "display_name": "Physical Sciences"
+              }
+            },
+            "topics": [
+              {
+                "id": "https://openalex.org/T12069",
+                "display_name": "Commutative Algebra and Its Applications",
+                "score": 0.725600004196167,
+                "subfield": {
+                  "id": "https://openalex.org/subfields/2602",
+                  "display_name": "Algebra and Number Theory"
+                },
+                "field": {
+                  "id": "https://openalex.org/fields/26",
+                  "display_name": "Mathematics"
+                },
+                "domain": {
+                  "id": "https://openalex.org/domains/3",
+                  "display_name": "Physical Sciences"
+                }
+              },
+              {
+                "id": "https://openalex.org/T10948",
+                "display_name": "Advanced Combinatorial Mathematics",
+                "score": 0.2720000147819519,
+                "subfield": {
+                  "id": "https://openalex.org/subfields/2607",
+                  "display_name": "Discrete Mathematics and Combinatorics"
+                },
+                "field": {
+                  "id": "https://openalex.org/fields/26",
+                  "display_name": "Mathematics"
+                },
+                "domain": {
+                  "id": "https://openalex.org/domains/3",
+                  "display_name": "Physical Sciences"
+                }
+              },
+              {
+                "id": "https://openalex.org/T11435",
+                "display_name": "Polynomial and algebraic computation",
+                "score": 0.00039999998989515007,
+                "subfield": {
+                  "id": "https://openalex.org/subfields/1703",
+                  "display_name": "Computational Theory and Mathematics"
+                },
+                "field": {
+                  "id": "https://openalex.org/fields/17",
+                  "display_name": "Computer Science"
+                },
+                "domain": {
+                  "id": "https://openalex.org/domains/3",
+                  "display_name": "Physical Sciences"
+                }
+              }
+            ],
+            "keywords": [
+              {
+                "id": "https://openalex.org/keywords/commutative-algebra",
+                "display_name": "commutative algebra",
+                "score": 0.8090000152587891
+              },
+              {
+                "id": "https://openalex.org/keywords/combinatorics",
+                "display_name": "combinatorics",
+                "score": 0.9210000038146973
+              },
+              {
+                "id": "https://openalex.org/keywords/stochastic-matrices",
+                "display_name": "stochastic matrices",
+                "score": 0.6449999809265137
+              },
+              {
+                "id": "https://openalex.org/keywords/magic-squares",
+                "display_name": "magic squares",
+                "score": 0.996999979019165
+              },
+              {
+                "id": "https://openalex.org/keywords/polytope-volume",
+                "display_name": "polytope volume",
+                "score": 0.9490000009536743
+              },
+              {
+                "id": "https://openalex.org/keywords/face-rings",
+                "display_name": "face rings",
+                "score": 0.953000009059906
+              },
+              {
+                "id": "https://openalex.org/keywords/simplicial-complex",
+                "display_name": "simplicial complexes",
+                "score": 0.9950000047683716
+              },
+              {
+                "id": "https://openalex.org/keywords/f-vectors",
+                "display_name": "f-vectors",
+                "score": 0.9559999704360962
+              },
+              {
+                "id": "https://openalex.org/keywords/simplicial-polytopes",
+                "display_name": "simplicial polytopes",
+                "score": 0.9810000061988831
+              },
+              {
+                "id": "https://openalex.org/keywords/toric-varieties",
+                "display_name": "toric varieties",
+                "score": 0.9990000128746033
+              },
+              {
+                "id": "https://openalex.org/keywords/cohen-macaulay-complexes",
+                "display_name": "Cohen-Macaulay complexes",
+                "score": 0.9309999942779541
+              },
+              {
+                "id": "https://openalex.org/keywords/order-complexes",
+                "display_name": "order complexes",
+                "score": 0.9890000224113464
+              },
+              {
+                "id": "https://openalex.org/keywords/flag-complexes",
+                "display_name": "flag complexes",
+                "score": 0.9980000257492065
+              },
+              {
+                "id": "https://openalex.org/keywords/subcomplexes",
+                "display_name": "subcomplexes",
+                "score": 0.7990000247955322
+              },
+              {
+                "id": "https://openalex.org/keywords/spline-theory",
+                "display_name": "spline theory",
+                "score": 0.9580000042915344
+              }
+            ],
+            "concepts": [
+              {
+                "id": "https://openalex.org/C183778304",
+                "wikidata": "https://www.wikidata.org/wiki/Q165474",
+                "display_name": "Commutative property",
+                "level": 2,
+                "score": 0.6052550673484802
+              },
+              {
+                "id": "https://openalex.org/C136119220",
+                "wikidata": "https://www.wikidata.org/wiki/Q1000660",
+                "display_name": "Algebra over a field",
+                "level": 2,
+                "score": 0.5919280648231506
+              },
+              {
+                "id": "https://openalex.org/C54643580",
+                "wikidata": "https://www.wikidata.org/wiki/Q1005603",
+                "display_name": "Algebraic combinatorics",
+                "level": 2,
+                "score": 0.5862753391265869
+              },
+              {
+                "id": "https://openalex.org/C33923547",
+                "wikidata": "https://www.wikidata.org/wiki/Q395",
+                "display_name": "Mathematics",
+                "level": 0,
+                "score": 0.5033521056175232
+              },
+              {
+                "id": "https://openalex.org/C78313660",
+                "wikidata": "https://www.wikidata.org/wiki/Q727659",
+                "display_name": "Commutative algebra",
+                "level": 2,
+                "score": 0.4880715608596802
+              },
+              {
+                "id": "https://openalex.org/C549619432",
+                "wikidata": "https://www.wikidata.org/wiki/Q5422299",
+                "display_name": "Extremal combinatorics",
+                "level": 2,
+                "score": 0.44959205389022827
+              },
+              {
+                "id": "https://openalex.org/C202444582",
+                "wikidata": "https://www.wikidata.org/wiki/Q837863",
+                "display_name": "Pure mathematics",
+                "level": 1,
+                "score": 0.30097925662994385
+              },
+              {
+                "id": "https://openalex.org/C114614502",
+                "wikidata": "https://www.wikidata.org/wiki/Q76592",
+                "display_name": "Combinatorics",
+                "level": 1,
+                "score": 0.2904931902885437
+              }
+            ],
+            "mesh": [],
+            "locations_count": 3,
+            "locations": [
+              {
+                "id": "doi:10.1007/b139094",
+                "doi": "https://doi.org/10.1007/b139094",
+                "is_oa": false,
+                "landing_page_url": "https://doi.org/10.1007/b139094",
+                "pdf_url": null,
+                "source": {
+                  "id": "https://openalex.org/S4306462921",
+                  "display_name": "Birkh\u00e4user Boston eBooks",
+                  "issn_l": null,
+                  "issn": null,
+                  "is_oa": false,
+                  "is_in_doaj": false,
+                  "is_core": false,
+                  "listed_in": [],
+                  "host_organization": null,
+                  "host_organization_name": null,
+                  "host_organization_lineage": [],
+                  "host_organization_lineage_names": [],
+                  "type": "ebook platform"
+                },
+                "license": null,
+                "license_id": null,
+                "version": "publishedVersion",
+                "is_accepted": true,
+                "is_published": true,
+                "raw_source_name": "Progress in Mathematics",
+                "raw_type": "book"
+              },
+              {
+                "id": "pmh:oai:aleph.bib-bvb.de:BVB01-007060275",
+                "doi": null,
+                "is_oa": false,
+                "landing_page_url": "https://bvbr.bib-bvb.de:443/F?func=service&doc_library=BVB01&local_base=BVB01&doc_number=007060275&sequence=000001&line_number=0001&func_code=DB_RECORDS&service_type=MEDIA",
+                "pdf_url": null,
+                "source": null,
+                "license": null,
+                "license_id": null,
+                "version": "submittedVersion",
+                "is_accepted": false,
+                "is_published": false,
+                "raw_source_name": null,
+                "raw_type": "text"
+              },
+              {
+                "id": "pmh:oai:cds.cern.ch:2023273",
+                "doi": null,
+                "is_oa": false,
+                "landing_page_url": "http://cds.cern.ch/record/2023273",
+                "pdf_url": null,
+                "source": {
+                  "id": "https://openalex.org/S4306402195",
+                  "display_name": "CERN Document Server (European Organization for Nuclear Research)",
+                  "issn_l": null,
+                  "issn": null,
+                  "is_oa": false,
+                  "is_in_doaj": false,
+                  "is_core": false,
+                  "listed_in": [],
+                  "host_organization": "https://openalex.org/I67311998",
+                  "host_organization_name": "European Organization for Nuclear Research",
+                  "host_organization_lineage": [
+                    "https://openalex.org/I67311998"
+                  ],
+                  "host_organization_lineage_names": [],
+                  "type": "repository"
+                },
+                "license": null,
+                "license_id": null,
+                "version": "submittedVersion",
+                "is_accepted": false,
+                "is_published": false,
+                "raw_source_name": "",
+                "raw_type": null
+              }
+            ],
+            "best_oa_location": null,
+            "sustainable_development_goals": [],
+            "sustainable_development_goals_aurora": [],
+            "study_designs": [],
+            "awards": [],
+            "funders": [],
+            "has_content": {
+              "grobid_xml": false,
+              "pdf": false
+            },
+            "content_urls": null,
+            "referenced_works_count": 0,
+            "referenced_works": [],
+            "related_works": [
+              "https://openalex.org/W4231986086",
+              "https://openalex.org/W4385265910",
+              "https://openalex.org/W2476807774",
+              "https://openalex.org/W1586417893",
+              "https://openalex.org/W2602669427",
+              "https://openalex.org/W2394150645",
+              "https://openalex.org/W595349516",
+              "https://openalex.org/W2120605487",
+              "https://openalex.org/W2277457811",
+              "https://openalex.org/W1515761639"
+            ],
+            "abstract_inverted_index": {
+              "Some": [
+                0
+              ],
+              "remarkable": [
+                1
+              ],
+              "connections": [
+                2
+              ],
+              "between": [
+                3
+              ],
+              "commutative": [
+                4
+              ],
+              "algebra": [
+                5
+              ],
+              "and": [
+                6,
+                59,
+                74,
+                94,
+                177,
+                188,
+                193
+              ],
+              "combinatorics": [
+                7,
+                93
+              ],
+              "have": [
+                8
+              ],
+              "been": [
+                9
+              ],
+              "discovered": [
+                10
+              ],
+              "in": [
+                11,
+                25,
+                36,
+                91,
+                124
+              ],
+              "recent": [
+                12,
+                112
+              ],
+              "years.": [
+                13
+              ],
+              "This": [
+                14
+              ],
+              "book": [
+                15
+              ],
+              "provides": [
+                16
+              ],
+              "an": [
+                17,
+                128,
+                194
+              ],
+              "overview": [
+                18
+              ],
+              "of": [
+                19,
+                21,
+                33,
+                45,
+                54,
+                70,
+                78,
+                130,
+                133,
+                148,
+                152,
+                156,
+                190
+              ],
+              "two": [
+                20
+              ],
+              "the": [
+                22,
+                31,
+                43,
+                52,
+                67,
+                79,
+                131,
+                149
+              ],
+              "main": [
+                23
+              ],
+              "topics": [
+                24
+              ],
+              "this": [
+                26,
+                99,
+                105,
+                125
+              ],
+              "area.": [
+                27
+              ],
+              "The": [
+                28,
+                62
+              ],
+              "first": [
+                29
+              ],
+              "concerns": [
+                30
+              ],
+              "solutions": [
+                32
+              ],
+              "linear": [
+                34
+              ],
+              "equations": [
+                35
+              ],
+              "nonnegative": [
+                37
+              ],
+              "integers.": [
+                38
+              ],
+              "Applications": [
+                39
+              ],
+              "are": [
+                40
+              ],
+              "given": [
+                41
+              ],
+              "to": [
+                42,
+                98,
+                104,
+                115,
+                121,
+                196
+              ],
+              "enumeration": [
+                44
+              ],
+              "integer": [
+                46
+              ],
+              "stochastic": [
+                47
+              ],
+              "matrices": [
+                48
+              ],
+              "(or": [
+                49
+              ],
+              "magic": [
+                50
+              ],
+              "squares),": [
+                51
+              ],
+              "volume": [
+                53
+              ],
+              "polytopes,": [
+                55
+              ],
+              "combinatorial": [
+                56
+              ],
+              "reciprocity": [
+                57
+              ],
+              "theorems,": [
+                58
+              ],
+              "related": [
+                60,
+                114
+              ],
+              "results.": [
+                61
+              ],
+              "second": [
+                63
+              ],
+              "topic": [
+                64
+              ],
+              "deals": [
+                65
+              ],
+              "with": [
+                66,
+                179
+              ],
+              "face": [
+                68,
+                116,
+                150
+              ],
+              "ring": [
+                69
+              ],
+              "a": [
+                71,
+                76,
+                108,
+                146
+              ],
+              "simplicial": [
+                72,
+                137,
+                157,
+                191
+              ],
+              "complex,": [
+                73
+              ],
+              "includes": [
+                75
+              ],
+              "proof": [
+                77,
+                132
+              ],
+              "Upper": [
+                80
+              ],
+              "Bound": [
+                81
+              ],
+              "Conjecture": [
+                82
+              ],
+              "for": [
+                83,
+                101,
+                136
+              ],
+              "Spheres.": [
+                84
+              ],
+              "An": [
+                85
+              ],
+              "introductory": [
+                86
+              ],
+              "chapter": [
+                87,
+                109,
+                126
+              ],
+              "giving": [
+                88
+              ],
+              "background": [
+                89
+              ],
+              "information": [
+                90,
+                185
+              ],
+              "algebra,": [
+                92
+              ],
+              "topology": [
+                95
+              ],
+              "broadens": [
+                96
+              ],
+              "access": [
+                97
+              ],
+              "material": [
+                100
+              ],
+              "non-specialists.": [
+                102
+              ],
+              "New": [
+                103
+              ],
+              "edition": [
+                106
+              ],
+              "is": [
+                107,
+                127,
+                184
+              ],
+              "surveying": [
+                110
+              ],
+              "more": [
+                111
+              ],
+              "work": [
+                113
+              ],
+              "rings,": [
+                117
+              ],
+              "focusing": [
+                118
+              ],
+              "on": [
+                119,
+                140,
+                186
+              ],
+              "applications": [
+                120
+              ],
+              "f-vectors.": [
+                122
+              ],
+              "Included": [
+                123
+              ],
+              "outline": [
+                129
+              ],
+              "McMullen's": [
+                134
+              ],
+              "g-conjecture": [
+                135
+              ],
+              "polytopes": [
+                138
+              ],
+              "based": [
+                139
+              ],
+              "toric": [
+                141
+              ],
+              "varieties,": [
+                142
+              ],
+              "as": [
+                143,
+                145,
+                159
+              ],
+              "well": [
+                144
+              ],
+              "discussion": [
+                147
+              ],
+              "rings": [
+                151
+              ],
+              "such": [
+                153
+              ],
+              "special": [
+                154
+              ],
+              "classes": [
+                155
+              ],
+              "complexes": [
+                158,
+                178
+              ],
+              "shellable": [
+                160
+              ],
+              "complexes,": [
+                161,
+                163,
+                165,
+                168,
+                170,
+                172,
+                174,
+                176,
+                192
+              ],
+              "matroid": [
+                162
+              ],
+              "level": [
+                164
+              ],
+              "doubly": [
+                166
+              ],
+              "Cohen-Macaulay": [
+                167
+              ],
+              "balanced": [
+                169
+              ],
+              "order": [
+                171
+              ],
+              "flag": [
+                173
+              ],
+              "relative": [
+                175
+              ],
+              "group": [
+                180
+              ],
+              "actions.": [
+                181
+              ],
+              "Also": [
+                182
+              ],
+              "included": [
+                183
+              ],
+              "subcomplexes": [
+                187
+              ],
+              "subdivisions": [
+                189
+              ],
+              "application": [
+                195
+              ],
+              "spline": [
+                197
+              ],
+              "theory.": [
+                198
+              ]
+            },
+            "counts_by_year": [
+              {
+                "year": 2025,
+                "cited_by_count": 15
+              },
+              {
+                "year": 2024,
+                "cited_by_count": 19
+              },
+              {
+                "year": 2023,
+                "cited_by_count": 20
+              },
+              {
+                "year": 2022,
+                "cited_by_count": 33
+              },
+              {
+                "year": 2021,
+                "cited_by_count": 38
+              },
+              {
+                "year": 2020,
+                "cited_by_count": 43
+              },
+              {
+                "year": 2019,
+                "cited_by_count": 32
+              },
+              {
+                "year": 2018,
+                "cited_by_count": 38
+              },
+              {
+                "year": 2017,
+                "cited_by_count": 28
+              },
+              {
+                "year": 2016,
+                "cited_by_count": 35
+              },
+              {
+                "year": 2015,
+                "cited_by_count": 53
+              },
+              {
+                "year": 2014,
+                "cited_by_count": 45
+              },
+              {
+                "year": 2013,
+                "cited_by_count": 53
+              },
+              {
+                "year": 2012,
+                "cited_by_count": 67
+              }
+            ],
+            "updated_date": "2026-10-16T09:59:22.235173",
+            "created_date": "2025-10-10T00:00:00"
+          },
+          {
+            "id": "https://openalex.org/W2041242728",
+            "doi": "https://doi.org/10.1016/s0022-4049(96)00035-7",
+            "title": "Computation of Hilbert-Poincar\u00e9 series",
+            "display_name": "Computation of Hilbert-Poincar\u00e9 series",
+            "publication_year": 1997,
+            "publication_date": "1997-07-01",
+            "ids": {
+              "openalex": "https://openalex.org/W2041242728",
+              "doi": "https://doi.org/10.1016/s0022-4049(96)00035-7",
+              "mag": "2041242728"
+            },
+            "language": "en",
+            "primary_location": {
+              "id": "doi:10.1016/s0022-4049(96)00035-7",
+              "doi": "https://doi.org/10.1016/s0022-4049(96)00035-7",
+              "is_oa": true,
+              "landing_page_url": "https://doi.org/10.1016/s0022-4049(96)00035-7",
+              "pdf_url": "https://www.sciencedirect.com/science/article/pii/S0022404996000357/pdf",
+              "source": {
+                "id": "https://openalex.org/S4805881",
+                "display_name": "Journal of Pure and Applied Algebra",
+                "issn_l": "0022-4049",
+                "issn": [
+                  "0022-4049",
+                  "1873-1376"
+                ],
+                "is_oa": false,
+                "is_in_doaj": false,
+                "is_core": true,
+                "listed_in": [
+                  "anvur-class-a",
+                  "anvur-scientific",
+                  "cwts-core",
+                  "dongbi-b",
+                  "jufo-1",
+                  "norway-1",
+                  "poland-100",
+                  "russia-white-list-2"
+                ],
+                "host_organization": "https://openalex.org/P4310320990",
+                "host_organization_name": "Elsevier BV",
+                "host_organization_lineage": [
+                  "https://openalex.org/P4310320990"
+                ],
+                "host_organization_lineage_names": [
+                  "Elsevier BV"
+                ],
+                "type": "journal"
+              },
+              "license": null,
+              "license_id": null,
+              "version": "publishedVersion",
+              "is_accepted": true,
+              "is_published": true,
+              "raw_source_name": "Journal of Pure and Applied Algebra",
+              "raw_type": "journal-article"
+            },
+            "volume": null,
+            "type": "article",
+            "indexed_in": [
+              "crossref"
+            ],
+            "open_access": {
+              "is_oa": true,
+              "oa_status": "bronze",
+              "oa_url": "https://www.sciencedirect.com/science/article/pii/S0022404996000357/pdf",
+              "any_repository_has_fulltext": false
+            },
+            "authorships": [
+              {
+                "author_position": "first",
+                "author": {
+                  "id": "https://openalex.org/A5024806913",
+                  "display_name": "Anna Maria Bigatti",
+                  "orcid": "https://orcid.org/0000-0002-2987-9333",
+                  "observed_orcids": [
+                    "https://orcid.org/0000-0002-2987-9333"
+                  ]
+                },
+                "institutions": [
+                  {
+                    "id": "https://openalex.org/I83816512",
+                    "display_name": "University of Genoa",
+                    "ror": "https://ror.org/0107c5v14",
+                    "country_code": "IT",
+                    "type": "education",
+                    "lineage": [
+                      "https://openalex.org/I83816512"
+                    ]
+                  }
+                ],
+                "countries": [
+                  "IT"
+                ],
+                "is_corresponding": true,
+                "raw_author_name": "Anna M. Bigatti",
+                "raw_affiliation_strings": [
+                  "Dipartimento di Matematica, Universit\u00e0 di Genova, Genova, Italy",
+                  "Dipartimento Di Matematica, Universita\u2019 Di Genova, Genova, Italy"
+                ],
+                "raw_orcid": null,
+                "affiliations": [
+                  {
+                    "raw_affiliation_string": "Dipartimento di Matematica, Universit\u00e0 di Genova, Genova, Italy",
+                    "institution_ids": [
+                      "https://openalex.org/I83816512"
+                    ]
+                  },
+                  {
+                    "raw_affiliation_string": "Dipartimento Di Matematica, Universita\u2019 Di Genova, Genova, Italy",
+                    "institution_ids": [
+                      "https://openalex.org/I83816512"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "institutions": [],
+            "countries_distinct_count": 1,
+            "institutions_distinct_count": 1,
+            "corresponding_author_ids": [
+              "https://openalex.org/A5024806913"
+            ],
+            "corresponding_institution_ids": [
+              "https://openalex.org/I83816512"
+            ],
+            "apc_list": {
+              "value": 3550,
+              "currency": "USD",
+              "value_usd": 3550
+            },
+            "apc_paid": null,
+            "fwci": 2.281,
+            "has_fulltext": true,
+            "cited_by_count": 51,
+            "citation_normalized_percentile": {
+              "value": 0.85830153,
+              "is_in_top_1_percent": false,
+              "is_in_top_10_percent": false
+            },
+            "cited_by_percentile_year": {
+              "min": 88,
+              "max": 99
+            },
+            "biblio": {
+              "volume": "119",
+              "issue": "3",
+              "first_page": "237",
+              "last_page": "253"
+            },
+            "is_retracted": false,
+            "is_paratext": false,
+            "is_xpac": false,
+            "primary_topic": {
+              "id": "https://openalex.org/T12069",
+              "display_name": "Commutative Algebra and Its Applications",
+              "score": 0.9291999936103821,
+              "subfield": {
+                "id": "https://openalex.org/subfields/2602",
+                "display_name": "Algebra and Number Theory"
+              },
+              "field": {
+                "id": "https://openalex.org/fields/26",
+                "display_name": "Mathematics"
+              },
+              "domain": {
+                "id": "https://openalex.org/domains/3",
+                "display_name": "Physical Sciences"
+              }
+            },
+            "topics": [
+              {
+                "id": "https://openalex.org/T12069",
+                "display_name": "Commutative Algebra and Its Applications",
+                "score": 0.9291999936103821,
+                "subfield": {
+                  "id": "https://openalex.org/subfields/2602",
+                  "display_name": "Algebra and Number Theory"
+                },
+                "field": {
+                  "id": "https://openalex.org/fields/26",
+                  "display_name": "Mathematics"
+                },
+                "domain": {
+                  "id": "https://openalex.org/domains/3",
+                  "display_name": "Physical Sciences"
+                }
+              },
+              {
+                "id": "https://openalex.org/T11435",
+                "display_name": "Polynomial and algebraic computation",
+                "score": 0.06679999828338623,
+                "subfield": {
+                  "id": "https://openalex.org/subfields/1703",
+                  "display_name": "Computational Theory and Mathematics"
+                },
+                "field": {
+                  "id": "https://openalex.org/fields/17",
+                  "display_name": "Computer Science"
+                },
+                "domain": {
+                  "id": "https://openalex.org/domains/3",
+                  "display_name": "Physical Sciences"
+                }
+              },
+              {
+                "id": "https://openalex.org/T10948",
+                "display_name": "Advanced Combinatorial Mathematics",
+                "score": 0.00039999998989515007,
+                "subfield": {
+                  "id": "https://openalex.org/subfields/2607",
+                  "display_name": "Discrete Mathematics and Combinatorics"
+                },
+                "field": {
+                  "id": "https://openalex.org/fields/26",
+                  "display_name": "Mathematics"
+                },
+                "domain": {
+                  "id": "https://openalex.org/domains/3",
+                  "display_name": "Physical Sciences"
+                }
+              }
+            ],
+            "keywords": [
+              {
+                "id": "https://openalex.org/keywords/hilbert-series",
+                "display_name": "Hilbert series",
+                "score": 0.9940000176429749
+              },
+              {
+                "id": "https://openalex.org/keywords/monomial-ideals",
+                "display_name": "monomial ideals",
+                "score": 0.9179999828338623
+              },
+              {
+                "id": "https://openalex.org/keywords/computational-algebra",
+                "display_name": "computational algebra",
+                "score": 0.382999986410141
+              },
+              {
+                "id": "https://openalex.org/keywords/grobner-bases",
+                "display_name": "Gr\u00f6bner bases",
+                "score": 0.7110000252723694
+              }
+            ],
+            "concepts": [
+              {
+                "id": "https://openalex.org/C33923547",
+                "wikidata": "https://www.wikidata.org/wiki/Q395",
+                "display_name": "Mathematics",
+                "level": 0,
+                "score": 0.8301268815994263
+              },
+              {
+                "id": "https://openalex.org/C11252640",
+                "wikidata": "https://www.wikidata.org/wiki/Q243723",
+                "display_name": "Monomial",
+                "level": 2,
+                "score": 0.7534013986587524
+              },
+              {
+                "id": "https://openalex.org/C143724316",
+                "wikidata": "https://www.wikidata.org/wiki/Q312468",
+                "display_name": "Series (stratigraphy)",
+                "level": 2,
+                "score": 0.73390132188797
+              },
+              {
+                "id": "https://openalex.org/C45374587",
+                "wikidata": "https://www.wikidata.org/wiki/Q12525525",
+                "display_name": "Computation",
+                "level": 2,
+                "score": 0.723708987236023
+              },
+              {
+                "id": "https://openalex.org/C185982889",
+                "wikidata": "https://www.wikidata.org/wiki/Q5761255",
+                "display_name": "Hilbert\u2013Poincar\u00e9 series",
+                "level": 2,
+                "score": 0.7135331630706787
+              },
+              {
+                "id": "https://openalex.org/C2776639384",
+                "wikidata": "https://www.wikidata.org/wiki/Q840396",
+                "display_name": "Ideal (ethics)",
+                "level": 2,
+                "score": 0.6774523258209229
+              },
+              {
+                "id": "https://openalex.org/C132826426",
+                "wikidata": "https://www.wikidata.org/wiki/Q7207871",
+                "display_name": "Poincar\u00e9 series",
+                "level": 2,
+                "score": 0.45310139656066895
+              },
+              {
+                "id": "https://openalex.org/C136119220",
+                "wikidata": "https://www.wikidata.org/wiki/Q1000660",
+                "display_name": "Algebra over a field",
+                "level": 2,
+                "score": 0.44107410311698914
+              },
+              {
+                "id": "https://openalex.org/C2777789435",
+                "wikidata": "https://www.wikidata.org/wiki/Q19369206",
+                "display_name": "Monomial ideal",
+                "level": 4,
+                "score": 0.4407663643360138
+              },
+              {
+                "id": "https://openalex.org/C46132437",
+                "wikidata": "https://www.wikidata.org/wiki/Q6901742",
+                "display_name": "Monomial basis",
+                "level": 3,
+                "score": 0.4218074083328247
+              },
+              {
+                "id": "https://openalex.org/C11413529",
+                "wikidata": "https://www.wikidata.org/wiki/Q8366",
+                "display_name": "Algorithm",
+                "level": 1,
+                "score": 0.3418731987476349
+              },
+              {
+                "id": "https://openalex.org/C202444582",
+                "wikidata": "https://www.wikidata.org/wiki/Q837863",
+                "display_name": "Pure mathematics",
+                "level": 1,
+                "score": 0.3175083100795746
+              },
+              {
+                "id": "https://openalex.org/C134306372",
+                "wikidata": "https://www.wikidata.org/wiki/Q7754",
+                "display_name": "Mathematical analysis",
+                "level": 1,
+                "score": 0.17581015825271606
+              },
+              {
+                "id": "https://openalex.org/C9485509",
+                "wikidata": "https://www.wikidata.org/wiki/Q1455652",
+                "display_name": "Polynomial ring",
+                "level": 3,
+                "score": 0.05993884801864624
+              },
+              {
+                "id": "https://openalex.org/C90119067",
+                "wikidata": "https://www.wikidata.org/wiki/Q43260",
+                "display_name": "Polynomial",
+                "level": 2,
+                "score": 0.053200334310531616
+              },
+              {
+                "id": "https://openalex.org/C138885662",
+                "wikidata": "https://www.wikidata.org/wiki/Q5891",
+                "display_name": "Philosophy",
+                "level": 0,
+                "score": 0.0
+              },
+              {
+                "id": "https://openalex.org/C111472728",
+                "wikidata": "https://www.wikidata.org/wiki/Q9471",
+                "display_name": "Epistemology",
+                "level": 1,
+                "score": 0.0
+              },
+              {
+                "id": "https://openalex.org/C151730666",
+                "wikidata": "https://www.wikidata.org/wiki/Q7205",
+                "display_name": "Paleontology",
+                "level": 1,
+                "score": 0.0
+              },
+              {
+                "id": "https://openalex.org/C86803240",
+                "wikidata": "https://www.wikidata.org/wiki/Q420",
+                "display_name": "Biology",
+                "level": 0,
+                "score": 0.0
+              }
+            ],
+            "mesh": [],
+            "locations_count": 2,
+            "locations": [
+              {
+                "id": "doi:10.1016/s0022-4049(96)00035-7",
+                "doi": "https://doi.org/10.1016/s0022-4049(96)00035-7",
+                "is_oa": true,
+                "landing_page_url": "https://doi.org/10.1016/s0022-4049(96)00035-7",
+                "pdf_url": "https://www.sciencedirect.com/science/article/pii/S0022404996000357/pdf",
+                "source": {
+                  "id": "https://openalex.org/S4805881",
+                  "display_name": "Journal of Pure and Applied Algebra",
+                  "issn_l": "0022-4049",
+                  "issn": [
+                    "0022-4049",
+                    "1873-1376"
+                  ],
+                  "is_oa": false,
+                  "is_in_doaj": false,
+                  "is_core": true,
+                  "listed_in": [
+                    "anvur-class-a",
+                    "anvur-scientific",
+                    "cwts-core",
+                    "dongbi-b",
+                    "jufo-1",
+                    "norway-1",
+                    "poland-100",
+                    "russia-white-list-2"
+                  ],
+                  "host_organization": "https://openalex.org/P4310320990",
+                  "host_organization_name": "Elsevier BV",
+                  "host_organization_lineage": [
+                    "https://openalex.org/P4310320990"
+                  ],
+                  "host_organization_lineage_names": [
+                    "Elsevier BV"
+                  ],
+                  "type": "journal"
+                },
+                "license": null,
+                "license_id": null,
+                "version": "publishedVersion",
+                "is_accepted": true,
+                "is_published": true,
+                "raw_source_name": "Journal of Pure and Applied Algebra",
+                "raw_type": "journal-article"
+              },
+              {
+                "id": "pmh:oai:iris.unige.it:11567/508947",
+                "doi": null,
+                "is_oa": false,
+                "landing_page_url": "http://hdl.handle.net/11567/508947",
+                "pdf_url": null,
+                "source": {
+                  "id": "https://openalex.org/S4377196291",
+                  "display_name": "CINECA IRIS Institutial Research Information System (University of Genoa)",
+                  "issn_l": null,
+                  "issn": null,
+                  "is_oa": false,
+                  "is_in_doaj": false,
+                  "is_core": false,
+                  "listed_in": [],
+                  "host_organization": "https://openalex.org/I83816512",
+                  "host_organization_name": "University of Genoa",
+                  "host_organization_lineage": [
+                    "https://openalex.org/I83816512"
+                  ],
+                  "host_organization_lineage_names": [],
+                  "type": "repository"
+                },
+                "license": null,
+                "license_id": null,
+                "version": "submittedVersion",
+                "is_accepted": false,
+                "is_published": false,
+                "raw_source_name": "",
+                "raw_type": "info:eu-repo/semantics/article"
+              }
+            ],
+            "best_oa_location": {
+              "id": "doi:10.1016/s0022-4049(96)00035-7",
+              "doi": "https://doi.org/10.1016/s0022-4049(96)00035-7",
+              "is_oa": true,
+              "landing_page_url": "https://doi.org/10.1016/s0022-4049(96)00035-7",
+              "pdf_url": "https://www.sciencedirect.com/science/article/pii/S0022404996000357/pdf",
+              "source": {
+                "id": "https://openalex.org/S4805881",
+                "display_name": "Journal of Pure and Applied Algebra",
+                "issn_l": "0022-4049",
+                "issn": [
+                  "0022-4049",
+                  "1873-1376"
+                ],
+                "is_oa": false,
+                "is_in_doaj": false,
+                "is_core": true,
+                "listed_in": [
+                  "anvur-class-a",
+                  "anvur-scientific",
+                  "cwts-core",
+                  "dongbi-b",
+                  "jufo-1",
+                  "norway-1",
+                  "poland-100",
+                  "russia-white-list-2"
+                ],
+                "host_organization": "https://openalex.org/P4310320990",
+                "host_organization_name": "Elsevier BV",
+                "host_organization_lineage": [
+                  "https://openalex.org/P4310320990"
+                ],
+                "host_organization_lineage_names": [
+                  "Elsevier BV"
+                ],
+                "type": "journal"
+              },
+              "license": null,
+              "license_id": null,
+              "version": "publishedVersion",
+              "is_accepted": true,
+              "is_published": true,
+              "raw_source_name": "Journal of Pure and Applied Algebra",
+              "raw_type": "journal-article"
+            },
+            "sustainable_development_goals": [],
+            "sustainable_development_goals_aurora": [],
+            "study_designs": [],
+            "awards": [],
+            "funders": [],
+            "has_content": {
+              "grobid_xml": true,
+              "pdf": true
+            },
+            "content_urls": {
+              "pdf": "https://content.openalex.org/works/W2041242728.pdf",
+              "grobid_xml": "https://content.openalex.org/works/W2041242728.grobid-xml"
+            },
+            "referenced_works_count": 17,
+            "referenced_works": [
+              "https://openalex.org/W1503997228",
+              "https://openalex.org/W1535227621",
+              "https://openalex.org/W1980368752",
+              "https://openalex.org/W1982438618",
+              "https://openalex.org/W2005115841",
+              "https://openalex.org/W2011039300",
+              "https://openalex.org/W2049707341",
+              "https://openalex.org/W2052636077",
+              "https://openalex.org/W2058790702",
+              "https://openalex.org/W2077725083",
+              "https://openalex.org/W2145201379",
+              "https://openalex.org/W2156413863",
+              "https://openalex.org/W2401610261",
+              "https://openalex.org/W4238858352",
+              "https://openalex.org/W4296292757",
+              "https://openalex.org/W6651529652",
+              "https://openalex.org/W6662980539"
+            ],
+            "related_works": [
+              "https://openalex.org/W1488896889",
+              "https://openalex.org/W2114477377",
+              "https://openalex.org/W2971185063",
+              "https://openalex.org/W4296538252",
+              "https://openalex.org/W2952854636",
+              "https://openalex.org/W2066600148",
+              "https://openalex.org/W1762208854",
+              "https://openalex.org/W2953213775",
+              "https://openalex.org/W2026817590",
+              "https://openalex.org/W1765195896"
+            ],
+            "abstract_inverted_index": null,
+            "counts_by_year": [
+              {
+                "year": 2022,
+                "cited_by_count": 1
+              },
+              {
+                "year": 2021,
+                "cited_by_count": 3
+              },
+              {
+                "year": 2018,
+                "cited_by_count": 1
+              },
+              {
+                "year": 2016,
+                "cited_by_count": 1
+              },
+              {
+                "year": 2015,
+                "cited_by_count": 12
+              },
+              {
+                "year": 2014,
+                "cited_by_count": 4
+              },
+              {
+                "year": 2013,
+                "cited_by_count": 1
+              },
+              {
+                "year": 2012,
+                "cited_by_count": 2
+              }
+            ],
+            "updated_date": "2026-10-16T09:59:22.235173",
+            "created_date": "2025-10-10T00:00:00"
+          },
+          {
+            "id": "https://openalex.org/W2052636077",
+            "doi": "https://doi.org/10.1016/0747-7171(92)90024-x",
+            "title": "Computation of Hilbert functions",
+            "display_name": "Computation of Hilbert functions",
+            "publication_year": 1992,
+            "publication_date": "1992-07-01",
+            "ids": {
+              "openalex": "https://openalex.org/W2052636077",
+              "doi": "https://doi.org/10.1016/0747-7171(92)90024-x",
+              "mag": "2052636077"
+            },
+            "language": "en",
+            "primary_location": {
+              "id": "doi:10.1016/0747-7171(92)90024-x",
+              "doi": "https://doi.org/10.1016/0747-7171(92)90024-x",
+              "is_oa": true,
+              "landing_page_url": "https://doi.org/10.1016/0747-7171(92)90024-x",
+              "pdf_url": null,
+              "source": {
+                "id": "https://openalex.org/S18904315",
+                "display_name": "Journal of Symbolic Computation",
+                "issn_l": "0747-7171",
+                "issn": [
+                  "0747-7171",
+                  "1095-855X"
+                ],
+                "is_oa": false,
+                "is_in_doaj": false,
+                "is_core": true,
+                "listed_in": [
+                  "anvur-class-a",
+                  "anvur-scientific",
+                  "ccf-b",
+                  "cwts-core",
+                  "dongbi-b",
+                  "jufo-1",
+                  "norway-1",
+                  "poland-70",
+                  "russia-white-list-3"
+                ],
+                "host_organization": "https://openalex.org/P4310320990",
+                "host_organization_name": "Elsevier BV",
+                "host_organization_lineage": [
+                  "https://openalex.org/P4310320990"
+                ],
+                "host_organization_lineage_names": [
+                  "Elsevier BV"
+                ],
+                "type": "journal"
+              },
+              "license": null,
+              "license_id": null,
+              "version": "publishedVersion",
+              "is_accepted": true,
+              "is_published": true,
+              "raw_source_name": "Journal of Symbolic Computation",
+              "raw_type": "journal-article"
+            },
+            "volume": null,
+            "type": "article",
+            "indexed_in": [
+              "crossref"
+            ],
+            "open_access": {
+              "is_oa": true,
+              "oa_status": "bronze",
+              "oa_url": "https://doi.org/10.1016/0747-7171(92)90024-x",
+              "any_repository_has_fulltext": false
+            },
+            "authorships": [
+              {
+                "author_position": "first",
+                "author": {
+                  "id": "https://openalex.org/A5033626069",
+                  "display_name": "Dave Bayer",
+                  "orcid": null,
+                  "observed_orcids": []
+                },
+                "institutions": [
+                  {
+                    "id": "https://openalex.org/I98540497",
+                    "display_name": "Barnard College",
+                    "ror": "https://ror.org/04rt94r53",
+                    "country_code": "US",
+                    "type": "education",
+                    "lineage": [
+                      "https://openalex.org/I98540497"
+                    ]
+                  }
+                ],
+                "countries": [
+                  "US"
+                ],
+                "is_corresponding": false,
+                "raw_author_name": "Dave Bayer",
+                "raw_affiliation_strings": [
+                  "Department of Mathematics Bornard College New York, NY 10027, USA"
+                ],
+                "raw_orcid": null,
+                "affiliations": [
+                  {
+                    "raw_affiliation_string": "Department of Mathematics Bornard College New York, NY 10027, USA",
+                    "institution_ids": [
+                      "https://openalex.org/I98540497"
+                    ]
+                  }
+                ]
+              },
+              {
+                "author_position": "last",
+                "author": {
+                  "id": "https://openalex.org/A5102080916",
+                  "display_name": "Mike Stillman",
+                  "orcid": "https://orcid.org/0000-0003-0078-3116",
+                  "observed_orcids": [
+                    "https://orcid.org/0000-0003-0078-3116"
+                  ]
+                },
+                "institutions": [
+                  {
+                    "id": "https://openalex.org/I205783295",
+                    "display_name": "Cornell University",
+                    "ror": "https://ror.org/05bnh6r87",
+                    "country_code": "US",
+                    "type": "education",
+                    "lineage": [
+                      "https://openalex.org/I205783295"
+                    ]
+                  }
+                ],
+                "countries": [
+                  "US"
+                ],
+                "is_corresponding": false,
+                "raw_author_name": "Mike Stillman",
+                "raw_affiliation_strings": [
+                  "Department of Mathematics Cornell University Ithaca, NY 14853, USA",
+                  "Department of Mathematics, Cornell University,#N#Ithaca, NY 14853, USA"
+                ],
+                "raw_orcid": null,
+                "affiliations": [
+                  {
+                    "raw_affiliation_string": "Department of Mathematics Cornell University Ithaca, NY 14853, USA",
+                    "institution_ids": [
+                      "https://openalex.org/I205783295"
+                    ]
+                  },
+                  {
+                    "raw_affiliation_string": "Department of Mathematics, Cornell University,#N#Ithaca, NY 14853, USA",
+                    "institution_ids": [
+                      "https://openalex.org/I205783295"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "institutions": [],
+            "countries_distinct_count": 1,
+            "institutions_distinct_count": 2,
+            "corresponding_author_ids": [],
+            "corresponding_institution_ids": [],
+            "apc_list": {
+              "value": 3160,
+              "currency": "USD",
+              "value_usd": 3160
+            },
+            "apc_paid": null,
+            "fwci": 7.1951,
+            "has_fulltext": false,
+            "cited_by_count": 103,
+            "citation_normalized_percentile": {
+              "value": 0.98238636,
+              "is_in_top_1_percent": false,
+              "is_in_top_10_percent": true
+            },
+            "cited_by_percentile_year": {
+              "min": 88,
+              "max": 98
+            },
+            "biblio": {
+              "volume": "14",
+              "issue": "1",
+              "first_page": "31",
+              "last_page": "50"
+            },
+            "is_retracted": false,
+            "is_paratext": false,
+            "is_xpac": false,
+            "primary_topic": {
+              "id": "https://openalex.org/T12069",
+              "display_name": "Commutative Algebra and Its Applications",
+              "score": 0.7109000086784363,
+              "subfield": {
+                "id": "https://openalex.org/subfields/2602",
+                "display_name": "Algebra and Number Theory"
+              },
+              "field": {
+                "id": "https://openalex.org/fields/26",
+                "display_name": "Mathematics"
+              },
+              "domain": {
+                "id": "https://openalex.org/domains/3",
+                "display_name": "Physical Sciences"
+              }
+            },
+            "topics": [
+              {
+                "id": "https://openalex.org/T12069",
+                "display_name": "Commutative Algebra and Its Applications",
+                "score": 0.7109000086784363,
+                "subfield": {
+                  "id": "https://openalex.org/subfields/2602",
+                  "display_name": "Algebra and Number Theory"
+                },
+                "field": {
+                  "id": "https://openalex.org/fields/26",
+                  "display_name": "Mathematics"
+                },
+                "domain": {
+                  "id": "https://openalex.org/domains/3",
+                  "display_name": "Physical Sciences"
+                }
+              },
+              {
+                "id": "https://openalex.org/T11435",
+                "display_name": "Polynomial and algebraic computation",
+                "score": 0.2842000126838684,
+                "subfield": {
+                  "id": "https://openalex.org/subfields/1703",
+                  "display_name": "Computational Theory and Mathematics"
+                },
+                "field": {
+                  "id": "https://openalex.org/fields/17",
+                  "display_name": "Computer Science"
+                },
+                "domain": {
+                  "id": "https://openalex.org/domains/3",
+                  "display_name": "Physical Sciences"
+                }
+              },
+              {
+                "id": "https://openalex.org/T10061",
+                "display_name": "Algebraic Geometry and Number Theory",
+                "score": 0.0006000000284984708,
+                "subfield": {
+                  "id": "https://openalex.org/subfields/2608",
+                  "display_name": "Geometry and Topology"
+                },
+                "field": {
+                  "id": "https://openalex.org/fields/26",
+                  "display_name": "Mathematics"
+                },
+                "domain": {
+                  "id": "https://openalex.org/domains/3",
+                  "display_name": "Physical Sciences"
+                }
+              }
+            ],
+            "keywords": [
+              {
+                "id": "https://openalex.org/keywords/hilbert-functions",
+                "display_name": "Hilbert functions",
+                "score": 0.8370000123977661
+              },
+              {
+                "id": "https://openalex.org/keywords/monomial-ideals",
+                "display_name": "monomial ideals",
+                "score": 0.996999979019165
+              },
+              {
+                "id": "https://openalex.org/keywords/algorithm-implementation",
+                "display_name": "algorithm implementation",
+                "score": 0.4189999997615814
+              },
+              {
+                "id": "https://openalex.org/keywords/computational-complexity",
+                "display_name": "computational complexity",
+                "score": 0.6309999823570251
+              },
+              {
+                "id": "https://openalex.org/keywords/polynomial-rings",
+                "display_name": "polynomial rings",
+                "score": 0.3869999945163727
+              }
+            ],
+            "concepts": [
+              {
+                "id": "https://openalex.org/C11252640",
+                "wikidata": "https://www.wikidata.org/wiki/Q243723",
+                "display_name": "Monomial",
+                "level": 2,
+                "score": 0.9015305042266846
+              },
+              {
+                "id": "https://openalex.org/C33923547",
+                "wikidata": "https://www.wikidata.org/wiki/Q395",
+                "display_name": "Mathematics",
+                "level": 0,
+                "score": 0.811957836151123
+              },
+              {
+                "id": "https://openalex.org/C2776639384",
+                "wikidata": "https://www.wikidata.org/wiki/Q840396",
+                "display_name": "Ideal (ethics)",
+                "level": 2,
+                "score": 0.7591725587844849
+              },
+              {
+                "id": "https://openalex.org/C45374587",
+                "wikidata": "https://www.wikidata.org/wiki/Q12525525",
+                "display_name": "Computation",
+                "level": 2,
+                "score": 0.6896043419837952
+              },
+              {
+                "id": "https://openalex.org/C57033185",
+                "wikidata": "https://www.wikidata.org/wiki/Q5761236",
+                "display_name": "Hilbert series and Hilbert polynomial",
+                "level": 3,
+                "score": 0.6377570629119873
+              },
+              {
+                "id": "https://openalex.org/C136119220",
+                "wikidata": "https://www.wikidata.org/wiki/Q1000660",
+                "display_name": "Algebra over a field",
+                "level": 2,
+                "score": 0.4774244725704193
+              },
+              {
+                "id": "https://openalex.org/C14036430",
+                "wikidata": "https://www.wikidata.org/wiki/Q3736076",
+                "display_name": "Function (biology)",
+                "level": 2,
+                "score": 0.46560245752334595
+              },
+              {
+                "id": "https://openalex.org/C62799726",
+                "wikidata": "https://www.wikidata.org/wiki/Q190056",
+                "display_name": "Hilbert space",
+                "level": 2,
+                "score": 0.46019887924194336
+              },
+              {
+                "id": "https://openalex.org/C11413529",
+                "wikidata": "https://www.wikidata.org/wiki/Q8366",
+                "display_name": "Algorithm",
+                "level": 1,
+                "score": 0.43957632780075073
+              },
+              {
+                "id": "https://openalex.org/C2777789435",
+                "wikidata": "https://www.wikidata.org/wiki/Q19369206",
+                "display_name": "Monomial ideal",
+                "level": 4,
+                "score": 0.43208467960357666
+              },
+              {
+                "id": "https://openalex.org/C76103427",
+                "wikidata": "https://www.wikidata.org/wiki/Q5761197",
+                "display_name": "Hilbert R-tree",
+                "level": 5,
+                "score": 0.43167683482170105
+              },
+              {
+                "id": "https://openalex.org/C118615104",
+                "wikidata": "https://www.wikidata.org/wiki/Q121416",
+                "display_name": "Discrete mathematics",
+                "level": 1,
+                "score": 0.3272608518600464
+              },
+              {
+                "id": "https://openalex.org/C202444582",
+                "wikidata": "https://www.wikidata.org/wiki/Q837863",
+                "display_name": "Pure mathematics",
+                "level": 1,
+                "score": 0.2896502614021301
+              },
+              {
+                "id": "https://openalex.org/C60064506",
+                "wikidata": "https://www.wikidata.org/wiki/Q1262627",
+                "display_name": "Rigged Hilbert space",
+                "level": 4,
+                "score": 0.19312730431556702
+              },
+              {
+                "id": "https://openalex.org/C80884492",
+                "wikidata": "https://www.wikidata.org/wiki/Q3345678",
+                "display_name": "Reproducing kernel Hilbert space",
+                "level": 3,
+                "score": 0.18951845169067383
+              },
+              {
+                "id": "https://openalex.org/C134306372",
+                "wikidata": "https://www.wikidata.org/wiki/Q7754",
+                "display_name": "Mathematical analysis",
+                "level": 1,
+                "score": 0.14087823033332825
+              },
+              {
+                "id": "https://openalex.org/C9485509",
+                "wikidata": "https://www.wikidata.org/wiki/Q1455652",
+                "display_name": "Polynomial ring",
+                "level": 3,
+                "score": 0.06663697957992554
+              },
+              {
+                "id": "https://openalex.org/C90119067",
+                "wikidata": "https://www.wikidata.org/wiki/Q43260",
+                "display_name": "Polynomial",
+                "level": 2,
+                "score": 0.055606305599212646
+              },
+              {
+                "id": "https://openalex.org/C138885662",
+                "wikidata": "https://www.wikidata.org/wiki/Q5891",
+                "display_name": "Philosophy",
+                "level": 0,
+                "score": 0.0
+              },
+              {
+                "id": "https://openalex.org/C86803240",
+                "wikidata": "https://www.wikidata.org/wiki/Q420",
+                "display_name": "Biology",
+                "level": 0,
+                "score": 0.0
+              },
+              {
+                "id": "https://openalex.org/C111472728",
+                "wikidata": "https://www.wikidata.org/wiki/Q9471",
+                "display_name": "Epistemology",
+                "level": 1,
+                "score": 0.0
+              },
+              {
+                "id": "https://openalex.org/C78458016",
+                "wikidata": "https://www.wikidata.org/wiki/Q840400",
+                "display_name": "Evolutionary biology",
+                "level": 1,
+                "score": 0.0
+              }
+            ],
+            "mesh": [],
+            "locations_count": 1,
+            "locations": [
+              {
+                "id": "doi:10.1016/0747-7171(92)90024-x",
+                "doi": "https://doi.org/10.1016/0747-7171(92)90024-x",
+                "is_oa": true,
+                "landing_page_url": "https://doi.org/10.1016/0747-7171(92)90024-x",
+                "pdf_url": null,
+                "source": {
+                  "id": "https://openalex.org/S18904315",
+                  "display_name": "Journal of Symbolic Computation",
+                  "issn_l": "0747-7171",
+                  "issn": [
+                    "0747-7171",
+                    "1095-855X"
+                  ],
+                  "is_oa": false,
+                  "is_in_doaj": false,
+                  "is_core": true,
+                  "listed_in": [
+                    "anvur-class-a",
+                    "anvur-scientific",
+                    "ccf-b",
+                    "cwts-core",
+                    "dongbi-b",
+                    "jufo-1",
+                    "norway-1",
+                    "poland-70",
+                    "russia-white-list-3"
+                  ],
+                  "host_organization": "https://openalex.org/P4310320990",
+                  "host_organization_name": "Elsevier BV",
+                  "host_organization_lineage": [
+                    "https://openalex.org/P4310320990"
+                  ],
+                  "host_organization_lineage_names": [
+                    "Elsevier BV"
+                  ],
+                  "type": "journal"
+                },
+                "license": null,
+                "license_id": null,
+                "version": "publishedVersion",
+                "is_accepted": true,
+                "is_published": true,
+                "raw_source_name": "Journal of Symbolic Computation",
+                "raw_type": "journal-article"
+              }
+            ],
+            "best_oa_location": {
+              "id": "doi:10.1016/0747-7171(92)90024-x",
+              "doi": "https://doi.org/10.1016/0747-7171(92)90024-x",
+              "is_oa": true,
+              "landing_page_url": "https://doi.org/10.1016/0747-7171(92)90024-x",
+              "pdf_url": null,
+              "source": {
+                "id": "https://openalex.org/S18904315",
+                "display_name": "Journal of Symbolic Computation",
+                "issn_l": "0747-7171",
+                "issn": [
+                  "0747-7171",
+                  "1095-855X"
+                ],
+                "is_oa": false,
+                "is_in_doaj": false,
+                "is_core": true,
+                "listed_in": [
+                  "anvur-class-a",
+                  "anvur-scientific",
+                  "ccf-b",
+                  "cwts-core",
+                  "dongbi-b",
+                  "jufo-1",
+                  "norway-1",
+                  "poland-70",
+                  "russia-white-list-3"
+                ],
+                "host_organization": "https://openalex.org/P4310320990",
+                "host_organization_name": "Elsevier BV",
+                "host_organization_lineage": [
+                  "https://openalex.org/P4310320990"
+                ],
+                "host_organization_lineage_names": [
+                  "Elsevier BV"
+                ],
+                "type": "journal"
+              },
+              "license": null,
+              "license_id": null,
+              "version": "publishedVersion",
+              "is_accepted": true,
+              "is_published": true,
+              "raw_source_name": "Journal of Symbolic Computation",
+              "raw_type": "journal-article"
+            },
+            "sustainable_development_goals": [],
+            "sustainable_development_goals_aurora": [],
+            "study_designs": [],
+            "awards": [],
+            "funders": [],
+            "has_content": {
+              "grobid_xml": false,
+              "pdf": false
+            },
+            "content_urls": null,
+            "referenced_works_count": 20,
+            "referenced_works": [
+              "https://openalex.org/W173803105",
+              "https://openalex.org/W411294867",
+              "https://openalex.org/W1505369303",
+              "https://openalex.org/W1530768209",
+              "https://openalex.org/W1535227621",
+              "https://openalex.org/W1635682819",
+              "https://openalex.org/W1784574365",
+              "https://openalex.org/W1982438618",
+              "https://openalex.org/W1986155058",
+              "https://openalex.org/W2011039300",
+              "https://openalex.org/W2013504313",
+              "https://openalex.org/W2020124901",
+              "https://openalex.org/W2049707341",
+              "https://openalex.org/W2066356146",
+              "https://openalex.org/W2077725083",
+              "https://openalex.org/W2145201379",
+              "https://openalex.org/W2401610261",
+              "https://openalex.org/W2494959931",
+              "https://openalex.org/W4238858352",
+              "https://openalex.org/W4296292757"
+            ],
+            "related_works": [
+              "https://openalex.org/W2022115780",
+              "https://openalex.org/W4301463618",
+              "https://openalex.org/W2950419021",
+              "https://openalex.org/W2963131409",
+              "https://openalex.org/W3131141698",
+              "https://openalex.org/W4299339810",
+              "https://openalex.org/W1653027350",
+              "https://openalex.org/W2060971922",
+              "https://openalex.org/W1988302763",
+              "https://openalex.org/W1503446116"
+            ],
+            "abstract_inverted_index": null,
+            "counts_by_year": [
+              {
+                "year": 2025,
+                "cited_by_count": 1
+              },
+              {
+                "year": 2024,
+                "cited_by_count": 2
+              },
+              {
+                "year": 2023,
+                "cited_by_count": 3
+              },
+              {
+                "year": 2022,
+                "cited_by_count": 1
+              },
+              {
+                "year": 2021,
+                "cited_by_count": 3
+              },
+              {
+                "year": 2020,
+                "cited_by_count": 3
+              },
+              {
+                "year": 2019,
+                "cited_by_count": 5
+              },
+              {
+                "year": 2018,
+                "cited_by_count": 4
+              },
+              {
+                "year": 2017,
+                "cited_by_count": 2
+              },
+              {
+                "year": 2016,
+                "cited_by_count": 4
+              },
+              {
+                "year": 2015,
+                "cited_by_count": 5
+              },
+              {
+                "year": 2014,
+                "cited_by_count": 4
+              },
+              {
+                "year": 2013,
+                "cited_by_count": 1
+              },
+              {
+                "year": 2012,
+                "cited_by_count": 3
+              }
+            ],
+            "updated_date": "2026-10-16T09:59:22.235173",
+            "created_date": "2025-10-10T00:00:00"
+          },
+          {
+            "id": "https://openalex.org/W2053808198",
+            "doi": "https://doi.org/10.1016/0022-4049(86)90029-0",
+            "title": "Monomial ideals and points in projective space",
+            "display_name": "Monomial ideals and points in projective space",
+            "publication_year": 1986,
+            "publication_date": "1986-01-01",
+            "ids": {
+              "openalex": "https://openalex.org/W2053808198",
+              "doi": "https://doi.org/10.1016/0022-4049(86)90029-0",
+              "mag": "2053808198"
+            },
+            "language": "en",
+            "primary_location": {
+              "id": "doi:10.1016/0022-4049(86)90029-0",
+              "doi": "https://doi.org/10.1016/0022-4049(86)90029-0",
+              "is_oa": true,
+              "landing_page_url": "https://doi.org/10.1016/0022-4049(86)90029-0",
+              "pdf_url": null,
+              "source": {
+                "id": "https://openalex.org/S4805881",
+                "display_name": "Journal of Pure and Applied Algebra",
+                "issn_l": "0022-4049",
+                "issn": [
+                  "0022-4049",
+                  "1873-1376"
+                ],
+                "is_oa": false,
+                "is_in_doaj": false,
+                "is_core": true,
+                "listed_in": [
+                  "anvur-class-a",
+                  "anvur-scientific",
+                  "cwts-core",
+                  "dongbi-b",
+                  "jufo-1",
+                  "norway-1",
+                  "poland-100",
+                  "russia-white-list-2"
+                ],
+                "host_organization": "https://openalex.org/P4310320990",
+                "host_organization_name": "Elsevier BV",
+                "host_organization_lineage": [
+                  "https://openalex.org/P4310320990"
+                ],
+                "host_organization_lineage_names": [
+                  "Elsevier BV"
+                ],
+                "type": "journal"
+              },
+              "license": null,
+              "license_id": null,
+              "version": "publishedVersion",
+              "is_accepted": true,
+              "is_published": true,
+              "raw_source_name": "Journal of Pure and Applied Algebra",
+              "raw_type": "journal-article"
+            },
+            "volume": null,
+            "type": "article",
+            "indexed_in": [
+              "crossref"
+            ],
+            "open_access": {
+              "is_oa": true,
+              "oa_status": "bronze",
+              "oa_url": "https://doi.org/10.1016/0022-4049(86)90029-0",
+              "any_repository_has_fulltext": false
+            },
+            "authorships": [
+              {
+                "author_position": "first",
+                "author": {
+                  "id": "https://openalex.org/A5067834671",
+                  "display_name": "Anthony V. Geramita",
+                  "orcid": null,
+                  "observed_orcids": []
+                },
+                "institutions": [
+                  {
+                    "id": "https://openalex.org/I204722609",
+                    "display_name": "Queen's University",
+                    "ror": "https://ror.org/02y72wh86",
+                    "country_code": "CA",
+                    "type": "education",
+                    "lineage": [
+                      "https://openalex.org/I204722609"
+                    ]
+                  }
+                ],
+                "countries": [
+                  "CA"
+                ],
+                "is_corresponding": false,
+                "raw_author_name": "A.V. Geramita",
+                "raw_affiliation_strings": [
+                  "Department of Mathematics and Statistics, Queen's University, Kingston, Ontario, Canada",
+                  "Department of Mathematics and Statistics, Queen's University, Kingston, Ontario, Canada#TAB#"
+                ],
+                "raw_orcid": null,
+                "affiliations": [
+                  {
+                    "raw_affiliation_string": "Department of Mathematics and Statistics, Queen's University, Kingston, Ontario, Canada",
+                    "institution_ids": [
+                      "https://openalex.org/I204722609"
+                    ]
+                  },
+                  {
+                    "raw_affiliation_string": "Department of Mathematics and Statistics, Queen's University, Kingston, Ontario, Canada#TAB#",
+                    "institution_ids": [
+                      "https://openalex.org/I204722609"
+                    ]
+                  }
+                ]
+              },
+              {
+                "author_position": "middle",
+                "author": {
+                  "id": "https://openalex.org/A5045968773",
+                  "display_name": "David Alexander Gregory",
+                  "orcid": "https://orcid.org/0000-0003-2489-5462",
+                  "observed_orcids": [
+                    "https://orcid.org/0000-0003-2489-5462"
+                  ]
+                },
+                "institutions": [
+                  {
+                    "id": "https://openalex.org/I204722609",
+                    "display_name": "Queen's University",
+                    "ror": "https://ror.org/02y72wh86",
+                    "country_code": "CA",
+                    "type": "education",
+                    "lineage": [
+                      "https://openalex.org/I204722609"
+                    ]
+                  }
+                ],
+                "countries": [
+                  "CA"
+                ],
+                "is_corresponding": false,
+                "raw_author_name": "D. Gregory",
+                "raw_affiliation_strings": [
+                  "Department of Mathematics and Statistics, Queen's University, Kingston, Ontario, Canada",
+                  "Department of Mathematics and Statistics, Queen's University, Kingston, Ontario, Canada#TAB#"
+                ],
+                "raw_orcid": null,
+                "affiliations": [
+                  {
+                    "raw_affiliation_string": "Department of Mathematics and Statistics, Queen's University, Kingston, Ontario, Canada",
+                    "institution_ids": [
+                      "https://openalex.org/I204722609"
+                    ]
+                  },
+                  {
+                    "raw_affiliation_string": "Department of Mathematics and Statistics, Queen's University, Kingston, Ontario, Canada#TAB#",
+                    "institution_ids": [
+                      "https://openalex.org/I204722609"
+                    ]
+                  }
+                ]
+              },
+              {
+                "author_position": "last",
+                "author": {
+                  "id": "https://openalex.org/A5006063033",
+                  "display_name": "Leslie G. Roberts",
+                  "orcid": null,
+                  "observed_orcids": []
+                },
+                "institutions": [
+                  {
+                    "id": "https://openalex.org/I204722609",
+                    "display_name": "Queen's University",
+                    "ror": "https://ror.org/02y72wh86",
+                    "country_code": "CA",
+                    "type": "education",
+                    "lineage": [
+                      "https://openalex.org/I204722609"
+                    ]
+                  }
+                ],
+                "countries": [
+                  "CA"
+                ],
+                "is_corresponding": false,
+                "raw_author_name": "L. Roberts",
+                "raw_affiliation_strings": [
+                  "Department of Mathematics and Statistics, Queen's University, Kingston, Ontario, Canada",
+                  "Department of Mathematics and Statistics, Queen's University, Kingston, Ontario, Canada#TAB#"
+                ],
+                "raw_orcid": null,
+                "affiliations": [
+                  {
+                    "raw_affiliation_string": "Department of Mathematics and Statistics, Queen's University, Kingston, Ontario, Canada",
+                    "institution_ids": [
+                      "https://openalex.org/I204722609"
+                    ]
+                  },
+                  {
+                    "raw_affiliation_string": "Department of Mathematics and Statistics, Queen's University, Kingston, Ontario, Canada#TAB#",
+                    "institution_ids": [
+                      "https://openalex.org/I204722609"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "institutions": [],
+            "countries_distinct_count": 1,
+            "institutions_distinct_count": 1,
+            "corresponding_author_ids": [],
+            "corresponding_institution_ids": [
+              "https://openalex.org/I204722609"
+            ],
+            "apc_list": {
+              "value": 3550,
+              "currency": "USD",
+              "value_usd": 3550
+            },
+            "apc_paid": null,
+            "fwci": 7.1425,
+            "has_fulltext": false,
+            "cited_by_count": 85,
+            "citation_normalized_percentile": {
+              "value": 0.97699497,
+              "is_in_top_1_percent": false,
+              "is_in_top_10_percent": true
+            },
+            "cited_by_percentile_year": {
+              "min": 88,
+              "max": 98
+            },
+            "biblio": {
+              "volume": "40",
+              "issue": null,
+              "first_page": "33",
+              "last_page": "62"
+            },
+            "is_retracted": false,
+            "is_paratext": false,
+            "is_xpac": false,
+            "primary_topic": {
+              "id": "https://openalex.org/T12069",
+              "display_name": "Commutative Algebra and Its Applications",
+              "score": 0.9994999766349792,
+              "subfield": {
+                "id": "https://openalex.org/subfields/2602",
+                "display_name": "Algebra and Number Theory"
+              },
+              "field": {
+                "id": "https://openalex.org/fields/26",
+                "display_name": "Mathematics"
+              },
+              "domain": {
+                "id": "https://openalex.org/domains/3",
+                "display_name": "Physical Sciences"
+              }
+            },
+            "topics": [
+              {
+                "id": "https://openalex.org/T12069",
+                "display_name": "Commutative Algebra and Its Applications",
+                "score": 0.9994999766349792,
+                "subfield": {
+                  "id": "https://openalex.org/subfields/2602",
+                  "display_name": "Algebra and Number Theory"
+                },
+                "field": {
+                  "id": "https://openalex.org/fields/26",
+                  "display_name": "Mathematics"
+                },
+                "domain": {
+                  "id": "https://openalex.org/domains/3",
+                  "display_name": "Physical Sciences"
+                }
+              },
+              {
+                "id": "https://openalex.org/T10061",
+                "display_name": "Algebraic Geometry and Number Theory",
+                "score": 0.0003000000142492354,
+                "subfield": {
+                  "id": "https://openalex.org/subfields/2608",
+                  "display_name": "Geometry and Topology"
+                },
+                "field": {
+                  "id": "https://openalex.org/fields/26",
+                  "display_name": "Mathematics"
+                },
+                "domain": {
+                  "id": "https://openalex.org/domains/3",
+                  "display_name": "Physical Sciences"
+                }
+              },
+              {
+                "id": "https://openalex.org/T11435",
+                "display_name": "Polynomial and algebraic computation",
+                "score": 0.0,
+                "subfield": {
+                  "id": "https://openalex.org/subfields/1703",
+                  "display_name": "Computational Theory and Mathematics"
+                },
+                "field": {
+                  "id": "https://openalex.org/fields/17",
+                  "display_name": "Computer Science"
+                },
+                "domain": {
+                  "id": "https://openalex.org/domains/3",
+                  "display_name": "Physical Sciences"
+                }
+              }
+            ],
+            "keywords": [
+              {
+                "id": "https://openalex.org/keywords/monomial-ideals",
+                "display_name": "monomial ideals",
+                "score": 0.9990000128746033
+              },
+              {
+                "id": "https://openalex.org/keywords/homogeneous-coordinate-ring",
+                "display_name": "homogeneous coordinate ring",
+                "score": 0.796999990940094
+              },
+              {
+                "id": "https://openalex.org/keywords/projective-space",
+                "display_name": "projective space",
+                "score": 0.9229999780654907
+              },
+              {
+                "id": "https://openalex.org/keywords/number-of-generators",
+                "display_name": "number of generators",
+                "score": 0.8460000157356262
+              },
+              {
+                "id": "https://openalex.org/keywords/cohen-macaulay-type",
+                "display_name": "Cohen-Macaulay type",
+                "score": 0.9959999918937683
+              },
+              {
+                "id": "https://openalex.org/keywords/conjecture",
+                "display_name": "conjecture",
+                "score": 0.597000002861023
+              },
+              {
+                "id": "https://openalex.org/keywords/hilbert-functions",
+                "display_name": "Hilbert functions",
+                "score": 0.4390000104904175
+              }
+            ],
+            "concepts": [
+              {
+                "id": "https://openalex.org/C33923547",
+                "wikidata": "https://www.wikidata.org/wiki/Q395",
+                "display_name": "Mathematics",
+                "level": 0,
+                "score": 0.9380755424499512
+              },
+              {
+                "id": "https://openalex.org/C11252640",
+                "wikidata": "https://www.wikidata.org/wiki/Q243723",
+                "display_name": "Monomial",
+                "level": 2,
+                "score": 0.8220720291137695
+              },
+              {
+                "id": "https://openalex.org/C75280867",
+                "wikidata": "https://www.wikidata.org/wiki/Q877775",
+                "display_name": "Projective space",
+                "level": 3,
+                "score": 0.5801290273666382
+              },
+              {
+                "id": "https://openalex.org/C2780378348",
+                "wikidata": "https://www.wikidata.org/wiki/Q25351438",
+                "display_name": "Ring (chemistry)",
+                "level": 2,
+                "score": 0.5783472657203674
+              },
+              {
+                "id": "https://openalex.org/C2780586882",
+                "wikidata": "https://www.wikidata.org/wiki/Q7520643",
+                "display_name": "Simple (philosophy)",
+                "level": 2,
+                "score": 0.5660920739173889
+              },
+              {
+                "id": "https://openalex.org/C66882249",
+                "wikidata": "https://www.wikidata.org/wiki/Q169336",
+                "display_name": "Homogeneous",
+                "level": 2,
+                "score": 0.5477308034896851
+              },
+              {
+                "id": "https://openalex.org/C2777299769",
+                "wikidata": "https://www.wikidata.org/wiki/Q3707858",
+                "display_name": "Type (biology)",
+                "level": 2,
+                "score": 0.4968312084674835
+              },
+              {
+                "id": "https://openalex.org/C2778572836",
+                "wikidata": "https://www.wikidata.org/wiki/Q380933",
+                "display_name": "Space (punctuation)",
+                "level": 2,
+                "score": 0.4837377369403839
+              },
+              {
+                "id": "https://openalex.org/C114614502",
+                "wikidata": "https://www.wikidata.org/wiki/Q76592",
+                "display_name": "Combinatorics",
+                "level": 1,
+                "score": 0.47714754939079285
+              },
+              {
+                "id": "https://openalex.org/C202444582",
+                "wikidata": "https://www.wikidata.org/wiki/Q837863",
+                "display_name": "Pure mathematics",
+                "level": 1,
+                "score": 0.4714665710926056
+              },
+              {
+                "id": "https://openalex.org/C177846678",
+                "wikidata": "https://www.wikidata.org/wiki/Q1501864",
+                "display_name": "Projective test",
+                "level": 2,
+                "score": 0.4113501012325287
+              },
+              {
+                "id": "https://openalex.org/C118615104",
+                "wikidata": "https://www.wikidata.org/wiki/Q121416",
+                "display_name": "Discrete mathematics",
+                "level": 1,
+                "score": 0.3516291081905365
+              },
+              {
+                "id": "https://openalex.org/C138885662",
+                "wikidata": "https://www.wikidata.org/wiki/Q5891",
+                "display_name": "Philosophy",
+                "level": 0,
+                "score": 0.0
+              },
+              {
+                "id": "https://openalex.org/C111472728",
+                "wikidata": "https://www.wikidata.org/wiki/Q9471",
+                "display_name": "Epistemology",
+                "level": 1,
+                "score": 0.0
+              },
+              {
+                "id": "https://openalex.org/C18903297",
+                "wikidata": "https://www.wikidata.org/wiki/Q7150",
+                "display_name": "Ecology",
+                "level": 1,
+                "score": 0.0
+              },
+              {
+                "id": "https://openalex.org/C178790620",
+                "wikidata": "https://www.wikidata.org/wiki/Q11351",
+                "display_name": "Organic chemistry",
+                "level": 1,
+                "score": 0.0
+              },
+              {
+                "id": "https://openalex.org/C41895202",
+                "wikidata": "https://www.wikidata.org/wiki/Q8162",
+                "display_name": "Linguistics",
+                "level": 1,
+                "score": 0.0
+              },
+              {
+                "id": "https://openalex.org/C185592680",
+                "wikidata": "https://www.wikidata.org/wiki/Q2329",
+                "display_name": "Chemistry",
+                "level": 0,
+                "score": 0.0
+              },
+              {
+                "id": "https://openalex.org/C86803240",
+                "wikidata": "https://www.wikidata.org/wiki/Q420",
+                "display_name": "Biology",
+                "level": 0,
+                "score": 0.0
+              }
+            ],
+            "mesh": [],
+            "locations_count": 1,
+            "locations": [
+              {
+                "id": "doi:10.1016/0022-4049(86)90029-0",
+                "doi": "https://doi.org/10.1016/0022-4049(86)90029-0",
+                "is_oa": true,
+                "landing_page_url": "https://doi.org/10.1016/0022-4049(86)90029-0",
+                "pdf_url": null,
+                "source": {
+                  "id": "https://openalex.org/S4805881",
+                  "display_name": "Journal of Pure and Applied Algebra",
+                  "issn_l": "0022-4049",
+                  "issn": [
+                    "0022-4049",
+                    "1873-1376"
+                  ],
+                  "is_oa": false,
+                  "is_in_doaj": false,
+                  "is_core": true,
+                  "listed_in": [
+                    "anvur-class-a",
+                    "anvur-scientific",
+                    "cwts-core",
+                    "dongbi-b",
+                    "jufo-1",
+                    "norway-1",
+                    "poland-100",
+                    "russia-white-list-2"
+                  ],
+                  "host_organization": "https://openalex.org/P4310320990",
+                  "host_organization_name": "Elsevier BV",
+                  "host_organization_lineage": [
+                    "https://openalex.org/P4310320990"
+                  ],
+                  "host_organization_lineage_names": [
+                    "Elsevier BV"
+                  ],
+                  "type": "journal"
+                },
+                "license": null,
+                "license_id": null,
+                "version": "publishedVersion",
+                "is_accepted": true,
+                "is_published": true,
+                "raw_source_name": "Journal of Pure and Applied Algebra",
+                "raw_type": "journal-article"
+              }
+            ],
+            "best_oa_location": {
+              "id": "doi:10.1016/0022-4049(86)90029-0",
+              "doi": "https://doi.org/10.1016/0022-4049(86)90029-0",
+              "is_oa": true,
+              "landing_page_url": "https://doi.org/10.1016/0022-4049(86)90029-0",
+              "pdf_url": null,
+              "source": {
+                "id": "https://openalex.org/S4805881",
+                "display_name": "Journal of Pure and Applied Algebra",
+                "issn_l": "0022-4049",
+                "issn": [
+                  "0022-4049",
+                  "1873-1376"
+                ],
+                "is_oa": false,
+                "is_in_doaj": false,
+                "is_core": true,
+                "listed_in": [
+                  "anvur-class-a",
+                  "anvur-scientific",
+                  "cwts-core",
+                  "dongbi-b",
+                  "jufo-1",
+                  "norway-1",
+                  "poland-100",
+                  "russia-white-list-2"
+                ],
+                "host_organization": "https://openalex.org/P4310320990",
+                "host_organization_name": "Elsevier BV",
+                "host_organization_lineage": [
+                  "https://openalex.org/P4310320990"
+                ],
+                "host_organization_lineage_names": [
+                  "Elsevier BV"
+                ],
+                "type": "journal"
+              },
+              "license": null,
+              "license_id": null,
+              "version": "publishedVersion",
+              "is_accepted": true,
+              "is_published": true,
+              "raw_source_name": "Journal of Pure and Applied Algebra",
+              "raw_type": "journal-article"
+            },
+            "sustainable_development_goals": [],
+            "sustainable_development_goals_aurora": [],
+            "study_designs": [],
+            "awards": [],
+            "funders": [],
+            "has_content": {
+              "grobid_xml": false,
+              "pdf": false
+            },
+            "content_urls": null,
+            "referenced_works_count": 11,
+            "referenced_works": [
+              "https://openalex.org/W136948062",
+              "https://openalex.org/W1484040084",
+              "https://openalex.org/W1603643042",
+              "https://openalex.org/W1965265130",
+              "https://openalex.org/W1982438618",
+              "https://openalex.org/W2037557889",
+              "https://openalex.org/W2058991883",
+              "https://openalex.org/W2088339744",
+              "https://openalex.org/W2165571885",
+              "https://openalex.org/W2574069318",
+              "https://openalex.org/W4300303686"
+            ],
+            "related_works": [
+              "https://openalex.org/W2837129420",
+              "https://openalex.org/W2090726416",
+              "https://openalex.org/W2371101167",
+              "https://openalex.org/W2088544526",
+              "https://openalex.org/W2053808198",
+              "https://openalex.org/W2097712345",
+              "https://openalex.org/W1975408429",
+              "https://openalex.org/W2001828071",
+              "https://openalex.org/W2725952271",
+              "https://openalex.org/W2043048134"
+            ],
+            "abstract_inverted_index": null,
+            "counts_by_year": [
+              {
+                "year": 2026,
+                "cited_by_count": 1
+              },
+              {
+                "year": 2024,
+                "cited_by_count": 1
+              },
+              {
+                "year": 2021,
+                "cited_by_count": 1
+              },
+              {
+                "year": 2020,
+                "cited_by_count": 1
+              },
+              {
+                "year": 2019,
+                "cited_by_count": 2
+              },
+              {
+                "year": 2018,
+                "cited_by_count": 2
+              },
+              {
+                "year": 2015,
+                "cited_by_count": 4
+              },
+              {
+                "year": 2014,
+                "cited_by_count": 3
+              },
+              {
+                "year": 2013,
+                "cited_by_count": 1
+              },
+              {
+                "year": 2012,
+                "cited_by_count": 2
+              }
+            ],
+            "updated_date": "2026-10-16T09:59:22.235173",
+            "created_date": "2025-10-10T00:00:00"
+          },
+          {
+            "id": "https://openalex.org/W2027742133",
+            "doi": "https://doi.org/10.1016/s0022-4049(97)00215-6",
+            "title": "Generating monomials in dimensions three and four",
+            "display_name": "Generating monomials in dimensions three and four",
+            "publication_year": 1999,
+            "publication_date": "1999-05-01",
+            "ids": {
+              "openalex": "https://openalex.org/W2027742133",
+              "doi": "https://doi.org/10.1016/s0022-4049(97)00215-6",
+              "mag": "2027742133"
+            },
+            "language": "en",
+            "primary_location": {
+              "id": "doi:10.1016/s0022-4049(97)00215-6",
+              "doi": "https://doi.org/10.1016/s0022-4049(97)00215-6",
+              "is_oa": true,
+              "landing_page_url": "https://doi.org/10.1016/s0022-4049(97)00215-6",
+              "pdf_url": "https://www.sciencedirect.com/science/article/pii/S0022404997002156/pdf",
+              "source": {
+                "id": "https://openalex.org/S4805881",
+                "display_name": "Journal of Pure and Applied Algebra",
+                "issn_l": "0022-4049",
+                "issn": [
+                  "0022-4049",
+                  "1873-1376"
+                ],
+                "is_oa": false,
+                "is_in_doaj": false,
+                "is_core": true,
+                "listed_in": [
+                  "anvur-class-a",
+                  "anvur-scientific",
+                  "cwts-core",
+                  "dongbi-b",
+                  "jufo-1",
+                  "norway-1",
+                  "poland-100",
+                  "russia-white-list-2"
+                ],
+                "host_organization": "https://openalex.org/P4310320990",
+                "host_organization_name": "Elsevier BV",
+                "host_organization_lineage": [
+                  "https://openalex.org/P4310320990"
+                ],
+                "host_organization_lineage_names": [
+                  "Elsevier BV"
+                ],
+                "type": "journal"
+              },
+              "license": null,
+              "license_id": null,
+              "version": "publishedVersion",
+              "is_accepted": true,
+              "is_published": true,
+              "raw_source_name": "Journal of Pure and Applied Algebra",
+              "raw_type": "journal-article"
+            },
+            "volume": null,
+            "type": "article",
+            "indexed_in": [
+              "crossref"
+            ],
+            "open_access": {
+              "is_oa": true,
+              "oa_status": "bronze",
+              "oa_url": "https://www.sciencedirect.com/science/article/pii/S0022404997002156/pdf",
+              "any_repository_has_fulltext": false
+            },
+            "authorships": [
+              {
+                "author_position": "first",
+                "author": {
+                  "id": "https://openalex.org/A5063359312",
+                  "display_name": "Heather A. Hulett",
+                  "orcid": null,
+                  "observed_orcids": []
+                },
+                "institutions": [
+                  {
+                    "id": "https://openalex.org/I83328450",
+                    "display_name": "Miami University",
+                    "ror": "https://ror.org/05nbqxr67",
+                    "country_code": "US",
+                    "type": "education",
+                    "lineage": [
+                      "https://openalex.org/I83328450"
+                    ]
+                  }
+                ],
+                "countries": [
+                  "US"
+                ],
+                "is_corresponding": true,
+                "raw_author_name": "Heather Hulett",
+                "raw_affiliation_strings": [
+                  "Miami University, Oxford, OH 45056, USA",
+                  "Miami University, Oxford, OH, 45056, USA"
+                ],
+                "raw_orcid": null,
+                "affiliations": [
+                  {
+                    "raw_affiliation_string": "Miami University, Oxford, OH 45056, USA",
+                    "institution_ids": [
+                      "https://openalex.org/I83328450"
+                    ]
+                  },
+                  {
+                    "raw_affiliation_string": "Miami University, Oxford, OH, 45056, USA",
+                    "institution_ids": [
+                      "https://openalex.org/I83328450"
+                    ]
+                  }
+                ]
+              },
+              {
+                "author_position": "last",
+                "author": {
+                  "id": "https://openalex.org/A5024686747",
+                  "display_name": "Todd G. Will",
+                  "orcid": "https://orcid.org/0009-0004-8654-5139",
+                  "observed_orcids": [
+                    "https://orcid.org/0009-0004-8654-5139"
+                  ]
+                },
+                "institutions": [
+                  {
+                    "id": "https://openalex.org/I141720752",
+                    "display_name": "Davidson College",
+                    "ror": "https://ror.org/02f7k4z58",
+                    "country_code": "US",
+                    "type": "education",
+                    "lineage": [
+                      "https://openalex.org/I141720752"
+                    ]
+                  }
+                ],
+                "countries": [
+                  "US"
+                ],
+                "is_corresponding": false,
+                "raw_author_name": "Todd G. Will",
+                "raw_affiliation_strings": [
+                  "Davidson College, Davidson, NC 28036, USA",
+                  "Davidson college, Davidson, NC 28036, USA"
+                ],
+                "raw_orcid": null,
+                "affiliations": [
+                  {
+                    "raw_affiliation_string": "Davidson College, Davidson, NC 28036, USA",
+                    "institution_ids": [
+                      "https://openalex.org/I141720752"
+                    ]
+                  },
+                  {
+                    "raw_affiliation_string": "Davidson college, Davidson, NC 28036, USA",
+                    "institution_ids": [
+                      "https://openalex.org/I141720752"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "institutions": [],
+            "countries_distinct_count": 1,
+            "institutions_distinct_count": 2,
+            "corresponding_author_ids": [
+              "https://openalex.org/A5063359312"
+            ],
+            "corresponding_institution_ids": [
+              "https://openalex.org/I83328450"
+            ],
+            "apc_list": {
+              "value": 3550,
+              "currency": "USD",
+              "value_usd": 3550
+            },
+            "apc_paid": null,
+            "fwci": 1.3665,
+            "has_fulltext": true,
+            "cited_by_count": 5,
+            "citation_normalized_percentile": {
+              "value": 0.77259714,
+              "is_in_top_1_percent": false,
+              "is_in_top_10_percent": false
+            },
+            "cited_by_percentile_year": {
+              "min": 88,
+              "max": 94
+            },
+            "biblio": {
+              "volume": "138",
+              "issue": "2",
+              "first_page": "139",
+              "last_page": "150"
+            },
+            "is_retracted": false,
+            "is_paratext": false,
+            "is_xpac": false,
+            "primary_topic": {
+              "id": "https://openalex.org/T12069",
+              "display_name": "Commutative Algebra and Its Applications",
+              "score": 0.9721999764442444,
+              "subfield": {
+                "id": "https://openalex.org/subfields/2602",
+                "display_name": "Algebra and Number Theory"
+              },
+              "field": {
+                "id": "https://openalex.org/fields/26",
+                "display_name": "Mathematics"
+              },
+              "domain": {
+                "id": "https://openalex.org/domains/3",
+                "display_name": "Physical Sciences"
+              }
+            },
+            "topics": [
+              {
+                "id": "https://openalex.org/T12069",
+                "display_name": "Commutative Algebra and Its Applications",
+                "score": 0.9721999764442444,
+                "subfield": {
+                  "id": "https://openalex.org/subfields/2602",
+                  "display_name": "Algebra and Number Theory"
+                },
+                "field": {
+                  "id": "https://openalex.org/fields/26",
+                  "display_name": "Mathematics"
+                },
+                "domain": {
+                  "id": "https://openalex.org/domains/3",
+                  "display_name": "Physical Sciences"
+                }
+              },
+              {
+                "id": "https://openalex.org/T11435",
+                "display_name": "Polynomial and algebraic computation",
+                "score": 0.013299999758601189,
+                "subfield": {
+                  "id": "https://openalex.org/subfields/1703",
+                  "display_name": "Computational Theory and Mathematics"
+                },
+                "field": {
+                  "id": "https://openalex.org/fields/17",
+                  "display_name": "Computer Science"
+                },
+                "domain": {
+                  "id": "https://openalex.org/domains/3",
+                  "display_name": "Physical Sciences"
+                }
+              },
+              {
+                "id": "https://openalex.org/T10948",
+                "display_name": "Advanced Combinatorial Mathematics",
+                "score": 0.0066999997943639755,
+                "subfield": {
+                  "id": "https://openalex.org/subfields/2607",
+                  "display_name": "Discrete Mathematics and Combinatorics"
+                },
+                "field": {
+                  "id": "https://openalex.org/fields/26",
+                  "display_name": "Mathematics"
+                },
+                "domain": {
+                  "id": "https://openalex.org/domains/3",
+                  "display_name": "Physical Sciences"
+                }
+              }
+            ],
+            "keywords": [
+              {
+                "id": "https://openalex.org/keywords/monomial-ideals",
+                "display_name": "monomial ideals",
+                "score": 0.5669999718666077
+              },
+              {
+                "id": "https://openalex.org/keywords/hilbert-functions",
+                "display_name": "Hilbert functions",
+                "score": 0.7210000157356262
+              },
+              {
+                "id": "https://openalex.org/keywords/hilbert-series",
+                "display_name": "Hilbert series",
+                "score": 0.5260000228881836
+              },
+              {
+                "id": "https://openalex.org/keywords/three-variables",
+                "display_name": "three variables",
+                "score": 0.546999990940094
+              },
+              {
+                "id": "https://openalex.org/keywords/four-variables",
+                "display_name": "four variables",
+                "score": 0.9739999771118164
+              }
+            ],
+            "concepts": [
+              {
+                "id": "https://openalex.org/C11252640",
+                "wikidata": "https://www.wikidata.org/wiki/Q243723",
+                "display_name": "Monomial",
+                "level": 2,
+                "score": 0.9507540464401245
+              },
+              {
+                "id": "https://openalex.org/C33923547",
+                "wikidata": "https://www.wikidata.org/wiki/Q395",
+                "display_name": "Mathematics",
+                "level": 0,
+                "score": 0.9196447134017944
+              },
+              {
+                "id": "https://openalex.org/C2775997480",
+                "wikidata": "https://www.wikidata.org/wiki/Q586277",
+                "display_name": "Degree (music)",
+                "level": 2,
+                "score": 0.8127999901771545
+              },
+              {
+                "id": "https://openalex.org/C33676613",
+                "wikidata": "https://www.wikidata.org/wiki/Q13415176",
+                "display_name": "Dimension (graph theory)",
+                "level": 2,
+                "score": 0.7339083552360535
+              },
+              {
+                "id": "https://openalex.org/C77553402",
+                "wikidata": "https://www.wikidata.org/wiki/Q13222579",
+                "display_name": "Upper and lower bounds",
+                "level": 2,
+                "score": 0.694350004196167
+              },
+              {
+                "id": "https://openalex.org/C114614502",
+                "wikidata": "https://www.wikidata.org/wiki/Q76592",
+                "display_name": "Combinatorics",
+                "level": 1,
+                "score": 0.64918452501297
+              },
+              {
+                "id": "https://openalex.org/C2780428219",
+                "wikidata": "https://www.wikidata.org/wiki/Q16952335",
+                "display_name": "Cover (algebra)",
+                "level": 2,
+                "score": 0.6460254788398743
+              },
+              {
+                "id": "https://openalex.org/C118615104",
+                "wikidata": "https://www.wikidata.org/wiki/Q121416",
+                "display_name": "Discrete mathematics",
+                "level": 1,
+                "score": 0.38239794969558716
+              },
+              {
+                "id": "https://openalex.org/C134306372",
+                "wikidata": "https://www.wikidata.org/wiki/Q7754",
+                "display_name": "Mathematical analysis",
+                "level": 1,
+                "score": 0.09253868460655212
+              },
+              {
+                "id": "https://openalex.org/C127413603",
+                "wikidata": "https://www.wikidata.org/wiki/Q11023",
+                "display_name": "Engineering",
+                "level": 0,
+                "score": 0.0
+              },
+              {
+                "id": "https://openalex.org/C78519656",
+                "wikidata": "https://www.wikidata.org/wiki/Q101333",
+                "display_name": "Mechanical engineering",
+                "level": 1,
+                "score": 0.0
+              },
+              {
+                "id": "https://openalex.org/C121332964",
+                "wikidata": "https://www.wikidata.org/wiki/Q413",
+                "display_name": "Physics",
+                "level": 0,
+                "score": 0.0
+              },
+              {
+                "id": "https://openalex.org/C24890656",
+                "wikidata": "https://www.wikidata.org/wiki/Q82811",
+                "display_name": "Acoustics",
+                "level": 1,
+                "score": 0.0
+              }
+            ],
+            "mesh": [],
+            "locations_count": 1,
+            "locations": [
+              {
+                "id": "doi:10.1016/s0022-4049(97)00215-6",
+                "doi": "https://doi.org/10.1016/s0022-4049(97)00215-6",
+                "is_oa": true,
+                "landing_page_url": "https://doi.org/10.1016/s0022-4049(97)00215-6",
+                "pdf_url": "https://www.sciencedirect.com/science/article/pii/S0022404997002156/pdf",
+                "source": {
+                  "id": "https://openalex.org/S4805881",
+                  "display_name": "Journal of Pure and Applied Algebra",
+                  "issn_l": "0022-4049",
+                  "issn": [
+                    "0022-4049",
+                    "1873-1376"
+                  ],
+                  "is_oa": false,
+                  "is_in_doaj": false,
+                  "is_core": true,
+                  "listed_in": [
+                    "anvur-class-a",
+                    "anvur-scientific",
+                    "cwts-core",
+                    "dongbi-b",
+                    "jufo-1",
+                    "norway-1",
+                    "poland-100",
+                    "russia-white-list-2"
+                  ],
+                  "host_organization": "https://openalex.org/P4310320990",
+                  "host_organization_name": "Elsevier BV",
+                  "host_organization_lineage": [
+                    "https://openalex.org/P4310320990"
+                  ],
+                  "host_organization_lineage_names": [
+                    "Elsevier BV"
+                  ],
+                  "type": "journal"
+                },
+                "license": null,
+                "license_id": null,
+                "version": "publishedVersion",
+                "is_accepted": true,
+                "is_published": true,
+                "raw_source_name": "Journal of Pure and Applied Algebra",
+                "raw_type": "journal-article"
+              }
+            ],
+            "best_oa_location": {
+              "id": "doi:10.1016/s0022-4049(97)00215-6",
+              "doi": "https://doi.org/10.1016/s0022-4049(97)00215-6",
+              "is_oa": true,
+              "landing_page_url": "https://doi.org/10.1016/s0022-4049(97)00215-6",
+              "pdf_url": "https://www.sciencedirect.com/science/article/pii/S0022404997002156/pdf",
+              "source": {
+                "id": "https://openalex.org/S4805881",
+                "display_name": "Journal of Pure and Applied Algebra",
+                "issn_l": "0022-4049",
+                "issn": [
+                  "0022-4049",
+                  "1873-1376"
+                ],
+                "is_oa": false,
+                "is_in_doaj": false,
+                "is_core": true,
+                "listed_in": [
+                  "anvur-class-a",
+                  "anvur-scientific",
+                  "cwts-core",
+                  "dongbi-b",
+                  "jufo-1",
+                  "norway-1",
+                  "poland-100",
+                  "russia-white-list-2"
+                ],
+                "host_organization": "https://openalex.org/P4310320990",
+                "host_organization_name": "Elsevier BV",
+                "host_organization_lineage": [
+                  "https://openalex.org/P4310320990"
+                ],
+                "host_organization_lineage_names": [
+                  "Elsevier BV"
+                ],
+                "type": "journal"
+              },
+              "license": null,
+              "license_id": null,
+              "version": "publishedVersion",
+              "is_accepted": true,
+              "is_published": true,
+              "raw_source_name": "Journal of Pure and Applied Algebra",
+              "raw_type": "journal-article"
+            },
+            "sustainable_development_goals": [],
+            "sustainable_development_goals_aurora": [],
+            "study_designs": [],
+            "awards": [],
+            "funders": [],
+            "has_content": {
+              "grobid_xml": true,
+              "pdf": true
+            },
+            "content_urls": {
+              "pdf": "https://content.openalex.org/works/W2027742133.pdf",
+              "grobid_xml": "https://content.openalex.org/works/W2027742133.grobid-xml"
+            },
+            "referenced_works_count": 8,
+            "referenced_works": [
+              "https://openalex.org/W610926949",
+              "https://openalex.org/W1534511119",
+              "https://openalex.org/W2053808198",
+              "https://openalex.org/W2076688688",
+              "https://openalex.org/W2133811822",
+              "https://openalex.org/W3136243343",
+              "https://openalex.org/W3174321891",
+              "https://openalex.org/W6632048837"
+            ],
+            "related_works": [
+              "https://openalex.org/W2399505800",
+              "https://openalex.org/W333749553",
+              "https://openalex.org/W1966623661",
+              "https://openalex.org/W2942288111",
+              "https://openalex.org/W2951675266",
+              "https://openalex.org/W2039516134",
+              "https://openalex.org/W1653027350",
+              "https://openalex.org/W1509594480",
+              "https://openalex.org/W2788737482",
+              "https://openalex.org/W4367190712"
+            ],
+            "abstract_inverted_index": null,
+            "counts_by_year": [
+              {
+                "year": 2021,
+                "cited_by_count": 1
+              },
+              {
+                "year": 2013,
+                "cited_by_count": 1
+              }
+            ],
+            "updated_date": "2026-10-16T09:59:22.235173",
+            "created_date": "2025-10-10T00:00:00"
+          }
+        ],
+        "group_by": []
+      }
+    ],
+    "reference_selection": {
+      "chosen_ids": [
+        "W1515761639",
+        "W2027742133",
+        "W2041242728",
+        "W2052636077",
+        "W2053808198"
+      ],
+      "resolved_ids": [
+        "W1515761639",
+        "W2027742133",
+        "W2041242728",
+        "W2052636077",
+        "W2053808198"
+      ],
+      "unresolved_ids": [],
+      "source_order": "first valid distinct Work IDs in provider referenced_works order",
+      "limit": 5,
+      "truncated": true,
+      "indexed_reference_count": 6
+    },
+    "relation": "seed_cites_results",
+    "requested_id": "10.1081/agb-100107953",
+    "results": [
+      {
+        "abstract": "Some remarkable connections between commutative algebra and combinatorics have been discovered in recent years. This book provides an overview of two of the main topics in this area. The first concerns the solutions of linear equations in nonnegative integers. Applications are given to the enumeration of integer stochastic matrices (or magic squares), the volume of polytopes, combinatorial reciprocity theorems, and related results. The second topic deals with the face ring of a simplicial complex, and includes a proof of the Upper Bound Conjecture for Spheres. An introductory chapter giving background information in algebra, combinatorics and topology broadens access to this material for non-specialists. New to this edition is a chapter surveying more recent work related to face rings, focusing on applications to f-vectors. Included in this chapter is an outline of the proof of McMullen's g-conjecture for simplicial polytopes based on toric varieties, as well as a discussion of the face rings of such special classes of simplicial complexes as shellable complexes, matroid complexes, level complexes, doubly Cohen-Macaulay complexes, balanced complexes, order complexes, flag complexes, relative complexes, and complexes with group actions. Also included is information on subcomplexes and subdivisions of simplicial complexes, and an application to spline theory.",
+        "abstract_state": "complete",
+        "title": "Combinatorics and Commutative Algebra",
+        "year": 1996,
+        "authors": [
+          "Richard P. Stanley"
+        ],
+        "topics": [
+          "Commutative Algebra and Its Applications",
+          "Advanced Combinatorial Mathematics",
+          "Polynomial and algebraic computation"
+        ],
+        "openalex_id": "W1515761639",
+        "doi": "10.1007/b139094",
+        "retrieval_refs": [
+          {
+            "kind": "url",
+            "url": "https://doi.org/10.1007/b139094"
+          },
+          {
+            "kind": "url",
+            "url": "https://bvbr.bib-bvb.de:443/F?func=service&doc_library=BVB01&local_base=BVB01&doc_number=007060275&sequence=000001&line_number=0001&func_code=DB_RECORDS&service_type=MEDIA"
+          },
+          {
+            "kind": "url",
+            "url": "http://cds.cern.ch/record/2023273"
+          }
+        ]
+      },
+      {
+        "abstract_state": "missing",
+        "title": "Generating monomials in dimensions three and four",
+        "year": 1999,
+        "authors": [
+          "Heather A. Hulett",
+          "Todd G. Will"
+        ],
+        "topics": [
+          "Commutative Algebra and Its Applications",
+          "Polynomial and algebraic computation",
+          "Advanced Combinatorial Mathematics"
+        ],
+        "openalex_id": "W2027742133",
+        "doi": "10.1016/s0022-4049(97)00215-6",
+        "retrieval_refs": [
+          {
+            "kind": "url",
+            "url": "https://www.sciencedirect.com/science/article/pii/S0022404997002156/pdf"
+          },
+          {
+            "kind": "url",
+            "url": "https://doi.org/10.1016/s0022-4049(97)00215-6"
+          }
+        ]
+      },
+      {
+        "abstract_state": "missing",
+        "title": "Computation of Hilbert-Poincar\u00e9 series",
+        "year": 1997,
+        "authors": [
+          "Anna Maria Bigatti"
+        ],
+        "topics": [
+          "Commutative Algebra and Its Applications",
+          "Polynomial and algebraic computation",
+          "Advanced Combinatorial Mathematics"
+        ],
+        "openalex_id": "W2041242728",
+        "doi": "10.1016/s0022-4049(96)00035-7",
+        "retrieval_refs": [
+          {
+            "kind": "url",
+            "url": "https://www.sciencedirect.com/science/article/pii/S0022404996000357/pdf"
+          },
+          {
+            "kind": "url",
+            "url": "https://doi.org/10.1016/s0022-4049(96)00035-7"
+          },
+          {
+            "kind": "url",
+            "url": "http://hdl.handle.net/11567/508947"
+          }
+        ]
+      },
+      {
+        "abstract_state": "missing",
+        "title": "Computation of Hilbert functions",
+        "year": 1992,
+        "authors": [
+          "Dave Bayer",
+          "Mike Stillman"
+        ],
+        "topics": [
+          "Commutative Algebra and Its Applications",
+          "Polynomial and algebraic computation",
+          "Algebraic Geometry and Number Theory"
+        ],
+        "openalex_id": "W2052636077",
+        "doi": "10.1016/0747-7171(92)90024-x",
+        "retrieval_refs": [
+          {
+            "kind": "url",
+            "url": "https://doi.org/10.1016/0747-7171(92)90024-x"
+          }
+        ]
+      },
+      {
+        "abstract_state": "missing",
+        "title": "Monomial ideals and points in projective space",
+        "year": 1986,
+        "authors": [
+          "Anthony V. Geramita",
+          "David Alexander Gregory",
+          "Leslie G. Roberts"
+        ],
+        "topics": [
+          "Commutative Algebra and Its Applications",
+          "Algebraic Geometry and Number Theory",
+          "Polynomial and algebraic computation"
+        ],
+        "openalex_id": "W2053808198",
+        "doi": "10.1016/0022-4049(86)90029-0",
+        "retrieval_refs": [
+          {
+            "kind": "url",
+            "url": "https://doi.org/10.1016/0022-4049(86)90029-0"
+          }
+        ]
+      }
+    ],
+    "seed": {
+      "abstract": "Abstract. Let S = k[x1,..., xn], d a positive integer, and suppose that Sd is the vector space of all polynomials of degree d in S. Define \u03b1n(d): = max{dimk V |V monomial subspace of Sd, dimk S1V = ndimk V} and \u03c1n(d+ 1): = min{dimk V |V monomial subspace of Sd, S1V = Sd+1}. The numbers \u03b1n(d) and \u03c1n(d+1) are called the spreading numbers and cover-ing numbers, respectively. We describe an approach to calculate these numbers that uses simplicial complexes. 1.",
+      "abstract_state": "complete",
+      "title": "COMPUTING THE SPREADING AND COVERING NUMBERS",
+      "year": 2001,
+      "authors": [
+        "Enrico Carlini",
+        "Huy T\u00e0i H\u00e0",
+        "Adam Van Tuyl"
+      ],
+      "topics": [
+        "Commutative Algebra and Its Applications",
+        "Advanced Combinatorial Mathematics",
+        "Polynomial and algebraic computation"
+      ],
+      "openalex_id": "W2003036858",
+      "doi": "10.1081/agb-100107953",
+      "retrieval_refs": [
+        {
+          "kind": "url",
+          "url": "https://doi.org/10.1081/agb-100107953"
+        },
+        {
+          "kind": "url",
+          "url": "http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.607.9600"
+        }
+      ]
+    },
+    "truncated": true
+  },
+  "other_calls": {
+    "lookup": {
+      "requested_id": "10.1081/agb-100107953",
+      "canonical_id": "W2003036858",
+      "abstract_state": "complete",
+      "access": "closed",
+      "locations": [
+        "https://doi.org/10.1081/agb-100107953",
+        "http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.607.9600"
+      ],
+      "raw_source": "http://129.81.170.14/~tai/papers/sprdcvr4.pdf"
+    },
+    "citers": {
+      "limit": 5,
+      "provider_count": 3,
+      "truncated": false,
+      "ordering": "publication_date:desc; ties provider-defined",
+      "relation": "results_cite_seed",
+      "results": [
+        {
+          "id": "W3094248273",
+          "doi": "10.1016/j.procs.2021.11.036",
+          "title": "Unique maximum independent sets in graphs on monomials of a fixed degree"
+        },
+        {
+          "id": "W2963962749",
+          "title": "Revisiting the spread and covering numbers.",
+          "url": "https://ajc.maths.uq.edu.au/pdf/56/ajc_v56_p077.pdf"
+        },
+        {
+          "id": "W1495488601",
+          "arxiv": "1109.5847",
+          "title": "Revisiting the spreading and covering numbers"
+        }
+      ]
+    },
+    "search": {
+      "query": "Computing spreading covering numbers",
+      "limit": 5,
+      "provider_count": 141291,
+      "truncated": true,
+      "results": [
+        "W2003036858",
+        "W2963962749",
+        "W1495488601",
+        "W7213599420",
+        "W2067092314"
+      ],
+      "use": "Identity corroboration only. Last two topical hits not selected or read."
+    }
+  },
+  "limitations": "Only references response retained verbatim; other calls are faithful compact evidence transcriptions of actual typed tool results, not raw full responses. Counts are provider advisory; duplicate preprint/published BV entries are one mathematical source. None establishes completeness."
+}
