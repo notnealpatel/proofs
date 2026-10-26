@@ -125,6 +125,7 @@ import Combinatorics.A292510GonalLeastSplits
 import Combinatorics.A249265GreedyDistinctNonnegative
 import Combinatorics.A400000GreedyVisibility
 import Combinatorics.A400000VisibilityBridge
+import Combinatorics.A400000HighRootReplay
 import Combinatorics.FrobergGottliebHaggkvistWilf
 import Combinatorics.SallyThreeGeneratedHilbert
 import Combinatorics.SemigroupTreeStrongGeneratorsRefutation
