@@ -34,11 +34,14 @@ cell in an even number.
   each axis line meets `T n` at most once.
 * `shadow_bound_12`, `shadow_bound_23`, `shadow_bound_13` (L2) —
   `|supp τ ∩ T n| ≤ |U|·|V|` (and cyclic variants);
-  `shadow_cube_bound` — `m³ ≤ |τ|²`.
+  `shadow_cube_bound` — `m³ ≤ |τ|²`;
+  `mass_sq_le_card_support` — the sharper `m² ≤ |τ|`, via the triangle count.
 * `cover_sum_ge` (L3) — `Σ mᵢ ≥ n³`; `cover_outmass_even` — total
   out-mass is even.
-* `slack0_size_bound` (L4) — `|τ| ≤ 2m`; `slack0_m_le` — `m ≤ 4`;
-  `slack0_tau_le` — `|τ| ≤ 8`.
+* `slack0_size_bound` (L4) — `|τ| ≤ 2m`; `slack0_mass_le_two` — `m ≤ 2`;
+  `slack0_support_le_four` — `|τ| ≤ 4`. These bounds are sharp.
+  The older `slack0_m_le` (`m ≤ 4`) and `slack0_tau_le` (`|τ| ≤ 8`)
+  remain as compatibility corollaries.
 * `outmass_ge_two` (L5) — any decomposition with `r < n³` has
   out-mass ≥ 2.
 -/

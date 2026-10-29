@@ -1,4 +1,5 @@
 import Mathlib
+import Combinatorics.ElementaryLoomisWhitneyStability
 
 /-!
 # Support-geometry foundation for the peeling-peak invariant
@@ -27,12 +28,15 @@ cell in an even number.
   each axis line meets `T n` at most once.
 * `shadow_bound_12`, `shadow_bound_23`, `shadow_bound_13` (L2) —
   `|supp τ ∩ T n| ≤ |U|·|V|` (and cyclic variants);
-  `shadow_cube_bound` — `m³ ≤ |τ|²`.
+  `shadow_cube_bound` — `m³ ≤ |τ|²`;
+  `mass_sq_le_card_support` — the sharper `m² ≤ |τ|`, via the triangle count.
 * `cover_sum_ge` (L3) — `Σ mᵢ ≥ n³`. The unfinished
   `cover_outmass_even` and its dependent `outmass_ge_two` are quarantined in
   `Sorry.BilinearComplexity.PeelingSupport`, not admitted here.
-* `slack0_size_bound` (L4) — `|τ| ≤ 2m`; `slack0_m_le` — `m ≤ 4`;
-  `slack0_tau_le` — `|τ| ≤ 8`.
+* `slack0_size_bound` (L4) — `|τ| ≤ 2m`; `slack0_mass_le_two` — `m ≤ 2`;
+  `slack0_support_le_four` — `|τ| ≤ 4`. These bounds are sharp.
+  The older `slack0_m_le` (`m ≤ 4`) and `slack0_tau_le` (`|τ| ≤ 8`)
+  remain as compatibility corollaries.
 * The independent L5 pigeonhole and positive-out-mass helpers remain here.
 -/
 
@@ -201,6 +205,42 @@ theorem Box.card_support {n : ℕ} (τ : Box n) :
 /-- The **intersection mass** of a box with `T n`. -/
 def Box.mass {n : ℕ} (τ : Box n) : ℕ :=
   (τ.support ∩ matmulSupport n).card
+
+/-- The supported triangles embed exactly as the intersection of a box with `T n`.
+The triangle graphs are ordered `U, W, V`: their edges are `(i,j)`, `(i,k)`, `(j,k)`. -/
+theorem support_inter_matmulSupport_eq_image_triangles {n : ℕ} (τ : Box n) :
+    τ.support ∩ matmulSupport n =
+      (ElementaryLoomisWhitneyStability.triangles τ.U τ.W τ.V).image (matmulEmbed n) := by
+  ext t
+  constructor
+  · intro ht
+    obtain ⟨hbox, hT⟩ := mem_inter.mp ht
+    obtain ⟨i, j, k, rfl⟩ := mem_matmulSupport.mp hT
+    simp only [Box.support, mem_product] at hbox
+    apply mem_image.mpr
+    refine ⟨(i, j, k), ?_, rfl⟩
+    exact (ElementaryLoomisWhitneyStability.mem_triangles _ _ _ _).mpr
+      ⟨hbox.1, hbox.2.2, hbox.2.1⟩
+  · intro ht
+    obtain ⟨⟨i, j, k⟩, htri, rfl⟩ := mem_image.mp ht
+    have hedges := (ElementaryLoomisWhitneyStability.mem_triangles _ _ _ _).mp htri
+    apply mem_inter.mpr
+    constructor
+    · exact mem_product.mpr ⟨hedges.1, mem_product.mpr ⟨hedges.2.2, hedges.2.1⟩⟩
+    · exact mem_matmulSupport.mpr ⟨i, j, k, rfl⟩
+
+/-- Intersection mass is the triangle count, with the essential graph order `U, W, V`. -/
+theorem mass_eq_card_triangles {n : ℕ} (τ : Box n) :
+    τ.mass = (ElementaryLoomisWhitneyStability.triangles τ.U τ.W τ.V).card := by
+  rw [Box.mass, support_inter_matmulSupport_eq_image_triangles,
+    card_image_of_injective _ (matmulEmbed_injective n)]
+
+/-- The sharp finite triangle inequality gives `m² ≤ |τ|`, including empty boxes. -/
+theorem mass_sq_le_card_support {n : ℕ} (τ : Box n) :
+    τ.mass ^ 2 ≤ τ.support.card := by
+  rw [mass_eq_card_triangles, Box.card_support]
+  simpa only [mul_assoc, mul_comm, mul_left_comm] using
+    ElementaryLoomisWhitneyStability.card_triangles_sq_le τ.U τ.W τ.V
 
 /-- The **out-mass** of a box: `|τ| - m`. -/
 def Box.outMass {n : ℕ} (τ : Box n) : ℕ :=
@@ -532,39 +572,45 @@ theorem slack0_size_bound {n : ℕ} (τ : Box n)
   -- Hence: |S| = (S\T).card + mass ≤ mass + mass = 2*mass
   omega
 
-/-- **L4b.** Under the same hypothesis, `m ≤ 4`. -/
-theorem slack0_m_le {n : ℕ} (τ : Box n)
+/-- **L4b (sharp).** A slack-0 move has intersection mass at most two.
+The zero-mass case is included without cancellation. -/
+theorem slack0_mass_le_two {n : ℕ} (τ : Box n)
     (h : (matmulSupport n ∆ τ.support).card ≤ n ^ 3) :
-    τ.mass ≤ 4 := by
-  -- From L4a: |τ| ≤ 2m. From L2: m³ ≤ |τ|².
-  -- So m³ ≤ (2m)² = 4m², hence m ≤ 4.
-  have hsz := slack0_size_bound τ h
-  have hcube := shadow_cube_bound τ
-  -- m³ ≤ |τ|² ≤ (2m)² = 4m²
-  have h1 : τ.mass ^ 3 ≤ (2 * τ.mass) ^ 2 :=
-    le_trans hcube (Nat.pow_le_pow_left hsz 2)
-  -- m³ ≤ 4m² implies m ≤ 4
-  -- (2m)² = 4m², so m³ ≤ 4m², i.e. m * m² ≤ 4 * m²
-  -- Case m = 0: trivial. Case m > 0: cancel m² to get m ≤ 4.
+    τ.mass ≤ 2 := by
+  have hsq : τ.mass ^ 2 ≤ 2 * τ.mass :=
+    (mass_sq_le_card_support τ).trans (slack0_size_bound τ h)
   by_cases hm0 : τ.mass = 0
   · omega
-  · -- m > 0, so m² > 0
-    have hm_pos : 0 < τ.mass := Nat.pos_of_ne_zero hm0
-    -- h1 : m³ ≤ (2m)² = 4m²
-    -- i.e. m * m * m ≤ 4 * (m * m)
-    -- Cancel m * m (positive) to get m ≤ 4
-    have hmsq_pos : 0 < τ.mass ^ 2 := by positivity
-    rw [show τ.mass ^ 3 = τ.mass * τ.mass ^ 2 from by ring,
-        show (2 * τ.mass) ^ 2 = 4 * τ.mass ^ 2 from by ring] at h1
-    exact le_of_mul_le_mul_right h1 hmsq_pos
+  · have hm_pos : 0 < τ.mass := Nat.pos_of_ne_zero hm0
+    rw [pow_two] at hsq
+    exact le_of_mul_le_mul_right hsq hm_pos
 
-/-- **L4c.** Under the same hypothesis, `|τ| ≤ 8`. -/
+/-- **L4c (sharp).** A slack-0 move has support size at most four. -/
+theorem slack0_support_le_four {n : ℕ} (τ : Box n)
+    (h : (matmulSupport n ∆ τ.support).card ≤ n ^ 3) :
+    τ.support.card ≤ 4 := by
+  calc τ.support.card ≤ 2 * τ.mass := slack0_size_bound τ h
+    _ ≤ 2 * 2 := Nat.mul_le_mul_left 2 (slack0_mass_le_two τ h)
+    _ = 4 := by norm_num
+
+/-- Compatibility form of L4b; the sharp bound is `slack0_mass_le_two`. -/
+theorem slack0_m_le {n : ℕ} (τ : Box n)
+    (h : (matmulSupport n ∆ τ.support).card ≤ n ^ 3) :
+    τ.mass ≤ 4 :=
+  (slack0_mass_le_two τ h).trans (by norm_num)
+
+/-- Compatibility form of L4c; the sharp bound is `slack0_support_le_four`. -/
 theorem slack0_tau_le {n : ℕ} (τ : Box n)
     (h : (matmulSupport n ∆ τ.support).card ≤ n ^ 3) :
-    τ.support.card ≤ 8 := by
-  calc τ.support.card ≤ 2 * τ.mass := slack0_size_bound τ h
-    _ ≤ 2 * 4 := Nat.mul_le_mul_left 2 (slack0_m_le τ h)
-    _ = 8 := by norm_num
+    τ.support.card ≤ 8 :=
+  (slack0_support_le_four τ h).trans (by norm_num)
+
+/-- At `n = 2`, both sharp slack-0 bounds are attained. -/
+theorem slack0_sharpness :
+    let τ : Box 2 := ⟨{(0, 0)}, {(0, 0), (0, 1)}, {(0, 0), (0, 1)}⟩
+    τ.mass = 2 ∧ τ.support.card = 4 ∧
+      (matmulSupport 2 ∆ τ.support).card = 8 := by
+  decide
 
 /-! ### L5: Out-mass ≥ 2 below n³ terms -/
 
