@@ -18,3 +18,16 @@ Programs/**
 !Programs/**/*.go
 !Programs/**/*.mod
 !Programs/**/*.md
+
+# Retained A400000 research certificates and reproducible checker sources.
+!Programs/Combinatorics/A400000ADT2PrivatePeeling.json
+!Programs/Combinatorics/A400000EvidenceData.json
+!Programs/Combinatorics/A400000LargeEvidence.json
+!Programs/Combinatorics/A400000SelectedPositiveL564.json
+!Programs/Combinatorics/A400000Words.json
+!Programs/Combinatorics/A400000LargeAssignmentCheck.cpp
+!Programs/Combinatorics/A400000LargeCut.cpp
+!Programs/Combinatorics/A400000LargeFlow.cpp
+!Programs/Combinatorics/A400000LargeGenerate.cpp
+!Programs/Combinatorics/A400000LargeHull.cpp
+!Programs/Combinatorics/A400000LargeIndependent.cpp
