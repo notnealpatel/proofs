@@ -124,6 +124,7 @@ import Combinatorics.A000384MinimumThereExactly
 import Combinatorics.A292510GonalLeastSplits
 import Combinatorics.A249265GreedyDistinctNonnegative
 import Combinatorics.A400000GreedyVisibility
+import Combinatorics.A400000ChainProfiles
 import Combinatorics.A400000RankWindowCost
 import Combinatorics.A400000VisibilityBridge
 import Combinatorics.A400000HighRootReplay
