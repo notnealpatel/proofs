@@ -128,6 +128,7 @@ import Combinatorics.A400000ChainProfiles
 import Combinatorics.A400000RankWindowCost
 import Combinatorics.A400000VisibilityBridge
 import Combinatorics.A400000HighRootReplay
+import Combinatorics.A400000RecordResetLength
 import Combinatorics.FrobergGottliebHaggkvistWilf
 import Combinatorics.SallyThreeGeneratedHilbert
 import Combinatorics.SemigroupTreeStrongGeneratorsRefutation

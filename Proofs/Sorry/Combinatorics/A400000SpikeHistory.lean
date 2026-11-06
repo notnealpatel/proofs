@@ -1,4 +1,5 @@
 import Sorry.Combinatorics.A400000ResearchInterface
+import Combinatorics.A400000RecordResetLength
 
 /-!
 # A400000: retained SPIKE history research
@@ -36,7 +37,9 @@ Coverage/provenance ledger:
   spike_discovery_analytic_handoff, complete prose with only current lower-trial
   hypotheses. No cross-time reuse theorem.
 * Reset mass: `SpikeGuaranteedResetMassObligation`; audit §11, PrbtuxZ:L19/s18
-  corrected at L24/s23. Exact-window extension remains conditional.
+  corrected at L24/s23. Its length conjunct is now proved unconditionally by
+  `spikeGuaranteedLength_sum_div_tendsto_zero` in production. The mass conjunct
+  remains an obligation here; exact-window extension remains conditional.
 * Relaxed-class counterfamilies and small canonical data: final sections retain
   full small words and reproducible larger schemas, with historical coverage.
 
@@ -407,16 +410,15 @@ lemma can be very weak for new records. No universal strength follows from those
 two observations.
 -/
 
-/-- Guaranteed reset length K(H)=max{k : k(k-1)≤H}. -/
-def spikeGuaranteedLength (H : ℕ) : ℕ :=
-  ((Finset.range (H + 2)).filter (fun k => k * (k - 1) ≤ H)).sup id
-
-def spikeRecords (N : ℕ) : Finset ℕ :=
-  (Finset.range N).filter (fun r => 0 < r ∧ ∀ j < r, term j < term r)
+/- `spikeGuaranteedLength` and `spikeRecords` are imported from production
+`Combinatorics.A400000RecordResetLength`, in this same namespace. -/
 
 /-- A copied block of length L has these heights; root of the copy is excluded. -/
 def spikeReplayMass (L : ℕ) : ℕ := ∑ i ∈ Finset.range L, (term i + 1)
 
+/-- The first conjunct is proved without the premise by production theorem
+`spikeGuaranteedLength_sum_div_tendsto_zero`. The replay-mass conjunct remains
+an obligation; retaining this proposition does not assert its proof. -/
 def SpikeGuaranteedResetMassObligation : Prop :=
   (∃ C : ℝ, ∀ N, (partialSum N : ℝ) ≤ C * (N : ℝ)) →
   Filter.Tendsto
@@ -434,7 +436,12 @@ def spikeExactWindowAggregateCondition (ell : ℕ → ℕ) : Prop :=
       ((∑ r ∈ spikeRecords N, term r : ℕ) : ℝ)) Filter.atTop (nhds 0)
 
 /-
-Reset proof and supersession: finite limsup average implies S(t)≤Ct after
+Reset proof and supersession: the guaranteed LENGTH limit is now kernel-proved
+unconditionally by `spikeGuaranteedLength_sum_div_tendsto_zero`: distinct strict
+record heights and production packing `sum H_j ≤ 2*N` suffice. This does not
+formalize the replay-mass limit or any exact-window claim below.
+
+Retained conditional mass argument: finite limsup average implies S(t)≤Ct after
 absorbing finitely many prefixes into C. For H≥1, K(H)=O(sqrt H); canonical
 term i≤i ensures the high-root sufficient bound through K(H). A copied block
 has mass S(K)+K≤(C+1)K. Strict record heights diverge if there are infinitely
