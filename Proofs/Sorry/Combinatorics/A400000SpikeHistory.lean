@@ -1,12 +1,13 @@
 import Sorry.Combinatorics.A400000ResearchInterface
-import Combinatorics.A400000RecordResetLength
+import Combinatorics.A400000ReplayMass
 
 /-!
 # A400000: retained SPIKE history research
 
-This file states obligations, not new proved theorems. Every declaration ending
-in `Obligation` is a named quantified proposition; elaborating it does not prove
-it. No unfinished result is imported into production. Evidence categories below
+This file retains research obligations and their explicitly named closures.
+Every declaration ending in `Obligation` is a named quantified proposition;
+elaborating the proposition alone does not prove it. No unfinished result is
+imported into production. Evidence categories below
 are deliberately distinct: production kernel theorem, complete prose argument
 awaiting formalization, independent analytic review, finite exact check,
 conditional bridge, conjecture, and refuted shortcut.
@@ -37,9 +38,9 @@ Coverage/provenance ledger:
   spike_discovery_analytic_handoff, complete prose with only current lower-trial
   hypotheses. No cross-time reuse theorem.
 * Reset mass: `SpikeGuaranteedResetMassObligation`; audit §11, PrbtuxZ:L19/s18
-  corrected at L24/s23. Its length conjunct is now proved unconditionally by
-  `spikeGuaranteedLength_sum_div_tendsto_zero` in production. The mass conjunct
-  remains an obligation here; exact-window extension remains conditional.
+  corrected at L24/s23. Both conjuncts are now proved unconditionally by
+  production reset-length and replay-mass theorems. The exact-window extension
+  remains conditional.
 * Relaxed-class counterfamilies and small canonical data: final sections retain
   full small words and reproducible larger schemas, with historical coverage.
 
@@ -413,12 +414,11 @@ two observations.
 /- `spikeGuaranteedLength` and `spikeRecords` are imported from production
 `Combinatorics.A400000RecordResetLength`, in this same namespace. -/
 
-/-- A copied block of length L has these heights; root of the copy is excluded. -/
-def spikeReplayMass (L : ℕ) : ℕ := ∑ i ∈ Finset.range L, (term i + 1)
+/- `spikeReplayMass` is imported from production with its original literal
+sum definition; no actual-window identification is asserted. -/
 
-/-- The first conjunct is proved without the premise by production theorem
-`spikeGuaranteedLength_sum_div_tendsto_zero`. The replay-mass conjunct remains
-an obligation; retaining this proposition does not assert its proof. -/
+/-- Both limits are proved unconditionally in production. The historical
+finite-average premise is retained for compatibility, but is unnecessary. -/
 def SpikeGuaranteedResetMassObligation : Prop :=
   (∃ C : ℝ, ∀ N, (partialSum N : ℝ) ≤ C * (N : ℝ)) →
   Filter.Tendsto
@@ -428,6 +428,12 @@ def SpikeGuaranteedResetMassObligation : Prop :=
     (fun N => ((∑ r ∈ spikeRecords N,
       spikeReplayMass (spikeGuaranteedLength (term r)) : ℕ) : ℝ) / (N : ℝ))
     Filter.atTop (nhds 0)
+
+/-- The retained obligation follows without using its finite-average premise. -/
+theorem spikeGuaranteedResetMassObligation_proved : SpikeGuaranteedResetMassObligation := by
+  intro _
+  exact ⟨spikeGuaranteedLength_sum_div_tendsto_zero,
+    spikeReplayMass_sum_div_tendsto_zero⟩
 
 /-- Sufficient extension hypothesis, NOT established here for exact maximal
 windows. Its denominator is the sum of record heights, NOT `N`; the production
@@ -440,8 +446,10 @@ def spikeExactWindowAggregateCondition (ell : ℕ → ℕ) : Prop :=
 /-
 Reset proof and supersession: the guaranteed LENGTH limit is now kernel-proved
 unconditionally by `spikeGuaranteedLength_sum_div_tendsto_zero`: distinct strict
-record heights and production packing `sum H_j ≤ 2*N` suffice. This does not
-formalize the replay-mass limit or any exact-window claim below.
+record heights and production packing `sum H_j ≤ 2*N` suffice. The replay-MASS
+limit is also now kernel-proved unconditionally by
+`spikeReplayMass_sum_div_tendsto_zero`, using the global partial-sum square
+bound and polynomial composition. Neither theorem asserts an exact-window claim.
 
 Separately, production `A400000CanonicalThresholdLength` defines the proper
 minimum `canonicalThresholdLength H = min{t≥2 : H≤(t+1)*a t}` and proves its
