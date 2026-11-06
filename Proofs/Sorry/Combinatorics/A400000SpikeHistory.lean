@@ -429,7 +429,9 @@ def SpikeGuaranteedResetMassObligation : Prop :=
       spikeReplayMass (spikeGuaranteedLength (term r)) : ℕ) : ℝ) / (N : ℝ))
     Filter.atTop (nhds 0)
 
-/-- Sufficient extension hypothesis, NOT established for exact maximal windows. -/
+/-- Sufficient extension hypothesis, NOT established here for exact maximal
+windows. Its denominator is the sum of record heights, NOT `N`; the production
+canonical threshold aggregate theorem below does not assert this condition. -/
 def spikeExactWindowAggregateCondition (ell : ℕ → ℕ) : Prop :=
   Filter.Tendsto
     (fun N => ((∑ r ∈ spikeRecords N, ell (term r) : ℕ) : ℝ) /
@@ -441,6 +443,15 @@ unconditionally by `spikeGuaranteedLength_sum_div_tendsto_zero`: distinct strict
 record heights and production packing `sum H_j ≤ 2*N` suffice. This does not
 formalize the replay-mass limit or any exact-window claim below.
 
+Separately, production `A400000CanonicalThresholdLength` defines the proper
+minimum `canonicalThresholdLength H = min{t≥2 : H≤(t+1)*a t}` and proves its
+ratio to H tends to zero, using canonical bounded-height blocks. Its theorem
+`canonicalThresholdLength_sum_div_tendsto_zero` gives the unconditional total
+threshold LENGTH divided by N. This does not identify the threshold with an
+actual maximal replay window, establish first failure, or prove replay mass.
+The differently normalized `spikeExactWindowAggregateCondition` above remains
+unproved here; no conclusion with its record-height denominator is claimed.
+
 Retained conditional mass argument: finite limsup average implies S(t)≤Ct after
 absorbing finitely many prefixes into C. For H≥1, K(H)=O(sqrt H); canonical
 term i≤i ensures the high-root sufficient bound through K(H). A copied block
@@ -450,10 +461,12 @@ finitely many record heights have sqrt H≤epsilon H. Since sum H_j≤S(N)≤CN,
 both aggregate guaranteed length and mass are o(N). This uses EACH record
 height only once, not all high events.
 
-Do NOT replace K by the exact maximal copy length ell without an extra
-hypothesis. In ONE-based notation the exact replay result retained by the reset
-owner is ell(H)=min{t≥2:(t+1)a_t≥H}, followed by failure to height 1; copied
-heights are a_i+1 for 1≤i≤ell(H). The sufficient extension condition is
+Do NOT identify the canonical threshold with the exact maximal copy length
+without a separate replay/first-failure theorem. In ONE-based notation the
+proposed, unproved exact-replay identification retained by the reset owner is
+ell(H)=min{t≥2:(t+1)a_t≥H}, followed by failure to height 1, with copied heights
+a_i+1 for 1≤i≤ell(H). This is research prose, not a production theorem. The
+sufficient extension condition is
 sum_j ell(H_j)=o(sum_j H_j), as named above. It is not proved canonically.
 
 Corrected nongreedy schema (audit PrbtuxZ:L24/s23, supersedes stronger L19/s18
