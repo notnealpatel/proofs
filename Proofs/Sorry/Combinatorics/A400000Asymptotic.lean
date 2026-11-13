@@ -6,35 +6,56 @@ import Sorry.Combinatorics.A400000ADT2
 import Sorry.Combinatorics.A400000ADT2Evidence
 import Sorry.Combinatorics.A400000SeededBudget
 import Sorry.Combinatorics.A400000SpikeHistory
+import Sorry.Combinatorics.A400000LogBound
+import Sorry.Combinatorics.A400000LowParent
 
 /-!
 # A400000: original open target and durable research map
 
-This is the entry point for preserved, **unproved** research. The requested
-original claim is `EventualThreeEpsilon`, not an equality of a limit with three.
+This is the entry point for preserved research, including checked weaker
+results and explicitly **unproved** targets. The requested original claim is
+`EventualThreeEpsilon`, not an equality of a limit with three.
 No proof or counterexample to that claim was obtained. This file does not
 change production proofs or import research into production.
 
 ## Updated frontier (session 01a1978c; supersedes the older route map below)
 
-Status discipline: a proposition definition is not its proof. The formulas
-below are research retention, not new Lean theorems. "Checked scratch" means
-previously compiled and independently reviewed, but NOT adopted production.
-Other reductions and obstructions below are audited prose or finite evidence,
-not kernel certificates. Keep original intermediate buildings and weak
-visibility ties throughout; deleting either changes the problem.
+Status discipline: a proposition definition is not its proof. The frontier
+formulas below are research retention, not new Lean theorems, except where an
+explicit checked declaration is cited. Recovered `A400000LogBound` and
+`A400000LowParent` are imported research modules with proved endpoints; their
+proofs remain outside production. Other reductions and obstructions below
+are audited prose or finite evidence, not kernel certificates. Keep original
+intermediate buildings and weak visibility ties throughout; deleting either
+changes the problem.
 
 ### Established progress and still-open targets
 
 Write x_n = term n, P_N = sum_{i<N} x_i, and M_N = max_{i<N} x_i.
-Production A400000PartialSumBound proves P_N^2 <= 576*N^3. A stronger checked
-scratch theorem, `A400New.term_partialSum_log_bound`, proves, including N=0,
+Production A400000PartialSumBound proves P_N^2 <= 576*N^3. The stronger
+research theorem `A400New.term_partialSum_log_bound`, now retained in
+`Sorry.Combinatorics.A400000LogBound`, proves, including N=0,
   P_N <= 100*N*(Nat.log 3 N + 2).
-Its proof uses exponential predecessor heights for high fans, threshold
-spacing, and layer counting. Finalized output e1f304b02bac83b77563635793a35141300def5d;
-independent fidelity/axiom audit b79a7365373a10a50eb6e9606f2bb0b36f7730da
-reported only propext, Classical.choice, and Quot.sound. This theorem is NOT
-installed by this documentation edit; recheck it before production adoption.
+Its proof uses exponential predecessor distances for high fans, threshold
+spacing, and geometric layer counting. The exact original source was recovered
+from `/tmp/A400000LogBound_vDFOBym.lean`, SHA256
+abd4a446ea70ecd78c9d76a0b67ea1a5bcd73f1f27434c7a0f1080cf395fcd93.
+The recovered proof is checked against current production dependencies, using
+only propext, Classical.choice, and Quot.sound. It uses no sequence computation
+or native execution and remains research, not production.
+
+`Sorry.Combinatorics.A400000LowParent` retains the useful results from
+`/tmp/LowParentFan.lean` and `/tmp/LowParentBlocks.lean`, sharing the local
+proof rather than duplicating global envelope arguments. For arbitrary terrain
+b, a selected target-parent block with all selected heights <=3 has interior
+terrain <=3. Historical unit-lowering stability then forbids three nonseed
+height-three parents in the block. If ALL selected nonseed target parents have
+heights in [1,3], the selected count is b(t), and b(t)>3, then
+  b(t)-3 <= sum_{j in resources(b,t)} (3-b(j)).
+These are checked CONDITIONAL one-target/block statements. Canonical history
+supplies selected count and lowering stability, not the low-parent hypothesis.
+Distinct resources for one target are not a global payment across targets.
+The original asymptotic target is not proved by either recovered module.
 
 Neither P_N=O(N), MaximumSublinear, nor EventualThreeEpsilon is established.
 Sublinear maximum alone would not prove the mean bound: it still needs a
@@ -181,8 +202,15 @@ occupancy, or residual capacity as a new potential is not progress by itself.
 * SpikeHistory: ternary fan-word history cost, blocker/cell interfaces, signed
   slope aging and reciprocal-distance resources. Weighted reuse is not a global
   unweighted budget; no quadratic spike estimate or sublinear maximum is proved.
+* LogBound: recovered unconditional canonical logarithmic prefix-sum bound;
+  actual-list visibility bridge, high-fan geometry and generic layer counting.
+* LowParent: recovered local selected-block envelope, at most two nonseed
+  height-three parents under historical unit lowering, and conditional
+  one-target low-resource capacity. No global allocation or low-parent
+  hypothesis for every canonical fan is asserted.
 * Asymptotic (this file): original eventual target, safe conditional consumers,
-  prioritization and supersession map. It is not a new proof campaign.
+  prioritization and supersession map, importing the checked weaker research
+  results without claiming the target solved.
 
 ## Route status and remaining mathematical bottleneck
 
@@ -237,6 +265,12 @@ set_option autoImplicit false
 namespace Candidates.A400000Research
 
 open Candidates.A400000GreedyVisibility
+
+/-- The recovered logarithmic theorem at the shared canonical prefix-sum
+interface. This is a weaker proved result, not `EventualThreeEpsilon`. -/
+theorem partialSum_log_bound (N : ℕ) :
+    partialSum N ≤ 100 * N * (Nat.log 3 N + 2) :=
+  A400New.term_partialSum_log_bound N
 
 /-- Original open asymptotic upper bound, with no assertion that the mean converges. -/
 def EventualThreeEpsilon : Prop :=
@@ -312,3 +346,5 @@ theorem hullExtraBudget_iff_originalForm :
   Iff.rfl
 
 end Candidates.A400000Research
+
+#print axioms Candidates.A400000Research.partialSum_log_bound
