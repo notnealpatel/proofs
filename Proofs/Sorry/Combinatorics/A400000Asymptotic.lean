@@ -8,6 +8,8 @@ import Sorry.Combinatorics.A400000SeededBudget
 import Sorry.Combinatorics.A400000SpikeHistory
 import Sorry.Combinatorics.A400000LogBound
 import Sorry.Combinatorics.A400000LowParent
+import Sorry.Combinatorics.A400000TailFunding
+import Sorry.Combinatorics.A400000RecordBudget
 
 /-!
 # A400000: original open target and durable research map
@@ -17,6 +19,40 @@ results and explicitly **unproved** targets. The requested original claim is
 `EventualThreeEpsilon`, not an equality of a limit with three.
 No proof or counterexample to that claim was obtained. This file does not
 change production proofs or import research into production.
+
+## Renewed investigation (session 01a1d70a)
+
+The logarithmic and low-parent proofs below were recovered, independently
+reviewed, compiled, and axiom-audited. Two new mathematical routes were then
+investigated without exceeding the 4045-term ceiling. Neither closes the target.
+
+* `A400000RecordBudget` gives a prose-checked conditional reduction that cancels
+  the unfinished record boundary without assuming MaximumSublinear. For strict
+  records H_i, let tau(H) be the first isolated-seed return to height >=H,
+  A(H)=3*tau-sum_{0<t<tau} b_t, and Q(H) the maximum stopped surplus over 3L.
+  Consecutive strict records consist of m_i in {1,2} stopped excursions. Put
+  D_i=2*H_(i+1)+(m_i-2)*H_i-m_i*A(H_i),
+  d_i=max(D_i,0), q_i=max(Q(H_i)-H_i,0).
+  The UNPROVED estimates d_i/H_i -> 0 and q_i/H_i -> 0 suffice for the original
+  target by telescoping and record spacing. The exact D_i<=0 variant already
+  fails at the canonical 3->10 transition (D_i=4). Finite failure does not
+  refute either eventual estimate. D_i=-U_i-1 is precisely negative record-chord
+  credit, not new funding obtained by changing variables. Current hull-gap C4
+  does not automatically apply to these record chords.
+* `A400000TailFunding` gives a conditional Abel-summation reduction, retaining
+  its unproved aggregate dense-charge hypothesis and the maximum-height boundary.
+  Its proposed stronger sparse latency 16*(j-i)>=(B-1)^2 is FALSE: consecutive
+  B=148 high indices i=2720,j=3983 have heights 148,165 and gap 1263, so
+  20208<21609. `Programs/Combinatorics/A400000SparseLatency.py` checks the full
+  canonical history through index 3983, plus independent all-intermediate
+  threshold checks at both endpoints. This is bounded exact Python evidence,
+  not a kernel certificate or an asymptotic disproof. No larger computation or
+  fitted replacement constant was pursued.
+
+Both new modules distinguish prose arguments from Lean theorems. The remaining
+obligation is a historical unit-resource/negative-credit estimate, not another
+local charging reformulation. This run pauses there: Neither investigated route
+supplied such an invariant, and extending a finite screen would not pay it.
 
 ## Updated frontier (session 01a1978c; supersedes the older route map below)
 
