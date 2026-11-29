@@ -384,7 +384,7 @@ criterion/cardinality range, not O for arbitrary caps. Reopen by kernel
 checking these finite matrices or by a new general energy estimate; do not
 promote all-k family diagonalization to arbitrary A or to P.
 
-## Transverse energy TE: open target and normalization
+## Transverse energy TE: refuted target and conditional reduction
 
 For vector cap S⊆[0,N)², N≥3, m=|S|, α=r(N)/N, put
 r_S(u)=#{(a,b)∈S²:a−b=u},
@@ -407,8 +407,24 @@ positive quadratic root is
 using the Behrend lower bound α=N^(−o(1)) so
 r(N)/(N²α^(2+2η))=N^(−1)α^(−1−2η)→0.
 Equivalently the harmless root error is o(N²α^(1+η)); TE would provide
-a P-shaped upper bound for r(N²) via its digit vector image. It remains
-unproved and is not replaced by the lower energy identity.
+a P-shaped upper bound for r(N²) via its digit vector image. The reduction
+is valid, but its universal premise is false (issue #62).
+
+Counterexample to the FULL two-term TE: take L=⌈α⁻²⌉ and maximum scalar
+caps T⊆[0,L), A⊆[0,N). Write t=|T|=βL, r=|A|=αN and S=T×A, m=tr.
+Roth gives α→0; Behrend gives L=N^o(1) and β≥exp(−O(√ln L))=α^o(1)
+(in the sense ln(1/β)=o(ln(1/α))). Eventually 2(L−1)<N, so S is even
+the digit image of the scalar cap T+NA: the low-digit midpoint residual
+is divisible by N and has magnitude less than N. Each factor is a cap.
+Ordered differences factor, giving E_⊥=(E(T)−t²)(E(A)−r²). For X of
+size s in an interval of length M, Cauchy gives E(X)≥s⁴/(2M−1).
+Since Lβ² and Nα² both diverge, each factor (E(X)−s²)/s³ is eventually
+at least s/(4M). Thus E_⊥/m³≥αβ/16. Divide the proposed normalized
+upper bound Cα^(1+η)+C/t by αβ: its terms Cα^η/β and C/(αLβ²) both
+vanish for every fixed η,C>0 (the latter is ≤Cα/β²). This contradicts
+TE. Here m=N^(1+o(1)), far below N²α^(1+η); neither P nor a possible
+large-mass-only replacement is refuted. This is a prose argument, not a
+Lean theorem.
 
 First-term-only TE is FALSE: choose maximum cap A⊆[0,N),
 S=A×{0,1}, m=2r. Then
@@ -456,8 +472,9 @@ For example a two-point diagonal vector cap has transverse energy 2,
 not the value 4 from the unsupported product formula; Cartesian structure
 is necessary. The uniform maximum-cap energy bridge remains open.
 
-External inverse theorem: Pohoata–Roche-Newton, *Higher energies and sumsets*,
-arXiv:1905.08457, Theorem 6.1 (attributed there to Sanders), says that
+External inverse theorem: Pohoata–Roche-Newton, *Four-term progression free
+sets with three-term progressions in all large subsets*, arXiv:1905.08457,
+Theorem 6.1 (see also Sanders, Problem 8.5), says that
 E(A)≥δ|A|³ for A⊆ℤ implies at least exp(−Cδ^(−c))|A|² three-term APs.
 Encode the grid by (x,y)↦x+My with M>2N: the bounded coordinate-sum
 residuals have magnitude<M, so scalar 2-sum equalities force equality in
@@ -467,11 +484,10 @@ gives E_⊥≤E≪m³/(ln m)^(1/c) (on a growing m tail). This logarithmic
 saving is insufficient to guarantee the α^(1+η) factor: in the Behrend-shaped
 regime that factor is exp(−Θ(√ln N)), smaller than every inverse log power.
 No assertion of that regime as an actual r asymptotic is made.
-Current reflection/half-digit modules prove neither TE, the product stress
-bridge nor this quantitative inverse step. Reopen with precisely an α-power
-transverse-energy gain beyond r m², or a growing-structure countermodel
-satisfying every vector-cap constraint. Generic inverse-theorem or
-random-model wishlists are not retained.
+The balanced maximum-cap energy question above is separate from universal
+TE. A future energy-to-cardinality route needs an estimate restricted
+to a mass regime that still contains potential violations of P; none is
+established here.
 
 ## Archival verification boundary
 
