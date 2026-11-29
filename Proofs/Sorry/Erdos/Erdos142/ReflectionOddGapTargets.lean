@@ -3,71 +3,30 @@ import Sorry.Erdos.Erdos142.ReflectionPopularTargets
 /-!
 # Quantitative positional constraints for an odd reflection gap
 
-For `A : Finset ℤ` and integer middle `d`, write
+For `A : Finset ℤ`, let `m = A.card` and write
 `S = ν(d-h) + ν(d) + ν(d+h)`, where `ν = reflectionMultiplicity A`.
-Let `q` and `r` count the relative-even and relative-odd vertices:
-`q = (A.filter (fun a => (a-d) % 2 = 0)).card` and
-`r = (A.filter (fun a => (a-d) % 2 = 1)).card`.
-The full public signatures, in namespace `Erdos142`, are:
+Let `q` and `r` count the vertices with `(a-d) % 2 = 0` and `= 1`, respectively.
+If `A` is 3-AP-free and `h` is odd, then `S ≤ m + min q r` and `2*S ≤ 3*m`.
+There are no interval, size, or mass hypotheses, and negative odd gaps are allowed.
 
-```
-two_mul_reflectionMultiplicity_oddGap_le (A : Finset ℤ) (d h : ℤ)
-    (hfree : ThreeAPFree (A : Set ℤ)) (hodd : h % 2 = 1) :
-    2 * (reflectionMultiplicity A (d-h) + reflectionMultiplicity A d +
-      reflectionMultiplicity A (d+h)) ≤ 3 * A.card +
-      min (A.filter (fun a => (a-d) % 2 = 0)).card
-        (A.filter (fun a => (a-d) % 2 = 1)).card
+For each target `s`, draw an arc `a → 2*a-s` when both vertices are in `A`
+and `a ≠ s`, excluding self-loops. Each label's endpoints are the injective
+image of its admissible centres, so total indegree is `S`. Endpoints have the
+relative parity of their label: the middle label enters only relative-even
+vertices, and the outer labels enter only relative-odd vertices. Thus indegree
+is at most one except on the set `D` of vertices receiving both outer labels,
+where it is two. This gives `S ≤ m + D.card` and `D.card ≤ r`.
 
-three_mul_reflectionMultiplicity_oddGap_le (A : Finset ℤ) (d h : ℤ)
-    (hfree : ThreeAPFree (A : Set ℤ)) (hodd : h % 2 = 1) :
-    3 * (reflectionMultiplicity A (d-h) + reflectionMultiplicity A d +
-      reflectionMultiplicity A (d+h)) ≤ 5 * A.card
+The two predecessors of each vertex in `D` differ by `h`. Assign the
+relative-even predecessor to that vertex. If the same `a` were assigned to
+two distinct successors, the labels from `a` to those successors would be
+opposite, and their other predecessors would be `a-h` and `a+h`. This would
+make a nonconstant 3-AP with `a`. The assignment gives `D.card ≤ q`.
+Since `q+r=m`, the first inequality implies the second.
 
-four_mul_reflectionMultiplicity_oddGap_le (A : Finset ℤ) (d h : ℤ)
-    (hfree : ThreeAPFree (A : Set ℤ)) (hodd : h % 2 = 1) :
-    4 * (reflectionMultiplicity A (d-h) + reflectionMultiplicity A d +
-      reflectionMultiplicity A (d+h)) ≤ 7 * A.card
-```
-
-There are no interval, cardinality lower-bound, or mass hypotheses. Oddness
-implies `h ≠ 0`; negative odd gaps are allowed. The proof works directly in
-coordinates relative to `d`, so no translation adapter or division is needed.
-In particular, relative-even vertices are not necessarily absolutely even.
-
-Draw an arc `a → b = 2*a-s` for each target `s ∈ {d-h,d,d+h}` when both
-vertices lie in `A` and `a ≠ s`. The last condition excludes precisely the
-self-loops. Oddness separates target labels. Each label's endpoint set is the
-injective image of its admissible centres; thus both total indegree and total
-outdegree equal `S`. The proof uses sums of three indicators for these degrees.
-
-Outdegree is at most two, since three endpoints would be a nonconstant AP.
-An endpoint's relative parity equals its target's relative parity. Therefore
-only the middle label can enter a relative-even vertex, giving indegree at
-most one there; only the two outer labels can enter a relative-odd vertex,
-giving indegree at most two. Let `H` be the vertices of total degree four.
-They are relative-odd and have both outer-label predecessors. These two
-predecessors differ by the odd number `h`, so precisely one is relative-even.
-Assign that predecessor to the vertex of `H`.
-
-This assignment is injective. If a source `a` served two distinct saturated
-successors, their labels must be opposite outer labels. The other predecessors
-of those successors then equal `a-h` and `a+h`. Together with `a` they form a
-forbidden nonconstant AP. This argument requires neither acyclicity of `H` nor
-any doubling-continuation property. Consequently `H.card ≤ q` and `H.card ≤ r`.
-All other vertices have total degree at most three, and summing gives
-`2*S ≤ 3*A.card + H.card ≤ 3*A.card + min q r`. Finally `q+r=A.card` implies
-`2*min q r ≤ A.card`, yielding the seven-quarter bound. Endpoint parity also
-bounds the middle multiplicity by `q` and each outer multiplicity by `r`,
-without AP-freeness. Thus `S ≤ q+2*r`; adding this to
-`2*S ≤ 3*A.card+q` yields `3*S ≤ 5*A.card`. The seven-quarter
-corollary is retained as a historical checkpoint.
-
-Concrete models below jointly witness AP-freeness and oddness, check a middle
-of odd parity and a negative gap, and cover empty and singleton sets. The
-seven-point cycle model and the missing-doubling model are checked as finite
-regressions. The integer domains are nonempty. No asymptotic result, global
-energy improvement, or novelty claim is made. The sharper universal bound
-`S ≤ floor(3*A.card/2)` and the optional dyadic extension are not proved here.
+Both bounds are attained by `A = {0, 1, 3, 4}`, `d = 2`, `h = 3`.
+The previous weaker inequalities are retained as corollaries, and the
+finite regression examples are retained below.
 -/
 
 set_option autoImplicit false
@@ -105,17 +64,7 @@ example : oddGapEndpoints ({0, 1, 3, 4} : Finset ℤ) 2 = {0, 4} := by decide
 
 private theorem endpoint_sum (A : Finset ℤ) (s : ℤ) :
     (∑ b ∈ A, if b ∈ oddGapEndpoints A s then 1 else 0) = reflectionMultiplicity A s := by
-  have hfilt : A.filter (fun b => b ∈ oddGapEndpoints A s) = oddGapEndpoints A s := by
-    ext b
-    simp only [Finset.mem_filter]
-    constructor
-    · exact fun hb => hb.2
-    · exact fun hb => ⟨oddGapEndpoints_subset A s hb, hb⟩
-  calc
-    _ = (A.filter (fun b => b ∈ oddGapEndpoints A s)).card := by
-      simp only [Finset.card_eq_sum_ones, Finset.sum_filter]
-    _ = (oddGapEndpoints A s).card := congrArg Finset.card hfilt
-    _ = _ := oddGapEndpoints_card A s
+  rw [← Finset.card_eq_sum_ite (oddGapEndpoints_subset A s), oddGapEndpoints_card]
 
 private theorem endpoint_parity (A : Finset ℤ) (s b d : ℤ)
     (hb : b ∈ oddGapEndpoints A s) : (b - d) % 2 = (s - d) % 2 := by
@@ -150,124 +99,58 @@ private theorem saturated_successor_unique (A : Finset ℤ) (d h a b c : ℤ)
     omega
   · omega
 
-/-- For an odd target gap, twice the total multiplicity is at most three
-set sizes plus the smaller relative-parity class. -/
-theorem two_mul_reflectionMultiplicity_oddGap_le (A : Finset ℤ) (d h : ℤ)
+/-- For an odd target gap, the total multiplicity is at most the set size
+plus the smaller relative-parity class. -/
+theorem reflectionMultiplicity_oddGap_le_card_add_min (A : Finset ℤ) (d h : ℤ)
     (hfree : ThreeAPFree (A : Set ℤ)) (hodd : h % 2 = 1) :
-    2 * (reflectionMultiplicity A (d-h) + reflectionMultiplicity A d +
-      reflectionMultiplicity A (d+h)) ≤ 3 * A.card +
+    reflectionMultiplicity A (d-h) + reflectionMultiplicity A d +
+      reflectionMultiplicity A (d+h) ≤ A.card +
       min (A.filter (fun a => (a-d) % 2 = 0)).card
         (A.filter (fun a => (a-d) % 2 = 1)).card := by
   classical
-  let out : ℤ → ℕ := fun a =>
-    (if 2*a-(d-h) ∈ A ∧ a ≠ d-h then 1 else 0) +
-    (if 2*a-d ∈ A ∧ a ≠ d then 1 else 0) +
-    (if 2*a-(d+h) ∈ A ∧ a ≠ d+h then 1 else 0)
+  let D := A.filter (fun b => b ∈ oddGapEndpoints A (d-h) ∧ b ∈ oddGapEndpoints A (d+h))
+  have hsat (b : ℤ) (hb : b ∈ D) :
+      b ∈ oddGapEndpoints A (d-h) ∧ b ∈ oddGapEndpoints A (d+h) :=
+    (Finset.mem_filter.mp hb).2
+  have hr : D.card ≤ (A.filter (fun b => (b-d) % 2 = 1)).card := by
+    apply Finset.card_le_card
+    intro b hb
+    have hp := endpoint_parity A (d-h) b d (hsat b hb).1
+    exact Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp hb).1, by omega⟩
+  have hex (b : D) : ∃ a ∈ A, (a-d) % 2 = 0 ∧
+      ((b : ℤ) = 2*a-(d-h) ∨ (b : ℤ) = 2*a-(d+h)) :=
+    saturated_even_predecessor A d h b hodd (hsat b b.property)
+  choose f hf hpar harc using hex
+  have hq : D.card ≤ (A.filter (fun a => (a-d) % 2 = 0)).card := by
+    apply Finset.card_le_card_of_injective (f := fun b : D =>
+      ⟨f b, Finset.mem_filter.mpr ⟨hf b, hpar b⟩⟩)
+    intro b c heq
+    have hfc : f b = f c := congrArg Subtype.val heq
+    apply Subtype.ext
+    exact saturated_successor_unique A d h (f b) b c hfree hodd (hf b)
+      (hsat b b.property) (hsat c c.property) (harc b) (by simpa only [hfc] using harc c)
   let inn : ℤ → ℕ := fun b =>
     (if b ∈ oddGapEndpoints A (d-h) then 1 else 0) +
     (if b ∈ oddGapEndpoints A d then 1 else 0) +
     (if b ∈ oddGapEndpoints A (d+h) then 1 else 0)
-  have hout : ∀ a, out a ≤ 2 := by
-    intro a
-    by_cases hm : 2*a-(d-h) ∈ A ∧ a ≠ d-h <;>
-      by_cases hz : 2*a-d ∈ A ∧ a ≠ d <;>
-      by_cases hp : 2*a-(d+h) ∈ A ∧ a ≠ d+h
-    · have hAP := hfree hm.1 hz.1 hp.1 (by omega)
-      exfalso
-      omega
-    all_goals simp [out, hm, hz, hp]
-  have hno : ∀ b, b ∈ oddGapEndpoints A d →
-      b ∉ oddGapEndpoints A (d-h) ∧ b ∉ oddGapEndpoints A (d+h) := by
-    intro b hz
-    have hzp := endpoint_parity A d b d hz
-    constructor
-    · intro hm
-      have hmp := endpoint_parity A (d-h) b d hm
-      omega
-    · intro hp
-      have hpp := endpoint_parity A (d+h) b d hp
-      omega
-  have hinn : ∀ b, inn b ≤ 2 := by
-    intro b
+  have hpoint (b : ℤ) (hb : b ∈ A) : inn b ≤ 1 + (if b ∈ D then 1 else 0) := by
     by_cases hz : b ∈ oddGapEndpoints A d
-    · obtain ⟨hm, hp⟩ := hno b hz
-      simp [inn, hz, hm, hp]
-    · dsimp [inn]
-      by_cases hm : b ∈ oddGapEndpoints A (d-h) <;>
-        by_cases hp : b ∈ oddGapEndpoints A (d+h) <;> simp [hz, hm, hp]
-  let H := A.filter (fun b => inn b + out b = 4)
-  have hsat : ∀ b ∈ H,
-      b ∈ oddGapEndpoints A (d-h) ∧ b ∈ oddGapEndpoints A (d+h) := by
-    intro b hb
-    have hdeg := (Finset.mem_filter.mp hb).2
-    have ho := hout b
-    have hi := hinn b
-    have heq : inn b = 2 := by omega
-    by_cases hz : b ∈ oddGapEndpoints A d
-    · obtain ⟨hm, hp⟩ := hno b hz
-      simp [inn, hz, hm, hp] at heq
+    · have hzp := endpoint_parity A d b d hz
+      have hm : b ∉ oddGapEndpoints A (d-h) := fun hm => by
+        have hmp := endpoint_parity A (d-h) b d hm
+        omega
+      have hp : b ∉ oddGapEndpoints A (d+h) := fun hp => by
+        have hpp := endpoint_parity A (d+h) b d hp
+        omega
+      simp [inn, D, hm, hz, hp]
     · by_cases hm : b ∈ oddGapEndpoints A (d-h) <;>
-        by_cases hp : b ∈ oddGapEndpoints A (d+h)
-      · exact ⟨hm, hp⟩
-      all_goals simp [inn, hz, hm, hp] at heq
-  have hr : H.card ≤ (A.filter (fun b => (b-d) % 2 = 1)).card := by
-    apply Finset.card_le_card
-    intro b hb
-    have hm := (hsat b hb).1
-    have hp := endpoint_parity A (d-h) b d hm
-    exact Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp hb).1, by omega⟩
-  have hex : ∀ b : ℤ, ∃ a : ℤ, b ∈ H →
-      a ∈ A ∧ (a-d) % 2 = 0 ∧ (b = 2*a-(d-h) ∨ b = 2*a-(d+h)) := by
-    intro b
-    by_cases hb : b ∈ H
-    · obtain ⟨a, ha, hpar, harc⟩ := saturated_even_predecessor A d h b hodd (hsat b hb)
-      exact ⟨a, fun _ => ⟨ha, hpar, harc⟩⟩
-    · exact ⟨0, fun hb' => False.elim (hb hb')⟩
-  choose f hf using hex
-  have hq : H.card ≤ (A.filter (fun a => (a-d) % 2 = 0)).card := by
-    apply Finset.card_le_card_of_injOn f
-    · intro b hb
-      exact Finset.mem_filter.mpr ⟨(hf b hb).1, (hf b hb).2.1⟩
-    · intro b hb c hc heq
-      apply saturated_successor_unique A d h (f b) b c hfree hodd (hf b hb).1
-        (hsat b hb) (hsat c hc) (hf b hb).2.2
-      rw [heq]
-      exact (hf c hc).2.2
-  have hsout : (∑ a ∈ A, out a) = reflectionMultiplicity A (d-h) +
-      reflectionMultiplicity A d + reflectionMultiplicity A (d+h) := by
-    simp only [out, Finset.sum_add_distrib, reflectionMultiplicity_eq_card_filter,
-      Finset.card_eq_sum_ones, Finset.sum_filter]
-  have hsinn : (∑ b ∈ A, inn b) = reflectionMultiplicity A (d-h) +
-      reflectionMultiplicity A d + reflectionMultiplicity A (d+h) := by
-    simp only [inn, Finset.sum_add_distrib, endpoint_sum]
-  have hpoint : ∀ b ∈ A, inn b + out b ≤ 3 + (if b ∈ H then 1 else 0) := by
-    intro b hb
-    have hi := hinn b
-    have ho := hout b
-    by_cases hh : b ∈ H
-    · simp only [hh, if_true]
-      omega
-    · have hdeg : inn b + out b ≠ 4 := by
-        intro h4
-        exact hh (Finset.mem_filter.mpr ⟨hb, h4⟩)
-      simp only [hh, if_false]
-      omega
-  have hHsub : H ⊆ A := Finset.filter_subset _ _
-  have hfilter : A.filter (fun b => b ∈ H) = H := by
-    ext b
-    simp only [Finset.mem_filter]
-    exact ⟨fun hb => hb.2, fun hb => ⟨hHsub hb, hb⟩⟩
-  have hsumH : (∑ b ∈ A, if b ∈ H then 1 else 0) = H.card := by
-    rw [← hfilter]
-    simp only [Finset.card_eq_sum_ones, Finset.sum_filter]
-    rw [hfilter]
+        by_cases hp : b ∈ oddGapEndpoints A (d+h) <;> simp [inn, D, hb, hm, hz, hp]
+  have hsumD : (∑ b ∈ A, if b ∈ D then (1 : ℕ) else 0) = D.card :=
+    (Finset.card_eq_sum_ite (Finset.filter_subset _ _)).symm
   have hsum := Finset.sum_le_sum hpoint
-  simp only [Finset.sum_add_distrib, hsinn, hsout] at hsum
-  have hconst : (∑ _b ∈ A, (3 : ℕ)) = 3 * A.card := by simp [Nat.mul_comm]
-  rw [hconst, hsumH] at hsum
-  have hmin : H.card ≤ min (A.filter (fun a => (a-d) % 2 = 0)).card
-      (A.filter (fun a => (a-d) % 2 = 1)).card := le_min hq hr
-  omega
+  simp only [inn, Finset.sum_add_distrib, endpoint_sum, hsumD, Finset.sum_const,
+    nsmul_eq_mul, mul_one] at hsum
+  exact hsum.trans (Nat.add_le_add_left (le_min hq hr) A.card)
 
 private theorem relative_parity_card (A : Finset ℤ) (d : ℤ) :
     (A.filter (fun a => (a-d) % 2 = 0)).card +
@@ -280,13 +163,12 @@ private theorem relative_parity_card (A : Finset ℤ) (d : ℤ) :
   rw [heq]
   exact Finset.card_filter_add_card_filter_not _
 
-/-- For any odd gap and any middle target, four times the three-target
-reflection multiplicity sum is at most seven times the set size. -/
-theorem four_mul_reflectionMultiplicity_oddGap_le (A : Finset ℤ) (d h : ℤ)
+/-- Twice the three-target multiplicity sum is at most three times the set size. -/
+theorem two_mul_reflectionMultiplicity_oddGap_le_three_card (A : Finset ℤ) (d h : ℤ)
     (hfree : ThreeAPFree (A : Set ℤ)) (hodd : h % 2 = 1) :
-    4 * (reflectionMultiplicity A (d-h) + reflectionMultiplicity A d +
-      reflectionMultiplicity A (d+h)) ≤ 7 * A.card := by
-  have hb := two_mul_reflectionMultiplicity_oddGap_le A d h hfree hodd
+    2 * (reflectionMultiplicity A (d-h) + reflectionMultiplicity A d +
+      reflectionMultiplicity A (d+h)) ≤ 3 * A.card := by
+  have hb := reflectionMultiplicity_oddGap_le_card_add_min A d h hfree hodd
   have hpart := relative_parity_card A d
   have hq := min_le_left (A.filter (fun a => (a-d) % 2 = 0)).card
     (A.filter (fun a => (a-d) % 2 = 1)).card
@@ -294,14 +176,25 @@ theorem four_mul_reflectionMultiplicity_oddGap_le (A : Finset ℤ) (d h : ℤ)
     (A.filter (fun a => (a-d) % 2 = 1)).card
   omega
 
-private theorem reflectionMultiplicity_le_relativeParity (A : Finset ℤ) (s d : ℤ) :
-    reflectionMultiplicity A s ≤
-      (A.filter (fun b => (b-d) % 2 = (s-d) % 2)).card := by
-  rw [← oddGapEndpoints_card A s]
-  apply Finset.card_le_card
-  intro b hb
-  exact Finset.mem_filter.mpr
-    ⟨oddGapEndpoints_subset A s hb, endpoint_parity A s b d hb⟩
+/-- For an odd target gap, twice the total multiplicity is at most three
+set sizes plus the smaller relative-parity class. -/
+theorem two_mul_reflectionMultiplicity_oddGap_le (A : Finset ℤ) (d h : ℤ)
+    (hfree : ThreeAPFree (A : Set ℤ)) (hodd : h % 2 = 1) :
+    2 * (reflectionMultiplicity A (d-h) + reflectionMultiplicity A d +
+      reflectionMultiplicity A (d+h)) ≤ 3 * A.card +
+      min (A.filter (fun a => (a-d) % 2 = 0)).card
+        (A.filter (fun a => (a-d) % 2 = 1)).card := by
+  have hb := two_mul_reflectionMultiplicity_oddGap_le_three_card A d h hfree hodd
+  omega
+
+/-- For any odd gap and any middle target, four times the three-target
+reflection multiplicity sum is at most seven times the set size. -/
+theorem four_mul_reflectionMultiplicity_oddGap_le (A : Finset ℤ) (d h : ℤ)
+    (hfree : ThreeAPFree (A : Set ℤ)) (hodd : h % 2 = 1) :
+    4 * (reflectionMultiplicity A (d-h) + reflectionMultiplicity A d +
+      reflectionMultiplicity A (d+h)) ≤ 7 * A.card := by
+  have hb := two_mul_reflectionMultiplicity_oddGap_le_three_card A d h hfree hodd
+  omega
 
 /-- For any odd gap and any middle target, three times the three-target
 reflection multiplicity sum is at most five times the set size. -/
@@ -309,19 +202,20 @@ theorem three_mul_reflectionMultiplicity_oddGap_le (A : Finset ℤ) (d h : ℤ)
     (hfree : ThreeAPFree (A : Set ℤ)) (hodd : h % 2 = 1) :
     3 * (reflectionMultiplicity A (d-h) + reflectionMultiplicity A d +
       reflectionMultiplicity A (d+h)) ≤ 5 * A.card := by
-  have hm := reflectionMultiplicity_le_relativeParity A (d-h) d
-  have hz := reflectionMultiplicity_le_relativeParity A d d
-  have hp := reflectionMultiplicity_le_relativeParity A (d+h) d
-  have hmp : (d-h-d) % 2 = 1 := by omega
-  have hpp : (d+h-d) % 2 = 1 := by omega
-  simp only [hmp] at hm
-  simp only [sub_self, Int.zero_emod] at hz
-  simp only [hpp] at hp
-  have hb := two_mul_reflectionMultiplicity_oddGap_le A d h hfree hodd
-  have hpart := relative_parity_card A d
-  have hq := min_le_left (A.filter (fun a => (a-d) % 2 = 0)).card
-    (A.filter (fun a => (a-d) % 2 = 1)).card
+  have hb := two_mul_reflectionMultiplicity_oddGap_le_three_card A d h hfree hodd
   omega
+
+/-- The same four-point set attains both sharp odd-gap bounds. -/
+theorem reflectionMultiplicity_oddGap_sharp_witness :
+    let A : Finset ℤ := {0, 1, 3, 4}
+    let d : ℤ := 2
+    let h : ℤ := 3
+    let S := reflectionMultiplicity A (d-h) + reflectionMultiplicity A d +
+      reflectionMultiplicity A (d+h)
+    A.card = 4 ∧ ThreeAPFree (A : Set ℤ) ∧ h % 2 = 1 ∧
+      S = A.card + min (A.filter (fun a => (a-d) % 2 = 0)).card
+        (A.filter (fun a => (a-d) % 2 = 1)).card ∧
+      2 * S = 3 * A.card := by decide
 
 /-! ## Satisfiability, relative parity, and structural regression models -/
 
