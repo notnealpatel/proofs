@@ -15,15 +15,11 @@ conversion and nothing else.
 
 WHAT IS PROVED. `floorVertexExpands_to_ceilVertexExpands_half`: if every floor-admissible set
 expands by the constant `h > 0`, and `n ≥ 4 + 4/h` (stated as `4 * h + 4 ≤ h * n`), then every
-ceil-admissible set expands by the constant `h / 2`. The conversion is *lossy by a factor 2*, and
-this is unavoidable at this level of generality: the deletion argument `S ↦ S.erase v` only gives
-`|∂(S \ {v})| ≤ |∂S| + 1`, and the floor hypothesis applied to `S \ {v}` bounds `h * (|S| - 1)`
-rather than `h * |S|`; the same-parameter statement is simply false — see
-`not_ceilVertexExpands_top_fin_three`. Note that the factor-2 loss is *not* an artifact of the
-hypothesis `4 * h + 4 ≤ h * n` being slightly lossy: for odd `n` the exact arithmetic threshold is
-`n ≥ 3 + 4/h`, and the file deliberately assumes the uniform, parity-free, slightly stronger
-`n ≥ 4 + 4/h` (the strict inequality `n < 2 * |S|` used in the proof needs one unit of slack, and
-`h * (|S| - 2) ≥ 2` is what the hypothesis is spent on).
+ceil-admissible set expands by the constant `h / 2`. The factor 2 is sufficient; it is not claimed to be optimal.
+Some loss is necessary even under the size hypothesis: at `h = 1`, `K₉` satisfies floor expansion,
+but a five-vertex set has only four external neighbors. For odd `n`, deleting one vertex from a
+ceil-half set `S` gives the lower bound `h * (|S| - 1) - 1` for its boundary. This already gives
+`h * |S| / 2` when `n ≥ 3 + 4/h`; the stated theorem uses the uniform bound `n ≥ 4 + 4/h`.
 
 WHAT IS *NOT* PROVED HERE. No pruning lemma, no cycle lemma, no power-of-two cycle, no
 Erdős–Gyárfás theorem, no minimal-counterexample statement, and no claim about any specific class
@@ -36,7 +32,7 @@ for complete graphs on any finite vertex type, so the main theorem is not vacuou
 `ceilVertexExpands_top_fin_nine` discharges all three hypotheses jointly at `K₉`, `h = 1`
 (`n = 9 ≥ 8 = 4 + 4/1`) and invokes the full main conclusion, which yields ceil expansion at
 `1/2`; and `not_ceilVertexExpands_top_fin_three` shows `CeilVertexExpands (⊤ : SimpleGraph (Fin 3))
-1` is *false*, so the halving is genuine and the floor/ceil conventions are not interchangeable.
+1` is *false*, illustrating that the floor/ceil conventions are not interchangeable.
 The `Fin 3` counterexample lies outside the hypothesis `4 * h + 4 ≤ h * n` (which fails there,
 `8 ≤ 3`), so it does not contradict the main theorem: it certifies that the constant really
 degrades, not that the conversion is broken.
@@ -221,7 +217,7 @@ theorem ceilVertexExpands_top_fin_nine :
     (by norm_num) (by norm_num) floorVertexExpands_top_one
 
 /-- Ground truth: the same-parameter statement `FloorVertexExpands G h → CeilVertexExpands G h`
-is **false**, so the halving in `floorVertexExpands_to_ceilVertexExpands_half` is not cosmetic.
+is **false** without a loss in general.
 Witness: the complete graph `K₃` and `h = 1`. The set `S = {0, 1}` is ceil-admissible
 (`2 * 2 = 4 ≤ 3 + 1`) and its external boundary is `{2}`, of size `1 < 2 = 1 * |S|`. Note that the
 hypothesis `4 * h + 4 ≤ h * n` of the main theorem fails here (`8 ≤ 3` is false), so this
