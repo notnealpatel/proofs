@@ -723,7 +723,7 @@ theorem two_mul_card_edgeFinset_induce_degreeThreeFinset_add_incidences {G : Sim
   exact hsum1
 
 /-- **Target C: sharp density for `h ≥ 6`.** A minimal counterexample with `h = |H| ≥ 6`
-satisfies `2h + 6 ≤ ℓ`, one better than the `2h + 3` of
+satisfies `2h + 6 ≤ ℓ`, three better than the `2h + 3` of
 `two_mul_card_degreeGeFourFinset_add_three_le_card_degreeThreeFinset`.  Equivalently
 `2n + 6 ≤ 3ℓ`, i.e. `ℓ ≥ 2n/3 + 2`. -/
 theorem two_mul_card_degreeGeFourFinset_add_six_le_card_degreeThreeFinset {G : SimpleGraph V}

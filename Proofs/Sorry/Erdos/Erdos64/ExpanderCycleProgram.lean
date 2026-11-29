@@ -224,8 +224,13 @@ a short induced odd peripheral core outside J.
 
 Fix q=⌈2448/h⌉ before buffers. Obtain q cores (first odd in the
 nonbipartite case), |C_i|≤𝒞 ln n with fixed 𝒞=C_core(h), and 3q
-connected BFS seeds of size τ and radius O_h(ln ln n), mutually separated
-by L ln ln n. Prune their union ONCE to fixed host H₀ of expansion h/6.
+connected BFS seeds of size τ and radius O_h(ln ln n). For desired final
+bag separation L ln ln n, initially separate all seeds (including cores)
+by more than L ln ln n+2ρ(A)+1, with A their union. This only increases
+the fixed buffer coefficient: |A|=O_(h,q)((ln n)^12), so ρ(A)=O_h(ln ln n)
+for fixed q. Prune A ONCE to fixed host H₀ of expansion h/6. The deleted
+components each meet one seed, lie within ρ(A) of it, and thus retain the
+required pairwise separation.
 Each core bag is O_h(ln n), each reservoir bag has τ≤size≤6τ/h,
 intrinsic diameter O_h(ln ln n), and at least hτ distinct contacts with H₀.
 For linkage stages choose b_q,…,b₁ backwards with
@@ -272,7 +277,7 @@ M≥2⌈1+2/γ⌉+1; for even M no threshold or loss is needed.
 
 ## Rooted supported FK adaptation F′ (sole owner)
 
-External source: Michael Friedman–Michael Krivelevich, arXiv:1912.11011,
+External source: Limor Friedman–Michael Krivelevich, arXiv:1912.11011,
 §2.1 Lemmas 2.1–2.6, §2.2 Lemma 2.7, §2.3 proof of Theorem 1.
 The following is an INTERNAL adaptation, not their verbatim Theorem 1.
 Let 0<α≤1, K>0, H=G[U] ceil-half α-expanding, |U|=M. Outside U are
@@ -337,7 +342,9 @@ to y. Length is (ℓ−k₁)+s+depth(z′), with 1≤s≤2C₂+1,
 k₁−1≤depth(z′)≤k₁+C₂−1, hence [ℓ,ℓ+3C₂]. The closing root path
 avoids Y (otherwise its good subtree would lie in Y), misses W, and meets
 only the PREFIX of P at z′ because the block at z′ begins there. It misses
-Q′ because Q′∩D={u₀} in the distinct initial cluster. This audits simplicity
+Q′: above level k₁ the root path is outside the window containing U₂ and
+Q′; inside that window it lies in the cluster entered at z′, whereas
+Q′∩D={u₀} is in the distinct initial cluster. This audits simplicity
 and the exact outside interface. These are adaptation repairs, not an
 assertion that canonical FK Theorem 1 has an error. Their source-level
 container has linear return |X₂|≥α^4M/200, not this polylog bound;
@@ -497,6 +504,14 @@ infinitely many q in these classes. Ramanujan 2√5 gives edge expansion
 ≥3−√5 and vertex expansion>(1/8) after division by six. Both parity types
 therefore inhabit the assumptions for every fixed h≤1/8. These are external
 existence inputs, not Lean constructions or evidence for EGC failure.
+
+For comparison, Edison Yi's `high-girth-even-cycles-v2` release in
+`edisonymy/math-frontier-results` gives external Lean declarations for a
+shorter interval without expansion: minimum degree three, sufficiently
+large n and girth≥40 ln ln n suffice for every even integer in [L,2L],
+where L=4 ln(2|E|)/ln(20/19), and hence for a dyadic cycle. This does
+not give the linear upper endpoint or the nonbipartite odd lengths above.
+It is not a formalization of this program or a claim about priority.
 
 ## Fiber amplification and girth-free interval boundary
 
