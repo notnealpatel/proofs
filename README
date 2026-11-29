@@ -2,12 +2,19 @@ Unless otherwise noted, any proofs contained
 in the ./Proofs directory were formalized at
 least in part or wholly by AI-assisted tools.
 
-Most larger proofs are documented here to be
-referenced on my website https://patel.codes
-where AI-assisted tooling is expounded upon.
-
 Similarly, unless otherwise noted, anything
 in this repository should be consumed with
 the express understanding that its content
-may be incorrect and has not been rigorously
-vetted by a human.
+has not been rigorously vetted by an expert.
+
+This project has proofs which are expounded
+upon in the following posts:
+
+    https://patel.codes/words/bounding_the_mean_height_of_a400000.html
+    https://patel.codes/words/proving_a108211_harmonic_floor.html
+    https://patel.codes/words/last_digit_a137098.html
+    https://patel.codes/words/prime_counting_counterexamples.html
+    https://patel.codes/words/driveby_proof_on_a014701.html
+    https://patel.codes/words/proving_a092482_closed_form.html
+    https://patel.codes/words/sharpening_my_a051293_results.html
+    https://patel.codes/words/an_accidentally_novel_combinatorics_proof_1.html
