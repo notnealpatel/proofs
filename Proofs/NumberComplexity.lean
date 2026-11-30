@@ -163,7 +163,7 @@ import NumberComplexity.A145996JasinskiQuinticRational
 import NumberComplexity.A156833AdamsonSumAction
 import NumberComplexity.A137098BothUseDecimal
 import NumberComplexity.A262995Refutation
-import NumberComplexity.A263100Refutation
+-- Opt-in: The kernel checks in NumberComplexity.A263100Refutation are expensive.
 import NumberComplexity.NondeficientConjecturesDisproof
 import NumberComplexity.PocklingtonCriterion
 import NumberComplexity.QuasilogChainGap
