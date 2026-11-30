@@ -181,11 +181,14 @@ theorem threeAPSum_eq_fourier (p : ℕ) [NeZero p] (u v w : ZMod p → ℂ) :
           (∑ r : ZMod p, ZMod.stdAddChar ((-c + 2 * b - a) * r)) := by
     simp only [unnormalizedDFT_apply, sum_mul, mul_sum]
     rw [sum_comm]
-    congr 1 with a
+    apply Finset.sum_congr rfl
+    intro a _
     rw [sum_comm]
-    congr 1 with b
+    apply Finset.sum_congr rfl
+    intro b _
     rw [sum_comm]
-    congr 1 with c
+    apply Finset.sum_congr rfl
+    intro c _
     apply sum_congr rfl
     intro r _
     simp only [neg_mul, mul_neg, neg_neg]
