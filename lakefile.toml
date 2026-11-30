@@ -73,3 +73,4 @@ srcDir = "."
 [[require]]
 name  = "mathlib"
 scope = "leanprover-community"
+rev   = "v4.37.0-rc1"
