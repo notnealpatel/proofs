@@ -51,6 +51,7 @@ example : a 3 = 10 := by
   rw [a, show 3 - 1 = Nat.count IsA029797 10 from hc.symm]
   exact Nat.nth_count (p := IsA029797) (by decide)
 
+set_option maxRecDepth 100000 in
 /-- `a 5 = 146`, the fifth listed term. -/
 example : a 5 = 146 := by
   have hc : Nat.count IsA029797 146 = 4 := by decide

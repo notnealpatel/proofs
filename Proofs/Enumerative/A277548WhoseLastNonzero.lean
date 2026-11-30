@@ -23,7 +23,12 @@ def InSeq (k : ℕ) : Prop := 0 < k ∧ k / 5 ^ padicValNat 5 k % 5 = 4
 /-- If `5 ∤ k`, then `k` is in A277548 iff `k ≡ 4 (mod 5)`. -/
 theorem inSeq_iff_of_mod_ne {k : ℕ} (h : k % 5 ≠ 0) : InSeq k ↔ k % 5 = 4 := by
   have hk : 0 < k := Nat.pos_of_ne_zero (by rintro rfl; simp at h)
-  have hv : padicValNat 5 k = 0 := padicValNat.eq_zero_of_not_dvd (by omega)
+  have hv : padicValNat 5 k = 0 := by
+    rw [Nat.padicValNat_def]
+    exact multiplicity_eq_zero_of_not_dvd (by
+      intro hdiv
+      apply h
+      exact Nat.dvd_iff_mod_eq_zero.mp hdiv)
   simp [InSeq, hv, hk]
 
 /-- Multiplying by `5` does not change membership in A277548. -/
@@ -32,7 +37,9 @@ theorem inSeq_five_mul (k : ℕ) : InSeq (5 * k) ↔ InSeq k := by
   · simp [InSeq]
   haveI : Fact (Nat.Prime 5) := ⟨by norm_num⟩
   have hv : padicValNat 5 (5 * k) = padicValNat 5 k + 1 := by
-    rw [padicValNat.mul (by norm_num) hk.ne', padicValNat_self]; ring
+    simp only [Nat.padicValNat_def]
+    rw [Nat.multiplicity_mul (by norm_num) hk.ne', Nat.Prime.multiplicity_self]
+    ring
   have hdiv : 5 * k / 5 ^ (padicValNat 5 k + 1) = k / 5 ^ padicValNat 5 k := by
     rw [pow_succ, mul_comm (5 ^ _) 5, Nat.mul_div_mul_left _ _ (by norm_num)]
   simp only [InSeq, hv, hdiv]

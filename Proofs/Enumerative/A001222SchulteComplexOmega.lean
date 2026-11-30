@@ -109,7 +109,8 @@ theorem powCardFactors_add_eq_mul (x y : R) :
     ((isMultiplicative_powCardFactors x).mul (isMultiplicative_schulteH x y))).mpr ?_
   intro p i hp
   have hp0 : p ^ i ≠ 0 := pow_ne_zero i hp.ne_zero
-  rw [powCardFactors_apply _ hp0, cardFactors_apply_prime_pow hp, mul_apply,
+  rw [powCardFactors_apply _ hp0, cardFactors_apply_prime_pow hp,
+    ArithmeticFunction.mul_apply,
     Nat.sum_divisorsAntidiagonal (fun a b => powCardFactors x a * schulteH x y b),
     Nat.sum_divisors_prime_pow hp, ← prime_pow_sum x y i]
   refine Finset.sum_congr rfl fun j hj => ?_
@@ -133,7 +134,7 @@ theorem schulte_identity {R : Type*} [CommRing R] (x y : R) (n : ℕ) (hn : n �
     (x + y) ^ Ω n =
       ∑ d ∈ n.divisors, x ^ Ω d * (x + y) ^ (Ω (n / d) - ω (n / d)) * y ^ ω (n / d) := by
   have hconv := congrArg (fun f : ArithmeticFunction R => f n) (powCardFactors_add_eq_mul x y)
-  simp only [mul_apply] at hconv
+  simp only [ArithmeticFunction.mul_apply] at hconv
   rw [powCardFactors_apply _ hn,
     Nat.sum_divisorsAntidiagonal (fun a b => powCardFactors x a * schulteH x y b)] at hconv
   rw [hconv]

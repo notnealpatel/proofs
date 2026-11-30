@@ -50,6 +50,7 @@ instance : DecidablePred IsA004215 := fun k =>
 example : a 0 = 1 ∧ a 1 = 2 ∧ a 2 = 2 ∧ a 3 = 3 ∧ a 4 = 4 ∧ a 5 = 7 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
 
+set_option maxRecDepth 100000 in
 example : a 6 = 12 := by decide
 
 -- A004215 DATA: `7, 15, 23, 28, 31, 39, 47, 55, 60, 63` are its entries below 64.

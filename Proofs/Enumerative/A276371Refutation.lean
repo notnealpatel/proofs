@@ -51,7 +51,7 @@ theorem coeff_expTwo (n : ℕ) : coeff n expTwo = 2 ^ n / n.factorial := by
   simp [expTwo, coeff_rescale, coeff_exp, div_eq_mul_inv]
 
 /-- `d/dx e^{2x} = 2 e^{2x}`. -/
-theorem derivative_expTwo : d⁄dX ℚ expTwo = 2 * expTwo := by
+theorem derivative_expTwo : d⁄dX expTwo = 2 * expTwo := by
   ext n
   rw [coeff_derivative, coeff_expTwo, show (2 : ℚ⟦X⟧) = C (2 : ℚ) from rfl, coeff_C_mul,
     coeff_expTwo, Nat.factorial_succ]
@@ -61,7 +61,7 @@ theorem derivative_expTwo : d⁄dX ℚ expTwo = 2 * expTwo := by
 
 /-- The derivative of the e.g.f. is the e.g.f. of the shifted sequence. -/
 theorem derivative_egf :
-    d⁄dX ℚ egf = PowerSeries.mk fun n => (a (n + 1) : ℚ) / n.factorial := by
+    d⁄dX egf = PowerSeries.mk fun n => (a (n + 1) : ℚ) / n.factorial := by
   ext n
   rw [coeff_derivative, egf, coeff_mk, coeff_mk, Nat.factorial_succ]
   push_cast
@@ -84,7 +84,7 @@ theorem sum_choose_mul_a (n : ℕ) :
   ring
 
 /-- The e.g.f. satisfies the linear ODE `(2 - e^{2x}) A' = A`. -/
-theorem egf_ode : (2 - expTwo) * d⁄dX ℚ egf = egf := by
+theorem egf_ode : (2 - expTwo) * d⁄dX egf = egf := by
   ext n
   have hsum := sum_choose_mul_a n
   rw [sub_mul, map_sub, derivative_egf, show (2 : ℚ⟦X⟧) = C (2 : ℚ) from rfl, coeff_C_mul,
@@ -117,8 +117,8 @@ theorem constantCoeff_expTwo : constantCoeff expTwo = 1 := by
 `a` is `exp(x/2) / (2 - exp(2x))^(1/4)` in fractional-power-free form. -/
 theorem egf_pow_four_mul : egf ^ 4 * (2 - expTwo) = expTwo := by
   set F : ℚ⟦X⟧ := egf ^ 4 * (2 - expTwo) - expTwo with hF
-  have hdF : d⁄dX ℚ F = 2 * F := by
-    have h2 : d⁄dX ℚ (2 : ℚ⟦X⟧) = 0 := Derivation.map_natCast _ 2
+  have hdF : d⁄dX F = 2 * F := by
+    have h2 : d⁄dX (2 : ℚ⟦X⟧) = 0 := Derivation.map_natCast _ 2
     rw [hF, map_sub, Derivation.leibniz, map_sub, derivative_pow, h2, derivative_expTwo]
     simp only [smul_eq_mul]
     have hode := egf_ode

@@ -232,20 +232,20 @@ theorem two_pow_le_of_dvd_pow_sub_one_even {q E j : ℕ} (hq : Odd q) (hq3 : 3 �
   haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   have hqE : 3 ≤ q ^ E := le_trans hq3 (Nat.le_self_pow hE.ne' q)
   have hne : q ^ E - 1 ≠ 0 := by omega
-  have hj : j ≤ padicValNat 2 (q ^ E - 1) := (padicValNat_dvd_iff_le hne).1 h
+  have hj : j ≤ multiplicity 2 (q ^ E - 1) := (multiplicity_dvd_iff_le hne).1 h
   have h2q : 2 ∣ q - 1 := by
     obtain ⟨r, rfl⟩ := hq; exact ⟨r, by omega⟩
   have hnq : ¬ 2 ∣ q := by
     obtain ⟨r, rfl⟩ := hq; omega
-  have key := padicValNat.pow_two_sub_pow (x := q) (y := 1) (by omega) h2q hnq hE.ne' hev
+  have key := Nat.multiplicity_pow_two_sub_pow (x := q) (y := 1) (by omega) h2q hnq hE.ne' hev
   rw [one_pow] at key
-  set v := padicValNat 2 (q ^ E - 1)
-  set a := padicValNat 2 (q + 1)
-  set b := padicValNat 2 (q - 1)
-  set c := padicValNat 2 E
-  have hc : 2 ^ c ≤ E := Nat.le_of_dvd hE pow_padicValNat_dvd
-  have hdvda : 2 ^ a ∣ q + 1 := pow_padicValNat_dvd
-  have hdvdb : 2 ^ b ∣ q - 1 := pow_padicValNat_dvd
+  set v := multiplicity 2 (q ^ E - 1)
+  set a := multiplicity 2 (q + 1)
+  set b := multiplicity 2 (q - 1)
+  set c := multiplicity 2 E
+  have hc : 2 ^ c ≤ E := Nat.le_of_dvd hE (pow_multiplicity_dvd 2 E)
+  have hdvda : 2 ^ a ∣ q + 1 := pow_multiplicity_dvd 2 (q + 1)
+  have hdvdb : 2 ^ b ∣ q - 1 := pow_multiplicity_dvd 2 (q - 1)
   have hab : 2 ^ a * 2 ^ b ≤ 2 * (q + 1) := by
     by_cases ha : a ≤ 1
     · have h1 : 2 ^ a ≤ 2 := by

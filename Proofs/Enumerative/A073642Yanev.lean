@@ -94,8 +94,9 @@ theorem vSum_two_mul_add_one (g : ℕ → ℤ) (hg : g 0 = 0) (m : ℕ) :
     vSum g (2 * m + 1) = vSum g (2 * m) := by
   unfold vSum
   rw [Finset.sum_Icc_succ_top (by omega)]
-  have hv : padicValNat 2 (2 * m + 1) = 0 :=
-    padicValNat.eq_zero_of_not_dvd (by omega)
+  have hv : padicValNat 2 (2 * m + 1) = 0 := by
+    rw [Nat.padicValNat_def]
+    exact multiplicity_eq_zero_of_not_dvd (by omega)
   rw [hv, hg, add_zero]
 
 /-- Up to `2m`, only the even `k = 2j` contribute, with `v₂(2j) = v₂(j) + 1`. -/
@@ -108,7 +109,8 @@ theorem vSum_two_mul (g : ℕ → ℤ) (hg : g 0 = 0) (m : ℕ) :
     rw [hsplit, vSum, Finset.sum_Icc_succ_top (by omega), ← vSum,
       vSum_two_mul_add_one g hg, ih, Finset.sum_Icc_succ_top (by omega)]
     have hv : padicValNat 2 (2 * m + 1 + 1) = padicValNat 2 (m + 1) + 1 := by
-      rw [← hsplit, padicValNat.mul (by norm_num) (by omega), padicValNat_self]
+      rw [← hsplit, Nat.padicValNat_def, Nat.padicValNat_def,
+        Nat.multiplicity_mul (by norm_num) (by omega), Nat.Prime.multiplicity_self]
       ring
     rw [hv]
 
