@@ -384,8 +384,7 @@ private theorem inner_exactSpan_leftInverse_apply
     (x : PV ⊗[F2] PW) :
     TensorProduct.map PV.subtype.leftInverse PW.subtype.leftInverse
         (TensorProduct.map PV.subtype PW.subtype x) = x := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp
+  induction x using TensorProduct.inductionOn with
   | tmul v w =>
       simp only [TensorProduct.map_tmul]
       rw [subtype_leftInverse_apply, subtype_leftInverse_apply]
@@ -396,8 +395,7 @@ private theorem inner_exactSpan_leftInverse_apply
     (PU : Submodule F2 U) (PV : Submodule F2 V) (PW : Submodule F2 W)
     (x : PU ⊗[F2] (PV ⊗[F2] PW)) :
     exactSpanTensorLeftInverse PU PV PW (exactSpanTensorMap PU PV PW x) = x := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp [exactSpanTensorLeftInverse, exactSpanTensorMap]
+  induction x using TensorProduct.inductionOn with
   | tmul u x =>
       simp only [exactSpanTensorLeftInverse, exactSpanTensorMap,
         TensorProduct.map_tmul]

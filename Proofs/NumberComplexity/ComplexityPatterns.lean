@@ -450,12 +450,12 @@ private theorem tbl_eq_complexityRec : ∀ i, i < 720 → tbl i = complexityRec 
     simp only [tblRule, beq_iff_eq] at hrule
     rcases Nat.lt_or_ge i 2 with h2 | h2
     · rcases (show i = 0 ∨ i = 1 by omega) with rfl | rfl
-      · rw [if_pos rfl] at hrule
+      · rw [ite_eq_left rfl] at hrule
         rw [hrule, complexityRec_zero]
-      · rw [if_neg (by omega), if_pos rfl] at hrule
+      · rw [ite_eq_right (by omega), ite_eq_left rfl] at hrule
         rw [hrule, complexityRec_one]
     · obtain ⟨m, rfl⟩ : ∃ m, i = m + 2 := ⟨i - 2, by omega⟩
-      rw [if_neg (by omega), if_neg (by omega)] at hrule
+      rw [ite_eq_right (by omega), ite_eq_right (by omega)] at hrule
       have hcongr : minSplit tbl (m + 2) ((m + 2) / 2)
           = minSplit complexityRec (m + 2) ((m + 2) / 2) :=
         minSplit_congr (fun j hj => ih j hj (by omega)) (by omega)

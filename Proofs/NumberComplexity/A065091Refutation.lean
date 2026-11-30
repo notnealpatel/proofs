@@ -195,7 +195,7 @@ theorem sum_range_10417_pow_eighteen_mod_10429 :
 /-- The congruence modulo `19`: `198139 = 19 * 10428 + 7` and
 `198150 = 6 + 18 * 11008`. -/
 theorem sum_modEq_nineteen : (∑ k ∈ Ico 1 198139, k ^ 198150) ≡ 198138 [MOD 19] := by
-  haveI : Fact (Nat.Prime 19) := ⟨by norm_num⟩
+  have : Fact (Nat.Prime 19) := ⟨by norm_num⟩
   have h := sum_Ico_pow_eq_of_mod 19 (e := 6) (by norm_num) 11008 10428 7 0 6
     sum_range_pow_six_mod_nineteen sum_range_seven_pow_six_mod_nineteen
   rw [show 19 * 10428 + 7 = 198139 by norm_num,
@@ -208,7 +208,7 @@ theorem sum_modEq_nineteen : (∑ k ∈ Ico 1 198139, k ^ 198150) ≡ 198138 [MO
 /-- The congruence modulo `10429`: `198139 = 10429 * 18 + 10417` and
 `198150 = 18 + 10428 * 19`. -/
 theorem sum_modEq_10429 : (∑ k ∈ Ico 1 198139, k ^ 198150) ≡ 198138 [MOD 10429] := by
-  haveI : Fact (Nat.Prime 10429) := ⟨by norm_num⟩
+  have : Fact (Nat.Prime 10429) := ⟨by norm_num⟩
   have h := sum_Ico_pow_eq_of_mod 10429 (e := 18) (by norm_num) 19 18 10417 0 10416
     sum_range_pow_eighteen_mod_10429 sum_range_10417_pow_eighteen_mod_10429
   rw [show 10429 * 18 + 10417 = 198139 by norm_num,

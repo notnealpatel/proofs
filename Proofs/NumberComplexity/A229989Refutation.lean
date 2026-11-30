@@ -188,10 +188,10 @@ theorem a229989_drop_iff (n : ℕ) :
     · intro h
       refine ⟨k, ?_, rfl, ?_⟩
       · by_contra hk
-        simp only [hk, if_false] at h
+        simp only [hk, ite_false] at h
         split_ifs at h <;> omega
       · intro hk2
-        simp only [hk2, if_true] at h
+        simp only [hk2, ite_true] at h
         split_ifs at h <;> omega
     · rintro ⟨p, hp, hpk, hp2⟩
       have hkp : k = p := by omega
@@ -199,7 +199,7 @@ theorem a229989_drop_iff (n : ℕ) :
       have hk0 : k ≠ 0 := by
         rintro rfl
         exact Nat.not_prime_zero hp
-      simp only [hp, hp2, h3, hk0, if_true, if_false]
+      simp only [hp, hp2, h3, hk0, ite_true, ite_false]
       norm_num
 
 /-- Conjecture (1) holds: `a(n+1) - a(n) = 1` for infinitely many `n ≥ 1`

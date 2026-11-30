@@ -49,11 +49,11 @@ theorem a_pos_iff (n : ℕ) : 0 < a n ↔ ∃ k, 0 < k ∧ OnlyPrimeDigits (k * 
     by_contra hnone
     have hzero : a n = 0 := by
       unfold a
-      rw [dif_neg hnone]
+      rw [dite_eq_right hnone]
     omega
   · intro hex
     unfold a
-    rw [dif_pos hex]
+    rw [dite_eq_left hex]
     exact (Nat.find_spec hex).1
 
 /-- Characterization of `a n = k` by minimality, used for the examples. -/
@@ -62,7 +62,7 @@ theorem a_eq_of_minimal (n k : ℕ) (hk : 0 < k) (hP : OnlyPrimeDigits (k * n))
   classical
   have hex : ∃ k, 0 < k ∧ OnlyPrimeDigits (k * n) := ⟨k, hk, hP⟩
   unfold a
-  rw [dif_pos hex, Nat.find_eq_iff]
+  rw [dite_eq_left hex, Nat.find_eq_iff]
   refine ⟨⟨hk, hP⟩, ?_⟩
   intro j hj hjP
   exact hmin j hj hjP.1 hjP.2

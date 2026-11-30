@@ -78,7 +78,7 @@ theorem sum_range_natCast_eq (n : ℕ) [NeZero n] (f : ZMod n → ZMod n) :
 theorem dvd_sum_range_pow_pred (n : ℕ) (hn : 1 < n) (hodd : Odd n)
     (hcop : Nat.Coprime (2 ^ (n - 1) - 1) n) :
     n ∣ ∑ k ∈ Finset.range n, k ^ (n - 1) := by
-  haveI : NeZero n := ⟨by omega⟩
+  have : NeZero n := ⟨by omega⟩
   rw [← ZMod.natCast_eq_zero_iff]
   push_cast
   rw [sum_range_natCast_eq n (fun x => x ^ (n - 1))]

@@ -261,7 +261,7 @@ theorem sum_bits_div_mod (L : ℕ) (b : ℕ → ℕ) (hb : ∀ k, b k < 2) (i : 
     cases i with
     | zero =>
       simp only [pow_zero, Nat.div_one, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (hb 0),
-        Nat.zero_lt_succ, if_true]
+        Nat.zero_lt_succ, ite_true]
     | succ i =>
       have hdiv : (b 0 + 2 * ∑ k ∈ Finset.range L, b (k + 1) * 2 ^ k) / 2
           = ∑ k ∈ Finset.range L, b (k + 1) * 2 ^ k := by

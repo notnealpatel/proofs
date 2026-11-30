@@ -108,7 +108,7 @@ theorem centralDelannoy_eq_sum (n : ℕ) :
   have hterm : (C 3 * X : ℕ[X]) ^ j * (X ^ 2 + C 2) ^ (n - j) * (n.choose j : ℕ[X])
       = C (n.choose j * 3 ^ j) * (X ^ j * (X ^ 2 + C 2) ^ (n - j)) := by
     rw [C_mul, C_pow, ← C_eq_natCast, Nat.cast_id]; ring
-  rw [hterm, coeff_C_mul, coeff_X_pow_mul', if_pos hjn, coeff_X_sq_add_two_pow]
+  rw [hterm, coeff_C_mul, coeff_X_pow_mul', ite_eq_left hjn, coeff_X_sq_add_two_pow]
 
 /-! ## Binomial identities and size bounds -/
 
@@ -290,7 +290,7 @@ theorem padicValNat_three_centralDelannoy_two_mul (m : ℕ) :
       padicValNat_mul_compat hA1 (by positivity), padicValNat_mul_compat (by positivity) hA2,
       padicValNat_prime_pow_compat, padicValNat_three_two_pow]
     omega
-  · rw [evenTerm, if_neg hpar, mul_zero]
+  · rw [evenTerm, ite_eq_right hpar, mul_zero]
     exact dvd_zero _
 
 /-- Paper, Theorem `thm:vp-Legendre_explicit_p3` (odd case, `p = 3`):
@@ -343,7 +343,7 @@ theorem padicValNat_three_centralDelannoy_two_mul_add_one (m : ℕ) :
       padicValNat_mul_compat hB1 (by positivity), padicValNat_mul_compat (by positivity) hA2,
       padicValNat_prime_pow_compat, padicValNat_three_two_pow]
     omega
-  · rw [evenTerm, if_neg hpar, mul_zero]
+  · rw [evenTerm, ite_eq_right hpar, mul_zero]
     exact dvd_zero _
 
 /-- Paper, Theorem `thm:vp-Legendre_explicit_p3` for `p = 3`, both parities:
@@ -422,7 +422,7 @@ theorem odd_div_mod_two (m q : ℕ) (hq : Odd q) :
     have hcodd : Odd c := (Nat.odd_mul.mp (hc ▸ odd_two_mul_add_one m)).2
     have hq0 : 0 < q := hq.pos
     have hcq : (2 * m + 1) / q = c := by rw [hc, Nat.mul_div_cancel_left c hq0]
-    rw [Nat.succ_div, if_pos ⟨c, hc⟩] at hcq
+    rw [Nat.succ_div, ite_eq_left ⟨c, hc⟩] at hcq
     have hc2 := Nat.odd_iff.mp hcodd
     omega
   · simp

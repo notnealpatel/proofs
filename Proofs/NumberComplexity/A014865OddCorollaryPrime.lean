@@ -126,7 +126,7 @@ theorem dvd_three_or_five_or_seven (k : ℕ) (hk : 1 < k) (hodd : Odd k) (h : k 
   set p := k.minFac with hpdef
   have hp : p.Prime := Nat.minFac_prime hk.ne'
   have hpk : p ∣ k := Nat.minFac_dvd k
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   -- The smallest prime factor of `k` avoids `2, 3, 5, 7`.
   have hp_not : ¬ p ∣ 210 := by
     intro hd

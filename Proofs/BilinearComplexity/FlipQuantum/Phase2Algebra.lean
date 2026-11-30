@@ -211,7 +211,7 @@ theorem rankLE_sum_of_reducibleFamily_first_second
   let G : Fin r → k := fun s => if hs : s ∈ I then g ⟨s, hs⟩ else 0
   let Q : Fin r → k := fun s => if hs : s ∈ I then q ⟨s, hs⟩ else 1
   have hGpivot : G pivot.1 ≠ 0 := by
-    simp only [G, dif_pos pivot.2]
+    simp only [G, dite_eq_left pivot.2]
     exact hgpivot
   have hQ : ∀ s, Q s ≠ 0 := by
     intro s
@@ -220,20 +220,20 @@ theorem rankLE_sum_of_reducibleFamily_first_second
     · next hs => exact hq ⟨s, hs⟩
     · exact one_ne_zero
   have hQpivot : Q pivot.1 = q pivot := by
-    simp only [Q, dif_pos pivot.2]
+    simp only [Q, dite_eq_left pivot.2]
   have hGrel : (∑ s, G s • y s) = 0 := by
     calc
       (∑ s, G s • y s) = ∑ s ∈ I, G s • y s := by
         symm
         apply Finset.sum_subset (Finset.subset_univ I)
         intro s _hsI hs
-        simp only [G, dif_neg hs, zero_smul]
+        simp only [G, dite_eq_right hs, zero_smul]
       _ = ∑ s : {s : Fin r // s ∈ I}, G s.1 • y s.1 :=
         Finset.sum_subtype I (fun _ => Iff.rfl) (fun s => G s • y s)
       _ = ∑ s : {s : Fin r // s ∈ I}, g s • y s.1 := by
         apply Finset.sum_congr rfl
         intro s _hs
-        simp only [G, dif_pos s.2]
+        simp only [G, dite_eq_left s.2]
       _ = 0 := hg
   cases r with
   | zero => simp at hr
@@ -280,7 +280,7 @@ theorem rankLE_sum_of_reducibleFamily_first_second
         exact hx pivot
       by_cases hs : s ∈ I
       · have hxs : x s = Q s • x base := by
-          simp only [Q, dif_pos hs]
+          simp only [Q, dite_eq_left hs]
           exact hx ⟨s, hs⟩
         have hGp : G p ≠ 0 := hGpivot
         have hQp : Q p ≠ 0 := hQ p
@@ -290,7 +290,7 @@ theorem rankLE_sum_of_reducibleFamily_first_second
         have hcancel : Q s * (Q s)⁻¹ = 1 := mul_inv_cancel₀ hQs
         linear_combination
           (x base i * y s j * Q p * G s * z p l) * hcancel
-      · have hGs : G s = 0 := by simp only [G, dif_neg hs]
+      · have hGs : G s = 0 := by simp only [G, dite_eq_right hs]
         simp [z', s, hGs]
 
 /-- Every phase-1 reducible graph vertex represents a tensor of rank at most

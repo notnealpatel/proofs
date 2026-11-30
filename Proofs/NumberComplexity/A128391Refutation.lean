@@ -113,8 +113,8 @@ theorem applyA054523_eq_sum_divisors (v : ℕ → ℤ) (n : ℕ) :
   rw [applyA054523, Nat.divisors, hIcc, Finset.sum_filter]
   refine Finset.sum_congr rfl fun m _ => ?_
   by_cases hm : m ∣ n
-  · simp only [A054523, hm, if_true]
-  · simp only [A054523, hm, if_false, zero_mul]
+  · simp only [A054523, hm, ite_true]
+  · simp only [A054523, hm, ite_false, zero_mul]
 
 /-- The divisor-sum form of `seq`, used for evaluation. -/
 def seqDiv : ℕ → ℕ → ℤ

@@ -43,7 +43,7 @@ def a (n : ℕ) : ℤ :=
 /-- Evaluation route for small arguments: rewrite to divisor count and the
 prime factor list, evaluate the list by simproc, then decide. -/
 macro "a_eval" : tactic => `(tactic| (
-  rw [a, sigma_zero_apply, cardFactors_apply, cardDistinctFactors_apply]
+  rw [a, sigma_zero_apply, cardFactors_apply, cardDistinctFactors_eq_length_dedup_primeFactorsList]
   simp only [Nat.primeFactorsList_ofNat]
   decide))
 
@@ -66,7 +66,7 @@ example : a 1 = -1 := by
 /-- `ω n` is the number of prime factors of `n` as a finset. -/
 theorem cardDistinctFactors_eq_card_primeFactors (n : ℕ) :
     cardDistinctFactors n = n.primeFactors.card := by
-  rw [cardDistinctFactors_apply, ← List.card_toFinset, Nat.primeFactors]
+  rw [cardDistinctFactors_eq_length_dedup_primeFactorsList, ← List.card_toFinset, Nat.primeFactors]
 
 /-- `Ω n` is the sum of the exponents in the factorization of `n`. -/
 theorem cardFactors_eq_sum_primeFactors (n : ℕ) :

@@ -36,17 +36,17 @@ def A007949 (n : ℕ) : ℕ := padicValNat 3 n
 
 /-- Examples: the first twelve listed terms of A051064. -/
 example : (List.range 12).map (fun n => a (n + 1)) = [1, 1, 2, 1, 1, 2, 1, 1, 3, 1, 1, 2] := by
-  simp only [a, ← Nat.fst_maxPowDvdDiv]
+  simp only [a]
   decide +kernel
 
 /-- Examples: terms 25..30 of A051064 (containing the first `4`). -/
 example : (List.range 6).map (fun n => a (n + 25)) = [1, 1, 4, 1, 1, 2] := by
-  simp only [a, ← Nat.fst_maxPowDvdDiv]
+  simp only [a]
   decide +kernel
 
 /-- Examples: `A007949(F(12)) = A007949(144) = 2 = a(3)`. -/
 example : A007949 (Nat.fib 12) = 2 := by
-  simp only [A007949, ← Nat.fst_maxPowDvdDiv]
+  simp only [A007949]
   decide +kernel
 
 /-! ## Fibonacci numbers modulo 9 -/

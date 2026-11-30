@@ -643,7 +643,7 @@ map from `ZMod 2` preserves matrix rank. -/
 theorem matrix_rank_map_zmod_two {K rows cols : Type*} [Field K] [CharP K 2]
     [Fintype rows] [Fintype cols] (A : Matrix rows cols (ZMod 2)) :
     (A.map (ZMod.castHom (dvd_refl 2) K)).rank = A.rank := by
-  letI : Algebra (ZMod 2) K :=
+  let : Algebra (ZMod 2) K :=
     (ZMod.castHom (dvd_refl 2) K).toAlgebra
   exact matrix_rank_map_algebraMap A
 

@@ -135,7 +135,7 @@ theorem zmod_five_mul_self_ne : ∀ r : ZMod 5, r * r ≠ 2 ∧ r * r ≠ 3 := b
 Euler's criterion `5^((p-1)/2) ≡ -1 (mod p)`. -/
 theorem five_pow_div_two_eq_neg_one {p : ℕ} [hp : Fact p.Prime] (hp2 : p ≠ 2)
     (h5 : p % 5 = 2 ∨ p % 5 = 3) : (5 : ZMod p) ^ (p / 2) = -1 := by
-  haveI : Fact (Nat.Prime 5) := ⟨by norm_num⟩
+  have : Fact (Nat.Prime 5) := ⟨by norm_num⟩
   have hne : (5 : ZMod p) ≠ 0 := by
     intro h
     have h' : ((5 : ℕ) : ZMod p) = 0 := by exact_mod_cast h
@@ -265,7 +265,7 @@ example : Nat.Prime 17 ∧ Odd 17 ∧ 17 % 3 = 2 ∧ (17 % 5 = 2 ∨ 17 % 5 = 3)
 `F_{2p} ≡ -1 (mod 4p)`. -/
 theorem four_mul_dvd_fib_two_mul_add_one {p : ℕ} (hp : p.Prime) (hodd : Odd p)
     (h3 : p % 3 = 2) (h5 : p % 5 = 2 ∨ p % 5 = 3) : 4 * p ∣ Nat.fib (2 * p) + 1 := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have hp2 : p ≠ 2 := by rintro rfl; exact absurd hodd (by decide)
   have hdp : p ∣ Nat.fib (2 * p) + 1 := by
     rw [← ZMod.natCast_eq_zero_iff]

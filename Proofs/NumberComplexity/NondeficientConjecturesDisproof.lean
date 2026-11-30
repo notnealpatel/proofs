@@ -84,9 +84,9 @@ theorem signed_sum_eq (D : Finset ℕ) (ε : ℕ → ℤ) (hε : ∀ d, ε d = 1
   rw [Finset.sum_filter, Finset.mul_sum, ← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun d _ => ?_
   rcases hε d with h | h
-  · rw [h, if_neg (by norm_num)]
+  · rw [h, ite_eq_right (by norm_num)]
     ring
-  · rw [h, if_pos rfl]
+  · rw [h, ite_eq_left rfl]
     ring
 
 /-- For `n > 1`, the divisors of `n` other than `1` and `n` sum to

@@ -223,7 +223,7 @@ theorem circCount_one_pos : 0 < circCount (DualNumber (ZMod 2)) 2 1 := by
 theorem cir_injective {R : Type*} {n : ℕ} : Function.Injective (cir (R := R) (n := n)) := by
   intro v w hvw
   funext k
-  haveI : NeZero n := ⟨(Fin.pos k).ne'⟩
+  have : NeZero n := ⟨(Fin.pos k).ne'⟩
   have hentry := congrFun (congrFun hvw 0) k
   simpa [cir, sub_zero] using hentry
 

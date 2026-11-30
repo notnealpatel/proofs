@@ -175,7 +175,7 @@ theorem padicValNat_two_denom (n : ℕ) :
 theorem denom_dvd_numer (n : ℕ) : n ! * (n + 1)! ^ 3 ∣ 3 * (4 * n)! := by
   rw [← Nat.factorization_prime_le_iff_dvd (by positivity) (by positivity)]
   intro p hp
-  haveI := Fact.mk hp
+  have := Fact.mk hp
   rw [Nat.factorization_def _ hp, Nat.factorization_def _ hp]
   by_cases hp2 : p = 2
   · subst hp2

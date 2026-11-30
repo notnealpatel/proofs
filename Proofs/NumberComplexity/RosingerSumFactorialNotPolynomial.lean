@@ -208,7 +208,7 @@ theorem sum_factorial_ne_evalEval :
     have h1 : (1 : ℕ) ∈ Finset.range N := Finset.mem_range.mpr (by omega)
     rw [Nat.factorial_succ]
     simp only [sub_mul, Finset.sum_sub_distrib, ite_mul, zero_mul, Finset.sum_ite_eq', h1,
-      if_true]
+      ite_true]
     push_cast
     congr 1
     · congr 1
@@ -222,9 +222,9 @@ theorem sum_factorial_ne_evalEval :
     exact ⟨1, fun n hn => by rw [hPeval n, hstep n hn]⟩
   have hcoeff := congrArg (fun p : ℚ[X][X] => p.coeff 1) hP
   simp only [P, finsetSum_coeff, coeff_C_mul_X_pow, coeff_zero] at hcoeff
-  rw [Finset.sum_ite_eq (Finset.range N) 1 R, if_pos (Finset.mem_range.mpr (by omega))]
+  rw [Finset.sum_ite_eq (Finset.range N) 1 R, ite_eq_left (Finset.mem_range.mpr (by omega))]
     at hcoeff
-  simp only [R, if_true, pow_one] at hcoeff
+  simp only [R, ite_true, pow_one] at hcoeff
   apply shift_mul_sub_ne (q.coeff 1)
   rw [mul_comm]
   exact sub_eq_zero.mp hcoeff
@@ -271,13 +271,13 @@ theorem sum_Icc_pnat (f : ℕ+ → ℕ+) (n : ℕ+) :
   · intro k hk
     simp only [Finset.mem_Icc] at hk ⊢
     refine ⟨one_le, ?_⟩
-    rw [← PNat.coe_le_coe, Nat.toPNat'_coe, if_pos (by omega)]
+    rw [← PNat.coe_le_coe, Nat.toPNat'_coe, ite_eq_left (by omega)]
     exact hk.2
   · intro k _
     simp
   · intro k hk
     simp only [Finset.mem_Icc] at hk
-    simp only [Nat.toPNat'_coe, if_pos (show 0 < k by omega)]
+    simp only [Nat.toPNat'_coe, ite_eq_left (show 0 < k by omega)]
   · intro k _
     simp
 
@@ -288,7 +288,7 @@ theorem factorialPNat_not_mem_SPFZ : factorialPNat ∉ SPFZ := by
   refine ⟨q, fun n hn => ?_⟩
   have h1 := hsum n.toPNat'
   have h2 := hq n.toPNat'
-  have hn' : ((n.toPNat' : ℕ+) : ℕ) = n := by rw [Nat.toPNat'_coe, if_pos (by omega)]
+  have hn' : ((n.toPNat' : ℕ+) : ℕ) = n := by rw [Nat.toPNat'_coe, ite_eq_left (by omega)]
   rw [sum_Icc_pnat, hn'] at h1
   rw [hn'] at h2
   rw [← h2, ← h1]

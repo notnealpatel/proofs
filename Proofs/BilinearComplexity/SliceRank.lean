@@ -265,7 +265,7 @@ theorem sliceRankLE_diag [DecidableEq k] {n : ℕ} (w : Fin n → k) :
   -- off-support terms vanish, so extend the sum to all of `Fin n`
   rw [Finset.sum_subset (Finset.subset_univ s)]
   · -- compute the diagonal sum over `Fin n`
-    simp only [diag, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    simp only [diag, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   · intro x _ hx
     have hwx : w x = 0 := by
       by_contra hne
@@ -464,14 +464,14 @@ theorem sliceRankLE_diag_full [DecidableEq k] {n : ℕ} (w : Fin n → k)
     intro jj ll
     simp only [diag]
     by_cases hjl : jj = ll
-    · rw [if_pos hjl, Finset.sum_eq_single_of_mem jj (Finset.mem_univ jj)]
-      · rw [if_pos (show jj = jj ∧ jj = ll from ⟨rfl, hjl⟩)]
+    · rw [ite_eq_left hjl, Finset.sum_eq_single_of_mem jj (Finset.mem_univ jj)]
+      · rw [ite_eq_left (show jj = jj ∧ jj = ll from ⟨rfl, hjl⟩)]
       · intro i _ hij
-        rw [if_neg (fun h => hij h.1), mul_zero]
-    · rw [if_neg hjl]
+        rw [ite_eq_right (fun h => hij h.1), mul_zero]
+    · rw [ite_eq_right hjl]
       apply Finset.sum_eq_zero
       intro i _
-      rw [if_neg (fun h => hjl h.2), mul_zero]
+      rw [ite_eq_right (fun h => hjl h.2), mul_zero]
   -- contracting the slice decomposition kills the mode-1 part (`hker`)
   have contract : ∀ jj ll : Fin n, (∑ i, v i * diag w i jj ll)
       = (∑ s : Fin r₂, g s jj * ∑ i, v i * N s i ll)

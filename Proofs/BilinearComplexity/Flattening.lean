@@ -186,8 +186,8 @@ theorem rank_flattening_matMulTensor (k : Type*) [CommRing k] [Nontrivial k]
       Equiv.symm_apply_apply, Matrix.one_apply]
     by_cases h : x = x'
     · subst h; simp
-    · rw [if_neg h]
-      refine if_neg ?_
+    · rw [ite_eq_right h]
+      refine ite_eq_right ?_
       rintro ⟨h1, -, h3⟩
       exact h (finProdFinEquiv.symm.injective (Prod.ext h3.symm h1))
   calc n * n = Fintype.card (Fin (n * n)) := (Fintype.card_fin _).symm
@@ -232,8 +232,8 @@ example :
       ext i j
       simp only [Matrix.submatrix_apply, id_eq, flatteningLinear_apply, flattening,
         matMulTensor_apply, Matrix.one_apply]
-      rw [if_pos ⟨Fin.ext (by omega), Fin.ext (by omega),
-        Fin.ext (by omega)⟩, if_pos (Fin.ext (by omega))]
+      rw [ite_eq_left ⟨Fin.ext (by omega), Fin.ext (by omega),
+        Fin.ext (by omega)⟩, ite_eq_left (Fin.ext (by omega))]
     change ((flatteningLinear (matMulTensor ℚ 1 1 1)).submatrix id
       (fun x : Fin 1 => (x, x))).det ≠ 0
     rw [hmatrix, Matrix.det_one]
@@ -254,8 +254,8 @@ example : ¬ RankLE (matMulTensor ℚ 1 1 1) 0 := by
     ext i j
     simp only [Matrix.submatrix_apply, id_eq, flatteningLinear_apply, flattening,
       matMulTensor_apply, Matrix.one_apply]
-    rw [if_pos ⟨Fin.ext (by omega), Fin.ext (by omega),
-      Fin.ext (by omega)⟩, if_pos (Fin.ext (by omega))]
+    rw [ite_eq_left ⟨Fin.ext (by omega), Fin.ext (by omega),
+      Fin.ext (by omega)⟩, ite_eq_left (Fin.ext (by omega))]
   have hdet :
       ((flatteningLinear (matMulTensor ℚ 1 1 1)).submatrix id
         (fun x : Fin 1 => (x, x))).det ≠ 0 := by

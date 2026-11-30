@@ -40,7 +40,7 @@ theorem a_eq_of {p q : ℕ} (hq : q.Prime) (hqp : q < p) (hdvd : (q + 1) ∣ (p 
   classical
   have hex : ∃ q, q.Prime ∧ q < p ∧ (q + 1) ∣ (p + 1) := ⟨q, hq, hqp, hdvd⟩
   unfold a
-  rw [dif_pos hex, Nat.find_eq_iff]
+  rw [dite_eq_left hex, Nat.find_eq_iff]
   refine ⟨⟨hq, hqp, hdvd⟩, ?_⟩
   rintro r hr ⟨hrp, -, hrdvd⟩
   exact hmin r hr hrp hrdvd
@@ -53,7 +53,7 @@ theorem a_eq_one_of {p : ℕ} (h : ∀ q < p, q.Prime → ¬ (q + 1) ∣ (p + 1)
     rintro ⟨q, hq, hqp, hdvd⟩
     exact h q hqp hq hdvd
   unfold a
-  rw [dif_neg hne]
+  rw [dite_eq_right hne]
 
 /-! ## Examples against the DATA line `1, 1, 2, 3, 2, 1, ..., 13 (n = 25)` -/
 

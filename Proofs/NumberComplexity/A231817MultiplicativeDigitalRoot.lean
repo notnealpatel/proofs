@@ -137,7 +137,7 @@ theorem mdr_eq (m : ℕ) : mdr m = if m < 10 then m else mdr (Nat.digits 10 m).p
   · have hlt := digits_prod_lt m (by omega)
     obtain ⟨k, rfl⟩ : ∃ k, m = k + 1 := ⟨m - 1, by omega⟩
     unfold mdr
-    simp only [mdrFuel, h, if_false]
+    simp only [mdrFuel, h, ite_false]
     exact mdrFuel_congr _ _ _ (by omega) le_rfl
 
 /-! ## The load-bearing reduction: a nonzero term forces a zeroless `n` -/
@@ -184,7 +184,7 @@ theorem mdr_eq_zero_of_zero_mem_digits {m : ℕ} (h : 0 ∈ Nat.digits 10 m) : m
       omega
   obtain ⟨k, rfl⟩ : ∃ k, m = k + 1 := ⟨m - 1, by omega⟩
   unfold mdr
-  rw [mdrFuel, if_neg (by omega), List.prod_eq_zero h, mdrFuel_zero]
+  rw [mdrFuel, ite_eq_right (by omega), List.prod_eq_zero h, mdrFuel_zero]
 
 /-- If `a n ≠ 0` with `n ≥ 1`, then `n` has no decimal digit `0`. -/
 theorem zero_not_mem_digits_of_a_ne_zero {n : ℕ} (hn : 0 < n) (h : a n ≠ 0) :

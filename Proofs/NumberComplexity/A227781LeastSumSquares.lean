@@ -94,7 +94,7 @@ theorem exists_sq_add_sq_eq (m : ℕ) (hm : Odd m) :
     obtain ⟨k, hk⟩ := hm
     unfold Int.ModEq at h4
     omega
-  haveI := Fact.mk hp
+  have := Fact.mk hp
   obtain ⟨x, y, hxy⟩ := Nat.Prime.sq_add_sq hp4
   refine ⟨x, y, ?_⟩
   have hcast : ((p : ℤ) : ZMod (4 * m)) = ((2 * m - 1 : ℤ) : ZMod (4 * m)) :=

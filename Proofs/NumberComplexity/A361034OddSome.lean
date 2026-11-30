@@ -56,7 +56,7 @@ theorem div_add_three_mul_div_le (q n : ℕ) (hq : 8 ≤ q) :
 theorem first_term_le (p n : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) :
     n / p + 3 * ((n + 2) / p) ≤ 4 * n / p + padicValNat p 2520 := by
   simp only [Nat.padicValNat_def]
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   by_cases h8 : 8 ≤ p
   · have := div_add_three_mul_div_le p n h8
     omega
@@ -93,7 +93,7 @@ theorem first_term_le (p n : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) :
 theorem padicValNat_denom_le_of_ne_two (p n : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) :
     padicValNat p (n ! * (n + 2)! ^ 3) ≤ padicValNat p (2520 * (4 * n)!) := by
   simp only [Nat.padicValNat_def]
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have h3 : 3 ≤ p := by have := hp.two_le; omega
   rw [Nat.multiplicity_mul (factorial_ne_zero _) (pow_ne_zero _ (factorial_ne_zero _)),
     Nat.multiplicity_pow,

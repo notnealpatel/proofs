@@ -112,7 +112,7 @@ theorem eq_two_of_succ_dvd {k d : ℕ} (he : Even (k * d)) (hp : (k * d - 1).Pri
       obtain ⟨t, ht⟩ := he
       omega
     · exact h'
-  haveI : Fact r.Prime := ⟨hr⟩
+  have : Fact r.Prime := ⟨hr⟩
   have hdZ : ((d : ZMod r)) ^ p = -1 := by
     have : ((d ^ p + 1 : ℕ) : ZMod r) = 0 := (ZMod.natCast_eq_zero_iff _ _).2 hrd
     push_cast at this

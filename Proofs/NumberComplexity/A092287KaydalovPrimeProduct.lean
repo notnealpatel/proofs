@@ -59,7 +59,7 @@ theorem padicValNat_eq_card_Ico_filter {p x b : ℕ} (hp : p.Prime) (hx : x ≠ 
     (hxb : x < p ^ b) :
     padicValNat p x = #{e ∈ Ico 1 b | p ^ e ∣ x} := by
   simp only [Nat.padicValNat_def]
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have hvb : multiplicity p x < b := by
     have hle : p ^ multiplicity p x ≤ x :=
       Nat.le_of_dvd (Nat.pos_of_ne_zero hx) (pow_multiplicity_dvd p x)

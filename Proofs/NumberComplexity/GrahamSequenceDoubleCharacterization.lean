@@ -54,7 +54,7 @@ theorem adm_exists {m : ℕ} (hm : 2 ≤ m) (n : ℕ) : ∃ s, Adm m n s := by
     refine ⟨n * 2 ^ m, hlt.le, fun i => if i = n then 1 else if i = n * 2 ^ m then m - 1 else 0,
       by simp, by simp only [hlt.ne', ↓reduceIte]; omega, fun i => by simp only; split_ifs <;> omega, n * 2 ^ (m - 1), ?_⟩
     rw [Finset.prod_eq_mul n (n * 2 ^ m) hlt.ne]
-    · simp only [if_true, hlt.ne', if_false, pow_one]
+    · simp only [ite_true, hlt.ne', ite_false, pow_one]
       obtain ⟨k, rfl⟩ : ∃ k, m = k + 1 := ⟨m - 1, by omega⟩
       simp only [Nat.add_sub_cancel]
       ring

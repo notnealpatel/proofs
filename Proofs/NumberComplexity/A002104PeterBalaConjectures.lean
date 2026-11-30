@@ -193,7 +193,7 @@ theorem pow_dvd_term (p k M j : ℕ) (hp : p.Prime) (hM : p ^ k ∣ M) (hj : 1 �
 `(M-1)(M-2)...(M-p+1) ≡ (p-1)! ≡ -1 (mod p)`. -/
 theorem dvd_descFactorial_add_one (p M : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) (hM : p ∣ M)
     (hM1 : 1 ≤ M) : p ∣ (M - 1).descFactorial (p - 1) + 1 := by
-  haveI := Fact.mk hp
+  have := Fact.mk hp
   rw [← ZMod.natCast_eq_zero_iff]
   have hM0 : ((M - 1 : ℕ) : ZMod p) = -1 := by
     rw [Nat.cast_sub hM1, (ZMod.natCast_eq_zero_iff M p).mpr hM, Nat.cast_one, zero_sub]

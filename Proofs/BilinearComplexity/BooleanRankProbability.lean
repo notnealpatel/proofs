@@ -1,7 +1,7 @@
 module
 
 public import BilinearComplexity.BooleanRank
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 public import Mathlib.Tactic.NormNum
@@ -121,7 +121,7 @@ theorem dominated_column_mass {m : ℕ} (p : ℝ) (r : Fin m)
           have hi0 : x i = 0 := hz i (Finset.mem_insert_of_mem hi)
           rw [hi1] at hi0
           exact False.elim ((by decide : (1 : BoolSemiring) ≠ 0) hi0)
-      simp only [if_neg h1, zero_add]
+      simp only [ite_eq_right h1, zero_add]
       simp only [he]
   simp_rw [hsplit]
   rw [Finset.sum_add_distrib]

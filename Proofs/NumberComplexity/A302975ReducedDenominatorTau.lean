@@ -111,7 +111,7 @@ theorem a_eq (n : ℕ) (hn : n ≠ 0) :
     rw [Rat.divInt_eq_div]
     push_cast
     rfl
-  rw [a, hq, Rat.den_divInt, if_neg hb]
+  rw [a, hq, Rat.den_divInt, ite_eq_right hb]
   simp only [Int.natAbs_natCast, Int.gcd_natCast_natCast]
 
 /-! ## Examples against the listed terms (via `a_eq`) -/

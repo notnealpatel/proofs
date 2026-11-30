@@ -231,7 +231,7 @@ theorem card_first_zero (k : ℕ) :
     · refine Eq.trans ?_ (fibre_card k x hx)
       rw [Finset.card_filter]
       simp only [hx, true_and]
-    · exact Finset.sum_eq_zero (fun y _ => if_neg (fun h => hx h.1))
+    · exact Finset.sum_eq_zero (fun y _ => ite_eq_right (fun h => hx h.1))
   rw [Finset.sum_congr rfl hinner, ← Finset.sum_filter, Finset.sum_const, smul_eq_mul,
     card_mod_three_eq_zero]
   ring

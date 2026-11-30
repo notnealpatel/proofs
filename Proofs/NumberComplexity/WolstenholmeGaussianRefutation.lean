@@ -342,7 +342,7 @@ theorem sqrt_neg_one_29 : (12 : ZMod 29) * 12 = -1 := by
 
 /-- The concrete counterexample: `S_{29}^{(28)}` is not `≡ 0 (mod 29)`, although `m(28) = 1`. -/
 theorem not_gaussCongZero_29_28 : ¬ GaussCongZero 29 (conjExponent 28) (S 29 28) := by
-  haveI : Fact (Nat.Prime 29) := ⟨by norm_num⟩
+  have : Fact (Nat.Prime 29) := ⟨by norm_num⟩
   refine not_gaussCongZero_of_not_dvd_card 29 (by norm_num) 12 sqrt_neg_one_29
     (dvd_refl 28) ?_ (le_refl 1)
   rw [card_pairs_29]
@@ -357,7 +357,7 @@ theorem kalininConjecture_false : ¬ KalininConjecture := fun h =>
 `S_p^{(k)} ≢ 0 (mod p^e)` for all `e ≥ 1`; indeed `S_p^{(k)} ≡ 3 (mod p)`. -/
 theorem not_gaussCongZero_of_mod_four_eq_one {p : ℕ} (hp : p.Prime) (hp4 : p % 4 = 1)
     {k : ℕ} (hk : p - 1 ∣ k) {e : ℕ} (he : 1 ≤ e) : ¬ GaussCongZero p e (S p k) := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have hp2 : p ≠ 2 := by omega
   have hp3 : p ≠ 3 := by omega
   obtain ⟨c, hc⟩ := ZMod.exists_sq_eq_neg_one_iff.mpr (by omega : p % 4 ≠ 3)

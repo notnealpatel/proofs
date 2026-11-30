@@ -211,7 +211,7 @@ private theorem fiber_nonempty_of_matrix_sum_ne_zero
     (v : ι → Fin b → ZMod 2) (w : ι → Fin c → ZMod 2) (S : Finset ι)
     (h : (fun j k => ∑ i ∈ S, v i j * w i k) ≠ 0) :
     S.Nonempty := by
-  rw [Finset.nonempty_iff_ne_empty]
+  rw [← Finset.ne_empty_iff_nonempty]
   intro hEmpty
   apply h
   rw [hEmpty]
@@ -844,7 +844,7 @@ theorem pair_triple_profile_finrank_le_six
       by_contra hTuniv
       have hTproper : T ⊂ (Finset.univ : Finset (Fin 5)) :=
         Finset.ssubset_iff_subset_ne.mpr ⟨Finset.subset_univ T, hTuniv⟩
-      have hTne : T.Nonempty := Finset.nonempty_iff_ne_empty.mpr hTempty
+      have hTne : T.Nonempty := Finset.ne_empty_iff_nonempty.mp hTempty
       have hTCycle : BinaryCircuit.BinaryCycle value T := by
         rw [BinaryCircuit.BinaryCycle, BinaryCircuit.evaluation]
         ext p j k

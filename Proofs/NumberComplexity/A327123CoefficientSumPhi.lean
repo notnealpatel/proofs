@@ -67,20 +67,20 @@ lemma chiSeries_mul (k : ℕ) (hk : 0 < k) : chiSeries k * (1 + X ^ (2 * k)) = X
     · rw [coeff_chiSeries_mul hk]
       have hn : ¬ 2 * k ≤ k * 0 := by omega
       have hne : k * 0 ≠ k := by omega
-      simp only [hn, hne, if_false, add_zero]
+      simp only [hn, hne, ite_false, add_zero]
       decide
     · rw [coeff_chiSeries_mul hk]
       have hn : ¬ 2 * k ≤ k := by omega
-      simp only [zero_add, mul_one, if_true, hn, if_false, add_zero]
+      simp only [zero_add, mul_one, ite_true, hn, ite_false, add_zero]
       decide
     · have hle : 2 * k ≤ k * (d + 2) := by nlinarith
       have hsub : k * (d + 2) - 2 * k = k * d := by
         rw [Nat.mul_add]; omega
-      rw [if_pos hle, hsub, coeff_chiSeries_mul hk, coeff_chiSeries_mul hk, chi4_add_two]
+      rw [ite_eq_left hle, hsub, coeff_chiSeries_mul hk, coeff_chiSeries_mul hk, chi4_add_two]
       have hne : k * (d + 2) ≠ k := by nlinarith
       simp [hne]
   · have hne : m ≠ k := fun h => hdvd (h ▸ dvd_refl k)
-    rw [coeff_chiSeries_of_not_dvd hdvd, if_neg hne]
+    rw [coeff_chiSeries_of_not_dvd hdvd, ite_eq_right hne]
     split_ifs with hle
     · have hnd : ¬ k ∣ m - 2 * k := by
         intro h

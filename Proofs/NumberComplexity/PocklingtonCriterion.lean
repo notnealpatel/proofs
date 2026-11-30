@@ -95,8 +95,8 @@ theorem prime_pow_dvd_sub_one_of_unit {n r q k : ℕ} (hr : r.Prime) (hrn : r �
     (hq : q.Prime) (hqn : q ^ (k + 1) ∣ n - 1) (a : ZMod n)
     (ha : a ^ (n - 1) = 1) (hu : IsUnit (a ^ ((n - 1) / q) - 1)) :
     q ^ (k + 1) ∣ r - 1 := by
-  haveI : Fact r.Prime := ⟨hr⟩
-  haveI : Fact q.Prime := ⟨hq⟩
+  have : Fact r.Prime := ⟨hr⟩
+  have : Fact q.Prime := ⟨hq⟩
   obtain ⟨m, hm⟩ := hqn
   let φ : ZMod n →+* ZMod r := ZMod.castHom hrn (ZMod r)
   let c : ZMod r := φ a ^ m

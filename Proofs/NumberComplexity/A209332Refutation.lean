@@ -198,10 +198,10 @@ theorem A209332_pos_iff (n : ℕ) : 0 < A209332 n ↔ ∃ k, 0 < k ∧ (hamOp n 
   constructor
   · intro hpos
     by_contra hnone
-    rw [dif_neg hnone] at hpos
+    rw [dite_eq_right hnone] at hpos
     exact lt_irrefl 0 hpos
   · intro hex
-    rw [dif_pos hex]
+    rw [dite_eq_left hex]
     exact (Nat.find_spec hex).1
 
 /-- Evaluation of `a(n)` from a positive witness and the failure of all smaller `k`. -/
@@ -210,7 +210,7 @@ theorem A209332_eq_of (n v : ℕ) (hv : 0 < v) (hp : (hamOp n v).Prime)
   classical
   have hex : ∃ k, 0 < k ∧ (hamOp n k).Prime := ⟨v, hv, hp⟩
   unfold A209332
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   refine le_antisymm (Nat.find_min' hex ⟨hv, hp⟩) ?_
   by_contra hle
   have hfind := Nat.find_spec hex

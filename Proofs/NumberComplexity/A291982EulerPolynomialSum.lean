@@ -161,7 +161,7 @@ theorem eulerPoly_eval_zero_of_even (n : ℕ) (hn : Even n) (hn0 : n ≠ 0) :
   have h := congrArg (PowerSeries.coeff n) eulerEGF_zero_add_reflect
   rw [map_add, PowerSeries.coeff_rescale, eulerEGF, PowerSeries.coeff_mk, hn.neg_one_pow,
     show (2 : PowerSeries ℚ) = PowerSeries.C (2 : ℚ) from rfl, PowerSeries.coeff_C,
-    if_neg hn0] at h
+    ite_eq_right hn0] at h
   have hfac : (n ! : ℚ) ≠ 0 := by positivity
   field_simp at h
   linarith

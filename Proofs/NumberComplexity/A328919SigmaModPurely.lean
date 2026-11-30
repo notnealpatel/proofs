@@ -280,7 +280,7 @@ theorem prime_pow_cases {n : ℕ} (hn : n ≠ 0)
     intro q hq
     rw [one_le_div₀ (hden q hq)]
     by_cases h2 : q = 2
-    · have hc : c q = 3 / 2 := if_pos h2
+    · have hc : c q = 3 / 2 := ite_eq_left h2
       rw [hc, h2]
       have hN := two_mul_mul_succ_le_three_mul_two_pow (f 2)
       have hN' : ((2 * f 2 * (f 2 + 1) : ℕ) : ℚ) ≤ ((3 * 2 ^ f 2 : ℕ) : ℚ) := by
@@ -289,7 +289,7 @@ theorem prime_pow_cases {n : ℕ} (hn : n ≠ 0)
       rw [← NNRat.coe_le_coe]
       push_cast
       linarith
-    · have hc : c q = 1 := if_neg h2
+    · have hc : c q = 1 := ite_eq_right h2
       rw [hc, mul_one]
       have hq3 : 3 ≤ q := ((Nat.prime_of_mem_primeFactors hq).two_le).lt_of_ne' h2
       have hN := mul_succ_le_pow hq3 (f q)
@@ -317,13 +317,13 @@ theorem prime_pow_cases {n : ℕ} (hn : n ≠ 0)
           exact mul_le_mul_of_nonneg_right hle' zero_le
       _ ≤ 3 / 2 := hC
   intro q hq
-  have huq : u q ≤ 3 / 2 := (Finset.single_le_prod' hu1 hq).trans hprod
+  have huq : u q ≤ 3 / 2 := (Finset.single_le_prod hu1 hq).trans hprod
   have hfq := hfpos q hq
   have hqp : q.Prime := Nat.prime_of_mem_primeFactors hq
   by_cases h2 : q = 2
   · left
     refine ⟨h2, ?_⟩
-    have hc : c q = 3 / 2 := if_pos h2
+    have hc : c q = 3 / 2 := ite_eq_left h2
     have h' : (q : ℚ≥0) ^ f q * c q ≤ 3 / 2 * ((f q : ℚ≥0) * (f q + 1)) :=
       (div_le_iff₀ (hden q hq)).1 huq
     rw [hc, h2, ← NNRat.coe_le_coe] at h'
@@ -335,7 +335,7 @@ theorem prime_pow_cases {n : ℕ} (hn : n ≠ 0)
     by_contra hcon
     exact absurd hN (not_le.2 (mul_succ_lt_two_pow (by omega)))
   · right
-    have hc : c q = 1 := if_neg h2
+    have hc : c q = 1 := ite_eq_right h2
     have h' : (q : ℚ≥0) ^ f q * c q ≤ 3 / 2 * ((f q : ℚ≥0) * (f q + 1)) :=
       (div_le_iff₀ (hden q hq)).1 huq
     rw [hc, mul_one, ← NNRat.coe_le_coe] at h'

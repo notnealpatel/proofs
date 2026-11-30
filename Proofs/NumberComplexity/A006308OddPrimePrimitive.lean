@@ -116,7 +116,7 @@ theorem pow_prime_eq_one_of_dvd_sub_one (p : ℕ) {y : ZMod (p ^ 2)}
 theorem dvd_of_castHom_eq_zero (p : ℕ) [Fact p.Prime] {z : ZMod (p ^ 2)}
     (hz : ZMod.castHom (dvd_pow_self p two_ne_zero) (ZMod p) z = 0) :
     (p : ZMod (p ^ 2)) ∣ z := by
-  haveI : NeZero (p ^ 2) := ⟨pow_ne_zero 2 (Fact.out : p.Prime).ne_zero⟩
+  have : NeZero (p ^ 2) := ⟨pow_ne_zero 2 (Fact.out : p.Prime).ne_zero⟩
   rw [← ZMod.natCast_zmod_val z, map_natCast, ZMod.natCast_eq_zero_iff] at hz
   obtain ⟨c, hc⟩ := hz
   refine ⟨c, ?_⟩
@@ -317,9 +317,9 @@ theorem sum_periodSum_sq (p g : ℕ) [Fact p.Prime] (hp2 : p ≠ 2)
     intro j _ j' hj'
     have hiff := dvd_add_pow_iff p g hp2 hg j j' (mem_range.mp hj')
     by_cases hdvd : p ∣ (g ^ p) ^ j + (g ^ p) ^ j'
-    · rw [if_pos (hiff.1.mp hdvd)]
+    · rw [ite_eq_left (hiff.1.mp hdvd)]
       exact sum_pow_eq_of_sq_dvd p hζ _ _ (hiff.2 hdvd)
-    · rw [if_neg (fun h => hdvd (hiff.1.mpr h))]
+    · rw [ite_eq_right (fun h => hdvd (hiff.1.mpr h))]
       exact sum_pow_eq_zero_of_not_dvd p hζ _ _ hdvd
   have hpos : 0 < p - 1 := Nat.sub_pos_of_lt hp.one_lt
   calc ∑ k ∈ range p, periodSum p g ζ k ^ 2
@@ -334,7 +334,7 @@ theorem sum_periodSum_sq (p g : ℕ) [Fact p.Prime] (hp2 : p ≠ 2)
         sum_congr rfl fun j hj => sum_congr rfl fun j' hj' => hinner j hj j' hj'
     _ = ∑ j ∈ range (p - 1), (p : ℂ) := by
         refine sum_congr rfl fun j _ => ?_
-        rw [sum_ite_eq' (range (p - 1)), if_pos (mem_range.mpr (Nat.mod_lt _ hpos))]
+        rw [sum_ite_eq' (range (p - 1)), ite_eq_left (mem_range.mpr (Nat.mod_lt _ hpos))]
     _ = (p : ℂ) * ((p : ℂ) - 1) := by
         rw [sum_const, card_range, nsmul_eq_mul, Nat.cast_sub hp.one_le, Nat.cast_one,
           mul_comm]
@@ -347,7 +347,7 @@ polynomial `f(p,x) = Π_{k<p} (x - h(p,k))` equals `p(p-1)/2`. -/
 theorem neg_coeff_periodPoly (p g : ℕ) (hp : p.Prime) (hp2 : p ≠ 2)
     (hg : orderOf (g : ZMod (p ^ 2)) = p * (p - 1)) {ζ : ℂ} (hζ : IsPrimitiveRoot ζ (p ^ 2)) :
     -(periodPoly p g ζ).coeff (p - 2) = (p : ℂ) * ((p : ℂ) - 1) / 2 := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have hkey := two_mul_coeff_prod_X_sub_C (periodSum p g ζ) (p - 2)
   rw [Nat.sub_add_cancel hp.two_le, sum_periodSum p g hg hζ,
     sum_periodSum_sq p g hp2 hg hζ] at hkey

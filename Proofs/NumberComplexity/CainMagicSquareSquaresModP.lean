@@ -956,7 +956,7 @@ variable {p : ℕ}
 all entries in `QR`, then `𝔽_p` is Parker. -/
 theorem isParker_of_noSquareGrid (hp : p.Prime) (QR : Finset (ZMod p)) (hQR : ∀ r : ZMod p, r * r ∈ QR)
     (h0 : NoSquareGrid QR 0) (h1 : NoSquareGrid QR 1) : IsParker (ZMod p) := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   rintro ⟨M, hM⟩
   obtain ⟨e, x, y, hinj, hsq, -⟩ := exists_grid_of_isMagicOfSquares hM
   obtain ⟨fx, fy, fxy, fxy', f1, f2, f3, f4⟩ := forms_ne_zero_of_injective hinj

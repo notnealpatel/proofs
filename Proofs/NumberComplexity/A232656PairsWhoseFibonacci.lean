@@ -61,7 +61,7 @@ theorem step_injective (n : ℕ) : Function.Injective (step n) := by
 /-- For `0 < n`, every pair is a periodic point of the step map. -/
 theorem exists_isPeriodicPt {n : ℕ} (hn : 0 < n) (p : ZMod n × ZMod n) :
     ∃ m, 0 < m ∧ Function.IsPeriodicPt (step n) m p := by
-  haveI : NeZero n := ⟨hn.ne'⟩
+  have : NeZero n := ⟨hn.ne'⟩
   exact (step_injective n).mem_periodicPts p
 
 /-- Closed form of the orbit of `(0, c)`: `T^[k] (0, c) = (c F_k, c F_{k+1})`. -/
@@ -108,7 +108,7 @@ theorem entryPoint_eq_of {d k : ℕ} (hk : 0 < k) (h : d ∣ Nat.fib k)
 /-- `c * m = 0` in `ZMod n` iff `n / gcd(n, c) ∣ m`. -/
 theorem mul_natCast_eq_zero_iff {n : ℕ} (hn : 0 < n) (c : ZMod n) (m : ℕ) :
     c * (m : ZMod n) = 0 ↔ n / n.gcd c.val ∣ m := by
-  haveI : NeZero n := ⟨hn.ne'⟩
+  have : NeZero n := ⟨hn.ne'⟩
   rw [← ZMod.natCast_zmod_val c, ← Nat.cast_mul, ZMod.natCast_eq_zero_iff,
     ZMod.val_natCast_of_lt (ZMod.val_lt c)]
   set g := n.gcd c.val with hg
@@ -322,7 +322,7 @@ equals `Σ_{d ∣ n} φ(d) · A001177(d)`, where `A001177(d)` is the least `k �
 with `d ∣ F_k`.  The guard `0 < n` is needed: `ZMod 0 = ℤ` is infinite. -/
 theorem a232656 {n : ℕ} (hn : 0 < n) :
     a n = ∑ d ∈ n.divisors, Nat.totient d * entryPoint d := by
-  haveI : NeZero n := ⟨hn.ne'⟩
+  have : NeZero n := ⟨hn.ne'⟩
   rw [a_eq_sum_depth n, sum_depth_eq n]
 
 /-- Non-vacuity: the hypothesis `0 < n` is satisfiable and the conclusion at

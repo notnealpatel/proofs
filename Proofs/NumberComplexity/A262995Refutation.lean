@@ -382,7 +382,7 @@ theorem count_lt_and {len M : ℕ} (q : ℕ → Prop) [DecidablePred q] (h : len
     simp [hi]
   | succ M hM ih =>
     rw [Nat.count_succ, ih]
-    simp only [show ¬ M < len by omega, false_and, if_false, add_zero]
+    simp only [show ¬ M < len by omega, false_and, ite_false, add_zero]
 
 /-- The number of set bits of `B` at positions `a, …, a + len - 1`, for
 `len ≤ 4096`. -/

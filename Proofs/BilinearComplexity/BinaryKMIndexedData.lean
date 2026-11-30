@@ -248,7 +248,7 @@ lemma overlapPartner_spec (d : Data (B := B) (C := C) (A := A) n)
   have hex : ∃ j, d.sourceTerm j = d.targetTerm i := by
     simpa only [unchangedIndices, Finset.mem_filter, Finset.mem_univ, true_and,
       sourceActive, Finset.mem_image, Finset.mem_univ, true_and] using hi
-  simp only [overlapPartner, dif_pos hex]
+  simp only [overlapPartner, dite_eq_left hex]
   exact Fin.find_spec hex
 
 /-- Updating an unchanged index's partner returns the original source atom. -/

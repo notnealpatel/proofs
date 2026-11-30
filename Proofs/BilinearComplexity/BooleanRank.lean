@@ -345,7 +345,7 @@ theorem le_of_boolRankLE_boolId {n r : ℕ} (h : BoolRankLE (boolId n) r) :
       refine (hBC i i').mpr ⟨σ i, hB i, ?_⟩
       rw [hσ]
       exact hC i'
-    rw [boolId, if_neg hne] at hcell
+    rw [boolId, ite_eq_right hne] at hcell
     exact (by decide : (0 : BoolSemiring) ≠ 1) hcell
   simpa using Fintype.card_le_of_injective σ hinj
 

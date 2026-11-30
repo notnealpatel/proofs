@@ -410,7 +410,7 @@ example :
     ⟨fun _ => (fun _ => 1, fun _ => 1, fun _ => 1)⟩
   have hsum : S.sumTensor = matMulTensor (ZMod 2) 1 1 1 := by
     funext i j l
-    rw [matMulTensor_apply, if_pos ⟨Subsingleton.elim _ _,
+    rw [matMulTensor_apply, ite_eq_left ⟨Subsingleton.elim _ _,
       Subsingleton.elim _ _, Subsingleton.elim _ _⟩]
     norm_num [S, Scheme.sumTensor, TriadData.eval, triad]
   have hbrent : S.Brent :=

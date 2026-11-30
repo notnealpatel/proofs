@@ -104,14 +104,14 @@ theorem binSum_digit (b : ℕ → ℕ) (hb : ∀ k, b k < 2) (L i : ℕ) :
         rw [← pow_add, ← pow_succ]; congr 1; omega
       rw [hpow, show b L * (2 ^ i * 2 ^ (L - i - 1) * 2) = (b L * 2 ^ (L - i - 1) * 2) * 2 ^ i by
           ring, Nat.add_mul_div_right _ _ (by positivity), Nat.add_mul_mod_self_right, ih,
-        if_pos hiL, if_pos (Nat.lt_succ_of_lt hiL)]
+        ite_eq_left hiL, ite_eq_left (Nat.lt_succ_of_lt hiL)]
     · rw [Nat.add_mul_div_right _ _ (by positivity), Nat.div_eq_of_lt (binSum_lt b hb i), zero_add,
-        Nat.mod_eq_of_lt (hb i), if_pos (Nat.lt_succ_self i)]
+        Nat.mod_eq_of_lt (hb i), ite_eq_left (Nat.lt_succ_self i)]
     · have hlt : ∑ k ∈ range L, b k * 2 ^ k + b L * 2 ^ L < 2 ^ i := by
         have h1 := binSum_lt b hb (L + 1)
         rw [sum_range_succ] at h1
         exact lt_of_lt_of_le h1 (Nat.pow_le_pow_right (by norm_num) hLi)
-      rw [Nat.div_eq_of_lt hlt, if_neg (by omega)]
+      rw [Nat.div_eq_of_lt hlt, ite_eq_right (by omega)]
 
 /-- The coefficient of `X^i` in `gf2OfNat m` is binary digit `i` of `m`, for
 every `i`. -/
@@ -149,7 +149,7 @@ example : gf2OfNat 12 = X ^ 2 + X ^ 3 := by
       rw [pow_add]
       have hpos : 1 ≤ 2 ^ i := Nat.one_le_two_pow
       omega
-    rw [Nat.div_eq_of_lt hlt, if_neg (by omega), if_neg (by omega)]
+    rw [Nat.div_eq_of_lt hlt, ite_eq_right (by omega), ite_eq_right (by omega)]
     rfl
 
 /-! ## The column of bit `n` complements itself after half a period -/

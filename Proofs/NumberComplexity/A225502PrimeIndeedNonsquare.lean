@@ -80,7 +80,7 @@ theorem leastM_eq_of_good {p m : ℕ} (hm : Good p m) (hlt : ∀ j < m, ¬ Good 
   classical
   have h : ∃ m, Good p m := ⟨m, hm⟩
   unfold leastM
-  rw [dif_pos h, Nat.find_eq_iff]
+  rw [dite_eq_left h, Nat.find_eq_iff]
   exact ⟨hm, hlt⟩
 
 /-! ## Examples against the DATA line -/
@@ -172,7 +172,7 @@ theorem leastM_pos_of_prime (p : ℕ) (hp : p.Prime) : 0 < leastM p := by
   obtain ⟨m, k, hm, hmk⟩ := prime_exists_pos_mul_tri_eq_tri p hp
   have h : ∃ m, Good p m := ⟨m, hm, k, hmk.symm⟩
   unfold leastM
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact (Nat.find_spec h).1
 
 /-- **A225502 conjecture, sequence form ("Conjecture: a(n) > 0"):**

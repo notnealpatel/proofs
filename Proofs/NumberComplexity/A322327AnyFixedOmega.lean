@@ -37,7 +37,7 @@ def ak (k : ℤ) (n : ℕ) : ℤ := (A005361 n : ℤ) * k ^ cardDistinctFactors 
 /-- `a_k` packaged as an arithmetic function (value `0` at `0`, `ak k n` for
 `n > 0`). -/
 def akFun (k : ℤ) : ArithmeticFunction ℤ :=
-  ⟨fun n => if n = 0 then 0 else ak k n, if_pos rfl⟩
+  ⟨fun n => if n = 0 then 0 else ak k n, ite_eq_left rfl⟩
 
 /-! ## Examples -/
 

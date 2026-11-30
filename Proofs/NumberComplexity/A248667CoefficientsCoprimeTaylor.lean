@@ -237,7 +237,7 @@ theorem inA248667_iff_coprime (k : ℕ) :
     rw [map_p_of_dvd q k hk hqk, C_eq_zero, ZMod.natCast_eq_zero_iff]
     exact hqa
   · intro hcop q hq
-    haveI : Fact q.Prime := ⟨hq⟩
+    have : Fact q.Prime := ⟨hq⟩
     by_cases hqk : q ∣ k
     · rw [map_p_of_dvd q k hk hqk, Ne, C_eq_zero, ZMod.natCast_eq_zero_iff]
       intro hqa

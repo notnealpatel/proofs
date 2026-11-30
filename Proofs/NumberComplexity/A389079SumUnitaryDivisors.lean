@@ -80,10 +80,10 @@ theorem usigma_mul {m n : ℕ} (hmn : m.Coprime n) : usigma (m * n) = usigma m *
     rw [Nat.coprime_mul_iff_left, Nat.coprime_mul_iff_right, Nat.coprime_mul_iff_right]
     tauto
   by_cases h1 : Nat.Coprime a (m / a) <;> by_cases h2 : Nat.Coprime b (n / b)
-  · rw [if_pos (key.mpr ⟨h1, h2⟩), if_pos h1, if_pos h2]
-  · rw [if_neg (fun h => h2 (key.mp h).2), if_neg h2, mul_zero]
-  · rw [if_neg (fun h => h1 (key.mp h).1), if_neg h1, zero_mul]
-  · rw [if_neg (fun h => h1 (key.mp h).1), if_neg h1, zero_mul]
+  · rw [ite_eq_left (key.mpr ⟨h1, h2⟩), ite_eq_left h1, ite_eq_left h2]
+  · rw [ite_eq_right (fun h => h2 (key.mp h).2), ite_eq_right h2, mul_zero]
+  · rw [ite_eq_right (fun h => h1 (key.mp h).1), ite_eq_right h1, zero_mul]
+  · rw [ite_eq_right (fun h => h1 (key.mp h).1), ite_eq_right h1, zero_mul]
 
 /-- The squarefree-divisor sum is multiplicative on coprime arguments. -/
 theorem sqfsigma_mul {m n : ℕ} (hmn : m.Coprime n) :
@@ -112,12 +112,12 @@ theorem usigma_prime_pow {p k : ℕ} (hp : p.Prime) (hk : k ≠ 0) : usigma (p ^
       rw [Nat.pow_div (by omega) hp.pos]
       congr 1
       omega
-    rw [hdiv, if_neg]
+    rw [hdiv, ite_eq_right]
     rw [Nat.coprime_pow_left_iff (by omega), Nat.coprime_pow_right_iff (by omega)]
     exact (Nat.coprime_self p).not.mpr hp.one_lt.ne'
   rw [Finset.sum_eq_zero hmid]
-  rw [Nat.div_self (pow_pos hp.pos _), pow_zero, if_pos (Nat.coprime_one_right _),
-    if_pos (Nat.coprime_one_left _)]
+  rw [Nat.div_self (pow_pos hp.pos _), pow_zero, ite_eq_left (Nat.coprime_one_right _),
+    ite_eq_left (Nat.coprime_one_left _)]
   simp
 
 
@@ -132,11 +132,11 @@ theorem sqfsigma_prime_pow {p k : ℕ} (hp : p.Prime) (hk : k ≠ 0) :
   have hmid : ∀ i ∈ Finset.range j,
       (if Squarefree (p ^ (i + 1 + 1)) then p ^ (i + 1 + 1) else 0) = 0 := by
     intro i _
-    rw [if_neg]
+    rw [ite_eq_right]
     rw [Nat.squarefree_pow_iff hp.one_lt.ne' (by omega)]
     omega
   rw [Finset.sum_eq_zero hmid, zero_add, zero_add, pow_one, pow_zero,
-    if_pos hp.squarefree, if_pos squarefree_one, add_comm]
+    ite_eq_left hp.squarefree, ite_eq_left squarefree_one, add_comm]
 
 /-- Product formula (A034448): `usigma n = ∏_{p ∣ n} (1 + p ^ v_p(n))` for `n ≠ 0`. -/
 theorem usigma_eq_prod {n : ℕ} (hn : n ≠ 0) :
@@ -152,7 +152,7 @@ theorem usigma_eq_prod {n : ℕ} (hn : n ≠ 0) :
 theorem sqfsigma_eq_prod {n : ℕ} (hn : n ≠ 0) :
     sqfsigma n = ∏ p ∈ n.primeFactors, (1 + p) := by
   rw [Nat.multiplicative_factorization sqfsigma (fun x y h => sqfsigma_mul h)
-    (by rw [sqfsigma, Nat.divisors_one, Finset.filter_singleton, if_pos squarefree_one]; rfl) hn,
+    (by rw [sqfsigma, Nat.divisors_one, Finset.filter_singleton, ite_eq_left squarefree_one]; rfl) hn,
     Finsupp.prod, Nat.support_factorization]
   refine Finset.prod_congr rfl fun p hp => ?_
   rw [Nat.mem_primeFactors] at hp

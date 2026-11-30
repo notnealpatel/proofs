@@ -706,7 +706,7 @@ lemma eq_four_of_four_dvd (n : ℕ) (hn : 3 ≤ n) (h4 : 4 ∣ n)
   rw [← hkey] at hc
   have hS : S1 n = 1 := Nat.Coprime.eq_one_of_dvd hc (dvd_mul_left _ _)
   have hcnt : 1 ≤ cnt n := by
-    rw [cnt, Nat.one_le_iff_ne_zero, Ne, card_eq_zero, ← Ne, ← nonempty_iff_ne_empty]
+    rw [cnt, Nat.one_le_iff_ne_zero, Ne, card_eq_zero, ← Ne, ne_empty_iff_nonempty]
     exact ⟨1, by simp only [mem_filter, mem_Icc]; exact ⟨⟨le_rfl, by omega⟩, Nat.coprime_one_left n⟩⟩
   have hle : n ≤ n * cnt n := Nat.le_mul_of_pos_right n hcnt
   rw [hS] at hkey

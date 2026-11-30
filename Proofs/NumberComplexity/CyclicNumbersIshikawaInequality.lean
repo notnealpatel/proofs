@@ -84,7 +84,7 @@ theorem centralBinom_le_of_unique_prime (n p₀ : ℕ) (n_large : 2 < n) (hnp : 
       (2 * n) ^ (sqrt (2 * n) - 1) * 4 ^ (2 * n / 3) := by
     rw [← hS, ← Finset.prod_filter_mul_prod_filter_not S (· ≤ sqrt (2 * n))]
     apply mul_le_mul'
-    · refine (Finset.prod_le_prod' fun p _ => (?_ : f p ≤ 2 * n)).trans ?_
+    · refine (Finset.prod_le_prod fun p _ => (?_ : f p ≤ 2 * n)).trans ?_
       · exact pow_factorization_choose_le (mul_pos two_pos n_pos)
       have hcard : (Finset.Icc 2 (sqrt (2 * n))).card = sqrt (2 * n) - 1 := by
         rw [card_Icc]; omega
@@ -93,11 +93,11 @@ theorem centralBinom_le_of_unique_prime (n p₀ : ℕ) (n_large : 2 < n) (hnp : 
       obtain ⟨h1, h2⟩ := Finset.mem_filter.1 hx
       exact Finset.mem_Icc.mpr ⟨(Finset.mem_filter.1 h1).2.two_le, h2⟩
     · refine le_trans ?_ (primorial_le_four_pow (2 * n / 3))
-      refine (Finset.prod_le_prod' fun p hp => (?_ : f p ≤ p)).trans ?_
+      refine (Finset.prod_le_prod fun p hp => (?_ : f p ≤ p)).trans ?_
       · obtain ⟨h1, h2⟩ := Finset.mem_filter.1 hp
         refine (pow_right_mono₀ (Finset.mem_filter.1 h1).2.one_lt.le ?_).trans (pow_one p).le
         exact Nat.factorization_choose_le_one (sqrt_lt'.mp <| not_le.1 h2)
-      refine Finset.prod_le_prod_of_subset_of_one_le' (Finset.filter_subset _ _) ?_
+      refine Finset.prod_le_prod_of_subset_of_one_le (Finset.filter_subset _ _) ?_
       exact fun p hp _ => (Finset.mem_filter.1 hp).2.one_lt.le
   have hsqrt : 1 ≤ sqrt (2 * n) := Nat.le_sqrt.mpr (by omega)
   calc centralBinom n = f p₀ * ∏ x ∈ Finset.range (2 * n / 3 + 1), f x := hsplit

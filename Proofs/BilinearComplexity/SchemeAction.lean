@@ -366,7 +366,7 @@ theorem Brent.sandwich [CommSemiring k] {S : MatrixScheme k n₁ n₂ n₃ r}
       rw [d.P_mul_PInv, d.Q_mul_QInv, d.R_mul_RInv]
       simp only [Matrix.one_apply, eq_comm]
       by_cases hi : i = i' <;> by_cases hl : l = l' <;> by_cases hj : j = j' <;>
-        simp only [hi, hl, hj, if_true, if_false, mul_zero, mul_one]
+        simp only [hi, hl, hj, ite_true, ite_false, mul_zero, mul_one]
 
 /-- Transpose a flattened rectangular matrix while preserving row-major coordinates. -/
 def transposeFactor (u : Fin (a * b) → k) : Fin (b * a) → k :=
@@ -916,23 +916,15 @@ def sandwichData : Sandwich (ZMod 3) 2 1 1 where
   QInv_mul_Q := by
     ext i j
     fin_cases i
-    all_goals fin_cases j
-    all_goals decide
   Q_mul_QInv := by
     ext i j
     fin_cases i
-    all_goals fin_cases j
-    all_goals decide
   RInv_mul_R := by
     ext i j
     fin_cases i
-    all_goals fin_cases j
-    all_goals decide
   R_mul_RInv := by
     ext i j
     fin_cases i
-    all_goals fin_cases j
-    all_goals decide
 
 /-- The fixture sandwich is genuinely nonidentity in its two-dimensional vertex space. -/
 theorem sandwichData_P_ne_one : sandwichData.P ≠ 1 := by

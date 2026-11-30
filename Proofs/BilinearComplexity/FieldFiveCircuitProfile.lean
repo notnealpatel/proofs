@@ -89,10 +89,10 @@ theorem vanishing_relation_iff_everyDeletionIndependent {V : Type*}
         congr 1
         · apply Finset.sum_congr rfl
           intro i hi
-          simp only [f, dif_pos i.2]
+          simp only [f, dite_eq_left i.2]
         · apply Finset.sum_eq_zero
           intro i hi
-          simp only [f, dif_neg i.2, zero_smul]
+          simp only [f, dite_eq_right i.2, zero_smul]
       _ = ∑ i, coeff i • t i := add_zero _
   constructor
   · intro h d
@@ -106,7 +106,7 @@ theorem vanishing_relation_iff_everyDeletionIndependent {V : Type*}
       exact hcoeff
     have hzero : extended = 0 := h extended hextended ⟨d, by simp [extended]⟩
     have hi := congrFun hzero i.1
-    simpa only [extended, dif_pos i.2, Pi.zero_apply] using hi
+    simpa only [extended, dite_eq_left i.2, Pi.zero_apply] using hi
   · intro h q hq
     rintro ⟨d, hd⟩
     have hcoeffPoint : ∀ i : {i : Fin 5 // i ≠ d}, q i.1 = 0 := by
@@ -118,7 +118,7 @@ theorem vanishing_relation_iff_everyDeletionIndependent {V : Type*}
         by_cases hi : i = d
         · subst i
           simp only [ne_eq, not_true_eq_false, ↓reduceDIte, hd]
-        · exact dif_pos hi
+        · exact dite_eq_left hi
       change (∑ i, (if hi : i ≠ d then q i else 0) • t i) = 0
       calc
         _ = ∑ i, q i • t i := by
@@ -380,9 +380,9 @@ private theorem span_family_eq_span_pair_of_rank_le_two {V : Type*}
       Submodule.span k (Set.range ![w s, w t]) := by
   let S := Submodule.span k (Set.range w)
   let P := Submodule.span k (Set.range ![w s, w t])
-  letI : Module.Finite k S :=
+  let : Module.Finite k S :=
     Module.Finite.span_of_finite k (Set.finite_range w)
-  letI : Module.Finite k P :=
+  let : Module.Finite k P :=
     Module.Finite.span_of_finite k (Set.finite_range ![w s, w t])
   have hPS : P ≤ S := by
     apply Submodule.span_mono
@@ -498,7 +498,7 @@ private theorem two_ray_contradiction {a b c : ℕ}
         have hiRep := congrFun (hrepr i) (j, l)
         simp only [w, outerProduct, Pi.add_apply, Pi.smul_apply, smul_eq_mul] at hiRep
         by_cases hβ : β i = 0
-        · simp only [r, if_pos hβ]
+        · simp only [r, ite_eq_left hβ]
           calc
             q i * (x i p * y i j * z i l) =
                 q i * x i p * (y i j * z i l) := by ring
@@ -508,10 +508,10 @@ private theorem two_ray_contradiction {a b c : ℕ}
               simp only [hβ, w, outerProduct]
               ring
         · have hα : α i = 0 := (haxis i).resolve_right hβ
-          simp only [r, if_neg hβ, zero_mul, hα, mul_zero]
+          simp only [r, ite_eq_right hβ, zero_mul, hα, mul_zero]
       _ = (∑ i, q i * x i p * α i) * w s (j, l) := by rw [Finset.sum_mul]
       _ = 0 := by rw [hA p, zero_mul]
-  have hrs : r s ≠ 0 := by simp only [r, if_pos hβs]; exact hqall s
+  have hrs : r s ≠ 0 := by simp only [r, ite_eq_left hβs]; exact hqall s
   have hrt : r t = 0 := by simp [r, hβt]
   have hrzero := hminimal r hr ⟨t, hrt⟩
   exact hrs (congrFun hrzero s)
@@ -523,9 +523,9 @@ private theorem not_linearIndependent_of_familyRank_le_one {ι V : Type*} [Finty
   intro hij
   let S := Submodule.span k (Set.range v)
   let P := Submodule.span k (Set.range ![v i, v j])
-  letI : Module.Finite k S :=
+  let : Module.Finite k S :=
     Module.Finite.span_of_finite k (Set.finite_range v)
-  letI : Module.Finite k P :=
+  let : Module.Finite k P :=
     Module.Finite.span_of_finite k (Set.finite_range ![v i, v j])
   have hPS : P ≤ S := by
     apply Submodule.span_mono

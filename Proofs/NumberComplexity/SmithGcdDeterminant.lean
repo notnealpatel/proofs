@@ -95,7 +95,7 @@ theorem gcdMatrix_eq_mul (n : ℕ) :
 
 /-- The divisibility matrix is lower unitriangular, so its determinant is `1`. -/
 theorem det_divMatrix (n : ℕ) : (divMatrix n).det = 1 := by
-  rw [Matrix.det_of_lowerTriangular]
+  rw [Matrix.det_of_isLowerTriangular]
   · simp [divMatrix]
   · intro i d hlt
     have hlt' : i < d := hlt
@@ -165,7 +165,7 @@ theorem smith_gcd_det_of_divisor_closed (S : Finset ℕ)
     simp only [Nat.dvd_gcd_iff]
     by_cases h1 : (d : ℕ) ∣ x <;> by_cases h2 : (d : ℕ) ∣ y <;> simp [h1, h2]
   have hA : A.det = 1 := by
-    rw [Matrix.det_of_lowerTriangular]
+    rw [Matrix.det_of_isLowerTriangular]
     · simp [A]
     · intro x d hlt
       have hlt' : x < d := hlt

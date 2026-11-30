@@ -189,7 +189,7 @@ when `5 ∣ n`, otherwise `0` (A079998). The conclusion also records
 `a(n+2) ≠ 0`, excluding the totalized valuation at zero. -/
 theorem a_add_two_ne_zero_and_padicValInt_five (n : ℕ) :
     a (n + 2) ≠ 0 ∧ padicValInt 5 (a (n + 2)) = if 5 ∣ n then 1 else 0 := by
-  haveI : Fact (Nat.Prime 5) := ⟨by norm_num⟩
+  have : Fact (Nat.Prime 5) := ⟨by norm_num⟩
   obtain ⟨h1, h2⟩ := dvd_pattern n
   by_cases h5 : 5 ∣ n
   · obtain ⟨hd5, hnd25⟩ := h1 h5
@@ -197,7 +197,7 @@ theorem a_add_two_ne_zero_and_padicValInt_five (n : ℕ) :
       rintro h0
       exact hnd25 (h0 ▸ dvd_zero _)
     refine ⟨hne, ?_⟩
-    rw [if_pos h5]
+    rw [ite_eq_left h5]
     have hge : 1 ≤ padicValInt 5 (a (n + 2)) := by
       have hor := (padicValInt_dvd_iff (p := 5) 1 (a (n + 2))).1 (by simpa using hd5)
       exact hor.resolve_left hne
@@ -212,7 +212,7 @@ theorem a_add_two_ne_zero_and_padicValInt_five (n : ℕ) :
       rintro h0
       exact hnd (h0 ▸ dvd_zero _)
     refine ⟨hne, ?_⟩
-    rw [if_neg h5]
+    rw [ite_eq_right h5]
     exact padicValInt.eq_zero_of_not_dvd (by exact_mod_cast hnd)
 
 end Candidates.A363411ProdSqrtOtherwise

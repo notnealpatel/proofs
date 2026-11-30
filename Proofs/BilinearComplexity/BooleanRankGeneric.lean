@@ -251,7 +251,7 @@ theorem boolRankLE_card_of_rowSpan_eq {m n : ℕ} {A : BoolMatrix m n}
     have hxS : x ∈ S := Finset.mem_powerset.mp (hTsub i) hxT
     refine ⟨e ⟨x, hxS⟩, ?_, ?_⟩
     · rw [Equiv.symm_apply_apply]
-      exact if_pos hxT
+      exact ite_eq_left hxT
     · rw [Equiv.symm_apply_apply]
       exact hx1
   · rintro ⟨s, hBs, hCs⟩
@@ -260,7 +260,7 @@ theorem boolRankLE_card_of_rowSpan_eq {m n : ℕ} {A : BoolMatrix m n}
         (BoolSemiring.sum_eq_one_iff (T i) fun x => A x j).mpr ⟨_, hmem, hCs⟩
       calc A i j = rowsSum A (T i) j := by rw [hTsum i]
         _ = 1 := hsum
-    · rw [if_neg hmem] at hBs
+    · rw [ite_eq_right hmem] at hBs
       exact absurd hBs (by decide)
 
 /-- The committed rectangle-cover (Schein) rank `boolRank` of
@@ -312,11 +312,11 @@ theorem boolRowRank_eq_of_antichain {m n : ℕ} {A : BoolMatrix m n}
 nonzero and pairwise incomparable. -/
 theorem boolRowRank_boolId (n : ℕ) : boolRowRank (boolId n) = n := by
   refine boolRowRank_eq_of_antichain (fun i j hij hle => ?_) (fun i => ?_)
-  · have h1 : boolId n i i = 1 := by rw [boolId, if_pos rfl]
+  · have h1 : boolId n i i = 1 := by rw [boolId, ite_eq_left rfl]
     have h2 := hle i h1
-    rw [boolId, if_neg (Ne.symm hij)] at h2
+    rw [boolId, ite_eq_right (Ne.symm hij)] at h2
     exact (by decide : (0 : BoolSemiring) ≠ 1) h2
-  · exact ⟨i, by rw [boolId, if_pos rfl]⟩
+  · exact ⟨i, by rw [boolId, ite_eq_left rfl]⟩
 
 -- Cross-check: the generic antichain theorem agrees with kernel `decide`.
 example : boolRowRank (boolId 2) = 2 := boolRowRank_boolId 2

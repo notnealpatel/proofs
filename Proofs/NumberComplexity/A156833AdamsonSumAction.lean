@@ -87,7 +87,7 @@ theorem jordan_prime_pow_succ (j : ℕ) {p : ℕ} (hp : p.Prime) (c : ℕ) :
     refine sum_eq_zero fun x hx => ?_
     have hxc : x < c := mem_range.mp hx
     rw [Nat.pow_div (by omega) hp.pos, moebius_apply_prime_pow hp (by omega),
-      if_neg (by omega), zero_mul]
+      ite_eq_right (by omega), zero_mul]
   rw [hzero, Nat.pow_div (by omega) hp.pos, Nat.pow_div le_rfl hp.pos,
     show c + 1 - c = 1 by omega, Nat.sub_self, pow_one, pow_zero, moebius_apply_prime hp,
     moebius_apply_one]
@@ -158,7 +158,7 @@ theorem one_le_g {k m : ℕ} (hk : 2 ≤ k) (hm : m ≠ 0) : 1 ≤ g k m := by
     simp only [one_pow, mul_one] at h1
     exact_mod_cast h1
   have hcoeff_zero : (ascPochhammer ℕ n).coeff 0 = 0 := by
-    rw [Polynomial.coeff_zero_eq_eval_zero, ascPochhammer_eval_zero, if_neg hn]
+    rw [Polynomial.coeff_zero_eq_eval_zero, ascPochhammer_eval_zero, ite_eq_right hn]
   have hlow : (n.factorial : ℤ) ≤ (n.factorial : ℤ) * g (n + 1) m := by
     rw [factorial_mul_g_succ, ← hcoeff_sum]
     refine sum_le_sum fun i _ => ?_

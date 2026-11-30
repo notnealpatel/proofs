@@ -155,7 +155,7 @@ open Polynomial in
 `p` distinct roots of `X ^ (p - 1) - 1` in `ZMod q`. -/
 theorem exists_nonliar_lt_of_prime_lt {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hp3 : 3 ≤ p)
     (hpq : p < q) : ∃ a, 2 ≤ a ∧ a < p ∧ ¬ a ^ (p * q - 1) ≡ 1 [MOD p * q] := by
-  haveI : Fact q.Prime := ⟨hq⟩
+  have : Fact q.Prime := ⟨hq⟩
   by_contra hall
   push Not at hall
   -- every element of `S = [1, p) ∪ {q - 1}` is a `(p-1)`-th root of unity mod `q`

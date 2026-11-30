@@ -152,7 +152,7 @@ noncomputable def binaryCycle_decomposition (value : α → V) (Z : Scheme α)
       · have hExists : ∃ A : Scheme α, A ⊂ Z ∧ A.Nonempty ∧ BinaryCycle value A := by
           by_contra h
           apply hCircuit
-          refine ⟨hZ, Finset.nonempty_iff_ne_empty.mpr hEmpty, ?_⟩
+          refine ⟨hZ, Finset.ne_empty_iff_nonempty.mp hEmpty, ?_⟩
           intro A hAZ hA hCycle
           exact h ⟨A, hAZ, hA, hCycle⟩
         let A := Classical.choose hExists

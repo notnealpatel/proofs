@@ -54,7 +54,7 @@ so `A011776 n` is the maximal exponent of the OEIS definition. -/
 theorem pow_dvd_factorial_iff_le_A011776 {n : ℕ} (hn : 2 ≤ n) (e : ℕ) :
     n ^ e ∣ n.factorial ↔ e ≤ A011776 n := by
   have hA : A011776 n = Nat.findGreatest (fun e => n ^ e ∣ n.factorial) n := by
-    simp only [A011776, if_neg (by omega : ¬ n ≤ 1)]
+    simp only [A011776, ite_eq_right (by omega : ¬ n ≤ 1)]
   rw [hA]
   constructor
   · intro h

@@ -406,7 +406,7 @@ theorem period_eq_of {m t : ℕ} (ht : IsPeriodMod m t)
 /-- Every modulus `m > 0` admits a period (pigeonhole on windows of five residues and
 invertibility of the recurrence). -/
 theorem exists_isPeriodMod {m : ℕ} (hm : 0 < m) : ∃ t, IsPeriodMod m t := by
-  haveI : NeZero m := ⟨hm.ne'⟩
+  have : NeZero m := ⟨hm.ne'⟩
   let f : ℕ → (Fin 5 → ZMod m) := fun n i => (luc5 (n + i) : ZMod m)
   let g : (Fin 5 → ZMod m) → (Fin 5 → ZMod m) :=
     fun v => ![v 4 - v 0 - v 1 - v 2 - v 3, v 0, v 1, v 2, v 3]

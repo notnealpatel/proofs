@@ -108,7 +108,7 @@ remainder isomorphism identifies `H_{mk}` with the Kronecker product
 theorem det_unitHankel_mul {m k : ℕ} [NeZero m] [NeZero k] (h : Nat.Coprime m k) :
     haveI : NeZero (m * k) := ⟨Nat.mul_ne_zero (NeZero.ne m) (NeZero.ne k)⟩
     (unitHankel (m * k)).det = (unitHankel m).det ^ k * (unitHankel k).det ^ m := by
-  haveI : NeZero (m * k) := ⟨Nat.mul_ne_zero (NeZero.ne m) (NeZero.ne k)⟩
+  have : NeZero (m * k) := ⟨Nat.mul_ne_zero (NeZero.ne m) (NeZero.ne k)⟩
   let c : ZMod (m * k) ≃+* ZMod m × ZMod k := ZMod.chineseRemainder h
   have hK : reindex c.toEquiv c.toEquiv (unitHankel (m * k)) =
       unitHankel m ⊗ₖ unitHankel k := by
@@ -134,7 +134,7 @@ theorem sign_neg_zmod {p : ℕ} [hp : Fact p.Prime] (hp2 : p ≠ 2) :
     intro h
     have h1 : σ 1 = (1 : Equiv.Perm (ZMod p)) 1 := by rw [h]
     simp only [hσ, Equiv.neg_apply, Equiv.Perm.coe_one, id_eq] at h1
-    haveI : Fact (2 < p) := ⟨lt_of_le_of_ne hp.out.two_le (Ne.symm hp2)⟩
+    have : Fact (2 < p) := ⟨lt_of_le_of_ne hp.out.two_le (Ne.symm hp2)⟩
     exact ZMod.neg_one_ne_one h1
   have hord : orderOf σ = 2 := orderOf_eq_prime hsq hne
   have hsupp : σ.support = Finset.univ.erase 0 := by
@@ -184,12 +184,12 @@ theorem det_allOnes_sub_one (ι : Type*) [Fintype ι] [DecidableEq ι] :
 theorem det_unitHankel_prime {p : ℕ} (hp : p.Prime) :
     haveI : NeZero p := ⟨hp.ne_zero⟩
     (unitHankel p).det = (-1) ^ (p * (p - 1) / 2) * ((p : ℤ) - 1) := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   set σ : Equiv.Perm (ZMod p) := Equiv.neg (ZMod p) with hσ
   have hsub : (unitHankel p).submatrix id σ = Matrix.of (fun _ _ => (1 : ℤ)) - 1 := by
     ext x y
     simp only [unitHankel, submatrix_apply, id_eq, hσ, Equiv.neg_apply, of_apply,
-      Matrix.sub_apply, Matrix.one_apply, isUnit_iff_ne_zero, ← sub_eq_add_neg, sub_ne_zero]
+      Matrix.sub_apply, isUnit_iff_ne_zero, ← sub_eq_add_neg, sub_ne_zero]
     by_cases hxy : x = y <;> simp [hxy]
   have hdet := det_permute' σ (unitHankel p)
   rw [hsub, det_allOnes_sub_one, ZMod.card, Int.cast_id] at hdet
@@ -287,12 +287,12 @@ theorem det_unitHankel_of_squarefree :
   | one =>
     intro _ _
     rw [det_unique]
-    simp only [unitHankel, of_apply, if_pos (isUnit_of_subsingleton _)]
+    simp only [unitHankel, of_apply, ite_eq_left (isUnit_of_subsingleton _)]
     simp
   | coprime a b ha hb hab iha ihb =>
     intro _ hsq
-    haveI : NeZero a := ⟨by omega⟩
-    haveI : NeZero b := ⟨by omega⟩
+    have : NeZero a := ⟨by omega⟩
+    have : NeZero b := ⟨by omega⟩
     have hdet := det_unitHankel_mul hab
     rw [hdet, iha inferInstance hsq.of_mul_left, ihb inferInstance hsq.of_mul_right]
     have hnot : ¬ (2 ∣ a ∧ 2 ∣ b) := fun ⟨h2a, h2b⟩ =>
@@ -317,7 +317,7 @@ Oudra's conjectural closed forms in the entry specialize to this on
 squarefree `n`. -/
 theorem sunDet_of_squarefree {n : ℕ} (hn : Squarefree n) :
     sunDet n = (-1) ^ (n * (n - 1) / 2) * ∏ p ∈ n.primeFactors, ((p : ℤ) - 1) ^ (n / p) := by
-  haveI : NeZero n := ⟨hn.ne_zero⟩
+  have : NeZero n := ⟨hn.ne_zero⟩
   rw [sunDet_eq_det_unitHankel, det_unitHankel_of_squarefree n inferInstance hn]
 
 /-- **Sun's conjecture (A228885, Zhi-Wei Sun).**

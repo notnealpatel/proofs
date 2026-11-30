@@ -59,7 +59,7 @@ theorem totient_mul_le_of_prime_dvd {n p : ℕ} (hn : n ≠ 0) (hp : p.Prime) (h
   rw [← Finset.mul_prod_erase _ _ hmem, ← Finset.mul_prod_erase _ (fun q => q - 1) hmem] at hkey
   set A := ∏ q ∈ n.primeFactors.erase p, (q - 1) with hA
   set B := ∏ q ∈ n.primeFactors.erase p, q with hB
-  have hAB : A ≤ B := Finset.prod_le_prod' (fun q _ => Nat.sub_le q 1)
+  have hAB : A ≤ B := Finset.prod_le_prod (fun q _ => Nat.sub_le q 1)
   have hBpos : 0 < B := Finset.prod_pos (fun q hq =>
     (Nat.prime_of_mem_primeFactors (Finset.mem_of_mem_erase hq)).pos)
   have hmul : n.totient * p * B ≤ n * (p - 1) * B := by

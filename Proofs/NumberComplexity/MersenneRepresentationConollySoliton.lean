@@ -214,11 +214,11 @@ theorem count_nonbinarySide_block {k x : ℕ} (h1 : b k < x) (h2 : x ≤ b (k + 
     Nat.count (· ∈ nonbinarySide) x + (k + 1) = x := by
   induction x, (show b k + 1 ≤ x by omega) using Nat.le_induction with
   | base =>
-    rw [Nat.count_succ, if_neg (mersenneBinaryValue_not_mem k)]
+    rw [Nat.count_succ, ite_eq_right (mersenneBinaryValue_not_mem k)]
     omega
   | succ x hx ih =>
     have hxm : x ∈ nonbinarySide := mem_nonbinarySide_of_between (k := k) (by omega) (by omega)
-    rw [Nat.count_succ, if_pos hxm]
+    rw [Nat.count_succ, ite_eq_left hxm]
     have hih := ih (by omega) (by omega)
     omega
 
@@ -273,16 +273,16 @@ theorem nth_nonbinarySide_succ (i : ℕ) :
         mem_nonbinarySide_of_between (k := 2 * j + 1) (by omega) hlt
       have hi1 : i + 1 ∈ nonbinarySide :=
         mem_nonbinarySide_of_between (k := j) (by omega) (by omega)
-      rw [if_pos hi1]
+      rw [ite_eq_left hi1]
       have hc1 : Nat.count (· ∈ nonbinarySide) (x + 1) = i + 1 := by
-        rw [Nat.count_succ, if_pos hxN, hcx]
+        rw [Nat.count_succ, ite_eq_left hxN, hcx]
       rw [← hc1, Nat.nth_count hx1]
     · -- end of a block: gap `3`, and `i + 1 = b (j+1)` is binary
       have hxeq : x + 1 = b (2 * j + 1 + 1) := by omega
       have hi1 : i + 1 ∉ nonbinarySide := by
         rw [show i + 1 = b (j + 1) by omega]
         exact mersenneBinaryValue_not_mem _
-      rw [if_neg hi1]
+      rw [ite_eq_right hi1]
       have hgap : b (2 * j + 3) + 2 ≤ b (2 * j + 3 + 1) := mersenneBinaryValue_odd_gap (j + 1)
       have h3 : b (2 * j + 3) = b (2 * j + 1 + 1) + 1 := by
         rw [show 2 * j + 1 + 1 = 2 * (j + 1) by ring, ← mersenneBinaryValue_two_mul_add_one]
@@ -296,8 +296,8 @@ theorem nth_nonbinarySide_succ (i : ℕ) :
       have hx3 : x + 3 ∈ nonbinarySide :=
         mem_nonbinarySide_of_between (k := 2 * j + 3) (by omega) (by omega)
       have hc3 : Nat.count (· ∈ nonbinarySide) (x + 3) = i + 1 := by
-        rw [Nat.count_succ, Nat.count_succ, Nat.count_succ, if_pos hxN, if_neg hx2,
-          if_neg hx2', hcx]
+        rw [Nat.count_succ, Nat.count_succ, Nat.count_succ, ite_eq_left hxN, ite_eq_right hx2,
+          ite_eq_right hx2', hcx]
       rw [← hc3, Nat.nth_count hx3]
 
 /-- **Proposition `prop:A055938-difference`** (arXiv:2607.22202, §3.3).
@@ -318,7 +318,7 @@ theorem nth_nonbinarySide_zero : Nat.nth (· ∈ nonbinarySide) 0 = 2 := by
     omega
   have h2 : Nat.count (· ∈ nonbinarySide) 2 = 0 := by
     have hb1 : (1 : ℕ) ∉ nonbinarySide := mersenneBinaryValue_not_mem 1
-    rw [Nat.count_succ, if_neg hb1, h1]
+    rw [Nat.count_succ, ite_eq_right hb1, h1]
   have hmem : (2 : ℕ) ∈ nonbinarySide := by decide
   rw [← h2, Nat.nth_count hmem]
 
@@ -358,10 +358,10 @@ theorem a080578_one_and_succ :
   obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
   have hst := mem_a080578State_iff (k + 1) (k + 1 + 1)
   by_cases h : k + 1 + 1 ∈ (Finset.Icc 1 (k + 1)).image a080578
-  · rw [if_pos h]
-    simp only [a080578, a080578State, if_pos (hst.mpr h)]
-  · rw [if_neg h]
-    simp only [a080578, a080578State, if_neg (mt hst.mp h)]
+  · rw [ite_eq_left h]
+    simp only [a080578, a080578State, ite_eq_left (hst.mpr h)]
+  · rw [ite_eq_right h]
+    simp only [a080578, a080578State, ite_eq_right (mt hst.mp h)]
 
 /-- `0`-based form of the relation: `A080578(n+2) = y n + 2` where `y n` is the
 `n`-th (0-based) nonbinary value. -/
@@ -397,15 +397,15 @@ theorem a080578_add_two (n : ℕ) :
           set c := Nat.count (· ∈ nonbinarySide) (n + 1) with hc
           have hcn : c ≤ n := by
             have h0 : (0 : ℕ) ∉ nonbinarySide := mersenneBinaryValue_not_mem 0
-            rw [hc, Nat.count_succ', if_neg h0, add_zero]
+            rw [hc, Nat.count_succ', ite_eq_right h0, add_zero]
             exact Nat.count_le _
           refine Finset.mem_image.mpr ⟨c + 2, Finset.mem_Icc.mpr ⟨by omega, by omega⟩, ?_⟩
           rw [ih c (by omega), hc, Nat.nth_count h]
       rw [show n + 1 + 2 = n + 2 + 1 by ring, hrec, ih n (by omega),
         nth_nonbinarySide_succ n]
       by_cases h : n + 1 ∈ nonbinarySide
-      · rw [if_pos h, if_pos (hmem.mpr h)]
-      · rw [if_neg h, if_neg (mt hmem.mp h)]
+      · rw [ite_eq_left h, ite_eq_left (hmem.mpr h)]
+      · rw [ite_eq_right h, ite_eq_right (mt hmem.mp h)]
 
 /-- **Theorem `thm:A080578-A055938`** (arXiv:2607.22202, §4.1; conjectured in OEIS
 A080578 by R. Stephan, 2013): for every `n ≥ 2`, `A080578(n) = A055938(n-1) + 2`. -/

@@ -224,7 +224,7 @@ theorem dprod_eq (f m : ℕ) (hm : m < 10 ^ f) : dprod f m = (Nat.digits 10 m).p
   | succ f ih =>
     rcases Nat.eq_zero_or_pos m with h0 | hpos
     · simp [dprod, h0]
-    · rw [dprod, if_neg hpos.ne', Nat.digits_def' (by norm_num) hpos, List.prod_cons,
+    · rw [dprod, ite_eq_right hpos.ne', Nat.digits_def' (by norm_num) hpos, List.prod_cons,
         ih (m / 10) (by rw [pow_succ] at hm; omega)]
 
 /-- Soundness of `scan`: every visited point `x * p ^ k ≤ B` with `k < fuel` passes `g`. -/
@@ -236,7 +236,7 @@ theorem scan_sound (p B : ℕ) (hp : 1 ≤ p) (g : ℕ → ℕ → Bool) (fuel j
   | succ fuel ih =>
     have hx : x ≤ B := le_trans (Nat.le_mul_of_pos_right x (Nat.pow_pos (n := k) hp)) hB
     have h' : (if x ≤ B then g j x && scan p B g fuel (j + 1) (x * p) else true) = true := h
-    rw [if_pos hx, Bool.and_eq_true] at h'
+    rw [ite_eq_left hx, Bool.and_eq_true] at h'
     rcases k with _ | k
     · simpa using h'.1
     · have := ih (j + 1) (x * p) h'.2 k (by omega) (by rw [mul_assoc, ← pow_succ']; exact hB)

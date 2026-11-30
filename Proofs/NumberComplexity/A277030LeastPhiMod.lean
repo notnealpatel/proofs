@@ -92,7 +92,7 @@ theorem phiPowAgree_carmichael {n : ℕ} (hn : 0 < n)
     have hcop : IsCoprime ((p ^ k : ℕ) : ℤ) b := by
       push_cast
       exact ((Prime.coprime_iff_not_dvd (Nat.prime_iff_prime_int.mp hp)).mpr hpb).pow_left
-    have hunit : IsUnit (b : ZMod (p ^ k)) := (ZMod.coe_int_isUnit_iff_isCoprime b _).mpr hcop
+    have hunit : IsUnit (b : ZMod (p ^ k)) := (ZMod.isUnit_intCast_iff_isCoprime b _).mpr hcop
     have hdiv : carmichael (p ^ k) ∣ d := (carmichael_dvd hpk).trans hdvd_d
     obtain ⟨e, he⟩ := hdiv
     have hone : (b : ZMod (p ^ k)) ^ d = 1 := by
@@ -108,8 +108,8 @@ theorem phiPowAgree_carmichael {n : ℕ} (hn : 0 < n)
 A unit of order `λ(n)` forces `λ(n) ∣ m`, and `b = 0` rules out `m = 0`. -/
 theorem carmichael_le_of_phiPowAgree {n m : ℕ} (hn : 2 ≤ n) (h : PhiPowAgree n m) :
     carmichael n ≤ m := by
-  haveI : NeZero n := ⟨by omega⟩
-  haveI : Fact (1 < n) := ⟨by omega⟩
+  have : NeZero n := ⟨by omega⟩
+  have : Fact (1 < n) := ⟨by omega⟩
   rw [phiPowAgree_iff_zmod] at h
   have hm : m ≠ 0 := by
     rintro rfl
@@ -128,7 +128,7 @@ theorem carmichael_le_of_phiPowAgree {n m : ℕ} (hn : 2 ≤ n) (h : PhiPowAgree
 
 /-- `λ(n)` is positive for `n > 0`. -/
 theorem carmichael_pos {n : ℕ} (hn : 0 < n) : 0 < carmichael n := by
-  haveI : NeZero n := ⟨hn.ne'⟩
+  have : NeZero n := ⟨hn.ne'⟩
   rw [carmichael_eq_exponent']
   exact Monoid.exponent_pos.mpr (Monoid.ExponentExists.of_finite)
 
@@ -281,7 +281,7 @@ theorem a277030_formula {n : ℕ} (hn : 0 < n) :
   by_cases h24 : n = 24
   · subst h24
     simp [a277030_twentyFour]
-  rw [if_neg h1, if_neg (by tauto), a277030_eq_carmichael (by omega) h8 h24]
+  rw [ite_eq_right h1, ite_eq_right (by tauto), a277030_eq_carmichael (by omega) h8 h24]
 
 /-! ## Examples: the first twelve listed terms `0,1,2,2,4,2,6,4,6,4,10,2` -/
 
