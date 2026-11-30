@@ -40,13 +40,11 @@ example : reducibleScheme.term 0 = (vectorA, vectorA, vectorA) ∧
     reducibleScheme.term 1 = (vectorA, vectorB, vectorA) ∧
     reducibleScheme.term 2 = (vectorC, vectorB, vectorC) := by
   norm_num [reducibleScheme]
-  decide
 
 example : irreducibleScheme.term 0 = (vectorA, vectorA, vectorA) ∧
     irreducibleScheme.term 1 = (vectorA, vectorB, vectorB) ∧
     irreducibleScheme.term 2 = (vectorB, vectorB, vectorC) := by
   norm_num [irreducibleScheme]
-  decide
 
 private def tensor : BilinearComplexity.Tensor F 2 2 2 :=
   reducibleScheme.sumTensor
