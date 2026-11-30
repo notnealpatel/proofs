@@ -1,1 +1,3 @@
-import NumberTheory.WooleyFactorial
+module
+
+public import NumberTheory.WooleyFactorial

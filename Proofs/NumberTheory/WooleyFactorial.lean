@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Wooley's factorial refinement
@@ -23,11 +25,11 @@ set_option autoImplicit false
 namespace WooleyClaims
 
 /-- Least among every natural divisor exceeding one, including composite divisors. -/
-def leastDivisorOverOne (a p : ℕ) : Prop :=
+@[expose] public def leastDivisorOverOne (a p : ℕ) : Prop :=
   1 < p ∧ p ∣ a ∧ ∀ d : ℕ, 1 < d → d ∣ a → p ≤ d
 
 /-- The least prime strictly above the given bound. -/
-def smallestPrimeAbove (N p : ℕ) : Prop :=
+@[expose] public def smallestPrimeAbove (N p : ℕ) : Prop :=
   Nat.Prime p ∧ N < p ∧ ∀ q : ℕ, Nat.Prime q → N < q → p ≤ q
 
 private theorem prime_pred_dvd_factorial (N q : ℕ) (hN : 4 ≤ N)
@@ -114,7 +116,7 @@ private theorem prime_dvd_factorial_pow_sub (N q : ℕ) (hq : Nat.Prime q)
 /-- The final reader exercise of Wooley, arXiv:1607.05267v1:
 the least divisor above one of `(N!)^(N!) - 1` is the least prime above `N`.
 The boundary cases `N = 0, 1` use the totalized value `Nat.minFac 0 = 2`. -/
-theorem factorial_refinement_next_prime :
+public theorem factorial_refinement_next_prime :
     ∀ N : ℕ, let a := Nat.factorial N ^ Nat.factorial N - 1
       smallestPrimeAbove N (Nat.minFac a) ∧ leastDivisorOverOne a (Nat.minFac a) := by
   intro N
