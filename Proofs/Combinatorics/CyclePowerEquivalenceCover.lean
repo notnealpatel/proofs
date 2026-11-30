@@ -125,7 +125,7 @@ theorem lemmaA_core (a b e : ℤ → ℕ)
   have s16 := hsep 1 6 (by norm_num) (by norm_num)
   have s26 := hsep 2 6 (by norm_num) (by norm_num)
   clear hsep hcov
-  grind (splits := 40)
+  grind (branches := 100000)
 
 /-- Lemma B (local core).  Under the same hypotheses, if `[0, 3]` is a class
 of layer `a` then so is `[4, 7]`. -/

@@ -339,7 +339,7 @@ private theorem exists_of_card (n : ℕ) :
       ∃ S : Finset V, G.IsIndepSet (S : Set V) ∧
         (∑ v : V, (1 : ℝ) / ((G.degree v : ℝ) + 1)) ≤ (S.card : ℝ) := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro V _ G _ hcard
     classical
     by_cases hV : IsEmpty V

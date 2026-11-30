@@ -283,7 +283,6 @@ example : let B := (Finset.Icc (0 : ℤ) 9) ×ˢ
       ((Finset.Icc (0 : ℤ) 9) ×ˢ (Finset.Icc (0 : ℤ) 9))
     B ⊆ B ∧ 730 ≤ B.card := by
   norm_num
-  decide
 
 example : 1001 ≤ ((Finset.Icc (0 : ℤ) 1000) ×ˢ (({0} : Finset ℤ) ×ˢ {0})).card := by
   norm_num
@@ -312,7 +311,6 @@ example : let S := Finset.Icc (0 : ℤ) 9
     exact ⟨by simp [hx,S],by simp [hy,S],hz⟩
   have hn : B.card = 1000 := by
     norm_num [B,S]
-    decide
   have hr : (B \ (B \ H)).card = 10 := by
     have he : B \ (B \ H) = H := by
       ext t
@@ -325,7 +323,6 @@ example : let S := Finset.Icc (0 : ℤ) 9
         exact ⟨hsub ht, fun hn => hn.2 ht⟩
     rw [he]
     norm_num [H,S]
-    rfl
   have hb := product_bridge S S S (B \ H) Finset.sdiff_subset (by change 730 ≤ B.card; omega)
   change 76*B.card ≤ 50*(NoncommutingFiber.mixedSum (B \ H)).card +
     2100*(B \ (B \ H)).card at hb

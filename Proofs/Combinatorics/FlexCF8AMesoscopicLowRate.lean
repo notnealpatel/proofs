@@ -1704,9 +1704,8 @@ theorem tendsto_low_density (a b : ℕ → ℕ)
   have ht : Tendsto (fun n => (((max (a n) (b n) : ℕ) : ℝ) / (n : ℝ)) /
       (1 - (3 : ℝ) / n)) atTop (𝓝 0) := by
     convert hsub.div (tendsto_const_nhds.sub hinv) (by norm_num : (1 : ℝ) - 0 ≠ 0) using 1
-    · ext n
-      rfl
-    · norm_num
+    ext n
+    simp
   apply ht.congr'
   filter_upwards [eventually_ge_atTop 4] with n hn
   have hnr : (3 : ℝ) < n := by exact_mod_cast (show 3 < n by omega)

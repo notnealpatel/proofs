@@ -60,7 +60,7 @@ theorem observerSlope_lt_between (l : List ℕ) (h : ℕ) {b c : ℕ}
       observerSlope l h c < observerSlope l h k := by
     intro d
     induction d using Nat.strong_induction_on with
-    | h d ih =>
+    | ind d ih =>
       intro k hdiff hbk hkc
       have hkn : k < l.length := lt_trans hkc hc.1
       have hnot : ¬ ∀ j, k < j → j < l.length →

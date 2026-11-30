@@ -59,6 +59,7 @@ example : (multiplyCovered 2).card = 0 := by decide
 example : (multiplyCovered 3).card = 0 := by decide
 example : (multiplyCovered 4).card = 2 := by decide
 example : (multiplyCovered 5).card = 7 := by decide
+set_option maxRecDepth 100000 in
 example : (multiplyCovered 6).card = 15 := by decide
 set_option maxRecDepth 100000 in
 example : (multiplyCovered 7).card = 27 := by decide
