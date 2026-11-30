@@ -48,10 +48,14 @@
 
   AI disclosure: produced with AI assistance (see Proofs/README).
 -/
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Order.Lattice.Nat
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Order.Lattice.Nat
+public import Mathlib.Logic.Equiv.Fin.Basic
+
+@[expose] public section
 
 namespace BilinearComplexity
 
@@ -197,7 +201,7 @@ theorem rankLE_matMulTensor (k : Type*) [CommSemiring k] (a b c : ℕ) :
     Equiv.coe_refl, Prod.map_apply', id_eq, Equiv.symm_apply_apply,
     Fintype.sum_prod_type, ite_and, mul_ite, mul_one, mul_zero,
     Finset.sum_ite_irrel, Finset.sum_ite_eq, Finset.sum_ite_eq',
-    Finset.sum_const_zero, Finset.mem_univ, if_true]
+    Finset.sum_const_zero, Finset.mem_univ, ite_true]
   split_ifs <;> simp_all
 
 /-- Rank bound for the matrix multiplication tensor from the standard
@@ -212,7 +216,7 @@ theorem rankLE_matMulTensor_one (k : Type*) [CommSemiring k] :
     RankLE (matMulTensor k 1 1 1) 1 := by
   refine ⟨fun _ _ => 1, fun _ _ => 1, fun _ _ => 1, ?_⟩
   funext x y z
-  rw [matMulTensor_apply, if_pos ⟨Subsingleton.elim _ _, Subsingleton.elim _ _,
+  rw [matMulTensor_apply, ite_eq_left ⟨Subsingleton.elim _ _, Subsingleton.elim _ _,
     Subsingleton.elim _ _⟩]
   simp
 
@@ -226,7 +230,7 @@ theorem rank_matMulTensor_one (k : Type*) [CommSemiring k] [Nontrivial k] :
   rw [rank_eq_zero_iff] at h0
   have h1 : matMulTensor k 1 1 1 ⟨0, by omega⟩ ⟨0, by omega⟩ ⟨0, by omega⟩ = 0 := by
     rw [h0]; rfl
-  rw [matMulTensor_apply, if_pos ⟨Subsingleton.elim _ _, Subsingleton.elim _ _,
+  rw [matMulTensor_apply, ite_eq_left ⟨Subsingleton.elim _ _, Subsingleton.elim _ _,
     Subsingleton.elim _ _⟩] at h1
   exact one_ne_zero h1
 
