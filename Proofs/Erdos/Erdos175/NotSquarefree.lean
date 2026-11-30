@@ -144,21 +144,31 @@ theorem two_le_sum_digits_two {n : ℕ} (hn : n ≠ 0) (h : ∀ k, n ≠ 2 ^ k) 
 theorem padicValNat_two_centralBinom (n : ℕ) :
     padicValNat 2 (Nat.centralBinom n) = (Nat.digits 2 n).sum := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
-  · simp [Nat.centralBinom_zero]
-  · have h := sub_one_mul_padicValNat_choose_eq_sub_sum_digits (p := 2)
+  · simp only [Nat.centralBinom_zero, Nat.digits_zero, List.sum_nil,
+      Nat.padicValNat_def, multiplicity_one_right]
+  · have h := sub_one_mul_multiplicity_choose_eq_sub_sum_digits (p := 2)
       (k := n) (n := 2 * n) (by omega)
     have hsub : 2 * n - n = n := by omega
     rw [hsub, Nat.digits_base_mul (by norm_num : (1:ℕ) < 2) hn,
       List.sum_cons] at h
-    rw [Nat.centralBinom_eq_two_mul_choose]
+    rw [Nat.centralBinom_eq_two_mul_choose, Nat.padicValNat_def]
     omega
 
 /-- If `p` is prime and `v_p(m) ≥ 2` then `m` is not squarefree. -/
 theorem not_squarefree_of_two_le_padicValNat {p m : ℕ} (hp : p.Prime)
     (h : 2 ≤ padicValNat p m) : ¬ Squarefree m := fun hsq => by
+  have hm : m ≠ 0 := by
+    intro hm
+    have hz : padicValNat p 0 = 0 := by
+      simpa only [Nat.padicValNat_def] using (multiplicity_zero_right p)
+    rw [hm, hz] at h
+    omega
+  have hv : padicValNat p m = multiplicity p m :=
+    Nat.padicValNat_def
+  have hm2 : 2 ≤ multiplicity p m := hv ▸ h
   have hdvd : p * p ∣ m := by
-    have h1 : p ^ 2 ∣ p ^ padicValNat p m := pow_dvd_pow p h
-    have h2 := h1.trans (pow_padicValNat_dvd (p := p) (n := m))
+    have h1 : p ^ 2 ∣ p ^ multiplicity p m := pow_dvd_pow p hm2
+    have h2 := h1.trans (pow_multiplicity_dvd p m)
     rwa [pow_two] at h2
   exact absurd (Nat.isUnit_iff.mp (hsq p hdvd)) hp.one_lt.ne'
 
@@ -171,13 +181,14 @@ theorem two_le_padicValNat_centralBinom {p n : ℕ} (hp : p.Prime)
     2 ≤ padicValNat p (Nat.centralBinom n) := by
   haveI : Fact p.Prime := ⟨hp⟩
   have hp2 := hp.two_le
-  have h := sub_one_mul_padicValNat_choose_eq_sub_sum_digits (p := p)
+  have h := sub_one_mul_multiplicity_choose_eq_sub_sum_digits (p := p)
     (k := n) (n := 2 * n) (by omega)
   have hsub : 2 * n - n = n := by omega
   rw [hsub] at h
-  have hmul : (p - 1) * 2 ≤ (p - 1) * padicValNat p ((2 * n).choose n) := by
-    rw [h]; omega
-  rw [Nat.centralBinom_eq_two_mul_choose]
+  rw [Nat.centralBinom_eq_two_mul_choose, Nat.padicValNat_def]
+  have hmul : (p - 1) * 2 ≤ (p - 1) * multiplicity p ((2 * n).choose n) := by
+    rw [h]
+    omega
   exact Nat.le_of_mul_le_mul_left hmul (by omega)
 
 -- ════════════════════════════════════════════════════════════════════
@@ -191,8 +202,14 @@ theorem four_dvd_centralBinom {n : ℕ} (hn : n ≠ 0) (h : ∀ k, n ≠ 2 ^ k) 
   have h2 : 2 ≤ padicValNat 2 (Nat.centralBinom n) := by
     rw [padicValNat_two_centralBinom]
     exact two_le_sum_digits_two hn h
+  have hm : Nat.centralBinom n ≠ 0 := by
+    exact Nat.ne_of_gt (Nat.centralBinom_pos n)
+  have hv : padicValNat 2 (Nat.centralBinom n) =
+      multiplicity 2 (Nat.centralBinom n) := Nat.padicValNat_def
+  rw [hv] at h2
   rw [(by norm_num : (4:ℕ) = 2 ^ 2)]
-  exact (pow_dvd_pow 2 h2).trans pow_padicValNat_dvd
+  exact (pow_dvd_pow 2 h2).trans
+    (pow_multiplicity_dvd 2 (Nat.centralBinom n))
 
 /-- **Erdős #175, elementary part.** For every `n ≠ 0` that is not a
     power of two, `C(2n,n)` is not squarefree. -/

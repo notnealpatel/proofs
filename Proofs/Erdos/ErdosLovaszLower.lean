@@ -103,7 +103,7 @@ theorem bounded_degree_cover {α : Type*} [DecidableEq α] (n : ℕ) (F : Finset
     ∃ T : Finset α, IsTransversal F T ∧ 6 * T.card ≤ 2 * F.card + n + 4 := by
   classical
   induction hm : F.card using Nat.strong_induction_on generalizing F with
-  | h m ih =>
+  | ind m ih =>
     by_cases hsmall : F.card ≤ n + 1
     · obtain ⟨T, hcT, hT⟩ := pair_cover F ((F.card + 1) / 2) hint (by omega)
       refine ⟨T, hT, ?_⟩
@@ -143,7 +143,7 @@ private theorem peel {α : Type*} [DecidableEq α] (F : Finset (Finset α)) :
       (∀ T : Finset α, IsTransversal J T → IsTransversal F (S ∪ T)) := by
   classical
   induction hm : F.card using Nat.strong_induction_on generalizing F with
-  | h m ih =>
+  | ind m ih =>
     by_cases hdeg : ∀ x : α, (F.filter (fun A => x ∈ A)).card ≤ 3
     · refine ⟨∅, F, Finset.Subset.refl F, by simp [hm], hdeg, ?_⟩
       intro T hT

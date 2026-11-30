@@ -265,10 +265,17 @@ theorem padicValNat_choose_add_eq_card_carries {p m n b : ℕ} (hp : p.Prime)
       ((Finset.Ico 1 b).filter (fun i => carry p m n i = true)).card := by
   haveI : Fact p.Prime := ⟨hp⟩
   have hcomm : m + n = n + m := Nat.add_comm m n
-  rw [hcomm, padicValNat_choose' (p := p) (n := n) (k := m) (b := b)
-    (by rwa [← hcomm])]
-  refine congrArg Finset.card (Finset.filter_congr fun i _ => ?_)
-  exact (carry_eq_true_iff hp.one_lt m n i).symm
+  rw [hcomm]
+  calc
+    padicValNat p ((n + m).choose m) = multiplicity p ((n + m).choose m) :=
+      Nat.padicValNat_def
+    _ = ((Finset.Ico 1 b).filter (fun i =>
+        p ^ i ≤ m % p ^ i + n % p ^ i)).card := by
+      rw [multiplicity_choose' (p := p) (n := n) (k := m) (b := b)
+        (by rwa [← hcomm])]
+    _ = ((Finset.Ico 1 b).filter (fun i => carry p m n i = true)).card := by
+      refine congrArg Finset.card (Finset.filter_congr fun i _ => ?_)
+      exact (carry_eq_true_iff hp.one_lt m n i).symm
 
 /-- Satisfiability of `padicValNat_choose_add_eq_card_carries`: every hypothesis
     holds jointly at `p = 3`, `m = 7`, `n = 5`, `b = 4`, and the conclusion is a
@@ -309,18 +316,23 @@ theorem prime_dvd_choose_add_iff_exists_carry {p m n : ℕ} (hp : p.Prime) :
   rw [exists_carry_iff_exists_mem_Ico hp.one_lt hb]
   constructor
   · intro hdvd
-    have h1 : 1 ≤ padicValNat p ((m + n).choose m) := by
-      rw [← padicValNat_dvd_iff_le hne]
-      simpa using hdvd
-    rw [padicValNat_choose_add_eq_card_carries hp hb] at h1
-    obtain ⟨i, hi⟩ := Finset.card_pos.mp h1
+    have h1 : 1 ≤ multiplicity p ((m + n).choose m) :=
+      (multiplicity_dvd_iff_le (p := p) (n := 1) hne).mp (by
+        simpa only [pow_one] using hdvd)
+    have h1' : 1 ≤ padicValNat p ((m + n).choose m) := by
+      simpa only [Nat.padicValNat_def] using h1
+    rw [padicValNat_choose_add_eq_card_carries hp hb] at h1'
+    obtain ⟨i, hi⟩ := Finset.card_pos.mp h1'
     obtain ⟨hmem, hcar⟩ := Finset.mem_filter.mp hi
     exact ⟨i, hmem, hcar⟩
   · rintro ⟨i, hmem, hcar⟩
     have h1 : 1 ≤ padicValNat p ((m + n).choose m) := by
       rw [padicValNat_choose_add_eq_card_carries hp hb]
       exact Finset.card_pos.mpr ⟨i, Finset.mem_filter.mpr ⟨hmem, hcar⟩⟩
-    simpa using (padicValNat_dvd_iff_le (p := p) (n := 1) hne).mpr h1
+    have hm : 1 ≤ multiplicity p ((m + n).choose m) := by
+      simpa only [Nat.padicValNat_def] using h1
+    simpa only [pow_one] using
+      (multiplicity_dvd_iff_le (p := p) (n := 1) hne).mpr hm
 
 /-- **Kummer's carry-free criterion, digitwise form.**  A prime `p` does not
     divide `C(m + n, m)` iff at every place the base-`p` digits of `m` and `n`
