@@ -188,8 +188,8 @@ theorem comm_mem_of_closure {U : Subgroup G} {S : Set G}
 `W` is soluble (`W/U` is abelian). -/
 theorem isSolvable_of_comm_mem {U W : Subgroup G} (hUW : U ≤ W) [Group.IsSolvable U]
     (hcomm : ∀ w₁ ∈ W, ∀ w₂ ∈ W, w₁ * w₂ * w₁⁻¹ * w₂⁻¹ ∈ U) : Group.IsSolvable W := by
-  refine Group.isSolvable_of_ker_le_range (Subgroup.inclusion hUW) (Abelianization.of) ?_
-  rw [Abelianization.ker_of, commutator_def, commutator_le]
+  refine Group.isSolvable_of_ker_le_range (Subgroup.inclusion hUW) (Group.Abelianization.of) ?_
+  rw [Group.Abelianization.ker_of, commutator_def, commutator_le]
   rintro w₁ - w₂ -
   refine ⟨⟨_, hcomm w₁ w₁.2 w₂ w₂.2⟩, ?_⟩
   ext
@@ -513,6 +513,7 @@ theorem card_dvd_of_forall_card_lt (x : G) (K : Subgroup G)
       intro k
       rw [show (k : G) = K.subtype k from rfl, mem_map_iff_mem K.subtype_injective, mem_comap,
         mem_centralizer_singleton_iff]
+      exact commute_iff_eq _ _
     have hTL : T ≤ L := by
       intro t ht
       have ht' : ((⟨t, hTK ht⟩ : K) : G) ∈ L := by
