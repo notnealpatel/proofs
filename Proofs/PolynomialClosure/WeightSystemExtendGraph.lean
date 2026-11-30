@@ -496,7 +496,7 @@ lemma two_pow_eta (M : Matrix V V (ZMod 2)) (U : Finset V) :
   rw [Module.finrank_fintype_fun_eq_card, Fintype.card_coe] at hrk
   have hcard := Module.natCard_eq_pow_finrank (K := ZMod 2) (V := LinearMap.ker N.mulVecLin)
   rw [card_ker_eq, Nat.card_zmod] at hcard
-  rw [hcard, eta, ← hN, Matrix.rank]
+  rw [hcard, eta, ← hN, ← Matrix.finrank_range_mulVecLin]
   congr 1
   omega
 

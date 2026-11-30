@@ -54,7 +54,7 @@ theorem choose_mul_eq {F : Type*} [CommRing F] {p : ℕ} [hp : Fact p.Prime] [Ch
   have hq : 0 < p ^ k := pow_pos hp.out.pos k
   have hX : ((X + 1 : F[X]) ^ (p ^ k * t)) = expand F (p ^ k) ((X + 1) ^ t) := by
     rw [pow_mul, add_pow_char_pow, one_pow, map_pow, map_add, expand_X, map_one]
-  have h := congrArg (fun g => coeff g j) hX
+  have h := congrArg (fun f : F[X] => f.coeff j) hX
   simp only [coeff_X_add_one_pow, coeff_expand hq] at h
   rw [h]
 
