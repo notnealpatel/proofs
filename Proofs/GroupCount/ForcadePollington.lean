@@ -368,7 +368,11 @@ theorem forcade_pollington {G : Type*} [Group G] [Finite G] (φ : ℕ → G)
     exact (Subgroup.card_eq_iff_eq_top H).mp heq
   have hxH : x ∈ H := htop ▸ Subgroup.mem_top x
   have hyH : y ∈ H := htop ▸ Subgroup.mem_top y
-  exact Set.centralizer_centralizer_comm_of_comm hcomm x
+  have hcomm' : S.Pairwise Commute := by
+    rw [hS]
+    intro g hg h hh _
+    exact hcomm g hg h hh
+  exact Set.centralizer_centralizer_comm_of_comm hcomm' x
     (Subgroup.closure_le_centralizer_centralizer S hxH) y
     (Subgroup.closure_le_centralizer_centralizer S hyH)
 

@@ -117,8 +117,8 @@ theorem isCyclic_of_D_le {G A : Type*} [Group G] [Finite G] [CommGroup A]
 /-- The abelianization of a finite group with `D(G) ≤ 2|G|` is cyclic
 (the largest abelian quotient case of `isCyclic_of_D_le`). -/
 theorem isCyclic_abelianization_of_D_le {G : Type*} [Group G] [Finite G]
-    (hD : D G ≤ 2 * Nat.card G) : IsCyclic (Abelianization G) :=
-  isCyclic_of_D_le hD Abelianization.of (QuotientGroup.mk_surjective)
+    (hD : D G ≤ 2 * Nat.card G) : IsCyclic (Group.Abelianization G) :=
+  isCyclic_of_D_le hD Group.Abelianization.of (QuotientGroup.mk_surjective)
 
 /-- A finite group `G` is *immaculate* (Leinster's "perfect group") when
 `D(G) = ∑_{N ⊴ G} |N| = 2|G|`. -/

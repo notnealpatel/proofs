@@ -83,7 +83,7 @@ theorem exists_pow_mul_eq {K : Type*} [Group K] (N : Subgroup K) [N.Normal]
   | succ k ih =>
     obtain ⟨P, hPN, hPm, hPk⟩ := ih
     set c : K := h ^ k * g * (h ^ k)⁻¹ with hc_def
-    have hcN : c ∈ N := Subgroup.Normal.conj_mem inferInstance g hg (h ^ k)
+    have hcN : c ∈ N := (inferInstance : N.Normal).conj_mem g hg (h ^ k)
     have hcm : c ^ orderOf g = 1 := by
       rw [hc_def, conj_pow, pow_orderOf_eq_one]; group
     have hcomm : Commute P c := congrArg Subtype.val (hab ⟨P, hPN⟩ ⟨c, hcN⟩)
