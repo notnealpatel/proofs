@@ -78,14 +78,89 @@ that `x - 2d` is a nonnegative integer, so the truncated subtraction is exact). 
 def IsThreeAPCovering (A : Set ℕ) : Prop :=
   ∃ n₀ : ℕ, ∀ x, n₀ < x → ∃ d : ℕ, 2 * d ≤ x ∧ x - d ∈ A ∧ x - 2 * d ∈ A
 
+/-- A concrete certificate for a greedy step: the candidate is admissible, and every smaller
+candidate above `M` is inadmissible. -/
+theorem stanleyStep_eq_of_decide {L : List ℕ} {M k : ℕ}
+    (hk : decide (M < k ∧ AvoidsAP L k) = true)
+    (hmin : ∀ i : Fin k, ¬ (M < i.val ∧ AvoidsAP L i.val)) :
+    stanleyStep L M = k := by
+  unfold stanleyStep
+  apply (Nat.find_eq_iff (exists_avoidsAP L M)).2
+  refine ⟨of_decide_eq_true hk, ?_⟩
+  intro i hi h
+  exact hmin ⟨i, hi⟩ h
+
 /-! ### Ground truth (OEIS A005836 for `n = 1`; direct greedy computation otherwise) -/
 
 example : (List.range 12).map (stanley 1) = [0, 1, 3, 4, 9, 10, 12, 13, 27, 28, 30, 31] := by
-  decide +kernel
+  have h12 : stanleyStep [1, 0] 1 = 3 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  have h13 : stanleyStep [3, 1, 0] 3 = 4 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  have h14 : stanleyStep [4, 3, 1, 0] 4 = 9 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  have h15 : stanleyStep [9, 4, 3, 1, 0] 9 = 10 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  have h16 : stanleyStep [10, 9, 4, 3, 1, 0] 10 = 12 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  have h17 : stanleyStep [12, 10, 9, 4, 3, 1, 0] 12 = 13 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  have h18 : stanleyStep [13, 12, 10, 9, 4, 3, 1, 0] 13 = 27 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  have h19 : stanleyStep [27, 13, 12, 10, 9, 4, 3, 1, 0] 27 = 28 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  have h110 : stanleyStep [28, 27, 13, 12, 10, 9, 4, 3, 1, 0] 28 = 30 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  have h111 : stanleyStep [30, 28, 27, 13, 12, 10, 9, 4, 3, 1, 0] 30 = 31 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  rw [show List.range 12 = [0,1,2,3,4,5,6,7,8,9,10,11] by decide]
+  norm_num [List.map, stanley, stanleyList, h12, h13, h14, h15, h16, h17, h18, h19, h110, h111]
 example : (List.range 12).map (stanley 2) = [0, 2, 3, 5, 9, 11, 12, 14, 27, 29, 30, 32] := by
-  decide +kernel
+  have h22 : stanleyStep [2, 0] 2 = 3 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  have h23 : stanleyStep [3, 2, 0] 3 = 5 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  have h24 : stanleyStep [5, 3, 2, 0] 5 = 9 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  have h25 : stanleyStep [9, 5, 3, 2, 0] 9 = 11 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  have h26 : stanleyStep [11, 9, 5, 3, 2, 0] 11 = 12 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  have h27 : stanleyStep [12, 11, 9, 5, 3, 2, 0] 12 = 14 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  have h28 : stanleyStep [14, 12, 11, 9, 5, 3, 2, 0] 14 = 27 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  have h29 : stanleyStep [27, 14, 12, 11, 9, 5, 3, 2, 0] 27 = 29 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  have h210 : stanleyStep [29, 27, 14, 12, 11, 9, 5, 3, 2, 0] 29 = 30 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  have h211 : stanleyStep [30, 29, 27, 14, 12, 11, 9, 5, 3, 2, 0] 30 = 32 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  rw [show List.range 12 = [0,1,2,3,4,5,6,7,8,9,10,11] by decide]
+  norm_num [List.map, stanley, stanleyList, h22, h23, h24, h25, h26, h27, h28, h29, h210, h211]
 example : (List.range 12).map (stanley 4) = [0, 4, 5, 7, 11, 12, 16, 23, 26, 31, 33, 37] := by
-  decide +kernel
+  have h42 : stanleyStep [4, 0] 4 = 5 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  have h43 : stanleyStep [5, 4, 0] 5 = 7 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  have h44 : stanleyStep [7, 5, 4, 0] 7 = 11 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  have h45 : stanleyStep [11, 7, 5, 4, 0] 11 = 12 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  have h46 : stanleyStep [12, 11, 7, 5, 4, 0] 12 = 16 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  have h47 : stanleyStep [16, 12, 11, 7, 5, 4, 0] 16 = 23 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  have h48 : stanleyStep [23, 16, 12, 11, 7, 5, 4, 0] 23 = 26 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  have h49 : stanleyStep [26, 23, 16, 12, 11, 7, 5, 4, 0] 26 = 31 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  have h410 : stanleyStep [31, 26, 23, 16, 12, 11, 7, 5, 4, 0] 31 = 33 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  have h411 : stanleyStep [33, 31, 26, 23, 16, 12, 11, 7, 5, 4, 0] 33 = 37 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  rw [show List.range 12 = [0,1,2,3,4,5,6,7,8,9,10,11] by decide]
+  norm_num [List.map, stanley, stanleyList, h42, h43, h44, h45, h46, h47, h48, h49, h410, h411]
 
 /-- Ground truth for `IsThreeAPCovering`: `ℕ_0` itself is 3-AP covering (take `d = 0`). -/
 example : IsThreeAPCovering Set.univ := ⟨0, fun _ _ => ⟨0, by simp⟩⟩
@@ -260,7 +335,10 @@ theorem two_mul_stanley_le {n : ℕ} (hn : 0 < n) (k : ℕ) (hk : 1 ≤ k) :
   rwa [stanley_one] at h
 
 /-- Sharpness at the boundary `n = 1`, `k = 2`: `a_2 = 3` and `2 · 3 = 1 · 4 + 2 · 1`. -/
-example : 2 * stanley 1 2 = (2 - 1) * (2 + 2) + 2 * 1 := by decide +kernel
+example : 2 * stanley 1 2 = (2 - 1) * (2 + 2) + 2 * 1 := by
+  have hs : stanleyStep [1, 0] 1 = 3 := by
+    apply stanleyStep_eq_of_decide <;> decide
+  norm_num [stanley, stanleyList, hs]
 
 /-! ### Faithfulness: the greedy rule in terms of Mathlib's `ThreeAPFree` -/
 

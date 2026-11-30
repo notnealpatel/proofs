@@ -233,8 +233,9 @@ theorem padicValNat_two_choose_half_of_odd {n : ℕ} (hn : Odd n) :
     padicValNat 2 (n.choose (n / 2)) + 1 = (Nat.digits 2 (n / 2 + 1)).sum := by
   have hne : n.choose (n / 2) ≠ 0 := (Nat.choose_pos (Nat.div_le_self n 2)).ne'
   have hval := Erdos175.padicValNat_two_centralBinom (n / 2 + 1)
-  rw [← two_mul_choose_half_of_odd hn, padicValNat.mul (by norm_num) hne,
-    padicValNat.self (by norm_num)] at hval
+  rw [← two_mul_choose_half_of_odd hn, Nat.padicValNat_def,
+    Nat.multiplicity_mul (by norm_num) hne, Nat.multiplicity_self (by norm_num)] at hval
+  rw [Nat.padicValNat_def]
   omega
 
 /-- **Odd indices with three or more binary ones, sorry-free, unbounded.**
@@ -281,11 +282,14 @@ theorem not_squarefree_choose_half_of_odd_of_oddCarryCertificate {n : ℕ}
     intro hdvd
     have hcases : p = 1 ∨ p = 2 := (Nat.dvd_prime Nat.prime_two).mp hdvd
     omega
-  have htwo : padicValNat p 2 = 0 := padicValNat.eq_zero_of_not_dvd hnotdvd
+  have htwo : multiplicity p 2 = 0 := multiplicity_eq_zero_of_not_dvd hnotdvd
   have hne : n.choose (n / 2) ≠ 0 := (Nat.choose_pos (Nat.div_le_self n 2)).ne'
-  rw [← two_mul_choose_half_of_odd hn, padicValNat.mul (by norm_num) hne,
-    htwo, zero_add] at hvaluation
-  exact Erdos175.not_squarefree_of_two_le_padicValNat hp hvaluation
+  rw [← two_mul_choose_half_of_odd hn, Nat.padicValNat_def,
+    Nat.multiplicity_mul (by norm_num) hne, htwo, zero_add] at hvaluation
+  have hvaluation' : 2 ≤ padicValNat p (n.choose (n / 2)) := by
+    rw [Nat.padicValNat_def]
+    exact hvaluation
+  exact Erdos175.not_squarefree_of_two_le_padicValNat hp hvaluation'
 
 /-- **Kernel-verified bounded residual of Noe's computation.** No odd `n`
     with `72 ≤ n < 10^8` and binary digit sum of `m = ⌊n/2⌋ + 1` at most

@@ -73,18 +73,107 @@ def a : ℕ → ℕ
 
 /-! ### Examples: listed terms -/
 
+/-- A concrete candidate is the least one when all smaller values fail. -/
+private theorem next_eq_of_min {used : Finset ℕ} {prev x : ℕ}
+    (hx : IsCand used prev x)
+    (hmin : ∀ n < x, ¬ IsCand used prev n) : next used prev = x := by
+  unfold next
+  exact (Nat.find_eq_iff (exists_isCand used prev)).2 ⟨hx, hmin⟩
+
+private theorem first_states :
+    state 0 = (1, {1}) ∧
+    state 1 = (3, insert 3 {1}) ∧
+    state 2 = (7, insert 7 (insert 3 {1})) ∧
+    state 3 = (5, insert 5 (insert 7 (insert 3 {1}))) ∧
+    state 4 = (9, insert 9 (insert 5 (insert 7 (insert 3 {1})))) ∧
+    state 5 = (11, insert 11 (insert 9 (insert 5 (insert 7 (insert 3 {1}))))) ∧
+    state 6 = (15, insert 15 (insert 11 (insert 9 (insert 5 (insert 7 (insert 3 {1})))))) ∧
+    state 7 = (13, insert 13 (insert 15 (insert 11 (insert 9 (insert 5 (insert 7 (insert 3 {1}))))))) := by
+  have h1 : next {1} 1 = 3 := next_eq_of_min
+    (by norm_num [IsCand, Nat.squarefree_iff_nodup_primeFactorsList])
+    (by
+      intro n hn
+      interval_cases n <;>
+        norm_num [IsCand, Nat.squarefree_iff_nodup_primeFactorsList])
+  have hs1 : state 1 = (3, insert 3 {1}) := by
+    simp only [state, stepState, Prod.fst, Prod.snd, h1]
+  have h2 : next (insert 3 {1}) 3 = 7 := next_eq_of_min
+    (by norm_num [IsCand, Nat.squarefree_iff_nodup_primeFactorsList])
+    (by
+      intro n hn
+      interval_cases n <;>
+        norm_num [IsCand, Nat.squarefree_iff_nodup_primeFactorsList])
+  have hs2 : state 2 = (7, insert 7 (insert 3 {1})) := by
+    rw [state, hs1]
+    simp [stepState, h2]
+  have h3 : next (insert 7 (insert 3 {1})) 7 = 5 := next_eq_of_min
+    (by norm_num [IsCand, Nat.squarefree_iff_nodup_primeFactorsList])
+    (by
+      intro n hn
+      interval_cases n <;>
+        norm_num [IsCand, Nat.squarefree_iff_nodup_primeFactorsList])
+  have hs3 : state 3 = (5, insert 5 (insert 7 (insert 3 {1}))) := by
+    rw [state, hs2]
+    simp [stepState, h3]
+  have h4 : next (insert 5 (insert 7 (insert 3 {1}))) 5 = 9 := next_eq_of_min
+    (by norm_num [IsCand, Nat.squarefree_iff_nodup_primeFactorsList])
+    (by
+      intro n hn
+      interval_cases n <;>
+        norm_num [IsCand, Nat.squarefree_iff_nodup_primeFactorsList])
+  have hs4 : state 4 = (9, insert 9 (insert 5 (insert 7 (insert 3 {1})))) := by
+    rw [state, hs3]
+    simp [stepState, h4]
+  have h5 : next (insert 9 (insert 5 (insert 7 (insert 3 {1})))) 9 = 11 := next_eq_of_min
+    (by norm_num [IsCand, Nat.squarefree_iff_nodup_primeFactorsList])
+    (by
+      intro n hn
+      interval_cases n <;>
+        norm_num [IsCand, Nat.squarefree_iff_nodup_primeFactorsList])
+  have hs5 : state 5 = (11, insert 11 (insert 9 (insert 5 (insert 7 (insert 3 {1}))))) := by
+    rw [state, hs4]
+    simp [stepState, h5]
+  have h6 : next (insert 11 (insert 9 (insert 5 (insert 7 (insert 3 {1}))))) 11 = 15 := next_eq_of_min
+    (by norm_num [IsCand, Nat.squarefree_iff_nodup_primeFactorsList])
+    (by
+      intro n hn
+      interval_cases n <;>
+        norm_num [IsCand, Nat.squarefree_iff_nodup_primeFactorsList])
+  have hs6 : state 6 = (15, insert 15 (insert 11 (insert 9 (insert 5 (insert 7 (insert 3 {1})))))) := by
+    rw [state, hs5]
+    simp [stepState, h6]
+  have h7 : next (insert 15 (insert 11 (insert 9 (insert 5 (insert 7 (insert 3 {1})))))) 15 = 13 := next_eq_of_min
+    (by norm_num [IsCand, Nat.squarefree_iff_nodup_primeFactorsList])
+    (by
+      intro n hn
+      interval_cases n <;>
+        norm_num [IsCand, Nat.squarefree_iff_nodup_primeFactorsList])
+  have hs7 : state 7 = (13, insert 13 (insert 15 (insert 11 (insert 9 (insert 5 (insert 7 (insert 3 {1}))))))) := by
+    rw [state, hs6]
+    simp [stepState, h7]
+  exact ⟨by rfl, hs1, hs2, hs3, hs4, hs5, hs6, hs7⟩
+
 example : (List.range 8).map (fun n => a (n + 1)) = [1, 3, 7, 5, 9, 11, 15, 13] := by
-  decide +kernel
+  rcases first_states with ⟨h0, h1, h2, h3, h4, h5, h6, h7⟩
+  change [a 1, a 2, a 3, a 4, a 5, a 6, a 7, a 8] = [1, 3, 7, 5, 9, 11, 15, 13]
+  simp [a, h0, h1, h2, h3, h4, h5, h6, h7]
 
 /-- The state after the first eight terms `1, 3, 7, 5, 9, 11, 15, 13`. -/
 theorem state_seven : state 7 = (13, {1, 3, 7, 5, 9, 11, 15, 13}) := by
-  decide +kernel
+  have h := first_states.2.2.2.2.2.2.2
+  rw [h]
+  decide
 
 /-- The ninth term is `a 9 = 17`. -/
 example : a 9 = 17 := by
   show (stepState (state 7)).1 = 17
   rw [state_seven]
-  decide +kernel
+  change next {1, 3, 7, 5, 9, 11, 15, 13} 13 = 17
+  apply next_eq_of_min
+  · norm_num [IsCand, Nat.squarefree_iff_nodup_primeFactorsList]
+  · intro n hn
+    interval_cases n <;>
+      norm_num [IsCand, Nat.squarefree_iff_nodup_primeFactorsList]
 
 /-! ## Basic sequence lemmas -/
 
