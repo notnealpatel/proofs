@@ -136,8 +136,8 @@ theorem padicValNat_three_eq_one_of_mod_nine (x : ℕ) (hx : x % 9 = 3 ∨ x % 9
   have hdecomp : x = 3 * (x / 3) := by omega
   have hy : ¬ 3 ∣ x / 3 := by omega
   have hy0 : x / 3 ≠ 0 := by omega
-  rw [hdecomp, padicValNat.mul (by norm_num) hy0, padicValNat.self (by norm_num),
-    padicValNat.eq_zero_of_not_dvd hy]
+  rw [hdecomp, Nat.padicValNat_def, Nat.multiplicity_mul (by norm_num) hy0,
+    Nat.multiplicity_self (by norm_num), multiplicity_eq_zero_of_not_dvd hy]
 
 /-- **Tripling step.** If `3 ∣ F(m)` and `F(m) ≠ 0` then `v_3(F(3m)) = v_3(F(m)) + 1`. -/
 theorem padicValNat_three_fib_three_mul (m : ℕ) (h3 : 3 ∣ Nat.fib m) (h0 : Nat.fib m ≠ 0) :
@@ -174,7 +174,7 @@ theorem padicValNat_three_fib_three_mul (m : ℕ) (h3 : 3 ∣ Nat.fib m) (h0 : N
       exact_mod_cast this
     rw [h33]
   rw [padicValInt.of_nat, hA, padicValInt.of_nat] at hval
-  exact hval
+  simpa [Nat.padicValNat_def] using hval
 
 /-- Induction on the exponent: if `3 ∤ k` then `v_3(F(4 · 3^e · k)) = e + 1`. -/
 theorem padicValNat_three_fib_four_mul_pow_mul (k : ℕ) (hk : ¬ 3 ∣ k) (e : ℕ) :
@@ -189,8 +189,10 @@ theorem padicValNat_three_fib_four_mul_pow_mul (k : ℕ) (hk : ¬ 3 ∣ k) (e : 
     have hmpos : 0 < m := by positivity
     have hfib0 : Nat.fib m ≠ 0 := (Nat.fib_pos.mpr hmpos).ne'
     have h3 : 3 ∣ Nat.fib m := by
-      apply dvd_of_one_le_padicValNat
-      rw [ih]
+      apply dvd_of_one_le_multiplicity
+      have ih' : multiplicity 3 (Nat.fib m) = e + 1 := by
+        simpa [Nat.padicValNat_def] using ih
+      rw [ih']
       omega
     have hidx : 4 * (3 ^ (e + 1) * k) = 3 * m := by rw [hm]; ring
     rw [hidx, padicValNat_three_fib_three_mul m h3 hfib0, ih]
@@ -200,13 +202,18 @@ theorem padicValNat_three_fib_four_mul (n : ℕ) (hn : 1 ≤ n) :
     padicValNat 3 (Nat.fib (4 * n)) = padicValNat 3 n + 1 := by
   obtain ⟨e, k, hk, rfl⟩ := Nat.exists_eq_pow_mul_and_not_dvd (by omega : n ≠ 0) 3 (by norm_num)
   have hk0 : k ≠ 0 := by rintro rfl; exact hk (dvd_zero 3)
-  rw [padicValNat_three_fib_four_mul_pow_mul k hk e,
-    padicValNat.mul (pow_ne_zero _ (by norm_num)) hk0, padicValNat.prime_pow,
-    padicValNat.eq_zero_of_not_dvd hk, add_zero]
+  simp only [Nat.padicValNat_def]
+  have hpow : multiplicity 3 (Nat.fib (4 * (3 ^ e * k))) = e + 1 := by
+    simpa [Nat.padicValNat_def] using
+      (padicValNat_three_fib_four_mul_pow_mul k hk e)
+  rw [hpow,
+    Nat.multiplicity_mul (pow_ne_zero _ (by norm_num)) hk0,
+    Nat.multiplicity_prime_pow, multiplicity_eq_zero_of_not_dvd hk, add_zero]
 
 /-- `a(n) = v_3(n) + 1` for `n ≥ 1` (the entry's formula `a(n) = A007949(n) + 1`). -/
 theorem a_eq_padicValNat_add_one (n : ℕ) (hn : 1 ≤ n) : a n = padicValNat 3 n + 1 := by
-  rw [a, padicValNat.mul (by norm_num) (by omega), padicValNat.self (by norm_num), add_comm]
+  simp only [a, Nat.padicValNat_def]
+  rw [Nat.multiplicity_mul (by norm_num) (by omega), Nat.multiplicity_self (by norm_num), add_comm]
 
 /-! ## The conjecture -/
 
@@ -223,6 +230,7 @@ theorem conjecture :
       (∀ m : ℕ, ¬ 4 ∣ m → A007949 (Nat.fib m) = 0) := by
   refine ⟨fun n hn => ?_, fun m hm => ?_⟩
   · rw [A007949, padicValNat_three_fib_four_mul n hn, a_eq_padicValNat_add_one n hn]
-  · exact padicValNat.eq_zero_of_not_dvd (three_not_dvd_fib_of_not_four_dvd m hm)
+  · simpa [A007949, Nat.padicValNat_def] using
+      (multiplicity_eq_zero_of_not_dvd (three_not_dvd_fib_of_not_four_dvd m hm))
 
 end Candidates.A051064DivideFibonacciAdic

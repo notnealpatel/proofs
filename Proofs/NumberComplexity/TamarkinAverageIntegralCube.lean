@@ -54,7 +54,7 @@ def AvgIntegral (p : ℕ) (f : ℤ → ℤ) : Prop :=
 example : avgOp 3 (fun n => (n : ℚ) ^ 2) 0 = 5 / 3 := by
   simp only [avgOp, zero_add, Int.cast_natCast, sum_range_succ, range_one, sum_singleton,
       CharP.cast_eq_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, Nat.cast_one,
-      one_pow, Nat.cast_ofNat, div_left_inj']
+      one_pow, Nat.cast_ofNat, div_left_inj₀]
   norm_num
 
 /-- `n ↦ n^2` is not `3`-average-integral: `F_3 (n^2) (0) = 5/3`. -/
@@ -299,7 +299,7 @@ theorem three_dvd_cube_sub (x : ℤ) : (3 : ℤ) ∣ x ^ 3 - x := by
 /-- Diagonal coefficients: `c^K_{i,i,i} ≡ [K = i] (mod 3)`, so `3 ∣ c^K_{i,i,i}`
 when `K ≠ i` (Fermat, `C(t,i)³ ≡ C(t,i)`). -/
 theorem three_dvd_cubeCoeff_diag {K i : ℕ} (h : K ≠ i) : (3 : ℤ) ∣ cubeCoeff K i i i := by
-  have h1 := fwdDiff_iter_choose_zero i K
+  have h1 := (fwdDiff_iter_choose_zero (R := ℤ) i K)
   rw [fwdDiff_iter_eq_sum_shift, if_neg h] at h1
   simp only [zero_add, smul_eq_mul, mul_one] at h1
   have h2 : cubeCoeff K i i i = cubeCoeff K i i i - ∑ k ∈ range (K + 1),

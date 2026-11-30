@@ -300,8 +300,10 @@ theorem two_pow_mul_odd_inj {j j' c c' : ℕ} (hc : Odd c) (hc' : Odd c')
     (h : 2 ^ j * c = 2 ^ j' * c') : j = j' ∧ c = c' := by
   have hval : ∀ (i b : ℕ), Odd b → padicValNat 2 (2 ^ i * b) = i := by
     intro i b hb
-    rw [padicValNat.mul (by positivity) hb.pos.ne', padicValNat.prime_pow,
-      padicValNat.eq_zero_of_not_dvd (by rwa [← even_iff_two_dvd, Nat.not_even_iff_odd]),
+    simp only [Nat.padicValNat_def]
+    rw [Nat.multiplicity_mul (by positivity) hb.pos.ne',
+      Nat.multiplicity_prime_pow,
+      multiplicity_eq_zero_of_not_dvd (by rwa [← even_iff_two_dvd, Nat.not_even_iff_odd]),
       add_zero]
   have hj : j = j' := by rw [← hval j c hc, h, hval j' c' hc']
   subst hj

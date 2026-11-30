@@ -55,7 +55,8 @@ theorem conjecture_false : ¬ Conjecture := by
   have ha : a 4 = 6 := by decide
   have hsum : ∑ t ∈ Icc 1 4, (4 / 2 ^ t) ^ 3 = 9 := by decide
   rw [ha, hsum] at h4
-  have hdvd : 2 ^ padicValNat 2 6 ∣ 6 := pow_padicValNat_dvd
+  have hdvd : 2 ^ padicValNat 2 6 ∣ 6 := by
+    simpa [Nat.padicValNat_def] using (pow_multiplicity_dvd 2 6)
   rw [h4] at hdvd
   exact absurd hdvd (by decide)
 
@@ -124,7 +125,7 @@ theorem padicValNat_a_succ (p n : ℕ) (hp : p.Prime) :
       prod_ne_zero_iff.2 fun k hk => hne i hi j hj k hk, Finset.sum_apply']
     refine sum_congr rfl fun j hj => ?_
     rw [Nat.factorization_prod fun k hk => hne i hi j hj k hk, Finset.sum_apply']
-  rw [← Nat.factorization_def _ hp, hsplit]
+  rw [Nat.padicValNat_def, ← Nat.factorization_def _ hp, hsplit]
   calc ∑ i ∈ Ico 1 (n + 1), ∑ j ∈ Ico 1 (n + 1), ∑ k ∈ Ico 1 (n + 1),
         (Nat.gcd (Nat.gcd i j) k).factorization p
       = ∑ i ∈ Ico 1 (n + 1), ∑ j ∈ Ico 1 (n + 1), ∑ k ∈ Ico 1 (n + 1),

@@ -568,7 +568,6 @@ theorem binCost_decisionPosition_lt_of_not_normal (w : List WalkDecision)
             have hpow : (2 : ℕ) ^ 1 ≤ decisionPosition w + 1 := by
               have hpos := decisionPosition_pos w
               norm_num
-              omega
             simpa [pow_one, Nat.add_assoc] using
               (binCost_add_pow_le (P := decisionPosition w + 1) (u := 1) hpow)
           have htail := binCost_decisionPosition_le w
