@@ -168,7 +168,7 @@ theorem seq_X_eq (n : ℕ) :
 /-- `∑_{d ∣ n} μ(d) = [n = 1]`. -/
 theorem sum_divisors_moebius (n : ℕ) :
     ∑ d ∈ n.divisors, moebius d = if n = 1 then 1 else 0 := by
-  rw [← coe_mul_zeta_apply, moebius_mul_coe_zeta, one_apply]
+  rw [← coe_mul_zeta_apply, moebius_mul_coe_zeta, ArithmeticFunction.one_apply]
 
 /-- `∑_{d ∣ n} [2 ∣ d] μ(d/2) = [n = 2]` for `n ≠ 0`. -/
 theorem sum_divisors_shift_moebius {n : ℕ} (hn : n ≠ 0) :

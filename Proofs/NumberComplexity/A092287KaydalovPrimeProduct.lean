@@ -54,15 +54,16 @@ exponents `e ∈ [1, b)` with `p ^ e ∣ x`. -/
 theorem padicValNat_eq_card_Ico_filter {p x b : ℕ} (hp : p.Prime) (hx : x ≠ 0)
     (hxb : x < p ^ b) :
     padicValNat p x = #{e ∈ Ico 1 b | p ^ e ∣ x} := by
+  simp only [Nat.padicValNat_def]
   haveI : Fact p.Prime := ⟨hp⟩
-  have hvb : padicValNat p x < b := by
-    have hle : p ^ padicValNat p x ≤ x :=
-      Nat.le_of_dvd (Nat.pos_of_ne_zero hx) pow_padicValNat_dvd
+  have hvb : multiplicity p x < b := by
+    have hle : p ^ multiplicity p x ≤ x :=
+      Nat.le_of_dvd (Nat.pos_of_ne_zero hx) (pow_multiplicity_dvd p x)
     exact (Nat.pow_lt_pow_iff_right hp.one_lt).mp (lt_of_le_of_lt hle hxb)
   have hfilter : ({e ∈ Ico 1 b | p ^ e ∣ x} : Finset ℕ) =
-      Ico 1 (padicValNat p x + 1) := by
+      Ico 1 (multiplicity p x + 1) := by
     ext e
-    simp only [mem_filter, mem_Ico, padicValNat_dvd_iff_le hx]
+    simp only [mem_filter, mem_Ico, multiplicity_dvd_iff_le hx]
     omega
   rw [hfilter, Nat.card_Ico]
   omega
@@ -82,6 +83,7 @@ valuations of the factors `gcd(j,k)`. -/
 theorem padicValNat_rectGcdProd_eq_sum_sum (p n m : ℕ) (hp : p.Prime) :
     padicValNat p (rectGcdProd n m)
       = ∑ j ∈ Icc 1 n, ∑ k ∈ Icc 1 m, padicValNat p (Nat.gcd j k) := by
+  simp only [Nat.padicValNat_def]
   have hne : ∀ j ∈ Icc 1 n, ∀ k ∈ Icc 1 m, Nat.gcd j k ≠ 0 := by
     intro j hj k _
     simp only [mem_Icc] at hj
@@ -103,19 +105,25 @@ term `⌊n/p^e⌋⌊m/p^e⌋` vanishes), `v_p(f(n,m)) = Σ_{e=1}^{b-1} ⌊n/p^e�
 Holds for all `n m : ℕ` (the source's `n, m ≥ 1` is not needed). -/
 theorem kaydalov_padicValNat_eq_sum (p n m b : ℕ) (hp : p.Prime) (hnb : n < p ^ b) :
     padicValNat p (rectGcdProd n m) = ∑ e ∈ Ico 1 b, (n / p ^ e) * (m / p ^ e) := by
-  have hcount : ∀ j ∈ Icc 1 n, ∀ k ∈ Icc 1 m, padicValNat p (Nat.gcd j k)
+  simp only [Nat.padicValNat_def]
+  have hcount : ∀ j ∈ Icc 1 n, ∀ k ∈ Icc 1 m, multiplicity p (Nat.gcd j k)
       = ∑ e ∈ Ico 1 b, (if p ^ e ∣ j then 1 else 0) * (if p ^ e ∣ k then 1 else 0) := by
     intro j hj k _
     simp only [mem_Icc] at hj
     have hg0 : Nat.gcd j k ≠ 0 := Nat.gcd_ne_zero_left (by omega)
     have hgb : Nat.gcd j k < p ^ b :=
       lt_of_le_of_lt (Nat.le_of_dvd (by omega) (Nat.gcd_dvd_left j k)) (by omega)
-    rw [padicValNat_eq_card_Ico_filter hp hg0 hgb, Finset.card_filter]
+    have hcard : multiplicity p (Nat.gcd j k) =
+        #{e ∈ Ico 1 b | p ^ e ∣ Nat.gcd j k} := by
+      simpa [Nat.padicValNat_def] using padicValNat_eq_card_Ico_filter hp hg0 hgb
+    rw [hcard, Finset.card_filter]
     refine Finset.sum_congr rfl fun e _ => ?_
     simp only [Nat.dvd_gcd_iff]
     split_ifs <;> simp_all
-  rw [padicValNat_rectGcdProd_eq_sum_sum p n m hp,
-    Finset.sum_congr rfl fun j hj => Finset.sum_congr rfl (hcount j hj)]
+  have hrect : multiplicity p (rectGcdProd n m) =
+      ∑ j ∈ Icc 1 n, ∑ k ∈ Icc 1 m, multiplicity p (Nat.gcd j k) := by
+    simpa [Nat.padicValNat_def] using padicValNat_rectGcdProd_eq_sum_sum p n m hp
+  rw [hrect, Finset.sum_congr rfl fun j hj => Finset.sum_congr rfl (hcount j hj)]
   calc ∑ j ∈ Icc 1 n, ∑ k ∈ Icc 1 m, ∑ e ∈ Ico 1 b,
           (if p ^ e ∣ j then 1 else 0) * (if p ^ e ∣ k then 1 else 0)
       = ∑ j ∈ Icc 1 n, ∑ e ∈ Ico 1 b, ∑ k ∈ Icc 1 m,
@@ -155,15 +163,17 @@ theorem bala_padicValNat_eq_sum (p n b : ℕ) (hp : p.Prime) (hnb : n < p ^ b) :
 example : (4 : ℕ) < 2 ^ 3 ∧ Nat.Prime 2 := ⟨by norm_num, Nat.prime_two⟩
 
 example : padicValNat 2 1152 = 7 ∧ ∑ e ∈ Ico 1 3, (4 / 2 ^ e) * (6 / 2 ^ e) = 7 := by
+  simp only [Nat.padicValNat_def]
   refine ⟨?_, by decide⟩
   rw [show (1152 : ℕ) = 2 ^ 7 * 9 by norm_num,
-    padicValNat.mul (by norm_num) (by norm_num), padicValNat.prime_pow,
-    padicValNat.eq_zero_of_not_dvd (by norm_num)]
+    Nat.multiplicity_mul (by norm_num) (by norm_num), Nat.multiplicity_prime_pow,
+    multiplicity_eq_zero_of_not_dvd (by norm_num)]
 
 example : padicValNat 3 1152 = 2 ∧ ∑ e ∈ Ico 1 2, (4 / 3 ^ e) * (6 / 3 ^ e) = 2 := by
+  simp only [Nat.padicValNat_def]
   refine ⟨?_, by decide⟩
   rw [show (1152 : ℕ) = 3 ^ 2 * 128 by norm_num,
-    padicValNat.mul (by norm_num) (by norm_num), padicValNat.prime_pow,
-    padicValNat.eq_zero_of_not_dvd (by norm_num)]
+    Nat.multiplicity_mul (by norm_num) (by norm_num), Nat.multiplicity_prime_pow,
+    multiplicity_eq_zero_of_not_dvd (by norm_num)]
 
 end Candidates.A092287KaydalovPrimeProduct

@@ -83,7 +83,7 @@ private theorem totient_prod_div_le_exp (W : Finset ℕ) (hW : ∀ p ∈ W, p.Pr
     push_cast at h
     exact h
   rw [htotR, mul_div_cancel_left₀ _ hQpos.ne', ← Finset.sum_neg_distrib, Real.exp_sum]
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro p hp
     have hp1 : (1 : ℝ) ≤ p := by exact_mod_cast (hW p hp).one_lt.le
     have : (p : ℝ)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hp1
