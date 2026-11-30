@@ -174,11 +174,47 @@ theorem odd_mul_centralBinom_lt (i : ℕ) (hi : 0 < i) :
 
 /-! ## 3-adic valuation tools -/
 
+private theorem padicValNat_mul_compat {p a b : ℕ} [Fact p.Prime] (ha : a ≠ 0)
+    (hb : b ≠ 0) : padicValNat p (a * b) = padicValNat p a + padicValNat p b := by
+  simpa only [Nat.padicValNat_def] using (Nat.multiplicity_mul (p := p) ha hb)
+
+private theorem padicValNat_pow_compat {p : ℕ} [Fact p.Prime] (a n : ℕ) :
+    padicValNat p (a ^ n) = n * padicValNat p a := by
+  simpa only [Nat.padicValNat_def] using (Nat.multiplicity_pow (p := p) a n)
+
+private theorem padicValNat_prime_pow_compat {p n : ℕ} [Fact p.Prime] :
+    padicValNat p (p ^ n) = n := by
+  simpa only [Nat.padicValNat_def] using (Nat.multiplicity_prime_pow (p := p) n)
+
+private theorem padicValNat_self_compat {p : ℕ} (hp : 1 < p) :
+    padicValNat p p = 1 := by
+  simpa only [Nat.padicValNat_def] using (Nat.multiplicity_self hp)
+
+private theorem padicValNat_dvd_iff_le_compat {p a n : ℕ} [Fact p.Prime] (ha : a ≠ 0) :
+    p ^ n ∣ a ↔ n ≤ padicValNat p a := by
+  simpa only [Nat.padicValNat_def] using
+    (multiplicity_dvd_iff_le (p := p) (a := a) (n := n) ha)
+
+private theorem padicValNat_eq_zero_of_not_dvd_compat {p n : ℕ} (h : ¬p ∣ n) :
+    padicValNat p n = 0 := by
+  simpa only [Nat.padicValNat_def] using multiplicity_eq_zero_of_not_dvd h
+
+private theorem padicValNat_choose_compat {p n k b : ℕ} [Fact p.Prime] (hkn : k ≤ n)
+    (hnb : Nat.log p n < b) :
+    padicValNat p (choose n k) =
+      #{i ∈ Finset.Ico 1 b | p ^ i ≤ k % p ^ i + (n - k) % p ^ i} := by
+  simpa only [Nat.padicValNat_def] using (multiplicity_choose (p := p) hkn hnb)
+
+private theorem pow_padicValNat_dvd_compat {p n : ℕ} :
+    p ^ padicValNat p n ∣ n := by
+  rw [Nat.padicValNat_def]
+  exact pow_multiplicity_dvd p n
+
 /-- If `0 < x < 3^k` then `ν_3(x) < k`. -/
 theorem padicValNat_three_lt_of_lt_pow {x k : ℕ} (hx : x ≠ 0) (hlt : x < 3 ^ k) :
     padicValNat 3 x < k := by
   by_contra hle
-  have hdvd : 3 ^ k ∣ x := (padicValNat_dvd_iff_le hx).mpr (not_lt.mp hle)
+  have hdvd : 3 ^ k ∣ x := (padicValNat_dvd_iff_le_compat hx).mpr (not_lt.mp hle)
   exact absurd (Nat.le_of_dvd (Nat.pos_of_ne_zero hx) hdvd) (not_le.mpr hlt)
 
 /-- Strict ultrametric step: if `a ≠ 0` and `p^(ν_p(a)+1) ∣ b`, then
@@ -189,16 +225,16 @@ theorem padicValNat_add_eq_of_pow_succ_dvd {p a b : ℕ} [Fact p.Prime] (ha : a 
   apply le_antisymm
   · by_contra hlt
     have h1 : p ^ (padicValNat p a + 1) ∣ a + b :=
-      (padicValNat_dvd_iff_le hab).mpr (by omega)
+      (padicValNat_dvd_iff_le_compat hab).mpr (by omega)
     have h2 : p ^ (padicValNat p a + 1) ∣ a := (Nat.dvd_add_left hb).mp h1
-    have h3 := (padicValNat_dvd_iff_le ha).mp h2
+    have h3 := (padicValNat_dvd_iff_le_compat ha).mp h2
     omega
-  · rw [← padicValNat_dvd_iff_le hab]
-    exact dvd_add pow_padicValNat_dvd ((pow_dvd_pow p (Nat.le_succ _)).trans hb)
+  · rw [← padicValNat_dvd_iff_le_compat hab]
+    exact dvd_add pow_padicValNat_dvd_compat ((pow_dvd_pow p (Nat.le_succ _)).trans hb)
 
 /-- `ν_3(2^r) = 0`. -/
 theorem padicValNat_three_two_pow (r : ℕ) : padicValNat 3 (2 ^ r) = 0 := by
-  apply padicValNat.eq_zero_of_not_dvd
+  apply padicValNat_eq_zero_of_not_dvd_compat
   intro h
   have h32 := Nat.Prime.dvd_of_dvd_pow Nat.prime_three h
   omega
@@ -222,7 +258,7 @@ theorem padicValNat_three_centralDelannoy_two_mul (m : ℕ) :
   have hlead : (2 * m).choose 0 * 3 ^ 0 * evenTerm (2 * m - 0) = 2 ^ m * (2 * m).choose m := by
     simp [evenTerm]
   have hv : padicValNat 3 (2 ^ m * (2 * m).choose m) = padicValNat 3 ((2 * m).choose m) := by
-    rw [padicValNat.mul (by positivity) hcm, padicValNat_three_two_pow, zero_add]
+    rw [padicValNat_mul_compat (by positivity) hcm, padicValNat_three_two_pow, zero_add]
   rw [centralDelannoy_eq_sum, Finset.sum_range_succ', add_comm, hlead,
     padicValNat_add_eq_of_pow_succ_dvd (by positivity), hv]
   rw [hv]
@@ -242,13 +278,13 @@ theorem padicValNat_three_centralDelannoy_two_mul (m : ℕ) :
     have hC : (i + r).choose i ≠ 0 := (Nat.choose_pos (by omega)).ne'
     have hM : (2 * i + 2 * r).choose (i + r) ≠ 0 := (Nat.choose_pos (by omega)).ne'
     have hid := congrArg (padicValNat 3) (choose_even_identity i r)
-    rw [padicValNat.mul (mul_ne_zero hA1 hA2) hB, padicValNat.mul hA1 hA2,
-      padicValNat.mul hM (pow_ne_zero 2 hC),
-      padicValNat.pow (p := 3) ((i + r).choose i) 2] at hid
+    rw [padicValNat_mul_compat (mul_ne_zero hA1 hA2) hB, padicValNat_mul_compat hA1 hA2,
+      padicValNat_mul_compat hM (pow_ne_zero 2 hC),
+      padicValNat_pow_compat (p := 3) ((i + r).choose i) 2] at hid
     have hlt := padicValNat_three_choose_two_mul_lt i hipos
-    rw [padicValNat_dvd_iff_le (by positivity), padicValNat.mul (by positivity) (by positivity),
-      padicValNat.mul hA1 (by positivity), padicValNat.mul (by positivity) hA2,
-      padicValNat.prime_pow, padicValNat_three_two_pow]
+    rw [padicValNat_dvd_iff_le_compat (by positivity), padicValNat_mul_compat (by positivity) (by positivity),
+      padicValNat_mul_compat hA1 (by positivity), padicValNat_mul_compat (by positivity) hA2,
+      padicValNat_prime_pow_compat, padicValNat_three_two_pow]
     omega
   · rw [evenTerm, if_neg hpar, mul_zero]
     exact dvd_zero _
@@ -267,9 +303,10 @@ theorem padicValNat_three_centralDelannoy_two_mul_add_one (m : ℕ) :
     simp [evenTerm]
   have hv : padicValNat 3 ((2 * m + 1) * 3 * (2 ^ m * (2 * m).choose m))
       = 1 + padicValNat 3 (2 * m + 1) + padicValNat 3 ((2 * m).choose m) := by
-    rw [padicValNat.mul (by positivity) (by positivity),
-      padicValNat.mul (by positivity) (by norm_num),
-      padicValNat.mul (by positivity) hcm, padicValNat_three_two_pow, padicValNat_self]
+    rw [padicValNat_mul_compat (by positivity) (by positivity),
+      padicValNat_mul_compat (by positivity) (by norm_num),
+      padicValNat_mul_compat (by positivity) hcm, padicValNat_three_two_pow,
+      padicValNat_self_compat (by norm_num)]
     ring
   rw [centralDelannoy_eq_sum, Finset.sum_range_succ', Finset.sum_range_succ', hzero, add_zero,
     add_comm, hlead, padicValNat_add_eq_of_pow_succ_dvd (by positivity), hv]
@@ -291,16 +328,16 @@ theorem padicValNat_three_centralDelannoy_two_mul_add_one (m : ℕ) :
     have hC : (i + r).choose i ≠ 0 := (Nat.choose_pos (by omega)).ne'
     have hM : (2 * i + 2 * r).choose (i + r) ≠ 0 := (Nat.choose_pos (by omega)).ne'
     have hid := congrArg (padicValNat 3) (choose_odd_identity i r)
-    rw [padicValNat.mul (mul_ne_zero hB1 hA2) hB, padicValNat.mul hB1 hA2,
-      padicValNat.mul (mul_ne_zero (by omega) hM) (pow_ne_zero 2 hC),
-      padicValNat.mul (by omega) hM, padicValNat.pow (p := 3) ((i + r).choose i) 2] at hid
+    rw [padicValNat_mul_compat (mul_ne_zero hB1 hA2) hB, padicValNat_mul_compat hB1 hA2,
+      padicValNat_mul_compat (mul_ne_zero (by omega) hM) (pow_ne_zero 2 hC),
+      padicValNat_mul_compat (by omega) hM, padicValNat_pow_compat (p := 3) ((i + r).choose i) 2] at hid
     have hlt : padicValNat 3 ((2 * i + 1) * (2 * i).choose i) < 2 * i := by
       apply padicValNat_three_lt_of_lt_pow hB
       rw [pow_mul]
       exact odd_mul_centralBinom_lt i hipos
-    rw [padicValNat_dvd_iff_le (by positivity), padicValNat.mul (by positivity) (by positivity),
-      padicValNat.mul hB1 (by positivity), padicValNat.mul (by positivity) hA2,
-      padicValNat.prime_pow, padicValNat_three_two_pow]
+    rw [padicValNat_dvd_iff_le_compat (by positivity), padicValNat_mul_compat (by positivity) (by positivity),
+      padicValNat_mul_compat hB1 (by positivity), padicValNat_mul_compat (by positivity) hA2,
+      padicValNat_prime_pow_compat, padicValNat_three_two_pow]
     omega
   · rw [evenTerm, if_neg hpar, mul_zero]
     exact dvd_zero _
@@ -355,7 +392,7 @@ theorem two_mul_div_mod_two (m q : ℕ) (hq : 0 < q) :
 theorem padicValNat_three_choose_two_mul_eq (m : ℕ) :
     padicValNat 3 ((2 * m).choose m) = digitParitySum (2 * m) := by
   have hlog : Nat.log 3 (2 * m) < 2 * m + 1 := Nat.lt_succ_of_le (Nat.log_le_self 3 (2 * m))
-  rw [padicValNat_choose (by omega) hlog, Finset.card_filter, digitParitySum,
+  rw [padicValNat_choose_compat (by omega) hlog, Finset.card_filter, digitParitySum,
     Finset.sum_range_succ', Finset.sum_Ico_eq_sum_range]
   simp only [pow_zero, Nat.div_one, Nat.mul_mod_right, add_zero,
     show 2 * m + 1 - 1 = 2 * m by omega, show 2 * m - m = m by omega]
@@ -368,7 +405,7 @@ theorem sum_range_ite_pow_dvd {N B : ℕ} (hN : N ≠ 0) (hB : padicValNat 3 N <
   rw [← Finset.card_filter]
   have hset : (range B).filter (fun k => 3 ^ k ∣ N) = range (padicValNat 3 N + 1) := by
     ext k
-    simp only [Finset.mem_filter, Finset.mem_range, padicValNat_dvd_iff_le hN]
+    simp only [Finset.mem_filter, Finset.mem_range, padicValNat_dvd_iff_le_compat hN]
     omega
   rw [hset, Finset.card_range]
 
@@ -394,7 +431,7 @@ theorem digitParitySum_two_mul_add_one (m : ℕ) :
     fun k _ => odd_div_mod_two m (3 ^ k) (Odd.pow (by decide))
   have hnu : padicValNat 3 (2 * m + 1) < 2 * m + 1 + 1 := by
     have hle : 3 ^ padicValNat 3 (2 * m + 1) ≤ 2 * m + 1 :=
-      Nat.le_of_dvd (by omega) pow_padicValNat_dvd
+      Nat.le_of_dvd (by omega) pow_padicValNat_dvd_compat
     have hlt : padicValNat 3 (2 * m + 1) < 3 ^ padicValNat 3 (2 * m + 1) :=
       Nat.lt_pow_self (by norm_num)
     omega

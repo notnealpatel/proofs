@@ -82,7 +82,8 @@ theorem exists_pos_dvd_fib {d : ℕ} (hd : 0 < d) : ∃ k, 0 < k ∧ d ∣ Nat.f
 
 /-- For `0 < d`, the entry point is positive and `d ∣ F_{entryPoint d}`. -/
 theorem entryPoint_spec {d : ℕ} (hd : 0 < d) : 0 < entryPoint d ∧ d ∣ Nat.fib (entryPoint d) :=
-  Nat.sInf_mem (exists_pos_dvd_fib hd)
+  Nat.sInf_mem (s := {k | 0 < k ∧ d ∣ Nat.fib k})
+    (by simpa only [Set.mem_setOf_eq] using exists_pos_dvd_fib hd)
 
 /-- Minimality of the entry point. -/
 theorem entryPoint_le {d k : ℕ} (hk : 0 < k) (h : d ∣ Nat.fib k) : entryPoint d ≤ k :=

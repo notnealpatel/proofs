@@ -265,7 +265,7 @@ theorem eighty_one_mul_prod_one_add_le (T : Finset ℕ) (E : ℕ → ℕ)
   have hprod : 9 ^ T.card * ∏ q ∈ T, (1 + q) ≤ 4 ^ T.card * ∏ q ∈ T, q ^ E q := by
     rw [← Finset.prod_const, ← Finset.prod_const, ← Finset.prod_mul_distrib,
       ← Finset.prod_mul_distrib]
-    exact Finset.prod_le_prod (fun _ _ => Nat.zero_le _) hq
+    exact Finset.prod_le_prod hq
   obtain ⟨c, hc⟩ := Nat.exists_eq_add_of_le hcard
   rw [hc, pow_add, pow_add] at hprod
   have h49 : 4 ^ c ≤ 9 ^ c := Nat.pow_le_pow_left (by norm_num) c

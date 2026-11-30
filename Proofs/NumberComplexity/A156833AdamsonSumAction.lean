@@ -61,7 +61,8 @@ def jordan (j m : ℕ) : ℤ := ∑ e ∈ m.divisors, μ (m / e) * (e : ℤ) ^ j
 /-- `jordan j` is the Dirichlet convolution `μ * id^j`. -/
 theorem jordan_eq_moebius_mul (j m : ℕ) :
     jordan j m = (μ * ((pow j : ArithmeticFunction ℕ) : ArithmeticFunction ℤ)) m := by
-  rw [mul_apply, Nat.sum_divisorsAntidiagonal'
+  unfold jordan
+  rw [ArithmeticFunction.mul_apply, Nat.sum_divisorsAntidiagonal'
     (fun x y => μ x * ((pow j : ArithmeticFunction ℕ) : ArithmeticFunction ℤ) y)]
   refine sum_congr rfl fun e he => ?_
   have he0 : e ≠ 0 := (Nat.pos_of_mem_divisors he).ne'

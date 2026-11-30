@@ -14,7 +14,7 @@ theorem quasilog_le_two_div_log_two_mul_log (n : ℕ) (hn : 0 < n) :
     exact (le_div_iff₀ hlog).mpr h
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro hn
     by_cases h1 : n = 1
     · subst n
