@@ -83,6 +83,7 @@ example : a084569 0 = 1 ∧ a084569 1 = 3 ∧ a084569 2 = 9 ∧ a084569 3 = 21 �
   norm_num [a084569, a084570, a084263, Finset.sum_range_succ]
 
 -- Magic sum 3: only the all-ones square (Mathar: "1 1 1 1 1 1 1 1").
+set_option maxRecDepth 100000 in
 example : numUpToRotation 3 = 1 := by decide
 
 -- Mathar's three squares with magic sum 4, read ccw as `c0 e0 c1 e1 c2 e2 c3 e3`:

@@ -21,15 +21,15 @@ open PowerSeries Finset
 
 /-- If `D² = 1 - 16X²` in `ℚ⟦X⟧` then `D · D' = -16X`. -/
 theorem mul_derivative_of_sq (D : ℚ⟦X⟧) (hD : D ^ 2 = 1 - 16 * X ^ 2) :
-    D * d⁄dX ℚ D = -(16 * X) := by
+    D * d⁄dX D = -(16 * X) := by
   have hD' : D ^ 2 = 1 - C (16 : ℚ) * X ^ 2 := by rw [hD, map_ofNat]
-  have e1 : d⁄dX ℚ (D ^ 2) = 2 * (D * d⁄dX ℚ D) := by
+  have e1 : d⁄dX (D ^ 2) = 2 * (D * d⁄dX D) := by
     rw [derivative_pow]; push_cast; ring
-  have e2 : d⁄dX ℚ (1 - C (16 : ℚ) * X ^ 2) = 2 * -(16 * X) := by
+  have e2 : d⁄dX (1 - C (16 : ℚ) * X ^ 2) = 2 * -(16 * X) := by
     rw [map_sub, derivative_one, Derivation.leibniz, derivative_C, derivative_pow,
       derivative_X, smul_eq_mul, smul_eq_mul, map_ofNat]
     push_cast; ring
-  have h2 : (2 : ℚ⟦X⟧) * (D * d⁄dX ℚ D) = 2 * -(16 * X) := by
+  have h2 : (2 : ℚ⟦X⟧) * (D * d⁄dX D) = 2 * -(16 * X) := by
     rw [← e1, ← e2, hD']
   have h20 : (2 : ℚ⟦X⟧) ≠ 0 := by
     intro h0
@@ -40,7 +40,7 @@ theorem mul_derivative_of_sq (D : ℚ⟦X⟧) (hD : D ^ 2 = 1 - 16 * X ^ 2) :
 
 /-- If `D² = 1 - 16X²` then `D` satisfies the first-order ODE `(1 - 16X²) D' + 16 X D = 0`. -/
 theorem ode_of_sq (D : ℚ⟦X⟧) (hD : D ^ 2 = 1 - 16 * X ^ 2) :
-    (1 - 16 * X ^ 2) * d⁄dX ℚ D + 16 * X * D = 0 := by
+    (1 - 16 * X ^ 2) * d⁄dX D + 16 * X * D = 0 := by
   have h := mul_derivative_of_sq D hD
   rw [← hD]
   linear_combination D * h
@@ -50,8 +50,8 @@ theorem ode_of_sq (D : ℚ⟦X⟧) (hD : D ^ 2 = 1 - 16 * X ^ 2) :
 theorem coeff_rec_of_sq (D : ℚ⟦X⟧) (hD : D ^ 2 = 1 - 16 * X ^ 2) (k : ℕ) :
     ((k : ℚ) + 3) * coeff (k + 3) D = 16 * k * coeff (k + 1) D := by
   have h := congrArg (coeff (k + 2)) (ode_of_sq D hD)
-  have e : (1 - 16 * X ^ 2) * d⁄dX ℚ D + 16 * X * D =
-      d⁄dX ℚ D - C (16 : ℚ) * (X ^ 2 * d⁄dX ℚ D) + C (16 : ℚ) * (X * D) := by
+  have e : (1 - 16 * X ^ 2) * d⁄dX D + 16 * X * D =
+      d⁄dX D - C (16 : ℚ) * (X ^ 2 * d⁄dX D) + C (16 : ℚ) * (X * D) := by
     simp only [map_ofNat]; ring
   rw [e] at h
   simp only [map_add, map_sub, coeff_C_mul, coeff_X_pow_mul', coeff_succ_X_mul,

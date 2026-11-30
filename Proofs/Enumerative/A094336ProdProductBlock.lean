@@ -155,9 +155,10 @@ theorem digitSum_le_of_lt_two_pow {x k : ℕ} (hx : x < 2 ^ k) : (Nat.digits 2 x
 /-- Legendre at `p = 2`: `v₂(x!) + s₂(x) = x`. -/
 theorem padicValNat_two_factorial_add (x : ℕ) :
     padicValNat 2 (x !) + (Nat.digits 2 x).sum = x := by
-  have h := sub_one_mul_padicValNat_factorial (p := 2) x
+  have h := Nat.Prime.sub_one_mul_multiplicity_factorial (n := x) (p := 2) (by norm_num)
   have hle := Nat.digit_sum_le 2 x
-  simp only [Nat.add_one_sub_one, one_mul] at h
+  rw [Nat.padicValNat_def] at ⊢
+  norm_num at h
   omega
 
 /-- `(4k+3)(4k+4) ≤ 2^(k+1)` for `k ≥ 10`. -/
@@ -230,7 +231,9 @@ theorem blockProd_ne_factorial_large (n m : ℕ) (hn : 40 ≤ n) : blockProd n �
     nlinarith
   -- step 2: Legendre at 2
   have hval : padicValNat 2 ((A + n)!) = padicValNat 2 (A !) + padicValNat 2 (m !) := by
-    rw [← hfm, padicValNat.mul (Nat.factorial_ne_zero A) (Nat.factorial_ne_zero m)]
+    rw [← hfm]
+    simp only [Nat.padicValNat_def]
+    rw [Nat.multiplicity_mul (Nat.factorial_ne_zero _) (Nat.factorial_ne_zero _)]
   have hLa := padicValNat_two_factorial_add A
   have hLm := padicValNat_two_factorial_add m
   have hLb := padicValNat_two_factorial_add (A + n)

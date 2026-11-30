@@ -111,6 +111,7 @@ theorem conjecture_false : ¬ Conjecture := by
   rw [h37, h41] at htwin
   norm_num at htwin
 
+set_option maxRecDepth 100000 in
 /-- **The index-shifted reading is false too.** Counterexample `n = 21`: the
 primes `prime(21..24) = 73, 79, 83, 89` give `a(21) = 65 > a(22) = 27 < a(23) = 70`,
 but `prime(22) = 79` and `prime(23) = 83` are not twin primes. -/
