@@ -1,4 +1,8 @@
-import Erdos.Erdos64.TwoCubicClawCentersCycleInsertion
+module
+
+public import Erdos.Erdos64.TwoCubicClawCentersCycleInsertion
+
+public section
 
 set_option autoImplicit false
 

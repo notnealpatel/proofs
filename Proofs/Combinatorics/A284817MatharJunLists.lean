@@ -16,7 +16,11 @@ morphism), which gives the finite-level identity
 `(2j, 2j+1)` (1-indexed) contains exactly one zero of `w`, located at
 `2j + 1 - b(j)`, so the `(j+1)`-st zero sits at `2(j+1) - 1 - b(j)`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

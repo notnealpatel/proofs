@@ -21,8 +21,12 @@ fractional factorials mean `x! = Γ(x+1)`.
   `⌊3x⌋ + ⌊2x⌋ + ⌈(⌊4x⌋ - ⌊x⌋)/3⌉ ≤ ⌊6x⌋`, closed by `omega` in `j = ⌊18x⌋` and
   `j = ⌊12x⌋`. The powers `2^(4n)` and `3^n` are not needed in these cases.
 -/
-import Mathlib
-import Combinatorics.A295431BalaGamma
+module
+
+public import Mathlib
+public import Combinatorics.A295431BalaGamma
+
+@[expose] public section
 
 set_option autoImplicit false
 

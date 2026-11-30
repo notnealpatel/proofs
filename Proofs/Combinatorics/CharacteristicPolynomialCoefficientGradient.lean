@@ -25,7 +25,11 @@ The paper uses clow sequences. Here the proof is algebraic: `∂/∂x_{b,a} [t^(
 determinant is affine in the entry `(b, a)`), and comparing `t`-coefficients in
 `adj (1 + t X) (1 + t X) = det (1 + t X) • 1` gives the closed form of `[t^d] adj (1 + t X)`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

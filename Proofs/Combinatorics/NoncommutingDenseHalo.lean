@@ -1,4 +1,8 @@
-import Combinatorics.NoncommutingDenseMaximal
+module
+
+public import Combinatorics.NoncommutingDenseMaximal
+
+@[expose] public section
 
 set_option autoImplicit false
 

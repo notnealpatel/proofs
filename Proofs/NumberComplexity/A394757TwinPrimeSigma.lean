@@ -17,7 +17,11 @@ Let `g = gcd(k, σ k)` be prime and `6 ∣ k`.
 The non-square hypothesis of the general form is needed for the second part:
 `k = 86436 = 2² · 3² · 7⁴` has `gcd(k, σ k) = 7`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

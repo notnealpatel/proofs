@@ -1,5 +1,9 @@
-import Erdos.Unitary1052A12E3Seed
-import Erdos.Unitary1052A12Force61
+module
+
+public import Erdos.Unitary1052A12E3Seed
+public import Erdos.Unitary1052A12Force61
+
+public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import Combinatorics.PermutationEndpointProfileLimit
+module
+
+public import Combinatorics.PermutationEndpointProfileLimit
+
+public section
 
 set_option autoImplicit false
 

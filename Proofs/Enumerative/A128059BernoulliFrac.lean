@@ -14,7 +14,11 @@ Only even Bernoulli indices occur. Including 1 in the lcm changes nothing;
 the empty lcm is 1. The guard n≥1 is required by f(n-1).
 Von Staudt–Clausen reduces the proof to prime divisibility of binomial coefficients.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

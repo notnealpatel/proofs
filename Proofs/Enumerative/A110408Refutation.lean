@@ -10,7 +10,11 @@ At `n = 121`, every candidate is a proper multiple of `121`, although `121`
 is neither prime nor divisible by `3`. A sufficient zero condition is
 proved for palindromes `n ≥ 2` or multiples of `3`; its converse is not proved.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -10,7 +10,11 @@ support specification and increasing enumeration are proved.
 Requiring distinct summands does not change the sieve, since 2t is already
 a multiple of the earlier t. Residues modulo 6 prove the prime disjunction.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

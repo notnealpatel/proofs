@@ -11,7 +11,11 @@ positive-index parity characterization to Miklós Bóna.
 The proof reduces parity to `C(3n,n+1)`, then applies Lucas's theorem and
 an elementary bitwise identity.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

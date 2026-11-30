@@ -1,6 +1,10 @@
-import Mathlib.Data.Nat.PrimeFin
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Nat.PrimeFin
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic
+
+public section
 
 set_option autoImplicit false
 

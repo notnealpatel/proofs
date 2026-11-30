@@ -9,7 +9,11 @@ but never occurs in A055524. The equivalence for values `m ≥ 2` is proved.
 Occurrence twice uses two distinct indices; the characterization also
 rules out three occurrences.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

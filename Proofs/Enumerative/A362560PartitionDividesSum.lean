@@ -7,7 +7,11 @@ Then W(y)+W(reverse y)=(k+1)n, so n∣W(y) iff n∣W(reverse y).
 The result is specialized to the weakly decreasing list of parts of a
 Nat.Partition n, and includes n=0.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

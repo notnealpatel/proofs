@@ -1,16 +1,20 @@
-import Mathlib.Data.Rat.Lemmas
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.Finset.Insert
-import Mathlib.Tactic.Tauto
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.NormNum.Prime
-import Lean.Elab.Tactic.Omega
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Data.Rat.Lemmas
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Data.Finset.Insert
+public import Mathlib.Tactic.Tauto
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.NormNum.Prime
+public import Lean.Elab.Tactic.Omega
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.Linarith
+
+public section
 
 set_option autoImplicit false
 

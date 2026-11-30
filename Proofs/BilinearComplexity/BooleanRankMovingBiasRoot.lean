@@ -1,4 +1,8 @@
-import BilinearComplexity.BooleanRankBiasedRoot
+module
+
+public import BilinearComplexity.BooleanRankBiasedRoot
+
+public section
 
 set_option autoImplicit false
 

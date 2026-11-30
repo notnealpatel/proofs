@@ -28,7 +28,11 @@ whose notation `⟨A⟩^{(N)}` refers to `A^0`, not to `A`.  And `Dif(A[k])` has
 no element strictly between `k^m` and `k^m + k^{m-1}`, so it has arbitrarily
 long gaps (`exists_Icc_disjoint_difIter_powSet`).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

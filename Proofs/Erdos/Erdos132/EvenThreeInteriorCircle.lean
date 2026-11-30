@@ -1,5 +1,9 @@
-import Erdos.Erdos132.DoubleEndpoint
-import Erdos.Erdos132.CircleRotation
+module
+
+public import Erdos.Erdos132.DoubleEndpoint
+public import Erdos.Erdos132.CircleRotation
+
+@[expose] public section
 
 set_option autoImplicit false
 

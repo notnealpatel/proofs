@@ -1,4 +1,8 @@
-import NumberComplexity.GiugaDerivative
+module
+
+public import NumberComplexity.GiugaDerivative
+
+public section
 
 set_option autoImplicit false
 

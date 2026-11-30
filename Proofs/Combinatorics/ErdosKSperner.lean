@@ -26,7 +26,11 @@ k largest binomial coefficients C(n,i). Moreover Σ_{A∈𝒜} 1/C(n,|A|) ≤ k.
 * Proof: peel off the maximal members (an antichain, LYM ≤ 1) and induct on `k` for the
   LYM form; then a fractional-knapsack threshold argument against the top `k` layers.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

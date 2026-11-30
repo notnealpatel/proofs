@@ -11,13 +11,17 @@ every ordered coprime triple with `1 ≤ p < q < r ≤ 6`; `(2,4,6)` shows that
 the gcd condition cannot simply be omitted. The general conjecture is not
 proved here. The source's theorem covers the family `(1,2,r)`, `r ≥ 3`.
 -/
-import Mathlib.Data.List.GetD
-import Mathlib.Data.Rat.Cast.Order
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Data.List.GetD
+public import Mathlib.Data.Rat.Cast.Order
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 set_option autoImplicit false
 

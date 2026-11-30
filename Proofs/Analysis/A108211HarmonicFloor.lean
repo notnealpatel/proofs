@@ -12,7 +12,11 @@ Comparing differences with `1/(16n²+c)`, for `c = 1, 2`, gives
 The guard `1 ≤ n` matches the source offset and is essential: at `n = 0`
 the empty sum and totalized division give a floor of `-2`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

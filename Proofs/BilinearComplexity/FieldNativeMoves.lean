@@ -1,5 +1,9 @@
-import BilinearComplexity.FieldContextual
-import Mathlib.Tactic.Abel
+module
+
+public import BilinearComplexity.FieldContextual
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 set_option autoImplicit false
 

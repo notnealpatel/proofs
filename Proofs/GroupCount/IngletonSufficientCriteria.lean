@@ -20,7 +20,11 @@ the proof bounds the set products `H₁₃H₂₃` and `H₁₄H₂₄` by the s
 inequality inside `K`. This avoids applying the subgroup order formula
 directly to set products that need not be subgroups.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

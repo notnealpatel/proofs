@@ -50,7 +50,11 @@ does not address the open question.
   `extend h m = ∑ₚ vₚ(m) • h p` over all primes `p ∣ m` (CCP use primes `≤ n`
   on the `n`-smooth numbers; values at larger primes are irrelevant).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

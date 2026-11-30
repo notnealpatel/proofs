@@ -1,6 +1,10 @@
-import Mathlib.Algebra.MvPolynomial.Polynomial
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Mathlib.RingTheory.Polynomial.Basic
+module
+
+public import Mathlib.Algebra.MvPolynomial.Polynomial
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.RingTheory.Polynomial.Basic
+
+@[expose] public section
 
 namespace FiniteFieldKakeya
 

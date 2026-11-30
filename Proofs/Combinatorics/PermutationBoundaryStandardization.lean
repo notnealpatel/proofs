@@ -1,4 +1,8 @@
-import Combinatorics.PermutationOverlapBound
+module
+
+public import Combinatorics.PermutationOverlapBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -9,7 +9,11 @@ Writing `n = 2^t m` with odd `m`, double counting palindromes by necklace
 reduces the count to the `m`-periodic palindromes. The positive-length
 restriction excludes the different `ZMod 0 = ℤ` model.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

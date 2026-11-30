@@ -14,7 +14,11 @@ Restricting to non-Wieferich primes gives a corrected identity via
 `ord(2,p^j) = p^(j-1) ord(2,p)` and
 `A006694(n) = Σ_{d ∣ 2n+1, d > 1} φ(d)/ord(2,d)`; that form is not formalized here.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

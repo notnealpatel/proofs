@@ -36,7 +36,11 @@ poset in place of `Q_k`.
   Sperner's theorem (`IsAntichain.sperner`) is used only to record
   `w(Q_n) = C(n, ⌊n/2⌋)` (`width_univ_finset`).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

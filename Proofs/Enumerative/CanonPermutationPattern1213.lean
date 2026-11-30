@@ -13,7 +13,11 @@ count `n! C_k`; that conversion and the equivalence with the six standardized
 patterns are not separate formal bridges here. The lattice-word theorem
 also includes `k=0,1`, beyond the conjecture's `k ≥ 2`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

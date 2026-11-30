@@ -22,7 +22,11 @@ The proof uses multilinear polynomial functions over `ℚ`, in the span of
 translates to length `2^n`; a maximal chain covers the group. This replaces
 the paper's minimal-family and termination argument for infinite groups.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

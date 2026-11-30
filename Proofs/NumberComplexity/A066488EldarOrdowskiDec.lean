@@ -21,7 +21,11 @@ odd `k`, `e = 3 J(k-1)` is odd, so `e mod 6k = 3k ↔ k ∣ J(k-1)`.
 The equivalence therefore holds for all `k ≥ 2`, and the conjecture is
 its restriction to composite `k`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

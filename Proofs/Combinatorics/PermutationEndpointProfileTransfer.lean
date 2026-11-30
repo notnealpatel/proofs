@@ -1,5 +1,9 @@
-import Combinatorics.PermutationEndpointProfileLattice
-import Mathlib.Topology.UniformSpace.UniformConvergence
+module
+
+public import Combinatorics.PermutationEndpointProfileLattice
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+
+public section
 
 set_option autoImplicit false
 

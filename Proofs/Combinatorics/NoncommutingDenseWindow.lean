@@ -1,6 +1,8 @@
-import Mathlib.Data.Int.Interval
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Tactic
 
 /-!
 # Marked windows for unequal integer interval overlaps
@@ -9,6 +11,8 @@ This module implements the normalized unequal-side geometric step of the dense
 box route. It does not establish the rectangular halo estimate or the mixed-sum
 deficit theorem. Windows are enlarged, never the set whose density is measured.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

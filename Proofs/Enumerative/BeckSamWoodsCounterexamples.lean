@@ -12,7 +12,11 @@ predicts `26`. This proves the `(u,M) = (2,13)` instance, not the whole
 infinite family. The expansion is verified by first-part recurrences,
 polynomial identities and finite base values.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import Combinatorics.PermutationSameEdgeAvoidance
+module
+
+public import Combinatorics.PermutationSameEdgeAvoidance
+
+@[expose] public section
 
 set_option autoImplicit false
 

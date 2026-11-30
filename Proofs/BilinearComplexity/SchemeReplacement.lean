@@ -1,5 +1,9 @@
-import BilinearComplexity.Scheme
-import Mathlib.Data.Finset.Sort
+module
+
+public import BilinearComplexity.Scheme
+public import Mathlib.Data.Finset.Sort
+
+@[expose] public section
 
 set_option autoImplicit false
 

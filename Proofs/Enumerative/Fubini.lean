@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Fubini Numbers and the Polylogarithmic Identity
@@ -9,6 +11,8 @@ Defines the Fubini numbers (ordered Bell numbers, A000670) and proves
 This identity connects polylogarithmic series to the Fubini recurrence
 via strong induction and the binomial difference expansion.
 -/
+
+@[expose] public section
 
 open Finset BigOperators
 

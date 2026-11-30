@@ -10,7 +10,11 @@ rank `n+1`. Rank is largest part minus length.
 The proof is bijective. The formulas involving partition numbers are stated
 at `n+2`, avoiding negative indices; the main equality holds for all `n`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

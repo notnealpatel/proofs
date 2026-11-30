@@ -22,7 +22,11 @@ At `a = 1`, `n = 2`, `S = {1,4,5}`, the threshold is 17. At `x = 18`,
 both pass equations. Here only the zero pile is terminal, so prohibiting
 the pass at terminal positions coincides with prohibiting it at zero.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

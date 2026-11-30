@@ -10,7 +10,11 @@ the binary digit sum, which vanishes iff `n + 2` is a power of two.  For an
 odd prime `p`, the Legendre summands at modulus `q = p^i ≥ 8` are nonnegative,
 and the only deficits (`q = 3, 5, 7`) are covered by `v_p(2520)`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

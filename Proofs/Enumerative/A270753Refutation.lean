@@ -8,7 +8,11 @@ while the least `k` with `φ(k) ≥ 89` is 97.
 Least-prime values are expressed relationally, so the counterexample
 includes existence and minimality rather than assuming global existence.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

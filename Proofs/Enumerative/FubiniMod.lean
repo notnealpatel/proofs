@@ -1,5 +1,7 @@
-import Mathlib
-import Enumerative.Fubini
+module
+
+public import Mathlib
+public import Enumerative.Fubini
 
 /-!
 # Fubini numbers modulo k: Bala's periodicity conjecture (OEIS A000670)
@@ -40,6 +42,8 @@ each sorry-free theorem below depends only on the standard axioms.
 Ground truth follows the live OEIS A000670 data:
 `1, 1, 3, 13, 75, 541, 4683, 47293, …`.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

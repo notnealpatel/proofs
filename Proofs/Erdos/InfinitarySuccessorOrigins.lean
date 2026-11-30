@@ -1,6 +1,10 @@
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Tactic
+module
+
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.Tactic
+
+public section
 
 set_option autoImplicit false
 

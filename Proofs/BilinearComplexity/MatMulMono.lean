@@ -32,8 +32,12 @@
 
   AI disclosure: produced with AI assistance (see Proofs/README).
 -/
-import Mathlib.Data.Fin.SuccPred
-import BilinearComplexity.Basic
+module
+
+public import Mathlib.Data.Fin.SuccPred
+public import BilinearComplexity.Basic
+
+@[expose] public section
 
 namespace BilinearComplexity
 

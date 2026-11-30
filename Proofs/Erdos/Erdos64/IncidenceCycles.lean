@@ -36,7 +36,11 @@ particular there is no enumeration of incidence configurations and no `60`-verte
 here; this file supplies only the local short-cycle translation such a search consumes.
 -/
 
-import Erdos.Erdos64.Incidence
+module
+
+public import Erdos.Erdos64.Incidence
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import Combinatorics.PermutationOverlapBound
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Tactic
+module
+
+public import Combinatorics.PermutationOverlapBound
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

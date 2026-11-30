@@ -1,5 +1,9 @@
-import Erdos.InfinitarySuperperfectSquareInput
-import Mathlib.Algebra.BigOperators.ModEq
+module
+
+public import Erdos.InfinitarySuperperfectSquareInput
+public import Mathlib.Algebra.BigOperators.ModEq
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
-import BilinearComplexity.NormalizedBinaryModePermutation
-import BilinearComplexity.NormalizedBinaryMoveTransport
+module
+
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
+public import BilinearComplexity.NormalizedBinaryModePermutation
+public import BilinearComplexity.NormalizedBinaryMoveTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -24,7 +24,11 @@ The Caro-Wei proof from `Combinatorics.CaroWei`
 (`ErdosCandidates.CaroWei.exists_independent_set`) is reproduced as private
 lemmas here.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

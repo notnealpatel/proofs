@@ -12,7 +12,11 @@ there are natural x,y with 0<y, x²<p, y²<p and ay=±x modulo p.
 Pigeonhole proves this lemma. Square roots of -2 and -3 then give a small
 multiple of p, reduced by parity and divisibility; the converses use residues.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

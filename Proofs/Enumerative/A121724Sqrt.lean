@@ -9,7 +9,11 @@ Differentiating gives Mathar's recurrence for every `n ≥ 3`.
 The first eight terms are checked; a combinatorial interpretation and
 positivity are not proved.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

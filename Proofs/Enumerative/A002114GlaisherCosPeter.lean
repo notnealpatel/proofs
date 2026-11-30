@@ -11,7 +11,11 @@ The mod-3 character series `(1+Y)/(1+Y+Y²)` at `Y = exp(x)-1` supplies a
 weighted Stirling transform. Twisting its even coefficients by `(-1)^n`
 gives `2 a002114 n`; periodicity modulo `2k` then descends modulo `k`.
 -/
-import Enumerative.OrdinaryIntegralEGFComposition
+module
+
+public import Enumerative.OrdinaryIntegralEGFComposition
+
+@[expose] public section
 
 set_option autoImplicit false
 

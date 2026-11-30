@@ -20,7 +20,11 @@ Claim 3 is stated for every series start `m` with `1 < m` (isolated terms and
 runs of three alike).  The guard is necessary: `m = 1` starts the series `{1}`
 and `A(0)` is outside the offset of A001969.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

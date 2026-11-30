@@ -9,8 +9,12 @@ module).  Write `k = 2^a m` with `m` odd.  If `a` were odd then
 `3 ∣ 2^(a+1) - 1 = σ(2^a) ∣ σ(k)` and `3 ∣ k`, so `3 ∣ gcd(k, σ k) = 2`,
 absurd.  So `a` is even and nonzero (`2 ∣ k`), hence `4 ∣ k`, and `36 ∣ k`.
 -/
-import Mathlib
-import NumberComplexity.A394757TwinPrimeSigma
+module
+
+public import Mathlib
+public import NumberComplexity.A394757TwinPrimeSigma
+
+@[expose] public section
 
 set_option autoImplicit false
 

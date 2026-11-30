@@ -1,2 +1,4 @@
-import CHILO.ConnerWaring
-import CHILO.CyclicBlock
+module
+
+public import CHILO.ConnerWaring
+public import CHILO.CyclicBlock

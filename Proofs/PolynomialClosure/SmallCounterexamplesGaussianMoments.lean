@@ -20,7 +20,11 @@ used in the counterexample are evaluated from explicitly integrable polynomial
 expansions.
 The paper's `(X₁, Y₁, X₂, Y₂)` are coordinates `0, 1, 2, 3`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

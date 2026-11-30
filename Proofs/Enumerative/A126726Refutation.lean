@@ -9,7 +9,11 @@ The shifted identity `a(n)=A190568(n-1)-(-1)^n` is proved for every `n ≥ 2`,
 without any claim about authorial intent. Zero has one binary digit,
 so `a(1)=2` counts both 0 and 1 and is excluded from the shifted identity.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import BilinearComplexity.BinaryCircuit
-import BilinearComplexity.BinaryKMIndexedData
-import BilinearComplexity.BinaryKMNativeToggle
+module
+
+public import BilinearComplexity.BinaryCircuit
+public import BilinearComplexity.BinaryKMIndexedData
+public import BilinearComplexity.BinaryKMNativeToggle
+
+@[expose] public section
 
 set_option autoImplicit false
 

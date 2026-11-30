@@ -1,4 +1,8 @@
-import BilinearComplexity.NormalizedBinaryCompactEnumerationCore
+module
+
+public import BilinearComplexity.NormalizedBinaryCompactEnumerationCore
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 1000000

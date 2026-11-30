@@ -25,7 +25,11 @@ Indexing: Lean's `Nat.nth` is `0`-indexed, so Cohen's `c_n` is
 `Nat.nth IsCyclicNumber (n - 1)` and the hypothesis `n > 2` becomes
 `2 ≤ k` for `k = n - 1`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

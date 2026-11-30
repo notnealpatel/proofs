@@ -1,6 +1,10 @@
-import Combinatorics.PermutationEndpointOverlapTail
-import Combinatorics.PermutationMixedEndpointBound
-import Mathlib.Data.Fintype.CardEmbedding
+module
+
+public import Combinatorics.PermutationEndpointOverlapTail
+public import Combinatorics.PermutationMixedEndpointBound
+public import Mathlib.Data.Fintype.CardEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 

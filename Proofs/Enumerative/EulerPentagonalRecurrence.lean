@@ -30,7 +30,11 @@ Date: 2026-10-21.
   tprod one sub X pow inverse", "card Partition coefficient powerSeries product") found no
   recurrence or `p(n)` generating-function lemma.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+public section
 
 set_option autoImplicit false
 

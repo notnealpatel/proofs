@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The center of a group algebra: class sums and the conjugacy-class dimension count
@@ -33,6 +35,8 @@ None of this exists in Mathlib (grounded 2026-07-12: no mention of
 The consumption for representation theory (`#irreps = #conjugacy classes` over
 `ℂ`) is `GroupTPP.CharDegrees.card_charDegrees`.
 -/
+
+@[expose] public section
 
 open Module
 

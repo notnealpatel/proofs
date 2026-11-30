@@ -1,8 +1,10 @@
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Prod
-import Mathlib.Algebra.Group.Pointwise.Finset.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
+public import Mathlib.Tactic
 
 /-!
 # A cardinality bound for three noncommuting coordinate maps
@@ -21,6 +23,8 @@ No nonemptiness assumption is required: the zero product case is handled before
 cancelling. In particular, this is a constant-one cardinality bound, not an
 asymptotic factor-eight claim.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

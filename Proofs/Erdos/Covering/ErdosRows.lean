@@ -77,8 +77,12 @@
 
   AI disclosure: produced with AI assistance (see Proofs/README).
 -/
-import Mathlib
-import Erdos.Covering.ErdosMinus2k
+module
+
+public import Mathlib
+public import Erdos.Covering.ErdosMinus2k
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -54,7 +54,11 @@ repo-local kernel-checked artifact of the known result.
 
 Indices: the paper's `x_1, x_2, x_3` are `X 0, X 1, X 2` here.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,11 @@ internal visibility when the trial height is also translated. If the root is
 visible, it contributes exactly one additional visible point. The final lemma
 provides a sufficient height bound for root visibility already at height one.
 -/
-import Combinatorics.A400000VisibilityBridge
+module
+
+public import Combinatorics.A400000VisibilityBridge
+
+public section
 
 set_option autoImplicit false
 

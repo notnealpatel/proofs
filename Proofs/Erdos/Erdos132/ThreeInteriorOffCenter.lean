@@ -1,6 +1,10 @@
-import Erdos.Erdos132.ThreeInteriorCounting
-import Erdos.Erdos132.CircleRotationTransport
-import Erdos.Erdos132.CircleRotationOrder
+module
+
+public import Erdos.Erdos132.ThreeInteriorCounting
+public import Erdos.Erdos132.CircleRotationTransport
+public import Erdos.Erdos132.CircleRotationOrder
+
+public section
 
 set_option autoImplicit false
 

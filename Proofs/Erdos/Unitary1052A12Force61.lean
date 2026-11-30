@@ -1,4 +1,8 @@
-import Erdos.Unitary1052A12Support
+module
+
+public import Erdos.Unitary1052A12Support
+
+public section
 
 set_option autoImplicit false
 

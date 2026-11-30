@@ -1,6 +1,10 @@
-import BilinearComplexity.FieldFiveToFourRegression
-import BilinearComplexity.FieldFiveToFourContext
-import BilinearComplexity.FieldThreeProductCircuit
+module
+
+public import BilinearComplexity.FieldFiveToFourRegression
+public import BilinearComplexity.FieldFiveToFourContext
+public import BilinearComplexity.FieldThreeProductCircuit
+
+public section
 
 set_option autoImplicit false
 

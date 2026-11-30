@@ -28,7 +28,11 @@ maximum of `h_v(t) = T u_v(t) - q t`; there `v` fires, and each edge charge is
 `≥ 0`). The common firing count is derived from
 `SimpleGraph.lapMatrix_mulVec_eq_zero_iff_forall_reachable`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

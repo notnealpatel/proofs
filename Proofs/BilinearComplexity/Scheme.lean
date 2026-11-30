@@ -1,6 +1,10 @@
-import Mathlib.Data.ZMod.Basic
-import BilinearComplexity.Peeling
-import BilinearComplexity.RankCalculus
+module
+
+public import Mathlib.Data.ZMod.Basic
+public import BilinearComplexity.Peeling
+public import BilinearComplexity.RankCalculus
+
+@[expose] public section
 
 set_option autoImplicit false
 

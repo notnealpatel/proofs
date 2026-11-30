@@ -1,5 +1,9 @@
-import Erdos.Erdos64.TriangleIncidenceDegree
-import Erdos.Erdos64.TriangleIncidenceOrder
+module
+
+public import Erdos.Erdos64.TriangleIncidenceDegree
+public import Erdos.Erdos64.TriangleIncidenceOrder
+
+public section
 
 set_option autoImplicit false
 

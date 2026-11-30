@@ -39,7 +39,11 @@ The conjecture is proved below (`leastS_mem_A008784`) by a descent: if
 `a² + b² ≡ 0 (mod 4)` forces `a`, `b` even.  The proof does not use that `p`
 is prime beyond `q ≠ p`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

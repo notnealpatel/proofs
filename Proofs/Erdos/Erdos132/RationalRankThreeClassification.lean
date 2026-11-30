@@ -1,8 +1,12 @@
-import Erdos.Erdos132.RationalRankThreePencil
-import Mathlib.LinearAlgebra.CrossProduct
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Analysis.Normed.Group.Rat
-import Mathlib.Tactic.Abel
+module
+
+public import Erdos.Erdos132.RationalRankThreePencil
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Analysis.Normed.Group.Rat
+public import Mathlib.Tactic.Abel
+
+public section
 
 set_option autoImplicit false
 

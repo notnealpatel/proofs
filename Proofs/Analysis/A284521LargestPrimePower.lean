@@ -11,7 +11,11 @@ prime powers at most `n`. The bound
 `log x ≤ x^ε/ε` give
 `a(n) ≤ (3 + 2 log 4 + 16/log 2)·n²/log n` for every `n ≥ 2`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

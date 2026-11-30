@@ -1,5 +1,11 @@
-import BilinearComplexity.BinaryAmbientMoveTransport
-import BilinearComplexity.BinaryAmbientTensorCoordinates
+module
+
+public import BilinearComplexity.BinaryAmbientMoveTransport
+public import BilinearComplexity.BinaryAmbientTensorCoordinates
+meta import BilinearComplexity.BinaryAmbientMoveTransport
+meta import BilinearComplexity.BinaryAmbientTensorCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 

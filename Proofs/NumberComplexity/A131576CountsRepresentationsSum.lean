@@ -18,7 +18,11 @@ R. Martin), and Hirschhorn–Hirschhorn (2005). Together with Jovovic's
 characterization of A082647 it yields Pol's formula. The proof below is a
 self-contained dyadic telescoping argument.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

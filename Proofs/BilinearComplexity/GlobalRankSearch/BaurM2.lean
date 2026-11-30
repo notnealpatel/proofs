@@ -6,9 +6,13 @@
   mode of `matMulTensor` is packed as `(output column, output row)`, so the
   output factor is explicitly transposed by `m2Output` below.
 -/
-import BilinearComplexity.RankCalculus
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.LinearAlgebra.Matrix.Rank
+module
+
+public import BilinearComplexity.RankCalculus
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.LinearAlgebra.Matrix.Rank
+
+@[expose] public section
 
 set_option autoImplicit false
 

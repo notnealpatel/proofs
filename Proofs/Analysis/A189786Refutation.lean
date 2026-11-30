@@ -12,7 +12,11 @@ Here `r = s+t` gives `a(n) = 2n + 2⌊ns/t⌋`. With
 `t = 6A-2B` and rational arctangent bounds give `⌊143s/t⌋ = 48`.
 Thus `a(143) = 382 = 8·47+6`, refuting the conjecture.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -12,7 +12,11 @@ Here `a(101)=0` and, more generally, `a(10^(2m)+1)=0` for every `m ≥ 1`.
 Consequently even eventual nonvanishing fails. The proof uses the forced
 digit positions and reduction modulo `10^(2m)+1`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

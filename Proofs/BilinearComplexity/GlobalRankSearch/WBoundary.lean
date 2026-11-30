@@ -5,9 +5,13 @@
   The degeneration varies the tensor.  It is not a rank-two decomposition of
   the fixed W tensor, nor a statement about an unsaturated determinantal fiber.
 -/
-import BilinearComplexity.GlobalRankSearch.SliceCover
-import BilinearComplexity.BorderRank
-import Mathlib.Algebra.MvPolynomial.Polynomial
+module
+
+public import BilinearComplexity.GlobalRankSearch.SliceCover
+public import BilinearComplexity.BorderRank
+public import Mathlib.Algebra.MvPolynomial.Polynomial
+
+@[expose] public section
 
 set_option autoImplicit false
 

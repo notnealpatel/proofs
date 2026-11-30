@@ -8,7 +8,11 @@ For the zero-based `(n+1)`-square matrix indexed by `0 ≤ i,j ≤ n`,
 the determinant identity holds for every natural `n` and complex `z`,
 by a Vandermonde shift argument.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

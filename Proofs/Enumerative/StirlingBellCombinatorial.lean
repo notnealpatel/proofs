@@ -9,7 +9,11 @@ Deleting one element and reinserting it into an existing block or a new
 singleton gives the Stirling recurrence. Summing its row gives the Bell
 identity. The statements include the empty set and specialize to `Fin n`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

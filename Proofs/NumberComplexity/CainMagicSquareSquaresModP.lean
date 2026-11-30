@@ -24,7 +24,11 @@ if it admits no `3 × 3` magic square of nine distinct squares. The theorem
    root of the centre reduces the centre to `0` or `1`. A two-stage `decide`
    then rules out all grids for the thirteen primes of `L`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

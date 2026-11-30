@@ -3,7 +3,9 @@ Copyright (c) 2026 Neal Patel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Neal Patel
 -/
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Erdős Problem 673: consecutive divisor ratios
@@ -26,6 +28,8 @@ No almost-everywhere limit or asymptotic mean is asserted here. This is a
 known-theorem formalization of the pointwise inequalities and their even-`n`
 corollary.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

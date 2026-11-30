@@ -1,4 +1,6 @@
-import Enumerative.FubiniTwoAdicPeriod
+module
+
+public import Enumerative.FubiniTwoAdicPeriod
 
 /-!
 # Sharp two-adic onset of Fubini periodicity
@@ -20,6 +22,8 @@ The period necessity is imported from `Enumerative.FubiniTwoAdicPeriod`.
 For the finite identity, see B. Poonen, *Periodicity of a combinatorial
 sequence*, Fibonacci Quarterly 26 (1988), 70–76. No novelty claim is made.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -228,10 +228,14 @@
   inside `variable` sections) and of the new g(4) bridges have the intended
   explicit parameters.
 -/
-import Erdos.CoveringNumber
-import Erdos.ErdosLovaszFourWitness
-import Erdos.ErdosLovaszFourLower
-import Erdos.ErdosLovaszLower
+module
+
+public import Erdos.CoveringNumber
+public import Erdos.ErdosLovaszFourWitness
+public import Erdos.ErdosLovaszFourLower
+public import Erdos.ErdosLovaszLower
+
+@[expose] public section
 
 set_option autoImplicit false
 

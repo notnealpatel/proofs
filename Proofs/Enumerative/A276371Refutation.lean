@@ -9,7 +9,11 @@ for the source's fractional-power e.g.f., not an analytic convergence theorem.
 Modulo `4` the residues repeat `1,1,3,3` from index zero. No positive divisor
 of `φ(4) = 2` is an eventual period, refuting the conjecture.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

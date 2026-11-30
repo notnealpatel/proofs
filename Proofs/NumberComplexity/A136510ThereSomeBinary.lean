@@ -10,7 +10,11 @@ Write `n = 2^e m` with `m` odd and bit length `L`. Euler's theorem gives
 `m^k` equal those of `m`. Thus `n^k` ends with `bin(m)` followed by `ek ≥ e`
 zeros and contains `bin(n) = bin(m) 0^e`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

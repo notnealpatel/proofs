@@ -1,4 +1,8 @@
-import NumberComplexity.Quasilog
+module
+
+public import NumberComplexity.Quasilog
+
+public section
 
 set_option autoImplicit false
 

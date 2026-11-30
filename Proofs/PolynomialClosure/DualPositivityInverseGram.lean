@@ -17,7 +17,11 @@ positivity result, not the paper's full lattice theorem.  In matrix language
 this is positivity of the inverse of an irreducible Stieltjes matrix
 (Berman–Plemmons; Varga).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

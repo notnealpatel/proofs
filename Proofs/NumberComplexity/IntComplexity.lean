@@ -37,7 +37,11 @@
 
   AI disclosure: produced with AI assistance (see Proofs/README).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

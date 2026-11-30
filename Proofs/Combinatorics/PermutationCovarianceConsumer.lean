@@ -1,6 +1,10 @@
-import Combinatorics.PermutationCovarianceShortMoment
-import Combinatorics.PermutationAvoidanceCovarianceTail
-import Combinatorics.PermutationSubsetMoments
+module
+
+public import Combinatorics.PermutationCovarianceShortMoment
+public import Combinatorics.PermutationAvoidanceCovarianceTail
+public import Combinatorics.PermutationSubsetMoments
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import BilinearComplexity.BooleanRankDenseZero
-import Mathlib.Data.Finset.Powerset
+module
+
+public import BilinearComplexity.BooleanRankDenseZero
+public import Mathlib.Data.Finset.Powerset
+
+public section
 
 set_option autoImplicit false
 open scoped BigOperators Classical

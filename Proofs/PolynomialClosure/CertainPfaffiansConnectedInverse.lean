@@ -26,7 +26,11 @@ argument.
 Thus `pf6_pos` gives a positive Pfaffian, and `det_pos_of_skew_of_InM` gives a
 positive determinant for the corresponding real skew matrix.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

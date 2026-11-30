@@ -1,4 +1,8 @@
-import Erdos.Erdos132.ThreeInteriorCounting
+module
+
+public import Erdos.Erdos132.ThreeInteriorCounting
+
+@[expose] public section
 
 set_option autoImplicit false
 

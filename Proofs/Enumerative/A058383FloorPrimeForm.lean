@@ -7,7 +7,11 @@ For `x ≥ 7`, `φ(x) + φ(x-1) = floor((4x-3)/3)` holds exactly when
 This positive-exponent convention is narrower than conventions for
 Pierpont primes allowing exponent zero.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

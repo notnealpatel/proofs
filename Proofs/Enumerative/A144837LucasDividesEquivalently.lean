@@ -8,7 +8,11 @@ In fact this difference has 5-adic valuation exactly `2n+1`, so the range
 of `r` is sharp. The proof uses `L(5m)=L(m)^5+5L(m)^3+5L(m)` for odd `m`
 and factors successive differences. The entry starts at index 1.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

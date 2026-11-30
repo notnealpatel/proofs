@@ -1,5 +1,9 @@
-import Combinatorics.PermutationOrderCounting
-import Mathlib.Logic.Equiv.Fintype
+module
+
+public import Combinatorics.PermutationOrderCounting
+public import Mathlib.Logic.Equiv.Fintype
+
+@[expose] public section
 
 set_option autoImplicit false
 

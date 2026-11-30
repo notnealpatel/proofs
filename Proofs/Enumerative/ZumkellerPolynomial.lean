@@ -1,4 +1,6 @@
-import Enumerative.IsZumkeller
+module
+
+public import Enumerative.IsZumkeller
 
 /-!
 # Signed polynomial propagation of Zumkeller values
@@ -8,6 +10,8 @@ Section 2 of arXiv:2310.14149 (`prop:Zum_poly_infinite`). Positive degree is
 necessary for infinitely many distinct values: the constant polynomial 6
 has positive leading coefficient but only one value.
 -/
+
+public section
 
 set_option autoImplicit false
 

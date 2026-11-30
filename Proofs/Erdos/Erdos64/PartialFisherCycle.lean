@@ -1,8 +1,12 @@
-import Erdos.Erdos64.Basic
-import Erdos.Erdos64.PartialFisherCore
-import Erdos.Erdos64.UniqueCubicClawCenterCycleIndex
-import Erdos.Erdos64.UniqueCubicClawCenterCycleList
-import Erdos.Erdos64.UniqueCubicClawCenterBlockInsertion
+module
+
+public import Erdos.Erdos64.Basic
+public import Erdos.Erdos64.PartialFisherCore
+public import Erdos.Erdos64.UniqueCubicClawCenterCycleIndex
+public import Erdos.Erdos64.UniqueCubicClawCenterCycleList
+public import Erdos.Erdos64.UniqueCubicClawCenterBlockInsertion
+
+public section
 
 set_option autoImplicit false
 

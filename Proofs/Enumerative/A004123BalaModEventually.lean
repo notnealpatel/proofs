@@ -7,8 +7,12 @@ weighted-Stirling transform with weights `2^m`, so `φ(k)` is an eventual
 period modulo every positive `k`.
 This is a formula-level result, not a bijection with generalized weak orders.
 -/
-import Mathlib
-import Enumerative.OrdinaryIntegralEGF
+module
+
+public import Mathlib
+public import Enumerative.OrdinaryIntegralEGF
+
+@[expose] public section
 
 set_option autoImplicit false
 

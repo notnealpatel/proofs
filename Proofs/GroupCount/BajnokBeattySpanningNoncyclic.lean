@@ -30,7 +30,11 @@ An `s`-spanning pair `{a₁, a₂}` means that every element is
    `c² · count ≤ 2 s²`, except when `c ∣ 2s + 1`, where
    `c² · count ≤ 2s² + 2s - (c² - 1)/2 ≤ bbBound s` as `c ≥ minFac (2s+1)`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

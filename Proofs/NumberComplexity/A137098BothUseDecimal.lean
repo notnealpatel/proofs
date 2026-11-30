@@ -24,7 +24,11 @@ if `k = 10a + 5` with `a ≥ 1` the hundreds digit of `k^2` is
 `a(a+1) mod 10 ∈ {0,6}`.  Brute force over all `5^9` candidates `k < 10^9`
 (68 terms) is consistent.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

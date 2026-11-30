@@ -1,4 +1,8 @@
-import Combinatorics.NoncommutingFiber
+module
+
+public import Combinatorics.NoncommutingFiber
+
+@[expose] public section
 
 set_option autoImplicit false
 

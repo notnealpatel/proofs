@@ -16,7 +16,11 @@ Note that `p(2p+1) = (2p)(2p+1)/2` and `p(2p-1) = (2p-1)(2p)/2` are
 triangular with two distinct prime factors automatically, so the
 membership in A068443 asserted by the conjecture is the `p(2p ± 1)` form.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

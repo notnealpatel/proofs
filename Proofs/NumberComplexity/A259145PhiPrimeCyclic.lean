@@ -12,7 +12,11 @@ Indeed the gcd divides that prime and is smaller: for `k ≥ 2`,
 never active; `sub_cast_eq` records that the natural-number difference agrees
 with the integer difference.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import Combinatorics.NoncommutingDownsetSharpEight
+module
+
+public import Combinatorics.NoncommutingDownsetSharpEight
+
+@[expose] public section
 
 set_option autoImplicit false
 

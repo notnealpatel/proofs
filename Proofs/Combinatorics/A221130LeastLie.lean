@@ -16,7 +16,11 @@ of A221129, the numbers `h*2^m + m` with `m ≥ 1` and `1 ≤ h < 2^m`.
   4^m0` forces `n ≤ m0`, so `w ≥ 2^(2n-1) + n`.
 * The run `2^(2n-1) + n + i = 2^(n-1-i) * 2^(n+i) + (n+i)` attains the bound.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

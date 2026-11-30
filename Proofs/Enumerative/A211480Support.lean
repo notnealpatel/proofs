@@ -1,6 +1,8 @@
-import Enumerative.A211480Definitions
-import Enumerative.A211480Lattice
-import Enumerative.PartitionConjugation
+module
+
+public import Enumerative.A211480Definitions
+public import Enumerative.A211480Lattice
+public import Enumerative.PartitionConjugation
 
 /-!
 A211480: proved partition/conjugation/multiplicity bridge.
@@ -22,6 +24,8 @@ T(0) = 0 but P(0) = 1 because of natural truncated subtraction. The zero
 source case is handled in `A211480Definitions`. These supports do not
 invoke the structural conjecture; `A211480Claims` assembles the final proof.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

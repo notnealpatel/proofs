@@ -1,6 +1,10 @@
-import Combinatorics.PermutationFiniteIidTransport
-import Combinatorics.PermutationFiniteIidCollision
-import Combinatorics.PermutationFiniteIidPattern
+module
+
+public import Combinatorics.PermutationFiniteIidTransport
+public import Combinatorics.PermutationFiniteIidCollision
+public import Combinatorics.PermutationFiniteIidPattern
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

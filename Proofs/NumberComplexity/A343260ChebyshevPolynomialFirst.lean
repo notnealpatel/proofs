@@ -14,7 +14,11 @@ gives `a(n) ≡ c_n (mod n^2)`; `c` has period 6 and `c_n = 1` when
 `gcd(n, 6) = 1`.  This proves Bala's conjecture and extends it to every `n`
 coprime to `6`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Erdos.Erdos64.TwoCubicClawCentersWalkIndex
-import Erdos.Erdos64.TwoCubicClawCentersOrder
+module
+
+public import Erdos.Erdos64.TwoCubicClawCentersWalkIndex
+public import Erdos.Erdos64.TwoCubicClawCentersOrder
+
+public section
 
 set_option autoImplicit false
 

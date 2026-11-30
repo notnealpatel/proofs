@@ -24,7 +24,11 @@ Positions are `Fin n` (0-indexed): `prefixRev n i` sends `x < i` to
 `1 < i ≤ n`) it is the identity by convention; the conjecture only uses
 `i ∈ {k, m, n}` with `k < m < n`, so this junk value is never reached.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

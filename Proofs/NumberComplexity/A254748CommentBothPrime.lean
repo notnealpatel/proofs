@@ -16,7 +16,11 @@ so `d` is even and `d ^ p + 1` is odd: impossible.  So `r` is odd, which forces
 Also `k = -1`, so `n = k d = 1` and `r ∣ n - 1 = p` with `1 < r < p`:
 contradiction.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

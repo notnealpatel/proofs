@@ -7,7 +7,11 @@ positive search range and perfect-power convention.
 For odd `p`, use `((p-1)/2)² + p = ((p+1)/2)²`; for `p = 2`, use
 `5² + 2 = 3³`. The least-`x` sequence uses OEIS offset `1`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

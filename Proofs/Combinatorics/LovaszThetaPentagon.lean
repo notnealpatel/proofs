@@ -18,7 +18,11 @@ with `r² = √5 - 1`, so `⟨u_i, u_j⟩ = 0` for non-adjacent `i ≠ j` and
 satisfies `⟨V_s, V_t⟩ = ∏ᵢ ⟨u_{sᵢ}, u_{tᵢ}⟩`.  With `w = ∑_{s∈S} V_s`, the
 coordinate `w(2,…,2) = |S|` and `‖w‖² = |S| · √5ⁿ`, so `|S|² ≤ |S| · √5ⁿ`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

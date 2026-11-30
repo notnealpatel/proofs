@@ -13,7 +13,11 @@ than W slots. Equal sums cannot come from different bins of the same length,
 so the resulting endpoint intervals are distinct. Finally the required last
 term bound follows from M*a₀ + 2W ≤ a₀*64^K.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

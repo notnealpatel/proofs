@@ -30,7 +30,11 @@ encoded pair with first coordinate `t` is `F_t(t, t) = (t, 1)`, so all cross pro
 `> k / 2`, hence `H = G` by Lagrange.  This avoids the paper's case `t ≥ 5` and the
 appeal to Hickerson for `k < 20`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

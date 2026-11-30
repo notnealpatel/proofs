@@ -17,7 +17,11 @@ fibre is `{x < z : x < x ^^^ z < z}`.  Write `z = 2^k + r` with
 `z - 2^⌊log₂ z⌋` elements, and summing gives `T(n) - ∑_{j ≤ n} msb j`.
 Ryde's closed form of A063915 telescopes to `∑_{j ≤ m+1} msb j`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

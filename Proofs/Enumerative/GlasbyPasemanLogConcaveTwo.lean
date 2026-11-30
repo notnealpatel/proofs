@@ -10,7 +10,11 @@ unimodal on `0 ≤ r ≤ m`. The numerator is log-concave and the positive
 denominator log-convex. General `l` and the peak-location/asymptotic
 claims in Conjecture 1.1(c),(d) are outside this module's scope.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

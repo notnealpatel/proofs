@@ -8,7 +8,11 @@ The least period is not defined or constructed here. The uniform threshold k
 does not assert the entry's stronger modulus-specific starting indices.
 The proof truncates the factorial tail and uses a finite power-sum expansion.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

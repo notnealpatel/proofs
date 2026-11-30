@@ -11,7 +11,11 @@
   assertion in Erdős Problem #142.
 -/
 
-import Erdos.Erdos142.Sampling
+module
+
+public import Erdos.Erdos142.Sampling
+
+public section
 
 set_option autoImplicit false
 

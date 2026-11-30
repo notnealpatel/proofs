@@ -12,7 +12,11 @@ with offset zero), `k` binomial transforms give
 The printed `k = 6` zero is one root of this quadratic; the other root
 `k = 42` also produces a zero, `B_42(2) = 0`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option Elab.async false

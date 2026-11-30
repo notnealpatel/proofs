@@ -1,4 +1,6 @@
-import Erdos.Erdos175.KummerDigits
+module
+
+public import Erdos.Erdos175.KummerDigits
 
 /-!
 # The digit criterion for Erdős #376 / OEIS A030979
@@ -8,6 +10,8 @@ The single-prime Kummer bridge is already proved in
 primes). This file specializes that bridge to coprimality with `105 = 3 * 5 * 7`.
 It makes no infinitude assertion. See `README.md` for live-source reconciliation.
 -/
+
+public section
 
 set_option autoImplicit false
 

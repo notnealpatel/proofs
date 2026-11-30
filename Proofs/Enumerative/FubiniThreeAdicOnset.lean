@@ -1,4 +1,6 @@
-import Enumerative.FubiniPrimePowerPeriod
+module
+
+public import Enumerative.FubiniPrimePowerPeriod
 
 /-!
 # Sharp three-adic onset of Fubini periodicity
@@ -20,6 +22,8 @@ For the imported finite formula and eventual period theorem, see B. Poonen,
 *Periodicity of a combinatorial sequence*, Fibonacci Quarterly 26 (1988),
 70–76. No novelty or attribution claim is made for the sharp onset formula.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 open Finset

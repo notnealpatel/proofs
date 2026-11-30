@@ -21,7 +21,11 @@ both sides (using Jacobson's lemma for right multiplication).  A nonzero
 then `1 ∈ Δ(R)` and `R = 0`.  Hence `Δ(R) = {0}` and `√Δ(R)` is exactly the
 set of nilpotent elements.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

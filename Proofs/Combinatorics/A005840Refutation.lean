@@ -8,7 +8,11 @@ graphs. David Galvin's comment (October 18, 2021) instead identifies A317057.
 At `n = 4`, A285868 predicts 20 graphs. The 23 explicit, pairwise distinct
 connected threshold graphs below give a counterexample.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

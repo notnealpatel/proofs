@@ -64,11 +64,15 @@
   [Tao25]  T. Tao, comment on erdosproblems.com/440, 2025-10-26.
 -/
 
-import Mathlib.Data.Nat.Sqrt
-import Mathlib.Data.Nat.Log
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Data.Nat.Sqrt
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 namespace Erdos440
 

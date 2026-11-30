@@ -1,4 +1,8 @@
-import Combinatorics.NoncommutingProductDownset
+module
+
+public import Combinatorics.NoncommutingProductDownset
+
+@[expose] public section
 
 set_option autoImplicit false
 

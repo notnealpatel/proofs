@@ -9,7 +9,11 @@ takes arbitrarily large odd values.
 This refutes the unrestricted nonnegative-seed claim, not a version
 restricted to primitive seeds. A positive-seed variant is not proved here.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

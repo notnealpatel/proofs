@@ -1,11 +1,15 @@
-import Combinatorics.IndependencePolynomialCertificate
-import Mathlib.Combinatorics.SimpleGraph.Clique
-import Mathlib.Combinatorics.SimpleGraph.Sum
-import Mathlib.Combinatorics.SimpleGraph.Hasse
-import Mathlib.Data.Finset.Sigma
-import Mathlib.Data.Finset.Sum
-import Mathlib.Data.Finset.NatAntidiagonal
-import Mathlib.Tactic
+module
+
+public import Combinatorics.IndependencePolynomialCertificate
+public import Mathlib.Combinatorics.SimpleGraph.Clique
+public import Mathlib.Combinatorics.SimpleGraph.Sum
+public import Mathlib.Combinatorics.SimpleGraph.Hasse
+public import Mathlib.Data.Finset.Sigma
+public import Mathlib.Data.Finset.Sum
+public import Mathlib.Data.Finset.NatAntidiagonal
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

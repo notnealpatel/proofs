@@ -16,7 +16,11 @@
   multiplication”, arXiv:1112.6007, Theory of Computing 11 (2015),
   DOI 10.4086/toc.2015.v011a011.
 -/
-import BilinearComplexity.LinearFlattening
+module
+
+public import BilinearComplexity.LinearFlattening
+
+@[expose] public section
 
 set_option autoImplicit false
 

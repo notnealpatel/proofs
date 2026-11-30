@@ -1,5 +1,9 @@
-import BilinearComplexity.BooleanRankCounting
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import BilinearComplexity.BooleanRankCounting
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,11 @@ The count of integers below `10^n` whose decimal digits all lie in `{6,7,8,9}`
 is `(4/3)(4^n-1)` for every `n`. Zero is represented by `[0]` and excluded,
 rather than admitted through Mathlib's empty digit list for zero.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

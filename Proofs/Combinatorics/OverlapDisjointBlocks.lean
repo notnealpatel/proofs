@@ -1,5 +1,7 @@
-import Mathlib.Data.Nat.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Nat.Basic
+public import Mathlib.Tactic
 
 /-!
 # Disjoint blocks from overlapping equal-order windows
@@ -7,6 +9,8 @@ import Mathlib.Tactic
 A repeated comparison-preserving shift gives disjoint equal-order blocks away
 from position zero. No injectivity or order laws are needed for this step.
 -/
+
+public section
 
 set_option autoImplicit false
 

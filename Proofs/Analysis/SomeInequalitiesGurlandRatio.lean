@@ -20,7 +20,11 @@ not Mathlib's `HurwitzZeta.hurwitzZeta`; no bridge to that function is
 claimed. `partialSum m` is the source's `S_m`, and `remainder m` is the
 actual difference `log G* - S_m`, whose limit is zero.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -7,7 +7,11 @@ whose defining rational recursion is proved to determine it uniquely.
 The forward-transform identity is also recorded by Vladimir Reshetnikov
 in A075272 (Nov 20 2015).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

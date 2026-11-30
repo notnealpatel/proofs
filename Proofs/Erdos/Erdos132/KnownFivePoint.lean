@@ -1,5 +1,9 @@
-import Erdos.Erdos132.TwoInteriorCircle
-import Mathlib.Tactic
+module
+
+public import Erdos.Erdos132.TwoInteriorCircle
+public import Mathlib.Tactic
+
+public section
 
 set_option autoImplicit false
 

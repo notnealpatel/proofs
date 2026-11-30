@@ -1,6 +1,10 @@
-import Erdos.Erdos132.CircleRotation
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Data.Finset.Sort
+module
+
+public import Erdos.Erdos132.CircleRotation
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import Mathlib.Data.Finset.Sort
+
+public section
 
 set_option autoImplicit false
 

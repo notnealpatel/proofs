@@ -1,5 +1,9 @@
-import Combinatorics.PermutationOverlapBound
-import Combinatorics.PermutationEndpointCounting
+module
+
+public import Combinatorics.PermutationOverlapBound
+public import Combinatorics.PermutationEndpointCounting
+
+@[expose] public section
 
 set_option autoImplicit false
 

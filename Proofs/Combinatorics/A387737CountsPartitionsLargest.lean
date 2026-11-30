@@ -19,7 +19,11 @@ and `ν_1` is automatic except when `j = 1` and `a - μ_1 ≤ 1`.  That leaves
 exactly one partition, `(⌈n/2⌉, ⌊n/2⌋)`, which is counted by A387737 and not by
 A387736.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Combinatorics.RetainedMoment
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Data.ZMod.Basic
+module
+
+public import Combinatorics.RetainedMoment
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Data.ZMod.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

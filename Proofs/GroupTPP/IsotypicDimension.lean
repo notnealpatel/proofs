@@ -1,4 +1,8 @@
-import GroupTPP.CharDegreesBranching
+module
+
+public import GroupTPP.CharDegreesBranching
+
+public section
 
 set_option autoImplicit false
 

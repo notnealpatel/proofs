@@ -1,4 +1,8 @@
-import Combinatorics.ChordalBasics
+module
+
+public import Combinatorics.ChordalBasics
+
+@[expose] public section
 
 set_option autoImplicit false
 

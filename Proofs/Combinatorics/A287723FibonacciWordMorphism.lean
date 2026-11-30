@@ -23,7 +23,11 @@ The proof proceeds as follows:
    A287722 at 0-indexed positions `p + 2(j-1), …, p + 2(j-1) + 2`; the
    bound `(p+1)·alpha < j < (p+2)·alpha` then gives the conjecture.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

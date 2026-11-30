@@ -19,7 +19,11 @@ of the bits `floor(3^k/2^n) mod 2`. Both divisibility exponents are exact.
 4. Applying step 1 twice, the column has period `2h`, so A037096's polynomial
    is `(1 + x^(2h)) P_n = (x+1)^(2h) P_n`, with exact exponent `3h - 1`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

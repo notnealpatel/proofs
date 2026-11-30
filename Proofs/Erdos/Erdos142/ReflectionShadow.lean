@@ -16,8 +16,12 @@
     count is at most `A.card`.
 -/
 
-import Mathlib.Combinatorics.Additive.AP.Three.Defs
-import Mathlib.Tactic
+module
+
+public import Mathlib.Combinatorics.Additive.AP.Three.Defs
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -18,7 +18,11 @@ family with sum `S ≥ k ≥ 1` leaves the slack
 `(x - 1)(kS - 2k + 1) + (k - 1)(S - k) + (k - 1)(k - 2)`, which is
 nonnegative since `kS - 2k + 1 ≥ (k - 1)^2`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

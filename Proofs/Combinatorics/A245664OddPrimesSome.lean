@@ -9,7 +9,11 @@ OEIS A059756 (M. F. Hasler, 2014): partition the primes below `m` into
 `P1, P2` so every positive composition `n1 + n2 = m` has a prime of `P1`
 dividing `n1` or a prime of `P2` dividing `n2`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

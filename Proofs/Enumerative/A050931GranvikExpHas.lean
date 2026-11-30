@@ -12,7 +12,11 @@ Characters modulo 3 turn the divisor sum into Euler products. A prime
 congruent to 1 modulo 6 kills both products; otherwise the imaginary
 part of the relevant product is nonzero.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

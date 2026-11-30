@@ -3,8 +3,12 @@ Rank-window costs for the least-root visibility rule. All geometric and cost
 inequalities use integers; only finite cardinalities use natural subtraction.
 No mean-height or asymptotic bound is asserted.
 -/
-import Combinatorics.A400000RankedWitness
-import Combinatorics.A400000WeightedRankCost
+module
+
+public import Combinatorics.A400000RankedWitness
+public import Combinatorics.A400000WeightedRankCost
+
+@[expose] public section
 
 set_option autoImplicit false
 

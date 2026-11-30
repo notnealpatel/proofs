@@ -1,5 +1,9 @@
-import Erdos.Erdos64.TriangleIncidenceLocal
-import Erdos.Erdos64.TriangleIncidenceModel
+module
+
+public import Erdos.Erdos64.TriangleIncidenceLocal
+public import Erdos.Erdos64.TriangleIncidenceModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

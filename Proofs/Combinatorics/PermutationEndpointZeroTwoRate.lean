@@ -1,6 +1,10 @@
-import Combinatorics.PermutationEndpointZeroTwoExact
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Combinatorics.PermutationEndpointZeroTwoExact
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+public section
 
 set_option autoImplicit false
 

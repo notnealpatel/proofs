@@ -15,7 +15,11 @@ with D(G) = 2|G|?", https://mathoverflow.net/questions/54851, has positive
 examples due to F. Brunault. Those examples and `D(C_n) = σ(n)` (needed for
 the converse for cyclic groups of perfect order) are not formalized here.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

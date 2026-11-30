@@ -15,7 +15,11 @@ with the same `α` and modulus excludes 17 terms, hence proves the existential
 19-term statement and non-3-accessibility. The lower bound of 2-accessibility
 (Landman–Robertson, 2007) is not formalized; no equality `doa(F)=2` is proved here.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -17,8 +17,12 @@ for fractional `x`.
 * Even `n = 2m`: the ratio is `a(m)`, integral by Landau's criterion with
   `j = ⌊120y⌋` and `⌊j/6⌋ + ⌊j/120⌋ - ⌊j/12⌋ - ⌊j/15⌋ - ⌊j/40⌋ ≥ 0`.
 -/
-import Mathlib
-import Combinatorics.A295431BalaGamma
+module
+
+public import Mathlib
+public import Combinatorics.A295431BalaGamma
+
+@[expose] public section
 
 set_option autoImplicit false
 

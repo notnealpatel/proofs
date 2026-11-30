@@ -2,9 +2,13 @@
   BilinearComplexity/BorderRankCompression — polynomial-closure preservation
   under coordinate pullbacks and factorwise linear contractions.
 -/
-import BilinearComplexity.BorderRank
-import BilinearComplexity.MatMulMono
-import BilinearComplexity.RankCalculus
+module
+
+public import BilinearComplexity.BorderRank
+public import BilinearComplexity.MatMulMono
+public import BilinearComplexity.RankCalculus
+
+@[expose] public section
 
 set_option autoImplicit false
 

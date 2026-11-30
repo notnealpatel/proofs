@@ -1,4 +1,6 @@
-import NumberComplexity.AdditionChain
+module
+
+public import NumberComplexity.AdditionChain
 
 /-!
 # Brauer chains
@@ -8,6 +10,8 @@ head is the previous head plus an existing member. Positive endpoints are
 realizable; at zero the shortest length is the empty-infimum value, not a
 chain length.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

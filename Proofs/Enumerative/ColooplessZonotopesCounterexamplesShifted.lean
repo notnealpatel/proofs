@@ -17,7 +17,11 @@ are proved, not the paper's optimized-gap equalities or other dimensions.
 Exact cell certificates cover all real times, using integer velocities and
 translation periodicity.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 /- The three certificate checks are each a deep kernel reduction.  Elaborated

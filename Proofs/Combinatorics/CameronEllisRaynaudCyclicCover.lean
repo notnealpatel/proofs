@@ -17,7 +17,11 @@ submodule `U`, then `U = ⊤`; this holds over any ring, without finite dimensio
 The proof of (A) descends along the images of `(T - 1)^j`. The other half
 of the paper's corollary, `h_2(n) = 1 ↔ n = 3`, is not formalized here.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

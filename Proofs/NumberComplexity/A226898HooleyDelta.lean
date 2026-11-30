@@ -22,7 +22,11 @@ any window and `Δ(n) ≤ τ(n / p^{v_p(n)}) = τ(n)/(v_p(n)+1) ≤ τ(n)/2`.
 Otherwise `n = 2^k` with `k ≥ 3`; a window holds at most two powers of `2`
 since `e < 4`, and `τ(2^k) = k + 1 ≥ 4`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

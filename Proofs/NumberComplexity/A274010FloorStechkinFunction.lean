@@ -7,7 +7,11 @@ as `a(n) = τ(n)+τ(n-1)-2` for `n ≥ 2`. The key lemma identifies the counted
 The proof also yields Stechkin's criterion that `n-1` is prime iff
 `a(n) = τ(n)`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

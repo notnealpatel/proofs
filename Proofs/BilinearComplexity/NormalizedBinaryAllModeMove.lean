@@ -1,4 +1,8 @@
-import BilinearComplexity.NormalizedBinaryModePermutation
+module
+
+public import BilinearComplexity.NormalizedBinaryModePermutation
+
+@[expose] public section
 
 set_option autoImplicit false
 

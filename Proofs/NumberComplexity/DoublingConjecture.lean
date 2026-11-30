@@ -7,8 +7,10 @@
 
   AI disclosure: produced with AI assistance (see Proofs/README).
 -/
-import Mathlib
-import NumberComplexity.IntComplexity
+module
+
+public import Mathlib
+public import NumberComplexity.IntComplexity
 
 /-!
 # `‖2^a‖ = 2a` — the powers-of-two hypothesis (Guy F26)
@@ -152,6 +154,8 @@ which this campaign's term language does not carry.
 statement below about `2 ^ a` carries the guard `1 ≤ a` — exactly the guard
 of the source ("For all $a\geq 1$").  `Real.logb 3 n` is guarded by `1 ≤ n`.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

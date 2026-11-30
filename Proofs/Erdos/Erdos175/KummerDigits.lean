@@ -98,10 +98,14 @@
   No `native_decide`, no `axiom`, and no `sorry` are used.
 -/
 
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Mathlib.Data.Nat.Choose.Central
-import Mathlib.Data.Nat.Digits.Lemmas
-import Mathlib.Data.List.GetD
+module
+
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Mathlib.Data.Nat.Choose.Central
+public import Mathlib.Data.Nat.Digits.Lemmas
+public import Mathlib.Data.List.GetD
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -12,7 +12,11 @@ For the construction, factor `n = qm` with `q` dividing a power of 10 and
 `m` coprime to 10, form a palindrome containing `n`, then repeat it using
 Euler's theorem to ensure divisibility by `m`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -18,7 +18,11 @@ Then `K = V ⋊ S₃` has order 150, and `N = V ⋊ ⟨r⟩` is nonabelian and n
 of order 75 and index 2. The group `K` has 60 elements of order at least 10,
 whereas `N × (K ⧸ N)` has at most 24, excluding a dominating bijection.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

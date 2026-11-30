@@ -25,7 +25,11 @@ poset is a union of zero chains (the same convention as the repository's
 * `dilworth_iff` — every antichain has at most `w` elements iff `s` is a union
   of `w` chains; i.e. the width equals the minimum number of covering chains.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

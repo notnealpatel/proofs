@@ -15,7 +15,11 @@ monic gcd is `1` exactly when the two polynomials are coprime.  The proof
 passes to `AlgebraicClosure K`, where non-coprimality yields a common root,
 translates the root of `f^(d-1)` to the origin, and eliminates.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -19,7 +19,11 @@ A finite certificate proves the result:
   so `n - 1 = -1` at `n = 0` (the entry's `a(0) = 9` uses `(-1)^9 = -1`).
 * "composite" is `1 < k ∧ ¬ k.Prime`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

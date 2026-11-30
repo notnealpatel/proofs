@@ -1,4 +1,8 @@
-import Erdos.Erdos64.SubcubicFunnelLocal
+module
+
+public import Erdos.Erdos64.SubcubicFunnelLocal
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace Erdos64.SubcubicFunnel

@@ -8,7 +8,11 @@ formulas hold for `n ≥ 10`, and Barker's recurrence holds for `n > 17`.
 The proof shows that `b(i) = F(i+2) + 2i F(i+1)` is never Fibonacci for
 `i ≥ 5`, supplying the freshness condition in the greedy induction.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

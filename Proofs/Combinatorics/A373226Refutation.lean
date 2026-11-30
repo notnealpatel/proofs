@@ -15,7 +15,11 @@ The shifted identity `a(2n+1) = A151907(n+1)` fails at `n = 8`:
 (`oddTerms_ne_A151907_shift`). The growth and scaling conjectures
 in the entry are not addressed.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,6 @@
-import Combinatorics.A400000RecordPacking
+module
+
+public import Combinatorics.A400000RecordPacking
 
 /-!
 # Sublinear total guaranteed reset length for A400000
@@ -8,6 +10,8 @@ Consequently every nonnegative natural weight sublinear in height has total
 weight `o(N)` on these records. No average-height hypothesis is used.
 The namespace preserves the API of the retained research definitions.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

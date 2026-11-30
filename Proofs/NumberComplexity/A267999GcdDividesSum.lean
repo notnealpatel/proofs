@@ -13,7 +13,11 @@ OEIS A267999: for `n > 1`, `gcd(n,2^n-2) = 1` implies
    `2 Σ_{k ≤ n} k^n ≡ n^2 Σ_{k ≤ n} k^(n-1) ≡ 0 (mod n^3)`; since n is odd,
    `n^3 ∣ Σ_{k ≤ n} k^n`, and dropping `n^n` gives the claim.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

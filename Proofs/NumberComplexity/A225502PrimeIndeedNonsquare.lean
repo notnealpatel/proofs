@@ -16,7 +16,11 @@ since `u ≥ 2`.  (This is the squared-Pell construction
 `X = u' + d v'`, `Y = u' + v'` with `(u', v') = (u, v)²`, written out:
 `X = 2k + 1`, `Y = 2m + 1`.)
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

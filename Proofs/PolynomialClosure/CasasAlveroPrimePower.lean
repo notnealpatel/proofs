@@ -25,7 +25,11 @@ polynomial to be `X ^ (p ^ k)`, a contradiction. Applying this over the algebrai
 closure shows that all roots coincide; the common root descends using
 `a = -a_{d-1}/d`.
 -/
-import NumberComplexity.CasasAlveroDegreeFour
+module
+
+public import NumberComplexity.CasasAlveroDegreeFour
+
+public section
 
 set_option autoImplicit false
 

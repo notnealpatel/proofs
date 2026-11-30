@@ -1,9 +1,16 @@
-import BilinearComplexity.FieldRankOne
-import Mathlib.Algebra.CharP.Two
-import Mathlib.Data.Finset.Card
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+
+public import BilinearComplexity.FieldRankOne
+public import Mathlib.Algebra.CharP.Two
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+meta import BilinearComplexity.FieldRankOne
+meta import Mathlib.Algebra.CharP.Two
+meta import Mathlib.Data.Finset.Card
+
+@[expose] public section
 
 set_option autoImplicit false
 

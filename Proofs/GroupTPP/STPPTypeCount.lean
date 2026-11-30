@@ -1,8 +1,12 @@
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Data.Nat.Choose.Multinomial
-import Mathlib.Logic.Equiv.Basic
-import Mathlib.Logic.Equiv.Sum
+module
+
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Logic.Equiv.Basic
+public import Mathlib.Logic.Equiv.Sum
+
+public section
 
 set_option autoImplicit false
 

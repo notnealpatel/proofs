@@ -13,7 +13,11 @@ pairwise distinct letters; its six strict orders give the six listed patterns.
 This correspondence is not a separate bridge to a paper pattern datatype.
 The decomposition uses a leading constant block or a nontrivial binary Dyck word.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 open List

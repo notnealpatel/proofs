@@ -10,7 +10,11 @@ The sum is the entry's first FORMULA and defines a352654 here.
 Its identification with the Legendre-polynomial NAME is not proved;
 the formal result is the pair of coefficient identities for the explicit sum.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

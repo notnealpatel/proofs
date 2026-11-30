@@ -13,7 +13,11 @@ index is obtained as `Nat.count Nat.Prime 653 + 1`, not evaluated.
   and below `4571` those primes are only `653` and `2609`; the remaining
   candidates `653 r` (`r ≤ 6`) and `2609` have totient not divisible by `3`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

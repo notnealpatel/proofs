@@ -9,7 +9,11 @@ taken in `ℤ`, and the sum identity is in `ℤ`. Both sides vanish for `n ≤ 1
 The carry criterion reduces to an even quotient; swapping the finite
 hyperbola sum gives Quet's count.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

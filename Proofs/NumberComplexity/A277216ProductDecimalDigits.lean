@@ -15,7 +15,11 @@ Let `P(m)` be the product of the decimal digits of `m` and suppose `P(σ n) = n`
 4. A kernel `decide` (no `native_decide`) over the 28075 seven-smooth `n ≤ 9^15`, split by
    the exponent of `2` into 48 checks, finds only `n = 1` and `n = 210`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 -- The 48 kernel checks below are elaborated sequentially to bound peak memory.

@@ -17,7 +17,11 @@ Parts (1) and (2) are true and proved below (`a229989_rises_infinite`,
 `a(n) = c(⌊3n/2⌋ + 1) - c(⌊n/2⌋)`; the step at `n = 2k` is `[3k+1 prime]` and
 the step at `n = 2k+1` is `[3k+2 prime] + [3k+3 prime] - [k prime]`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

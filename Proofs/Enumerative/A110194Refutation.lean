@@ -9,7 +9,11 @@ The proposed decomposition from source index 5 into blocks 1,1,4 and
 where neither block fits; the fourteenth parse step fails.
 No general prime-gap/run-length theorem is claimed.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

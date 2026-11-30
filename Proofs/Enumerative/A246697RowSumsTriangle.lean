@@ -7,7 +7,11 @@ defined triangle A246696 is `(2n³+6n²+9n+4+n(-1)^n)/4` in `ℚ`.
 The recurrence with signature `(2,1,-4,1,2,-1)` follows over `ℤ`.
 The proof sums the two interleaved arithmetic progressions in each row.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import BilinearComplexity.BooleanRankProbability
-import Mathlib.Tactic.Ring
+module
+
+public import BilinearComplexity.BooleanRankProbability
+public import Mathlib.Tactic.Ring
+
+public section
 
 set_option autoImplicit false
 

@@ -8,8 +8,12 @@ For prime `p` and `n ≥ 1`, the sum `Σ_k k^n k! S₂(n,k)` satisfies
 least period; minimality is not claimed. The index restriction is essential:
 the periodicity need not extend to `n = 0`.
 -/
-import Mathlib
-import Enumerative.A064618ModEventuallyPeriodic
+module
+
+public import Mathlib
+public import Enumerative.A064618ModEventuallyPeriodic
+
+@[expose] public section
 
 set_option autoImplicit false
 

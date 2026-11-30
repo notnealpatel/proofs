@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Wedderburn uniqueness over an algebraically closed field
@@ -54,6 +56,8 @@ algebras over algebraically closed fields.  So are the center glue lemmas
 bridge between them, and no transport of `Subalgebra.center` along an
 `AlgEquiv`).
 -/
+
+@[expose] public section
 
 open Module
 

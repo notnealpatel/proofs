@@ -1,5 +1,9 @@
-import Combinatorics.TreeClusterIrreducibility
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+module
+
+public import Combinatorics.TreeClusterIrreducibility
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+
+public section
 
 set_option autoImplicit false
 

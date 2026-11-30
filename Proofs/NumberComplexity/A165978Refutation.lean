@@ -16,7 +16,11 @@ J. Lowell's injectivity conjecture in OEIS A165978 is refuted by
 The sequence keeps the OEIS offset 1: `a 1 = 2`; `a 0` is an unused
 placeholder (`0`) that the conjecture never mentions.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

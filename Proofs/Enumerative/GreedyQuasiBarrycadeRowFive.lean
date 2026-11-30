@@ -1,4 +1,6 @@
-import Enumerative.GreedyQuasiBarrycadeCertificates
+module
+
+public import Enumerative.GreedyQuasiBarrycadeCertificates
 
 /-!
 # Infinite greedy certificate and the fifth-row omission
@@ -8,6 +10,8 @@ The tail proof below excludes earlier sums at every positive length, not only
 at the witness-search bound of those certificates. Combined with uniqueness
 of the reviewed greedy model, it applies to any table satisfying that model.
 -/
+
+public section
 
 set_option autoImplicit false
 

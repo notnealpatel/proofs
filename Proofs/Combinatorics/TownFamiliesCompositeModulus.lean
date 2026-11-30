@@ -31,7 +31,11 @@ the `n + 1` unknowns `μ₀, …, μ_n` have a nonzero integer solution
 descent forces `μ = 0`, a contradiction.  Unlike the paper, this does not
 need the `n + 1` bound nor the rank of the incidence matrix.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

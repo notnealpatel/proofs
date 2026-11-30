@@ -18,8 +18,12 @@ forcing a nonempty zero-sum subsequence; in general
 The multiset predicates `HasDavenportBound` and `ZeroSumFree` come from
 `GroupCount.GaoGeroldingerRefutation`.
 -/
-import Mathlib
-import GroupCount.GaoGeroldingerRefutation
+module
+
+public import Mathlib
+public import GroupCount.GaoGeroldingerRefutation
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -8,7 +8,11 @@ its `k`-fold iterate on Ramanujan's tau is `tau(p) + k`. Thus
 The weaker assertion of infinitely many zeros for `k = 24` is stated
 but not proved; its usual proof uses multiplicativity of tau.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option Elab.async false

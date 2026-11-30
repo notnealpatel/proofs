@@ -1,4 +1,8 @@
-import Combinatorics.PermutationTwoAnchorKernel
+module
+
+public import Combinatorics.PermutationTwoAnchorKernel
+
+@[expose] public section
 
 set_option autoImplicit false
 

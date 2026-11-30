@@ -41,7 +41,11 @@ Computational evidence (2026-10-21): brute force over all semigroups with
 and `0` otherwise; the triage enumeration of the full conjecture, extended
 to `F ≤ 31`, finds no violation.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

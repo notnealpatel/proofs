@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.Matrix.Rank
-import BilinearComplexity.Support
+module
+
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import BilinearComplexity.Support
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -14,7 +14,11 @@ so `S ≡ #pairs = (p-1)(p-3) ≡ 3 (mod p)`.  The refutation is proved even for
 Gaussian-integer denominators not divisible by `p` (`mul_S_ne_of_not_dvd_card`),
 so it does not depend on how "denominator prime to `p`" is read.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import Mathlib.Data.Finset.Sort
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Fin.Tuple.NatAntidiagonal
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Fin.Tuple.NatAntidiagonal
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -7,7 +7,11 @@ Here Ω counts prime factors with multiplicity, ω counts distinct prime factors
 (A001221), and Ω-ω is A046660. The guard n ≠ 0 is necessary.
 Dressler–van de Lune give the x+y=1 case cited in the entry.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

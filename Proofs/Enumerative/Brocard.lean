@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # OEIS A146968 / A085692 / A216071 — Brocard's problem, `n! + 1 = m²`
@@ -193,6 +195,8 @@ They are listed as open items in the lane report.
 instance so that the OEIS terms are certified by `decide`.  `BrocardConjecture` is the
 `Prop`-valued statement of the problem; `solutions` is the set of solution pairs.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

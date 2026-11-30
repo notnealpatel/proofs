@@ -1,4 +1,8 @@
-import Erdos.Erdos64.TwoCubicClawCentersAuxiliaryRestoration
+module
+
+public import Erdos.Erdos64.TwoCubicClawCentersAuxiliaryRestoration
+
+@[expose] public section
 
 set_option autoImplicit false
 

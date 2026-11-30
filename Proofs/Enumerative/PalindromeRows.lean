@@ -1,4 +1,8 @@
-import Enumerative.PalindromeRowsBijection
+module
+
+public import Enumerative.PalindromeRowsBijection
+
+@[expose] public section
 
 set_option autoImplicit false
 

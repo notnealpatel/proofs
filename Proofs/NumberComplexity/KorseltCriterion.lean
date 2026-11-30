@@ -23,7 +23,11 @@ Carmichael lambda function, a different notion.
 
 Date: 2026-10-21.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

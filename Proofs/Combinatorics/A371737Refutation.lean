@@ -16,12 +16,16 @@ Part (1) is not refuted here. Both parts are restricted below to `n ≥ 1`;
 the literal part (1) also fails at `n = 0`, since A371737(0) = 0 but
 0 is not in A327782.
 -/
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Data.Set.Card
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.Order.Partition.Finpartition
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Data.Set.Card
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+public import Mathlib.Order.Partition.Finpartition
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 set_option autoImplicit false
 

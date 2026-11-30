@@ -9,7 +9,11 @@ to `n > 2`: at `n = 2` the value is 2, not 3.
 The lower bound uses double counting on the largest values of the cycle;
 the upper bound uses the zigzag arrangement `1, n, 2, n-1, 3, ...`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

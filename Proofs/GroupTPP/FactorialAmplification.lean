@@ -1,4 +1,8 @@
-import Mathlib.Analysis.SpecialFunctions.Stirling
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Stirling
+
+public section
 
 set_option autoImplicit false
 

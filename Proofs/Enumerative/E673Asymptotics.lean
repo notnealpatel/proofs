@@ -14,7 +14,11 @@ asymptotic equivalent. For positive `n`, the imported pointwise bound
 `τ(n/m)/m ≤ G(n)` also requires `m ∣ n` and `2 ≤ m`: the unguarded version
 fails at `m=1`, `n=7`.
 -/
-import Enumerative.E673
+module
+
+public import Enumerative.E673
+
+public section
 
 set_option autoImplicit false
 

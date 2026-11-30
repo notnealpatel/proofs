@@ -1,4 +1,6 @@
-import Enumerative.HegartyPermutation
+module
+
+public import Enumerative.HegartyPermutation
 
 /-!
 # Hegarty's three-eighths bound for OEIS A094870
@@ -15,6 +17,8 @@ the values excluded from `Y ∪ Z` below `n/2` must have parity *opposite* to `n
 `Y` exceed `n/2`, while all values in `Z` have the same parity as `n`.  The printed word
 “same” cannot imply the asserted estimate.  The proof below uses the corrected statement.
 -/
+
+public section
 
 set_option autoImplicit false
 

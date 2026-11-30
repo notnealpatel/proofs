@@ -1,5 +1,9 @@
-import Erdos.Erdos64.TwoCubicClawCentersCycleRestoration
-import Erdos.Erdos64.TwoCubicClawCentersAuxiliaryContraction
+module
+
+public import Erdos.Erdos64.TwoCubicClawCentersCycleRestoration
+public import Erdos.Erdos64.TwoCubicClawCentersAuxiliaryContraction
+
+@[expose] public section
 
 set_option autoImplicit false
 

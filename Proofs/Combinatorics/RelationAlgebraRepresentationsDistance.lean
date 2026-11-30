@@ -26,7 +26,11 @@ cycle is witnessed over every edge of the prescribed colour.
   off the diagonal, every triangle allowed, every mandatory cycle witnessed on
   every edge, and every atom used (atoms are nonzero).
 -/
-import Mathlib.Data.Fintype.Card
+module
+
+public import Mathlib.Data.Fintype.Card
+
+@[expose] public section
 
 set_option autoImplicit false
 

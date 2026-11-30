@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
 
 /-! Integer gaps and growth for the depth-dependent ternary clearance family. -/
+
+@[expose] public section
 set_option autoImplicit false
 
 namespace Candidates.A400000ClearanceCounterfamily

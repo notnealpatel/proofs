@@ -9,7 +9,11 @@ At `m = 1` both sums are empty and even, so the lower bound is necessary.
 For `g = gcd(k,m) > 1`, the two divisors are `g/minFac g` and `minFac g`.
 Their parities reduce the claim to counting multiples of 2 and 4.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

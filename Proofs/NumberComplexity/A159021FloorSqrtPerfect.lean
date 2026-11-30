@@ -16,7 +16,11 @@ block and vanishes exactly at block `2m`.  So the next square after `m^2` is
 `(2m)^2`, reached `2m + 1` steps later.  Starting from `a(6) = 49 = 7^2` and
 checking `a(0..5)` directly gives the claim.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

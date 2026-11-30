@@ -7,7 +7,11 @@ Multiplicativity proves the coprime case. If `n = 5^k m`, `k ≥ 1`,
 `5 ∤ m`, then `σ(5^(k+1)) = 5σ(5^k)+1 < 6σ(5^k)`.
 Positivity is necessary: at `n = 0` both sums are `0`, but `5 ∣ 0`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -21,10 +21,14 @@ and fractional factorials mean `x! = Γ(x+1)`.
 * `n = 2m` and `n = 3m`: the ratios equal `a(m)` (`halfRatio_two_mul`,
   `thirdRatio_three_mul`).
 -/
-import Mathlib
-import Combinatorics.A295431BalaGamma
-import Combinatorics.A295470Bala
-import Combinatorics.A295437BalaJunBoth
+module
+
+public import Mathlib
+public import Combinatorics.A295431BalaGamma
+public import Combinatorics.A295470Bala
+public import Combinatorics.A295437BalaJunBoth
+
+@[expose] public section
 
 set_option autoImplicit false
 

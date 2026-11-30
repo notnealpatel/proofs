@@ -1,4 +1,8 @@
-import BilinearComplexity.NormalizedBinaryAllModeMoveData
+module
+
+public import BilinearComplexity.NormalizedBinaryAllModeMoveData
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import Combinatorics.ElementaryLoomisWhitneyStability
+module
+
+public import Combinatorics.ElementaryLoomisWhitneyStability
+
+public section
 
 set_option autoImplicit false
 

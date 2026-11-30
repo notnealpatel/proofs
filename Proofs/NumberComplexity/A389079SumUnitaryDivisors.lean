@@ -14,7 +14,11 @@ U(r²)/r² ≤ ∏(1 + 1/q²) ≤ 4/3 (telescoping ∑_{odd q ≥ 3} 1/q² ≤ 1
 S(r²)/r² ≤ (4/9)^ω(r), with the case ω(r) = 1 done directly.  Part (ii) is
 an explicit check of the one- and two-prime cases.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

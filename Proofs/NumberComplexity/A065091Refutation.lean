@@ -14,7 +14,11 @@ theorem: modulo each prime factor `q` of `m`, Fermat's little theorem
 to `18` (for `q = 10429`), and periodicity of `k ↦ k^e` modulo `q` reduces the
 sum to at most `10429` terms, which the kernel evaluates.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 -- Elaborate the large finite sums sequentially:

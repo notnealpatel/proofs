@@ -14,7 +14,11 @@ Fibonacci Quart. 33 (1995).
   when `3 ∣ F(m)` the cofactor has 3-adic valuation exactly `1`.
 * Induction on the exponent `e` in `n = 3^e k`, `3 ∤ k`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

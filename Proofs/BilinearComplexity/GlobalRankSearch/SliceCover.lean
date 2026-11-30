@@ -5,8 +5,12 @@
   This file is exploratory. It tests the foundational equivalence needed by
   the global slice-incidence search before any API is promoted to the library.
 -/
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import BilinearComplexity.Basic
+module
+
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import BilinearComplexity.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

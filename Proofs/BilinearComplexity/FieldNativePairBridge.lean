@@ -1,8 +1,15 @@
-import BilinearComplexity.FieldNativePath
-import BilinearComplexity.FieldTernaryFiveCircuitPair
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.Ring
+module
+
+public import BilinearComplexity.FieldNativePath
+public import BilinearComplexity.FieldTernaryFiveCircuitPair
+public import Mathlib.LinearAlgebra.Span.Basic
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.Ring
+meta import BilinearComplexity.FieldNativePath
+meta import BilinearComplexity.FieldTernaryFiveCircuitPair
+meta import Mathlib.LinearAlgebra.Span.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,6 @@
-import GroupCount.Structures
+module
+
+public import GroupCount.Structures
 
 /-!
 # `gnu n`: groups of order `n` up to isomorphism (OEIS A000001)
@@ -99,6 +101,8 @@ piece of work and is not attempted here.
 * J. H. Conway, H. Dietrich, E. A. O'Brien, *Counting groups: gnus, moas and other
   exotica*, Math. Intelligencer 30 (2008) — the source of the name `gnu(n)`.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

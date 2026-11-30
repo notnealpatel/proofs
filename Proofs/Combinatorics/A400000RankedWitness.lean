@@ -3,7 +3,11 @@ A finite nested-set selection lemma used by the ranked visibility argument.
 At rank `p`, exactly `p` values have already been chosen, while `s p`
 contains strictly more than `p` values.
 -/
-import Combinatorics.A400000GreedyVisibility
+module
+
+public import Combinatorics.A400000GreedyVisibility
+
+public section
 
 set_option autoImplicit false
 

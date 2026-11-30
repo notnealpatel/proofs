@@ -1,4 +1,8 @@
-import Enumerative.GreedyQuasiBarrycadeRowFive
+module
+
+public import Enumerative.GreedyQuasiBarrycadeRowFive
+
+@[expose] public section
 
 set_option autoImplicit false
 

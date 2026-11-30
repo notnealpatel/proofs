@@ -8,9 +8,13 @@
   required by `PhasePartition`.
 -/
 
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.NumberTheory.DiophantineApproximation.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.NumberTheory.DiophantineApproximation.Basic
+public import Mathlib.Tactic
+
+public section
 
 set_option autoImplicit false
 

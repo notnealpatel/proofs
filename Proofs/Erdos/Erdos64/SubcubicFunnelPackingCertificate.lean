@@ -1,4 +1,8 @@
-import Erdos.Erdos64.SubcubicFunnelH7
+module
+
+public import Erdos.Erdos64.SubcubicFunnelH7
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 4096

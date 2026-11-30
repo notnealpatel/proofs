@@ -18,7 +18,11 @@ Generations are 0-based: `gen k` is the entry's `g(k+1)`.  `prefixS N` is the co
 position of `2n-1` in `S` is `a(n)`" is stated as: for every `N ≥ n`, `2n-1` occurs in
 `prefixS N` and its 0-based `List.idxOf` there is `a(n) - 1`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

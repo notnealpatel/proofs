@@ -1,7 +1,11 @@
-import GroupTPP.CharDegreesRestriction
-import GroupTPP.CharDegreesMultiplicity
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.Data.ENat.BigOperators
+module
+
+public import GroupTPP.CharDegreesRestriction
+public import GroupTPP.CharDegreesMultiplicity
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.Data.ENat.BigOperators
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Erdos.EUnitaryP1TwelveObstruction
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
+module
+
+public import Erdos.EUnitaryP1TwelveObstruction
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+
+public section
 set_option autoImplicit false
 namespace EUnitaryP1
 

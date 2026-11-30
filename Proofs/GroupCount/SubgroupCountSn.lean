@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # A005432: subgroups of `Sₙ`, and Pyber's claim that the lower bound is the truth
@@ -146,6 +148,8 @@ what the `∃ e` encoding means.
 
 No part of any of these papers is formalized here.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

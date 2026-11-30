@@ -1,4 +1,6 @@
-import Erdos.Erdos64.UniqueCubicClawCenter
+module
+
+public import Erdos.Erdos64.UniqueCubicClawCenter
 
 /-!
 Canonical maximal-clique root certificates for claw-free, induced-diamond-free graphs
@@ -7,6 +9,8 @@ The standard bag description is due to Cygan et al., arXiv:1503.00704,
 `kernel.tex`, lines 8–44: bags are maximal cliques and singleton simplicial bags.
 Here nonsimpliciality excludes the latter. No bound on clique size is imposed.
 -/
+
+public section
 
 set_option autoImplicit false
 

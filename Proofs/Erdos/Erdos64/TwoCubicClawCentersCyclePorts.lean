@@ -1,5 +1,9 @@
-import Erdos.Erdos64.TwoCubicClawCentersMatching
-import Erdos.Erdos64.UniqueCubicClawCenterCycleIndex
+module
+
+public import Erdos.Erdos64.TwoCubicClawCentersMatching
+public import Erdos.Erdos64.UniqueCubicClawCenterCycleIndex
+
+@[expose] public section
 
 set_option autoImplicit false
 

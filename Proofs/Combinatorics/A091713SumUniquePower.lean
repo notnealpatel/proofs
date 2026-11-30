@@ -21,7 +21,11 @@ and existence by Picard iteration.  Over `ZMod 2`, `B = X / (1 - X)` satisfies
 commutes with substitution (`PowerSeries.map_subst`), so the reduction of `A` is
 `B` by uniqueness, and every coefficient `a(n)`, `n ≥ 1`, is `1` mod 2.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

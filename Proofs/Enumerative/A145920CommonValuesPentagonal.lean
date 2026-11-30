@@ -9,7 +9,11 @@ For `k ≥ 0`, `a(k+1)=C(floor((3k+5)/2),4)`; this yields both Mathar formulas.
 The recurrence is stated from index 10. The generating-function quotient
 is expressed by multiplication in `ℤ⟦X⟧`, whose denominator has constant term 1.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

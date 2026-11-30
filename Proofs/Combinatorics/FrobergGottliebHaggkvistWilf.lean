@@ -36,7 +36,11 @@ where `s` is the largest element of `S` with `g + s ∉ S`; then `g + s` is
 pseudo-Frobenius and `s < f`, and `g ↦ (s, g + s)` is injective, so the number of
 gaps is at most `n t`, while `f + 1 = n + #gaps`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

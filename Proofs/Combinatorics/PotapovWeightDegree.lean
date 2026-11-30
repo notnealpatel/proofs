@@ -39,7 +39,11 @@ coefficient (`0` for the zero function, where the inequality is trivial).
   `univ \ T` vanishes, and summing these over `T ⊆ w` counts `x ∈ S` with
   multiplicity `2 ^ #(w \ x)`, which is odd exactly when `w ⊆ x`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

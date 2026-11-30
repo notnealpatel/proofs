@@ -1,7 +1,11 @@
-import BilinearComplexity.SchemeReplacement
-import Mathlib.Data.Multiset.Basic
-import Mathlib.Logic.Relation
-import Mathlib.Data.Set.Finite.List
+module
+
+public import BilinearComplexity.SchemeReplacement
+public import Mathlib.Data.Multiset.Basic
+public import Mathlib.Logic.Relation
+public import Mathlib.Data.Set.Finite.List
+
+@[expose] public section
 
 set_option autoImplicit false
 

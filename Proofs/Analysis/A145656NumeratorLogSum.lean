@@ -16,7 +16,11 @@ keeps the natural exponent `n-d` untruncated.
 For `J m = ∫₀¹ x^(2m+1)/(1+x²)^(m+1) dx`, an explicit antiderivative gives
 `J (m+1) = J m - (1/2)^(m+1)/(2(m+1))`, with `J 0 = log 2 / 2`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

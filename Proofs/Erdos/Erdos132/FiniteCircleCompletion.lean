@@ -1,6 +1,10 @@
-import Erdos.Erdos132.CircleRotation
-import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+module
+
+public import Erdos.Erdos132.CircleRotation
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+
+public section
 
 set_option autoImplicit false
 

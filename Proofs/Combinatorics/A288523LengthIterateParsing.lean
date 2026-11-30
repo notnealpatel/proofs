@@ -24,8 +24,12 @@ identity `|seg(σ³ M)| = |seg(σ M)| + 2 |seg M|` gives
 `L(m+3) + 2 = L(m+1) + 2 L(m)` for `m ≥ 1`, which yields the order-4
 recurrence.
 -/
-import Mathlib.Tactic.Linarith
-import Mathlib.Logic.Function.Iterate
+module
+
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Logic.Function.Iterate
+
+@[expose] public section
 
 set_option autoImplicit false
 

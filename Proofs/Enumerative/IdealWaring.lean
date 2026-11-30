@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # A002804: the presumed value of `g(n)` in Waring's problem
@@ -202,6 +204,8 @@ Only the separate archive's `waringAdmissible_idealWaring` and
 `waringG_eq_idealWaring` additionally report `sorryAx`.
 There is no `native_decide`.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

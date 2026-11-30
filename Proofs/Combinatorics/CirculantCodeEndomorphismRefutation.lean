@@ -21,7 +21,11 @@ sends each `x_i` into `{x_j} ∪ {0,1}`.
 * The neural ring is `Fin n → ZMod 2` (functions on the code), `x_i` is the
   function `neuralX n p i` with `x_i(c_k) = 1` iff neuron `i ∈ c_k`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 -- The four kernel-reduction certificates below exhaust thread creation under a

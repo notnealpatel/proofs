@@ -1,4 +1,8 @@
-import Erdos.Erdos64.UniqueCubicClawCenter
+module
+
+public import Erdos.Erdos64.UniqueCubicClawCenter
+
+@[expose] public section
 
 set_option autoImplicit false
 

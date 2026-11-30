@@ -1,4 +1,8 @@
-import Enumerative.ZumkellerDivisorBlocks
+module
+
+public import Enumerative.ZumkellerDivisorBlocks
+
+public section
 
 set_option autoImplicit false
 

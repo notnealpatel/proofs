@@ -12,7 +12,11 @@ although `n` is composite. The implication from primality to divisibility remain
 
 The convention `pillai 0 = 0` is an empty sum; the conjecture uses `1 < n`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

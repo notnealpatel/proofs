@@ -1,6 +1,10 @@
-import Combinatorics.Flex86E1Finite
-import Combinatorics.Flex86E1BlockRestriction
-import Combinatorics.PermutationTwoBlockCounting
+module
+
+public import Combinatorics.Flex86E1Finite
+public import Combinatorics.Flex86E1BlockRestriction
+public import Combinatorics.PermutationTwoBlockCounting
+
+@[expose] public section
 
 set_option autoImplicit false
 

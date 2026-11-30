@@ -33,7 +33,11 @@ number is logarithmic in `k`.
 * `EqCoverable G t` says that `t` equivalence subgraphs cover `E(G)`, and
   `eqNumber G` is the least such `t`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Erdos.Erdos64.UniqueCubicClawCenterCycleExpansion
-import Erdos.Erdos64.UniqueCubicClawCenterCycleCount
+module
+
+public import Erdos.Erdos64.UniqueCubicClawCenterCycleExpansion
+public import Erdos.Erdos64.UniqueCubicClawCenterCycleCount
+
+public section
 
 set_option autoImplicit false
 

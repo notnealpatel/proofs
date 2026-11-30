@@ -1,5 +1,7 @@
-import Enumerative.FubiniPrimePeriod
-import Mathlib.NumberTheory.Multiplicity
+module
+
+public import Enumerative.FubiniPrimePeriod
+public import Mathlib.NumberTheory.Multiplicity
 
 /-!
 # Exact eventual Fubini periods modulo odd prime powers
@@ -22,6 +24,8 @@ nonzero inverse of two modulo `p`. Cancellation is performed in natural
 number divisibility, not in a ring with zero divisors. Finally, induction
 and gcd closure exclude every smaller eventual period.
 -/
+
+public section
 
 set_option autoImplicit false
 open Finset

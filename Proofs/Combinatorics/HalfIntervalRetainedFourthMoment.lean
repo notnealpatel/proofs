@@ -1,5 +1,9 @@
-import Combinatorics.AffineRetainedFourier
-import Combinatorics.HalfIntervalFourierWeight
+module
+
+public import Combinatorics.AffineRetainedFourier
+public import Combinatorics.HalfIntervalFourierWeight
+
+public section
 
 set_option autoImplicit false
 

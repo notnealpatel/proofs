@@ -15,7 +15,11 @@ Hasler's companion conjecture on the location of the maximizer is not addressed.
 * `φ^(m+1) ≤ 3 F(m+1)` and `F(m+1) ≤ φ^m`; squeeze `log (a n) / n → log φ^2`
   and `φ^2 = (3 + √5)/2`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

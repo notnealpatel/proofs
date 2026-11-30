@@ -12,7 +12,11 @@ For composite `n ≥ 4`, `n ∣ sf(n-1)`, giving the exact Sun determinant
 congruence without parity or Jacobi-symbol assumptions. The prime case
 and the paper's alternating-polynomial Lemma 2.1 are not formalized here.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

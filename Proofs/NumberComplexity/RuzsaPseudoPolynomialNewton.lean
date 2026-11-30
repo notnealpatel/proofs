@@ -10,7 +10,11 @@ A nonzero Newton coefficient satisfies `2^k ≤ (k+1)|a_k|`.
 This module does not prove Ruzsa's growth conjecture, nor the `e-1`
 theorem, which needs the asymptotic `lcm(1,…,k)^{1/k} → e`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

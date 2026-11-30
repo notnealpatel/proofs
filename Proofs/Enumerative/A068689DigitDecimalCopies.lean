@@ -9,7 +9,11 @@ sandwich. Its residue modulo 3003 depends only on `k mod 6`.
 The palindrome digit list makes the little-endian `Nat.ofDigits` convention
 immaterial; at `k = 0` the sandwich is 99.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

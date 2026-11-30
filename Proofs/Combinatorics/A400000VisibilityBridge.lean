@@ -7,7 +7,11 @@ visibility predicate in `A400000GreedyVisibility`. No greedy-prefix assumption
 is needed: consecutive visible neighbors from any observer see one another,
 and every point strictly between them lies strictly below their chord.
 -/
-import Combinatorics.A400000GreedyVisibility
+module
+
+public import Combinatorics.A400000GreedyVisibility
+
+@[expose] public section
 
 set_option autoImplicit false
 

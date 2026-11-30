@@ -57,10 +57,14 @@
     S(F) = F_{n-1,n}  → IsFullShiftOf shifted family
 -/
 
-import Mathlib.Data.Finset.Basic
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Finset.Basic
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -61,7 +61,11 @@ In a binary word the counts of `01` and `10` differ by the last letter, so
 each is `S/2 + O(1)`.  For `t'`, a prefix of length `3q` contains exactly
 `q + #01(t_{3/2}, q)` occurrences of `01`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

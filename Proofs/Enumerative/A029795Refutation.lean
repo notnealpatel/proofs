@@ -7,7 +7,11 @@ would make every sufficiently large integer a member. But `2*10^e` never
 has the same decimal digit set as its cube. The sequence is indexed from `1`.
 The sibling A029797 has a refutation by David A. Corneth (Nov 13 2023).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

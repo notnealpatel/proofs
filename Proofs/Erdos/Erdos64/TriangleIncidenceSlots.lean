@@ -1,7 +1,11 @@
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Range
-import Mathlib.Data.Fintype.Basic
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Range
+public import Mathlib.Data.Fintype.Basic
+public import Lean.Elab.Tactic.Omega
+
+public section
 
 set_option autoImplicit false
 

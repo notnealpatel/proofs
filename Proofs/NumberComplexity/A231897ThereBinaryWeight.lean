@@ -8,7 +8,11 @@ covers `n = 0`. This also gives `a(n) ≤ 2^n-1`.
 
 Binary weight (A000120) is the digit sum `(Nat.digits 2 i).sum`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

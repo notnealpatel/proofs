@@ -1,4 +1,8 @@
-import Erdos.InfinitarySuperperfect
+module
+
+public import Erdos.InfinitarySuperperfect
+
+public section
 
 set_option autoImplicit false
 

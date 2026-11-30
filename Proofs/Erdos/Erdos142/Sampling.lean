@@ -16,7 +16,11 @@
   the asymptotic assertion in Erdős Problem #142.
 -/
 
-import Erdos.Erdos142.ThreeAPCount
+module
+
+public import Erdos.Erdos142.ThreeAPCount
+
+public section
 
 set_option autoImplicit false
 

@@ -17,7 +17,11 @@ subtraction truncation in the recurrence. With `φ = (1+√5)/2`, the error
 `e(n) = a(n+1)-φa(n)` satisfies a contracting recurrence, giving
 `|e(n)| ≤ 9(n+1)` and `|a(n+1)/a(n)-φ| ≤ 18/n` for `n ≥ 1`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

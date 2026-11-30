@@ -17,7 +17,11 @@ so `f(2k-1,k-1,k) = k²-1` for `2 ≤ k`. For `4 ≤ k` this exceeds
 the minimum is `15`, not `14`. `IsKConnected` uses the paper's convention:
 more than `k` vertices, connected after deleting fewer than `k` vertices.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

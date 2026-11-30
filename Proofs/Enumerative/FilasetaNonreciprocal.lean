@@ -15,7 +15,11 @@ Polynomial.reverse agrees with Polynomial.mirror for nonzero constant term.
 The core shows that in F=u*v the factor with constant term prime to p is
 reciprocal, using W=u*reverse(v) and c²-c≥p²-p for nonzero multiples c of p.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,9 @@
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Data.Finset.Max
-import Mathlib.Algebra.Group.Nat.Even
-import Mathlib.Tactic
+module
+
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Algebra.Group.Nat.Even
+public import Mathlib.Tactic
 
 /-!
 # Global divisor-terminal contraction
@@ -13,6 +15,8 @@ this proper image and the support gives strictness; cancellation yields the boun
 No perfect-number identity, primality assumption, or terminal-count theorem is
 formalized here.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

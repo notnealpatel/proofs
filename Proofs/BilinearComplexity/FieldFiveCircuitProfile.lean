@@ -1,8 +1,12 @@
-import BilinearComplexity.FieldContextual
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Module
+module
+
+public import BilinearComplexity.FieldContextual
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Module
+
+@[expose] public section
 
 set_option autoImplicit false
 

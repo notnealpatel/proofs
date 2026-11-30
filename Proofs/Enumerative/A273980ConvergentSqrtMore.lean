@@ -10,7 +10,11 @@ at index 1. Index 0, the convergent `1/1`, is an explicit exception.
 The proof uses Binet's formula and the Pell identity to exclude powers of 10
 as numerators or denominators. The mantissa uses `floor(log_10 s(k))`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

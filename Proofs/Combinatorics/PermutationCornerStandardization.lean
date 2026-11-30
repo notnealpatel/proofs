@@ -1,5 +1,9 @@
-import Combinatorics.PermutationEndpointZeroTwoExact
-import Combinatorics.PermutationBoundaryStandardization
+module
+
+public import Combinatorics.PermutationEndpointZeroTwoExact
+public import Combinatorics.PermutationBoundaryStandardization
+
+@[expose] public section
 
 set_option autoImplicit false
 

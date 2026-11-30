@@ -4,10 +4,14 @@ Same-class terminal case of the reviewed informal bipartite two-defect repair
 This module proves only edge addition between same-color defects, not pruning,
 identification, contraction, the full repair theorem, or E64. No novelty is claimed.
 -/
-import Mathlib.Algebra.Group.Nat.Even
-import Mathlib.Combinatorics.SimpleGraph.Paths
-import Mathlib.Combinatorics.SimpleGraph.Operations
-import Mathlib.Combinatorics.SimpleGraph.Finite
+module
+
+public import Mathlib.Algebra.Group.Nat.Even
+public import Mathlib.Combinatorics.SimpleGraph.Paths
+public import Mathlib.Combinatorics.SimpleGraph.Operations
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+
+@[expose] public section
 
 set_option autoImplicit false
 

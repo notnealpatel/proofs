@@ -1,4 +1,6 @@
-import Enumerative.GreedyQuasiBarrycadeData
+module
+
+public import Enumerative.GreedyQuasiBarrycadeData
 
 /-!
 # Stable finite certificates for the first five greedy rows
@@ -9,6 +11,8 @@ it is not membership testing in a truncated list of forbidden sums.
 The rejection search bound 20 supplies witnesses, not an approximation to the rule.
 The finite computation is isolated from the downstream infinite-tail bridge.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

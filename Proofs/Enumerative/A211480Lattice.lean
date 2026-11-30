@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 The actual three-coin lattice count supporting A211480.
@@ -20,6 +22,8 @@ partition/conjugation bridge is proved in `A211480Support`. The signed-box
 decomposition and residue identity are proved separately in `A211480Signed`
 and `A211480Arithmetic`; the main assertion is assembled in `A211480Claims`.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

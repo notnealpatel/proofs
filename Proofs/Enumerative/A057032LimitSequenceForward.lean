@@ -9,7 +9,11 @@ For `n ≥ 1`, `A057032 n - 1` is prime iff `A057032 n = n+1`;
 for `n ≥ 2`, the latter is equivalent to primality of `n`.
 Tracing positions backwards identifies the process with the divisor descent.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

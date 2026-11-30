@@ -6,7 +6,11 @@ is odd iff `n = 2^k-1`, `k ≥ 0`. Legendre's formula gives
 `v₂(a(n)) = 3(s₂(n+1)-1)`. Integrality is proved prime by prime,
 so natural division is exact.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

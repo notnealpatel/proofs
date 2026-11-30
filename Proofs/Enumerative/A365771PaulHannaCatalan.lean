@@ -7,7 +7,11 @@ if neither n nor n-1 lies in B. For m∈B, a(m+1)≡2, including m=0.
 Thus all three source residue assertions hold. The Catalan quotient formula
 is bridged to the definition; Lucas's theorem supplies the digit criterion.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

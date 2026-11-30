@@ -8,7 +8,11 @@ The proof uses decimal length and the multiplicative order of `10` modulo `p`.
 Bell's separate claim that these are the only possible `x`, refuted in the
 entry by Giovanni Resta (Jul 28 2015), is not formalized.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

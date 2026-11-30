@@ -17,7 +17,11 @@ With `J = ⌊12 n / q⌋`, every Legendre term of `a(n)` at `q = p^i` equals
   zero terms keeps `J ≡ 6 (mod 12)` down to `J = 12 n ≡ 0`, a contradiction.
 Pairwise coprimality of `6`, `6n+1`, `12n-1` assembles the product.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

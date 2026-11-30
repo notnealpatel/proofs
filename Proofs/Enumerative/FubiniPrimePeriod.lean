@@ -1,4 +1,6 @@
-import Enumerative.FubiniMod
+module
+
+public import Enumerative.FubiniMod
 
 /-!
 # Exact eventual periods of Fubini numbers modulo odd primes
@@ -10,6 +12,8 @@ periods, including the zero shift. No novelty is claimed.
 Reference: B. Poonen, *Periodicity of a combinatorial sequence*, Fibonacci
 Quarterly 26 (1988), 70–76, https://www.fq.math.ca/Scanned/26-1/poonen.pdf.
 -/
+
+public section
 
 set_option autoImplicit false
 

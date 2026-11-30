@@ -20,7 +20,11 @@ The Landau and Gamma-bridge lemmas are copied from
 `Proofs/Combinatorics/A295465Bala.lean` (itself following
 `Proofs/Combinatorics/A295431BalaGamma.lean`).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

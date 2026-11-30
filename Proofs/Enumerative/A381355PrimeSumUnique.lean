@@ -8,7 +8,11 @@ Its coefficients and those of `A = XF'/F` are integral. For every `n ≥ 2`,
 `prime(n)` divides the integer coefficient `a(n)`.
 The proof uses prime-power coefficient divisibility and `X(F^p)' = pAF^p`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

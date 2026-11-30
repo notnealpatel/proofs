@@ -1,12 +1,16 @@
-import BilinearComplexity.SchemeReplacement
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Push
-import Mathlib.Tactic.Ring
+module
+
+public import BilinearComplexity.SchemeReplacement
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 set_option autoImplicit false
 

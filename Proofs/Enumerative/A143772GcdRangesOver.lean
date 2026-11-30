@@ -8,7 +8,11 @@ positive even integers; `0` is excluded.
 Odd values divide `3`. Each positive even value is realized using two
 applications of Dirichlet's theorem to construct suitable primes.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

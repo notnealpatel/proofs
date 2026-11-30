@@ -8,8 +8,12 @@
   theorem assumes the currently incompatible package of three representative
   hyperplane lower bounds.
 -/
-import BilinearComplexity.GlobalRankSearch.M3Structural
-import Mathlib.LinearAlgebra.Matrix.StdBasis
+module
+
+public import BilinearComplexity.GlobalRankSearch.M3Structural
+public import Mathlib.LinearAlgebra.Matrix.StdBasis
+
+@[expose] public section
 
 set_option autoImplicit false
 

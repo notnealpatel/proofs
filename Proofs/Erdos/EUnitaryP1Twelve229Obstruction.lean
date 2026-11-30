@@ -1,4 +1,8 @@
-import Erdos.EUnitaryP1TwelveObstruction
+module
+
+public import Erdos.EUnitaryP1TwelveObstruction
+
+public section
 set_option autoImplicit false
 namespace EUnitaryP1
 

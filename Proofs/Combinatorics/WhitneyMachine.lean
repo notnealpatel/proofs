@@ -1,5 +1,9 @@
-import Mathlib.Order.Lattice.Nat
-import Mathlib.Data.List.Basic
+module
+
+public import Mathlib.Order.Lattice.Nat
+public import Mathlib.Data.List.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

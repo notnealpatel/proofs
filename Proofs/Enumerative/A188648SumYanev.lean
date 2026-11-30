@@ -8,7 +8,11 @@ The rational hypergeometric series uses the standard rising-factorial
 normalization, including division by `k!`. It terminates after `n`;
 its kth term is `C(n+k,2k)^2`, and reflecting the index gives the identity.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

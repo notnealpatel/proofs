@@ -1,6 +1,10 @@
-import Combinatorics.NoncommutingCubeWindows
-import Combinatorics.NoncommutingCubeCounting
-import Combinatorics.NoncommutingDenseHalo
+module
+
+public import Combinatorics.NoncommutingCubeWindows
+public import Combinatorics.NoncommutingCubeCounting
+public import Combinatorics.NoncommutingDenseHalo
+
+public section
 
 set_option autoImplicit false
 

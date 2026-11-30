@@ -17,7 +17,11 @@ Given an enhanced induced path `w - x - y - z`, choose `h` with
 path in the integer-power graph. This step holds for arbitrary groups;
 finiteness identifies the natural- and integer-power graphs.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

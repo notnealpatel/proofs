@@ -11,11 +11,15 @@ The definition uses `a(0) = 0`, matching the DATA and the e.g.f.
 The e.g.f. and coefficient identity are proved; the barycentric-subdivision
 counting interpretation is not formalized.
 -/
-import Mathlib.RingTheory.PowerSeries.Exp
-import Mathlib.RingTheory.PowerSeries.Inverse
-import Mathlib.RingTheory.PowerSeries.Substitution
-import Mathlib.Data.ZMod.Basic
-import Enumerative.OrdinaryIntegralEGFComposition
+module
+
+public import Mathlib.RingTheory.PowerSeries.Exp
+public import Mathlib.RingTheory.PowerSeries.Inverse
+public import Mathlib.RingTheory.PowerSeries.Substitution
+public import Mathlib.Data.ZMod.Basic
+public import Enumerative.OrdinaryIntegralEGFComposition
+
+@[expose] public section
 
 set_option autoImplicit false
 

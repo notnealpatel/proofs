@@ -14,7 +14,11 @@ which matches Wilson's computational observation.  The conjecture is read as
 "`L(n)/n!` is a non-integer for only finitely many indices `n ≥ 1`";
 the classification also shows the reading was the opposite of the truth.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

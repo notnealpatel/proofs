@@ -19,7 +19,11 @@ the paper's lower-bound witness `{0,w₂}` needs a second coordinate.
 Definition 1.2 with `x_i` the elements of `S`.  The standard basis vector
 `w_{i+1}` is `Pi.single i 1` (Lean indices start at `0`).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

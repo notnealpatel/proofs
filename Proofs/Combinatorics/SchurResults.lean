@@ -1,6 +1,10 @@
-import Combinatorics.SchurNumbers
-import Combinatorics.SchurFinite
-import Combinatorics.SchurThreeCertificate
+module
+
+public import Combinatorics.SchurNumbers
+public import Combinatorics.SchurFinite
+public import Combinatorics.SchurThreeCertificate
+
+public section
 
 set_option autoImplicit false
 

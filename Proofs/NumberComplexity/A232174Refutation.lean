@@ -7,7 +7,11 @@ the unique representation `66 = 53+13` gives the primes `911` and `13963`.
 This refutes the list, not the positivity claim. Parts (ii) and (iii), the
 positivity claim, and a list enlarged by `66` are not treated.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

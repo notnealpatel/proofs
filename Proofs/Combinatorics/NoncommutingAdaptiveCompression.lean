@@ -1,4 +1,8 @@
-import Combinatorics.NoncommutingSignedCompression
+module
+
+public import Combinatorics.NoncommutingSignedCompression
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -44,7 +44,11 @@ Propagating Lemma B around the cycle gives classes `[w + 4m, w + 4m + 3]`
 for all `m`; if `4 ∤ n` two of them overlap without coinciding, which forces
 a class of span at least `4`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

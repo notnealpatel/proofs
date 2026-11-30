@@ -30,7 +30,11 @@ the `sInf` of the numbers of distinct induced weights over local antimagic
 labelings with `m = |E(G)|`; it is `0` (junk) when no such labeling exists, a
 case excluded for `T₃` by an explicit labeling.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

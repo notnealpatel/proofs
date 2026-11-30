@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -17,7 +17,11 @@ not the converse classification. The paper's missing values
 `F_{j+2t+1}-d` become `Nat.fib(j+2t+2)-d` for Lean indices `i<j`,
 `1 ≤ d ≤ fibSeq i`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

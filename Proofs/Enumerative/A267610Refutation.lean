@@ -10,7 +10,11 @@ each truncated to its light cone. A267700 is defined by the source formula
 The shifted identity `A267610(n)=A267700(n+1)-(n+1)` is proved only for `n ≤ 2`;
 no global shifted identity is proved here.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

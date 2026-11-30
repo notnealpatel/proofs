@@ -10,7 +10,11 @@ Reduction modulo `2π` to the closed band `[π/2, 3π/2]` shows that
 The natural-number result expresses the predecessor as a witness `j`
 with `j+1 = k`, avoiding truncated subtraction; `k = 0` is not a term.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -16,7 +16,11 @@ with multiplicity are proved below.
 * `A143578` is restricted to positive integers (`0 < n`), as in the entry name.
 * `A142591` = composite members: `1 < n ∧ ¬ n.Prime`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

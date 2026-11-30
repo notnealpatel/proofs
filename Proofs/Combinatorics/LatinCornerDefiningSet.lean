@@ -24,7 +24,11 @@ filled cells. This is only the upper-bound half of Theorem B.
   taken in `ℕ`, and `cornerSquare n` is `B_n` restricted to it.
 * `n = 0` is allowed and trivially true; the claim is meaningful for `1 ≤ n`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

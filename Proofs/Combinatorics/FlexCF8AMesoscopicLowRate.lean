@@ -1,6 +1,10 @@
-import Combinatorics.PermutationLowEndpointEventBound
-import Combinatorics.PermutationSameEdgeMovingLimit
-import Combinatorics.PermutationEndpointZeroTwoRate
+module
+
+public import Combinatorics.PermutationLowEndpointEventBound
+public import Combinatorics.PermutationSameEdgeMovingLimit
+public import Combinatorics.PermutationEndpointZeroTwoRate
+
+@[expose] public section
 set_option autoImplicit false
 open PermutationOrderCounting PermutationEndpointCounting PermutationEndpointZeroTwoExact
 

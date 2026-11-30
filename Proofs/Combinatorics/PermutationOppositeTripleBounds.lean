@@ -1,4 +1,8 @@
-import Combinatorics.PermutationEndpointZeroTwoExact
+module
+
+public import Combinatorics.PermutationEndpointZeroTwoExact
+
+@[expose] public section
 
 set_option autoImplicit false
 

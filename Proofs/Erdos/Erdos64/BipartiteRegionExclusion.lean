@@ -1,5 +1,7 @@
-import Erdos.Erdos64.Basic
-import Erdos.Erdos64.BipartiteRepair
+module
+
+public import Erdos.Erdos64.Basic
+public import Erdos.Erdos64.BipartiteRepair
 
 /-!
 # Proper bipartite regions in a vertex-minimal E64 counterexample
@@ -16,6 +18,8 @@ or lower degree bound on the region is assumed: its exceptional vertices may hav
 degree zero or one. This excludes regions only when supplied; it does not force
 such a region to exist. Density and cut-root reductions remain outside this result.
 -/
+
+public section
 
 set_option autoImplicit false
 universe u

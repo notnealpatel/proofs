@@ -1,5 +1,9 @@
-import Erdos.Erdos132.RationalRankThreeEndpoint
-import Erdos.Erdos132.RationalRankThreeIntrinsic
+module
+
+public import Erdos.Erdos132.RationalRankThreeEndpoint
+public import Erdos.Erdos132.RationalRankThreeIntrinsic
+
+public section
 
 set_option autoImplicit false
 

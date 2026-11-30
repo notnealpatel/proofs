@@ -1,4 +1,8 @@
-import Combinatorics.PermutationFiniteIidCore
+module
+
+public import Combinatorics.PermutationFiniteIidCore
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

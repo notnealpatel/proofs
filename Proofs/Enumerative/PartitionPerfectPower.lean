@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # A000041: Zhi-Wei Sun's conjecture that no partition number is a perfect power
@@ -109,6 +111,8 @@ perfect power among `p(0), …, p(60)`.  That run is orientation only; the kerne
 `pow_notMem_a000041Prefix` is what carries proof weight, and it covers exactly the
 pinned prefix.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

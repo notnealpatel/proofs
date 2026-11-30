@@ -4,9 +4,13 @@ The polynomial-method lower bound for finite-field Kakeya sets.
 The positive-dimensional hypothesis is essential: in dimension zero the
 condition on nonzero directions is vacuous, including for the empty set.
 -/
-import Mathlib
-import Combinatorics.KakeyaDimension
-import Combinatorics.KakeyaLine
+module
+
+public import Mathlib
+public import Combinatorics.KakeyaDimension
+public import Combinatorics.KakeyaLine
+
+@[expose] public section
 
 set_option autoImplicit false
 

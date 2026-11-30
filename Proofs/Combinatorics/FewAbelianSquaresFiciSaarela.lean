@@ -18,7 +18,11 @@ Letters are `Bool` (`a = true`, `b = false`).  Equal Parikh vectors of the two
 halves are encoded as `List.Perm`.  `abelianSquares w` is the `Finset` of distinct
 abelian-square factors of `w`, so `θ(w) = (abelianSquares w).card`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

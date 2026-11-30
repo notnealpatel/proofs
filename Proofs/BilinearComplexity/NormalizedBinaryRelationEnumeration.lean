@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import BilinearComplexity.NormalizedBinaryFiveCircuitCertificate
-import BilinearComplexity.NormalizedBinaryFiniteAction
+module
+
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import BilinearComplexity.NormalizedBinaryFiveCircuitCertificate
+public import BilinearComplexity.NormalizedBinaryFiniteAction
+
+@[expose] public section
 
 set_option autoImplicit false
 

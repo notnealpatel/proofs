@@ -8,7 +8,11 @@ on the empty set. Its equality to a positive k≥2 is characterized by existence
 and minimality. Existence of some admissible shift for every n is not proved;
 that totality assertion is not needed for the value-range theorem.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

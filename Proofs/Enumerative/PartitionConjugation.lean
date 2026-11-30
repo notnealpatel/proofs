@@ -9,7 +9,11 @@ counts with all parts at most k, as well as their exact versions.
 Column lengths are `partsGT s j = #{parts > j}` for `j < max part`.
 The empty partition has largest part 0, so the statements include `n=k=0`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

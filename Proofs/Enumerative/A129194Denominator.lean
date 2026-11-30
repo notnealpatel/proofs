@@ -8,7 +8,11 @@ The guard excludes the undefined source expression at 0 (Lean would give
 denominator 1, unlike `a(0)=0`). Coprimality of `2n-1` and `n` makes the
 denominator `n²` for odd `n` and `n²/2` for even `n`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

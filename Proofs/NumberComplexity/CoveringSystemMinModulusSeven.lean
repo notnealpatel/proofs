@@ -11,7 +11,11 @@ matching lower bound relies on Gurobi branch-and-bound computations.
 Coverage reduces to residues `0,…,10079`, since every modulus divides
 `10080`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

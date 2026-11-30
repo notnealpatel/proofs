@@ -1,4 +1,8 @@
-import Combinatorics.PermutationJointEndpointProfileAnalysis
+module
+
+public import Combinatorics.PermutationJointEndpointProfileAnalysis
+
+public section
 
 set_option autoImplicit false
 

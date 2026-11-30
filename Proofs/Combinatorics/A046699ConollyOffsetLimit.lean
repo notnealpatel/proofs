@@ -17,7 +17,11 @@ The ones of the limit word sit exactly at the positions `g i + i + 1`
 (induction on the stages `W, W W 0`).  Yanev's identity then follows because
 the jumps of `a` happen exactly at `n = g k + 1`, where `a n = k`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

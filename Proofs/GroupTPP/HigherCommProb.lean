@@ -25,7 +25,11 @@ witness the strictness arguments consume.
 
 (The source numbers direct products as Prop. 2.13; Remark 2.12 consumes the prior counter.)
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open scoped Classical
 

@@ -13,7 +13,11 @@ So `n` is a nonprime, non-squarefree, perfect-square term of A073631, yet
 `n % 529 = 349`.  The membership is checked here directly by modular
 exponentiation (`reduce_mod_char`) with modulus `n`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

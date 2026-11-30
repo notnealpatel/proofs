@@ -30,10 +30,14 @@
 
   AI disclosure: produced with AI assistance (see Proofs/README).
 -/
-import Mathlib.Algebra.Group.Invertible.Defs
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Tactic.Ring
-import BilinearComplexity.Basic
+module
+
+public import Mathlib.Algebra.Group.Invertible.Defs
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Tactic.Ring
+public import BilinearComplexity.Basic
+
+@[expose] public section
 
 namespace BilinearComplexity
 

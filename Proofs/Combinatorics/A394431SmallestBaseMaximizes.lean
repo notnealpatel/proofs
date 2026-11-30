@@ -16,7 +16,11 @@ Write `s_b(n)` for the base-`b` digit sum and `q = n / b`, `r = n % b`.
   `s_b(q) ≤ q` and `(b-2)(q-1) ≥ 2`; for `q = 2` use `s_b(2) = 2` and `b ≥ 4`.
 Hence every base `b ≤ n/2` is strictly beaten and `a(n) = ⌊n/2⌋ + 1`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

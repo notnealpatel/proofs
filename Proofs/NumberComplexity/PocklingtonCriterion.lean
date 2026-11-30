@@ -77,7 +77,11 @@ For a prime `q ∣ F` with `q ^ e ∥ F`, write `N - 1 = q ^ e * m`; the image
 `c ^ (q ^ (e - 1)) = a ^ ((N - 1) / q) ≠ 1`, so `orderOf c = q ^ e` divides
 `r - 1`.  Hence `F ∣ r - 1`, so `F < r`, contradicting `r < F`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+public section
 
 set_option autoImplicit false
 

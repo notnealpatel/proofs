@@ -1,6 +1,10 @@
-import Mathlib.RingTheory.SimpleModule.Isotypic
-import Mathlib.RingTheory.Length
-import Mathlib.LinearAlgebra.Pi
+module
+
+public import Mathlib.RingTheory.SimpleModule.Isotypic
+public import Mathlib.RingTheory.Length
+public import Mathlib.LinearAlgebra.Pi
+
+@[expose] public section
 
 set_option autoImplicit false
 

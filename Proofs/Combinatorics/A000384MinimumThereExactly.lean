@@ -13,7 +13,11 @@ The proof uses the following bounds:
   `A = {0, …, n-1} ∪ {N-n+1, …, N}` (with `N = n(2n-1)`) give
   `A + B = {0, …, 2N}`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

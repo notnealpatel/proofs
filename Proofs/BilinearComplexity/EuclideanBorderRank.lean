@@ -1,6 +1,8 @@
-import BilinearComplexity.MatMul22BorderRank
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Topology.Algebra.MvPolynomial
+module
+
+public import BilinearComplexity.MatMul22BorderRank
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Topology.Algebra.MvPolynomial
 
 /-!
 The one-direction continuity bridge from Euclidean closure of the complex
@@ -9,6 +11,8 @@ Landsberg--Ottaviani specialization, this excludes rectangular matrix
 multiplication from the Euclidean closure below rank 3ℓ. No reverse closure
 equivalence or general rectangular Landsberg--Ottaviani theorem is asserted.
 -/
+
+public section
 
 set_option autoImplicit false
 

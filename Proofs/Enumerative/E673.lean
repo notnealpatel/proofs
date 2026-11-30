@@ -1,5 +1,9 @@
-import Mathlib
-import Erdos.Erdos673.DivisorRatios
+module
+
+public import Mathlib
+public import Erdos.Erdos673.DivisorRatios
+
+@[expose] public section
 
 set_option autoImplicit false
 

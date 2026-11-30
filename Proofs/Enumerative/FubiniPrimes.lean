@@ -1,5 +1,7 @@
-import Mathlib
-import Enumerative.FubiniMod
+module
+
+public import Mathlib
+public import Enumerative.FubiniMod
 
 /-!
 # Fubini primes and Muljadi's `4n+1` observation (OEIS A000670)
@@ -94,6 +96,8 @@ pair; that reduction is the only content this file adds.
 No `native_decide` is used; every ground value is kernel-checked through the
 equation lemma `A051293.fubini_succ_eq_sum_range`.
 -/
+
+public section
 
 set_option autoImplicit false
 

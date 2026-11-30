@@ -1,4 +1,8 @@
-import BilinearComplexity.SharedFactorReduction
+module
+
+public import BilinearComplexity.SharedFactorReduction
+
+@[expose] public section
 
 set_option autoImplicit false
 

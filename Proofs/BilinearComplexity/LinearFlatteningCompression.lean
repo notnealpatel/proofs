@@ -2,10 +2,14 @@
   BilinearComplexity/LinearFlatteningCompression — downstream certificate
   adapters for contractions and coordinate pullbacks.
 -/
-import BilinearComplexity.Flattening
-import BilinearComplexity.LinearFlattening
-import BilinearComplexity.MatMulMono
-import BilinearComplexity.RankCalculus
+module
+
+public import BilinearComplexity.Flattening
+public import BilinearComplexity.LinearFlattening
+public import BilinearComplexity.MatMulMono
+public import BilinearComplexity.RankCalculus
+
+public section
 
 set_option autoImplicit false
 

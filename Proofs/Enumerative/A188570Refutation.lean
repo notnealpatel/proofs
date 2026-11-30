@@ -10,7 +10,11 @@ This refutes the assertion that every prime divides infinitely many terms,
 and hence the source's conjunction. Eventual periodicity of index gaps
 under a restricted infinitude hypothesis is not settled here.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -21,7 +21,11 @@ nonzero determinant and primitivity assumptions.  The source-facing
 specialization `reducedResultant_linear` also assumes `a ≠ 0` and `c ≠ 0`,
 so both polynomials have degree one.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

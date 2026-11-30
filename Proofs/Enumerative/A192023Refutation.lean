@@ -8,7 +8,11 @@ But the formula A192023(n-2)=n'*(2n'²+6n'-5)/3 at n'=1 is 1.
 This refutes the universal claim for n>2; no alternative counting convention
 or graph-theoretic Wiener-index bridge is asserted.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

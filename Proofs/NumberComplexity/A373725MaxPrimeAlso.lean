@@ -14,7 +14,11 @@ OEIS A373725, Amiram Eldar: if `p ≠ 3` and `2p-1` are prime, then
 * `e(qm) = q + 3 = 2p + 2`: `v_q((qm)!) = m + 1` (Legendre, `q² ≤ qm < 2q²`),
   and `m² ∣ m!` (as `m = 3t` with `3 < t`), hence `m^(2q) ∣ (m!)^q ∣ (qm)!`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

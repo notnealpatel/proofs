@@ -23,7 +23,11 @@ IMC 2016 problem. Both the bound and sharpness are formalized below.
   `binom([n],k) ∪ {[k-1] ∪ {n+1}}` but a union-closed superfamily on `{0,…,n}`
   with the same `k`-sets and the same large members.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

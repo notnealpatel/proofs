@@ -1,5 +1,9 @@
-import Erdos.Erdos132.RationalRankThreeDiagonal
-import Erdos.Erdos132.RationalRankThreeNegation
+module
+
+public import Erdos.Erdos132.RationalRankThreeDiagonal
+public import Erdos.Erdos132.RationalRankThreeNegation
+
+public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,11 @@
   budgets for rank-one, rank-two, and rank-three matrix functionals in all three
   tensor modes.
 -/
-import BilinearComplexity.GlobalRankSearch.ContractionSupport
+module
+
+public import BilinearComplexity.GlobalRankSearch.ContractionSupport
+
+@[expose] public section
 
 set_option autoImplicit false
 

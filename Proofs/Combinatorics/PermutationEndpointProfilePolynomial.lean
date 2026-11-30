@@ -1,5 +1,9 @@
-import Combinatorics.PermutationEndpointProfileCoefficient
-import Combinatorics.PermutationTwoAnchorFraction
+module
+
+public import Combinatorics.PermutationEndpointProfileCoefficient
+public import Combinatorics.PermutationTwoAnchorFraction
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -16,7 +16,11 @@ preperiod lengths of the difference sequence are not formalized.
 The scan includes index zero, absent under the positive-seed hypotheses;
 the certificate permits the exceptional first block.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

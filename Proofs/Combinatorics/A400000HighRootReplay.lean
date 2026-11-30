@@ -5,7 +5,11 @@ A sufficiently high initial root forces any prescribed finite initial segment
 of the seeded greedy recursion to replay the canonical sequence shifted up by
 one. The bound is pointwise and finite; no asymptotic assertion is assumed.
 -/
-import Combinatorics.A400000HighRootGeometry
+module
+
+public import Combinatorics.A400000HighRootGeometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

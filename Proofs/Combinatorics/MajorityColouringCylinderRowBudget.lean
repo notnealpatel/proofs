@@ -15,7 +15,11 @@ Majority means `d(v) ≤ 2 d_S(v)`, equivalently `⌈d(v)/2⌉ ≤ d_S(v)`.
 The hypothesis `2 ≤ n` is necessary: the bound fails for `C_4 □ P_1`.
 Neighbour-set degrees are independent of the chosen `Fintype` instance.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -14,7 +14,11 @@ Write `d = r*s - n`.  The equation forces `n < r*s`, and then
 `r*s^2 ≤ n*r + 2*n*s`, and `s ≥ 2*n+1` would give
 `r*s^2 ≥ 2*n*r*s + r*s > 2*n*s + n*r`; equality at `(1, 2*n, 2*n+1)`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -7,7 +7,11 @@ by n-k; coprimality of n and n+1 then gives termwise divisibility.
 This is a result about the entry's explicit finite sum; the separate
 fourth-root generating-function conjecture (Apr 23 2026) is not addressed.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

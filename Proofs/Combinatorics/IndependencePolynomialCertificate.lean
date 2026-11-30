@@ -1,5 +1,9 @@
-import Mathlib.Combinatorics.SimpleGraph.Clique
-import Mathlib.Data.Finset.Powerset
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Clique
+public import Mathlib.Data.Finset.Powerset
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -10,7 +10,11 @@ preserves the sandwiched-occurrence condition and palindromicity.
 For 10∤n a repeated palindromic block constructs a witness; for 10∣n
 the units zero would force a forbidden leading zero.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

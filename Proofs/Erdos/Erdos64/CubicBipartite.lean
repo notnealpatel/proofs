@@ -52,10 +52,14 @@ junk-valued function (`0` on unreachable pairs), so every level carries its
 `Reachable` proof.
 -/
 
-import Erdos.Erdos64.Basic
-import Mathlib.Combinatorics.SimpleGraph.Metric
-import Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions
-import Mathlib.Tactic
+module
+
+public import Erdos.Erdos64.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Metric
+public import Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

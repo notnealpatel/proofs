@@ -35,12 +35,16 @@
 
   AI disclosure: produced with AI assistance (see Proofs/README).
 -/
-import Mathlib.Combinatorics.Additive.AP.Three.Defs
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.Card
-import Mathlib.Algebra.Module.Pi
+module
+
+public import Mathlib.Combinatorics.Additive.AP.Three.Defs
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Algebra.Module.Pi
+
+@[expose] public section
 
 set_option autoImplicit false
 

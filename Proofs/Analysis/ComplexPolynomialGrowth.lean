@@ -1,11 +1,15 @@
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Data.Nat.Factorial.BigOperators
-import Mathlib.Data.Nat.Choose.Cast
-import Mathlib.Analysis.Normed.Field.Basic
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Algebra.BigOperators.Field
+module
+
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Data.Nat.Factorial.BigOperators
+public import Mathlib.Data.Nat.Choose.Cast
+public import Mathlib.Analysis.Normed.Field.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Algebra.BigOperators.Field
+
+public section
 
 set_option autoImplicit false
 open scoped BigOperators

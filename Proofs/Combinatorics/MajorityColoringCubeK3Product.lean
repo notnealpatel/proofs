@@ -30,7 +30,11 @@ for `n = 5` or `n ≥ 7`; for `n = k = 3` it leaves `3 ≤ χ̄_≥ ≤ 5` open.
   has at least 3 neighbours in `S`, and the neighbourhood of a vertex is
   three disjoint edges), so there are at most `⌊27 / 6⌋ = 4` classes.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

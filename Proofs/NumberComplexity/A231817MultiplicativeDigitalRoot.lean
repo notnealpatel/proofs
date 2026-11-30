@@ -12,7 +12,11 @@ digit `0` of `n` is a digit `0` of the concatenation, whose digit product is the
 `a n ≠ 0` forces `n` to be zeroless.  Zeroless numbers below `10 ^ k` number at most
 `9 ^ (k + 1) / 8`, so their proportion up to `N` is `O((9/10) ^ log₁₀ N) → 0`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

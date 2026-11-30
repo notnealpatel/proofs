@@ -9,7 +9,11 @@ This counterexample is recorded by Amiram Eldar (Apr 15 2024).
 The formal refutation is of the value-set statement; it does not establish
 the counterexample's position in an increasing enumeration.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

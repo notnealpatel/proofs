@@ -1,5 +1,9 @@
-import Erdos.Erdos132.RationalRankThree
-import Erdos.Erdos132.RationalRankThreeReflection
+module
+
+public import Erdos.Erdos132.RationalRankThree
+public import Erdos.Erdos132.RationalRankThreeReflection
+
+@[expose] public section
 
 set_option autoImplicit false
 

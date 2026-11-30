@@ -1,7 +1,15 @@
-import Mathlib.Data.FinEnum
-import BilinearComplexity.NormalizedBinaryAllModeMoveData
-import BilinearComplexity.BinaryAmbientMoves
-import BilinearComplexity.FiniteBoundedSearch
+module
+
+public import Mathlib.Data.FinEnum
+public import BilinearComplexity.NormalizedBinaryAllModeMoveData
+public import BilinearComplexity.BinaryAmbientMoves
+public import BilinearComplexity.FiniteBoundedSearch
+meta import Mathlib.Data.FinEnum
+meta import BilinearComplexity.NormalizedBinaryAllModeMoveData
+meta import BilinearComplexity.BinaryAmbientMoves
+meta import BilinearComplexity.FiniteBoundedSearch
+
+@[expose] public section
 
 set_option autoImplicit false
 

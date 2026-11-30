@@ -1,5 +1,9 @@
-import BilinearComplexity.NormalizedBinaryReplay221
-import BilinearComplexity.SchemeAction
+module
+
+public import BilinearComplexity.NormalizedBinaryReplay221
+public import BilinearComplexity.SchemeAction
+
+@[expose] public section
 
 set_option autoImplicit false
 

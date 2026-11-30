@@ -10,7 +10,11 @@ Hence 241 divides no term, refuting the every-prime-infinitely-often clause
 and the source conjunction. The eventual-gap-periodicity clause under
 infinitude is not proved here.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

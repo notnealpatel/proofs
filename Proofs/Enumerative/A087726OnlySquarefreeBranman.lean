@@ -10,7 +10,11 @@ The squarefree direction is recorded by Eric M. Schmidt (Mar 23 2013);
 the entry also gives Robert Israel's prime-power formula (Jun 10 2015)
 and Manfred Scheucher's proof reference for its k=1 case (Jun 10 2015).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

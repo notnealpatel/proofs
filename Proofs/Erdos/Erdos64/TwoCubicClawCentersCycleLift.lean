@@ -1,5 +1,9 @@
-import Erdos.Erdos64.TwoCubicClawCentersCycleAssembly
-import Erdos.Erdos64.TwoCubicClawCentersCycleSelection
+module
+
+public import Erdos.Erdos64.TwoCubicClawCentersCycleAssembly
+public import Erdos.Erdos64.TwoCubicClawCentersCycleSelection
+
+@[expose] public section
 
 set_option autoImplicit false
 

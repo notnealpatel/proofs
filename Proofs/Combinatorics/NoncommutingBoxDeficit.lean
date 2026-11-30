@@ -1,5 +1,9 @@
-import Combinatorics.NoncommutingBoxHalo
-import Combinatorics.NoncommutingCubeCounting
+module
+
+public import Combinatorics.NoncommutingBoxHalo
+public import Combinatorics.NoncommutingCubeCounting
+
+public section
 
 set_option autoImplicit false
 

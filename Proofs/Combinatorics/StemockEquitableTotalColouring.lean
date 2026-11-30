@@ -20,7 +20,11 @@ that every two colour-class sizes differ by at most one.
   and also the vacuous orders `0, 2, 4` and the odd orders).
 * `cor_5_1`: both halves together.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -18,7 +18,11 @@ predecessor of the initial low block is the all-black block, so
 "run ≥ m+1 in row n" iff the low block at time `n` equals the initial one,
 iff the minimal period (a power of two) of the low block divides `n`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

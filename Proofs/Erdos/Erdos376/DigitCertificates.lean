@@ -1,4 +1,6 @@
-import Mathlib.Data.Nat.Digits.Lemmas
+module
+
+public import Mathlib.Data.Nat.Digits.Lemmas
 
 /-!
 # Kernel-checked digit certificates for small A030979 entries
@@ -7,6 +9,8 @@ These finite checks use `decide` on short digit lists, not on the large central
 binomial coefficients. Keeping the computations here lets downstream uses of
 the Kummer bridge reuse this module's compiled proofs.
 -/
+
+public section
 
 set_option autoImplicit false
 

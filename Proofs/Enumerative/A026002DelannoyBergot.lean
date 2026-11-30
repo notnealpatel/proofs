@@ -7,7 +7,11 @@ For positive indices, `2m(i,j) = D(i-1,j+1)+D(i+1,j-1)`.
 Consequently `m(n,n) = D(n-1,n+1)` for `n ≥ 1`, the offset-1 A026002 term
 (`a(1)=1`, `a(2)=7`). Here `D` is the square Delannoy array with border 1.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

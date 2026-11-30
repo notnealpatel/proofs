@@ -1,6 +1,10 @@
-import Erdos.Erdos132.TwoInteriorCircle
-import Mathlib.Analysis.Complex.Circle
-import Mathlib.GroupTheory.GroupAction.CardCommute
+module
+
+public import Erdos.Erdos132.TwoInteriorCircle
+public import Mathlib.Analysis.Complex.Circle
+public import Mathlib.GroupTheory.GroupAction.CardCommute
+
+@[expose] public section
 
 set_option autoImplicit false
 

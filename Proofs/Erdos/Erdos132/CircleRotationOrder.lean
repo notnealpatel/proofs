@@ -1,5 +1,9 @@
-import Erdos.Erdos132.CircleRotation
-import Mathlib.GroupTheory.Perm.Cycle.Type
+module
+
+public import Erdos.Erdos132.CircleRotation
+public import Mathlib.GroupTheory.Perm.Cycle.Type
+
+public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Combinatorics.NoncommutingFiber
-import Mathlib.Data.Finset.Sort
+module
+
+public import Combinatorics.NoncommutingFiber
+public import Mathlib.Data.Finset.Sort
+
+@[expose] public section
 
 set_option autoImplicit false
 

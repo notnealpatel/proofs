@@ -1,4 +1,8 @@
-import BilinearComplexity.SchemeAction
+module
+
+public import BilinearComplexity.SchemeAction
+
+public section
 
 set_option autoImplicit false
 

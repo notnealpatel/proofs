@@ -23,7 +23,11 @@ Write `D f = Δ⁴ f / 5` (`quartOp`).  Pointwise
   `D^6 ((1+n^6)^5) (0) = Δ^24 ((1+n^6)^5) (0) / 5^6` would be an integer,
   but `Δ^24 ((1+n^6)^5) (0) ≡ 5^5 (mod 5^6)`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

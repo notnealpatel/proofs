@@ -28,7 +28,11 @@ a Giuga number and a Carmichael number.
   evaluates the inner sum to `-1` or `0`.  The local conditions force `n`
   squarefree, and `Finset.prod_primes_dvd` glues the prime moduli.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+public section
 
 set_option autoImplicit false
 

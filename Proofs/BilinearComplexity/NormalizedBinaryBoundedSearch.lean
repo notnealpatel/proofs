@@ -1,5 +1,11 @@
-import BilinearComplexity.FiniteBoundedSearch
-import BilinearComplexity.NormalizedBinaryNativeSuccessors
+module
+
+public import BilinearComplexity.FiniteBoundedSearch
+public import BilinearComplexity.NormalizedBinaryNativeSuccessors
+meta import BilinearComplexity.FiniteBoundedSearch
+meta import BilinearComplexity.NormalizedBinaryNativeSuccessors
+
+@[expose] public section
 
 set_option autoImplicit false
 

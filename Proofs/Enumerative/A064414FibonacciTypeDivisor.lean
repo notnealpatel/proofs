@@ -10,7 +10,11 @@ orbit under (x,y) ↦ (y,x+y) meets a zero coordinate.
 Grouping the zero-hitting pairs by additive order proves both the count
 and its equivalence to the universal divisibility property.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

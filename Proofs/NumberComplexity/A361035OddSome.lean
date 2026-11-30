@@ -11,7 +11,11 @@ powers of `p` this is at most `v_p(9979200) = v_p(2^6 3^4 5^2 7 11)`.  For
 `p = 2`, `v₂((4n)!) = v₂(n!) + 3n` and `v₂(m!) = m - s₂(m)`, so
 `v₂(a(n)) = 3 (s₂(n+3) - 1)`, which vanishes iff `n + 3` is a power of two.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import BilinearComplexity.FiveCircuit
-import BilinearComplexity.PairTripleSpan
+module
+
+public import BilinearComplexity.FiveCircuit
+public import BilinearComplexity.PairTripleSpan
+
+@[expose] public section
 
 set_option autoImplicit false
 

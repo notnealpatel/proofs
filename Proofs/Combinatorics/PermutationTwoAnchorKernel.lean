@@ -1,5 +1,9 @@
-import Combinatorics.PermutationBoundaryStandardization
-import Combinatorics.PermutationEndpointCounting
+module
+
+public import Combinatorics.PermutationBoundaryStandardization
+public import Combinatorics.PermutationEndpointCounting
+
+@[expose] public section
 
 set_option autoImplicit false
 

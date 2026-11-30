@@ -9,7 +9,11 @@ Reference: Shallit–Spiegelhofer, arXiv:1710.06203, deriving
 `d(2n)=d(2n+1)=s(2n+1)` by reduction modulo 2 and Carlitz's identity.
 Here Lucas's theorem and Vandermonde reduce the sum to that identity.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

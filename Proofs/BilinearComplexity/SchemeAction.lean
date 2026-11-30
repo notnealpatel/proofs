@@ -1,4 +1,8 @@
-import BilinearComplexity.Scheme
+module
+
+public import BilinearComplexity.Scheme
+
+@[expose] public section
 
 set_option autoImplicit false
 

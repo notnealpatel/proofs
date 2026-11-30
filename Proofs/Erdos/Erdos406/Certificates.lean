@@ -4,7 +4,11 @@ Erdős problem 406.  It is a certificate for exponents at most 200, not
 evidence for, or a proof of, the open finiteness conjecture.
 -/
 
-import Erdos.Erdos406.Basic
+module
+
+public import Erdos.Erdos406.Basic
+
+public section
 
 set_option autoImplicit false
 

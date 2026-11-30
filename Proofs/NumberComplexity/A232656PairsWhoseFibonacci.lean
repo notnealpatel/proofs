@@ -15,7 +15,11 @@ with `{(c, j) : c ∈ ZMod n, j < A001177(n / gcd(n, c))}` via
 `(c, j) ↦ T^[j] (0, c)`.  Grouping `c` by `gcd(n, c)` with
 `φ(n / g) = #{c < n : gcd(n, c) = g}` gives `Σ_{d ∣ n} φ(d) A001177(d)`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

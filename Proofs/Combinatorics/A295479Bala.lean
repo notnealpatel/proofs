@@ -18,9 +18,13 @@ and `x! = Γ(x+1)` for fractional `x`.
   `j = ⌊168y⌋` and
   `⌊j/7⌋ + ⌊j/42⌋ + ⌊j/168⌋ - ⌊j/14⌋ - ⌊j/21⌋ - ⌊j/24⌋ - ⌊j/84⌋ ≥ 0`.
 -/
-import Mathlib
-import Combinatorics.A295431BalaGamma
-import Combinatorics.A295470Bala
+module
+
+public import Mathlib
+public import Combinatorics.A295431BalaGamma
+public import Combinatorics.A295470Bala
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -15,7 +15,11 @@ The greedy binomial cascade computes `mwG c_i i = g_i` and
 `mwH c_i i = h_{i-1}`, so the comparisons use adjacent coefficient levels.
 No all-degree assertion is made.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

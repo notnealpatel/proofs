@@ -17,7 +17,11 @@ because `n / p ^ e = 0`, exactly as in Mathlib's Legendre formula
 are dropped: at `n = 0` or `m = 0` both sides are `0`, so the proved statement
 is the stated one for all `n m : ℕ`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

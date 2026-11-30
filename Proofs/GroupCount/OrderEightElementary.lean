@@ -1,9 +1,13 @@
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.FieldTheory.Finiteness
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.Algebra.Group.Equiv.TypeTags
-import Mathlib.Tactic.FinCases
+module
+
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.Module.ZMod
+public import Mathlib.FieldTheory.Finiteness
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.Algebra.Group.Equiv.TypeTags
+public import Mathlib.Tactic.FinCases
+
+public section
 
 set_option autoImplicit false
 

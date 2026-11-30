@@ -31,7 +31,11 @@ with a ground vertex (`IncRow`), and deleting a column preserves this form
 of the determinant in the rows gives `|det| ≤ 2 ^ m` for sums of two such
 rows (`abs_det_le_two_pow`).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

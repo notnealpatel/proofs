@@ -8,7 +8,11 @@ decimal digit sets. Eventual enumeration `a(n) = m + n`, even for an integer
 shift `m`, would contain every sufficiently large integer, a contradiction.
 The sequence has offset `1` and is infinite, since it contains `10^e`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

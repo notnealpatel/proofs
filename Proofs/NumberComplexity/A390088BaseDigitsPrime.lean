@@ -18,7 +18,11 @@ for `n ≤ 10`.
 `b = n + 1`; `a_eq_zero_iff_not_exists` checks that the bounded search agrees
 with the unbounded "no base `b > 1`" reading for `n > 0`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,11 @@ Strict clearance prevents three occurrences of a common maximum in a positive
 interval.  Splitting a bounded block into three equal subblocks then gives the
 ternary length bound.
 -/
-import Combinatorics.A400000GreedyVisibility
+module
+
+public import Combinatorics.A400000GreedyVisibility
+
+public section
 
 set_option autoImplicit false
 

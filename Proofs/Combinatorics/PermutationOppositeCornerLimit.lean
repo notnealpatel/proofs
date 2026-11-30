@@ -1,9 +1,13 @@
-import Combinatorics.PermutationCornerStandardization
-import Combinatorics.PermutationSameEdgeLimit
-import Combinatorics.PermutationOppositeCornerTruncation
-import Combinatorics.PermutationEndpointReflection
-import Combinatorics.PermutationEndpointProfileReversal
-import Mathlib.Topology.Order.MonotoneConvergence
+module
+
+public import Combinatorics.PermutationCornerStandardization
+public import Combinatorics.PermutationSameEdgeLimit
+public import Combinatorics.PermutationOppositeCornerTruncation
+public import Combinatorics.PermutationEndpointReflection
+public import Combinatorics.PermutationEndpointProfileReversal
+public import Mathlib.Topology.Order.MonotoneConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 

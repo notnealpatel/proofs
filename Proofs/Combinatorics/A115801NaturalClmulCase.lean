@@ -19,7 +19,11 @@ finite sets of dead states (`dead₁`, `dead₂`), is closed under the transitio
 this is checked by `decide`, and a strong induction on `q` (`clEq_iff_of_bisim`)
 turns it into the equivalence.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

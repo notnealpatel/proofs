@@ -8,7 +8,11 @@ For every `n`, the number of pairs `3a+5b=n` equals the coefficient of
 `floor(2(n+3)/3)-floor(3(n+3)/5)`. Subtraction is in `ℤ` after casting.
 The count is a residue-class count for `b ≤ n/5`, `b ≡ 2n (mod 3)`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

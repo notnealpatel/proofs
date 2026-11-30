@@ -1,4 +1,8 @@
-import Combinatorics.NoncommutingBoxWindows
+module
+
+public import Combinatorics.NoncommutingBoxWindows
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -33,7 +33,11 @@ Let `W d` be the span of `supInd S` over `#S ≤ d`; then
 `B ≠ A`, `#B ≤ #A`.  Evaluating a vanishing combination at a minimal-size set
 with nonzero coefficient shows the `f_A` are linearly independent.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

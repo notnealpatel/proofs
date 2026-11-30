@@ -15,7 +15,11 @@ are divisible by `3`, `5` or `7`, hence those greater than seven are composite.
   `ZMod p`, `15 = 15^(k+1)` and `15 ≠ 0`, so `15^k = 1`; with Fermat
   `15^(p-1) = 1` and `gcd(k, p-1) = 1` this forces `15 = 1`, i.e. `p ∣ 14`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

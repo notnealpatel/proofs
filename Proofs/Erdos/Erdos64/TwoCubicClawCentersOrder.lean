@@ -1,5 +1,9 @@
-import Erdos.Erdos64.TwoCubicClawCentersDegree
-import Mathlib.Data.Fintype.Card
+module
+
+public import Erdos.Erdos64.TwoCubicClawCentersDegree
+public import Mathlib.Data.Fintype.Card
+
+@[expose] public section
 
 set_option autoImplicit false
 

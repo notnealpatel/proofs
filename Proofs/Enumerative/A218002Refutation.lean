@@ -9,12 +9,16 @@ three transpositions already have prime order.
 The source's cycle-length interpretation is not proved here; only the
 counterexample to the prime-order assertion is formalized.
 -/
-import Mathlib.RingTheory.PowerSeries.Exp
-import Mathlib.RingTheory.PowerSeries.Substitution
-import Mathlib.GroupTheory.Perm.Cycle.Type
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.NormNum.Prime
+module
+
+public import Mathlib.RingTheory.PowerSeries.Exp
+public import Mathlib.RingTheory.PowerSeries.Substitution
+public import Mathlib.GroupTheory.Perm.Cycle.Type
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.NormNum.Prime
+
+@[expose] public section
 
 set_option autoImplicit false
 

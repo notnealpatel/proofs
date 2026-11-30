@@ -13,7 +13,11 @@ divides `k = P m`, then `sopf ≤ P + m`; `m ≥ 4` bounds `k ≤ 77`, while
 `m ∈ {2, 3}` gives `P - 1 ∣ 6` resp. `2P - 2 ∣ 8`. Otherwise `sopf ≤ 5`.
 Every case gives `k < 78`, and `decide` settles `k < 78`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

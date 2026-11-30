@@ -1,6 +1,10 @@
-import BilinearComplexity.BooleanRankBiasedCounting
-import BilinearComplexity.BooleanRankBiasedLower
-import BilinearComplexity.BooleanRankDeficitRoot
+module
+
+public import BilinearComplexity.BooleanRankBiasedCounting
+public import BilinearComplexity.BooleanRankBiasedLower
+public import BilinearComplexity.BooleanRankDeficitRoot
+
+public section
 
 set_option autoImplicit false
 

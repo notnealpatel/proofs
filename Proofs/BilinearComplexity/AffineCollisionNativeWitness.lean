@@ -1,6 +1,10 @@
-import BilinearComplexity.BinaryOneFactorDeformation
-import BilinearComplexity.FieldNativePairBridge
-import Mathlib.Tactic.FinCases
+module
+
+public import BilinearComplexity.BinaryOneFactorDeformation
+public import BilinearComplexity.FieldNativePairBridge
+public import Mathlib.Tactic.FinCases
+
+public section
 
 set_option autoImplicit false
 

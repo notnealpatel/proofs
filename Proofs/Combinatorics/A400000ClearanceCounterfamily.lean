@@ -1,5 +1,7 @@
-import Combinatorics.A400000ClearanceArithmetic
-import Combinatorics.A400000ClearanceGeometry
+module
+
+public import Combinatorics.A400000ClearanceArithmetic
+public import Combinatorics.A400000ClearanceGeometry
 
 /-!
 # Full-clearance words with no uniform quadratic length bound
@@ -9,6 +11,8 @@ A400000 sequence and not a claim about historical self-counting. Visibility is
 weak: its antecedent includes every intermediate determinant, including ties.
 The conclusion supplies clearance in both orientations at once.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

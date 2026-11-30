@@ -18,7 +18,11 @@ the least positive `k` for which the divisor product of `n` divides `k!`:
 * Fixed points: `p ∣ P(p)`, `p ∤ (p - 1)!`; `p² ∣ P(2p)` (divisors `p, 2p`)
   and `p² ∤ (2p - 1)!` (Legendre); `n = 8, 9` by direct computation.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

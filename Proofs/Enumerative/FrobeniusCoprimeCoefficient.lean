@@ -56,7 +56,11 @@ With `y₀ ≥ 4a-4` the witness is at least `b y₀ ≥ 4f(a,b)`.
   (all with `b < 110`) carry explicit certificates `(x₀, y₀)`, also checked
   by `decide`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

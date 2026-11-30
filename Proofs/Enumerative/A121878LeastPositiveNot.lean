@@ -7,7 +7,11 @@ and a is a bijection from positive indices to positive integers.
 A two-residue squarefree sieve supplies candidates; if a positive integer
 were omitted, the resulting bounds would contradict injectivity.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

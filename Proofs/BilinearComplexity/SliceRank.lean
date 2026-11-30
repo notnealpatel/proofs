@@ -48,13 +48,17 @@
 
   AI disclosure: produced with AI assistance (see Proofs/README).
 -/
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Card
-import Mathlib.Order.Lattice.Nat
-import Mathlib.LinearAlgebra.Matrix.Rank
-import BilinearComplexity.Basic
-import BilinearComplexity.RankCalculus
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Order.Lattice.Nat
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import BilinearComplexity.Basic
+public import BilinearComplexity.RankCalculus
+
+@[expose] public section
 
 set_option autoImplicit false
 

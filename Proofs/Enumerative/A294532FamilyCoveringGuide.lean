@@ -13,8 +13,12 @@ The guide's A294565 line has constant -3, whereas that entry's NAME and data
 use -2. The printed guide and the separate entry recurrence are both covered,
 without identifying these inconsistent source versions.
 -/
-import Mathlib
-import Enumerative.A294425Recurrence
+module
+
+public import Mathlib
+public import Enumerative.A294425Recurrence
+
+@[expose] public section
 
 set_option autoImplicit false
 

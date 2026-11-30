@@ -1,4 +1,8 @@
-import BilinearComplexity.BinaryAmbientMoves
+module
+
+public import BilinearComplexity.BinaryAmbientMoves
+
+@[expose] public section
 
 set_option autoImplicit false
 

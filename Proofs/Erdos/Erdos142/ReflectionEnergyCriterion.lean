@@ -35,8 +35,12 @@
   the criterion's hypothesis is necessary or sharp.
 -/
 
-import Erdos.Erdos142.ReflectionMassEnergy
-import Mathlib.Tactic
+module
+
+public import Erdos.Erdos142.ReflectionMassEnergy
+public import Mathlib.Tactic
+
+public section
 
 set_option autoImplicit false
 

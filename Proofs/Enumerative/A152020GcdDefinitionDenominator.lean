@@ -8,7 +8,11 @@ The subtraction is in `ℚ` after casting, and denominators are reduced,
 positive rational denominators. Index 0 is outside the entry's domain.
 The proof reduces both denominators using `gcd(n²,(n-2)³)=gcd(n²,8)`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

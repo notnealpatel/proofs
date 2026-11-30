@@ -9,7 +9,11 @@ Lengths agree with the source recurrence for every `n < 22` and first
 differ at 22: 268184 versus 268182. The recurrence takes `a(8)=151`
 from the data and programs; the NAME misprints this as a second `a(9)`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

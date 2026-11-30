@@ -1,6 +1,10 @@
-import BilinearComplexity.SchemeReplacement
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Tactic.FinCases
+module
+
+public import BilinearComplexity.SchemeReplacement
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 set_option autoImplicit false
 

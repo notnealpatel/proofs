@@ -1,7 +1,11 @@
-import Mathlib.Data.Finset.Sort
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

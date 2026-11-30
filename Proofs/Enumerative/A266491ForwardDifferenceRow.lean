@@ -7,7 +7,11 @@ by `b(i)=A011782(floor(i/2))`. The absolute value of `row i 0 / b(i)` is A190621
 No general sign formula for the first column is asserted.
 The proof uses a Gaussian-integer closed form for forward differences.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

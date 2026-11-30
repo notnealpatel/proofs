@@ -1,4 +1,8 @@
-import Combinatorics.PermutationFiniteIidPatternPartition
+module
+
+public import Combinatorics.PermutationFiniteIidPatternPartition
+
+@[expose] public section
 set_option autoImplicit false
 noncomputable section
 namespace FiniteIidPatternRepair

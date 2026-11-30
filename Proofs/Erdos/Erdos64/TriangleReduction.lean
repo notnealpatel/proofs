@@ -40,8 +40,12 @@ triangle-rooted configuration, and does **not** prove the `60`-vertex bound (`th
 sizes under the stated hypotheses, not a `60`-vertex statement.
 -/
 
-import Erdos.Erdos64.GraphIncidence
-import Erdos.Erdos64.CubicBipartite
+module
+
+public import Erdos.Erdos64.GraphIncidence
+public import Erdos.Erdos64.CubicBipartite
+
+@[expose] public section
 
 set_option autoImplicit false
 

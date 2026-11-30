@@ -1,5 +1,9 @@
-import Erdos.Erdos64.HighPoleRootGeometry
-import Erdos.Erdos64.RetainedDegreeSuppression
+module
+
+public import Erdos.Erdos64.HighPoleRootGeometry
+public import Erdos.Erdos64.RetainedDegreeSuppression
+
+@[expose] public section
 
 set_option autoImplicit false
 

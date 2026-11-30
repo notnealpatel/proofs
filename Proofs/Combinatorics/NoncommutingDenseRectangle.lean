@@ -1,5 +1,7 @@
-import Combinatorics.NoncommutingDenseWindow
-import Mathlib.Data.Finset.Prod
+module
+
+public import Combinatorics.NoncommutingDenseWindow
+public import Mathlib.Data.Finset.Prod
 
 /-!
 # Density transport to marked unequal-overlap rectangles
@@ -8,6 +10,8 @@ This is the geometric input to the dense-box halo argument, not a proof of the
 halo estimate. The same finite hole set `E` appears before and after enlargement;
 points outside its support contribute zero. In particular holes are not enlarged.
 -/
+
+public section
 
 set_option autoImplicit false
 

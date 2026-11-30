@@ -12,7 +12,11 @@ convolution with `N(n) = n`, so at a prime `p` the `k`-th sequence takes the
 value `tau(p) + k * p`.  Since `tau(7) = -16744 = -7 * 2392`, the sequence for
 `k = 2392` vanishes at `n = 7`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option Elab.async false

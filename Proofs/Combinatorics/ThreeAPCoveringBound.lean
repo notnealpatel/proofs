@@ -35,7 +35,11 @@ published sources; the exact displayed finite Stanley bound is the documented
 van Doorn–Sothanaphan refinement on Erdős Problem #271, not a theorem quoted
 verbatim from Moy or Gerver–Ramsey.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

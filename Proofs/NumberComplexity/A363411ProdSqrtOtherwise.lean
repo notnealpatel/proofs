@@ -13,7 +13,11 @@ Since `1 + (n+25) w ≡ 1 + n w (mod 25)`, induction gives
 unit mod `25`, so `5`- and `25`-divisibility of `a (n+2)` depend only on
 `n mod 25`; the 25 residues are checked by `decide`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

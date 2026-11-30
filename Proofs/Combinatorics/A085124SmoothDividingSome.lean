@@ -16,7 +16,11 @@ following Robert Israel's comments (Dec 28 2025) asserts positivity when
   `T`) shift the residue mod `Q` by exactly `k`, which fixes divisibility
   by `Q`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

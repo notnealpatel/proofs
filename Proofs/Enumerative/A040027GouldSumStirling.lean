@@ -7,8 +7,12 @@ For every `n`, `a(n) = Σ_{k≤n} A058006(k) S(n+1,k+1)`, where
 `A058006(k) = Σ_{i≤k} (-1)^i i!` and `S` is A048993, the Stirling numbers
 of the second kind. The sum is stated in `ℤ` since A058006 has negative terms.
 -/
-import Mathlib
-import Enumerative.StirlingBellCombinatorial
+module
+
+public import Mathlib
+public import Enumerative.StirlingBellCombinatorial
+
+@[expose] public section
 
 set_option autoImplicit false
 

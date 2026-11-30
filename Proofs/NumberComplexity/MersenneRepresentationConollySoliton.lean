@@ -14,7 +14,11 @@ The proof uses `b(m) = ∑_{i∈bits(m)} (2^(i+1)-1)`, with
 of blocks `(b(2j+1),b(2j+2))`; its count below `b(k)` is `b(k)-k`,
 and block-end indices are the values `b(j+1)`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

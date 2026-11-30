@@ -7,8 +7,12 @@
 
   AI disclosure: produced with AI assistance (see Proofs/README).
 -/
-import BilinearComplexity.Peeling
-import Mathlib.Algebra.CharP.Two
+module
+
+public import BilinearComplexity.Peeling
+public import Mathlib.Algebra.CharP.Two
+
+public section
 
 namespace BilinearComplexity
 

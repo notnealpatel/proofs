@@ -1,6 +1,8 @@
-import Mathlib
-import NumberComplexity.AdditionChain
-import NumberComplexity.QuasilogLogBound
+module
+
+public import Mathlib
+public import NumberComplexity.AdditionChain
+public import NumberComplexity.QuasilogLogBound
 
 /-!
 # OEIS A076142: the gap between the quasi-logarithm and the shortest chain
@@ -100,6 +102,8 @@ normalization; this correction refutes that formula, not some unspecified
 alternate claim. Card retirement records this proved correction, not the
 claimed positive asymptotic.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

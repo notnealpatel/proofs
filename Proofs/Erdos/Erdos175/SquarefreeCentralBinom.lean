@@ -145,11 +145,15 @@
   trusted: ordinary Lean kernel reduction verifies the certificates.
 -/
 
-import Erdos.Erdos175.NotSquarefree
-import Erdos.Erdos175.SquarefreeCentralBinomResidual
-import Mathlib.Data.Nat.Choose.Central
-import Mathlib.Data.Nat.Squarefree
-import Mathlib.Tactic.NormNum.Prime
+module
+
+public import Erdos.Erdos175.NotSquarefree
+public import Erdos.Erdos175.SquarefreeCentralBinomResidual
+public import Mathlib.Data.Nat.Choose.Central
+public import Mathlib.Data.Nat.Squarefree
+public import Mathlib.Tactic.NormNum.Prime
+
+public section
 
 set_option autoImplicit false
 

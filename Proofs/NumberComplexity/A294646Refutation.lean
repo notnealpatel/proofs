@@ -10,7 +10,11 @@ The last exclusion fails at `n = 7415591117631239749665`, where
 `3·2^(2n) ≡ -1 (mod 2n+1)`, so `a(n)=2n-2`.
 The other two exclusions are not formalized here.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

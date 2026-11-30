@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Explicit group structures on `Fin n`
@@ -30,6 +32,8 @@ Ground truth: `Fintype.card (GroupStructure n) = 0, 1, 2` at `n = 0, 1, 2`
 tables are uniquely determined by the multiplication table, so `GroupStructure n`
 counts labeled groups).
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

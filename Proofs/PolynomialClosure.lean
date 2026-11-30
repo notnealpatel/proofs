@@ -4,21 +4,25 @@
   This is deliberately neutral infrastructure: it knows only affine coordinate
   spaces, not tensors or any topological interpretation of closure.
 -/
-import Mathlib.RingTheory.Nullstellensatz
-import PolynomialClosure.SymmetricIdealNonPrimality
-import PolynomialClosure.ReducedResultantLinear
-import PolynomialClosure.FactorialConjectureConstantTerm
-import PolynomialClosure.ElementaryWayFindCounterexample
-import PolynomialClosure.GkkTauMatricesHoltz
-import PolynomialClosure.SmallCounterexamplesGaussianMoments
-import PolynomialClosure.DualPositivityInverseGram
-import PolynomialClosure.CasasAlveroPrimePower
-import PolynomialClosure.CasasAlveroTwoPrimePower
-import PolynomialClosure.CertainPfaffiansConnectedInverse
-import PolynomialClosure.BergExplicitInverseAlpha
-import PolynomialClosure.SqrtDeltaFineRings
-import PolynomialClosure.WeightSystemExtendGraph
-import PolynomialClosure.AlpogeJacobianCounterexampleThree
+module
+
+public import Mathlib.RingTheory.Nullstellensatz
+public import PolynomialClosure.SymmetricIdealNonPrimality
+public import PolynomialClosure.ReducedResultantLinear
+public import PolynomialClosure.FactorialConjectureConstantTerm
+public import PolynomialClosure.ElementaryWayFindCounterexample
+public import PolynomialClosure.GkkTauMatricesHoltz
+public import PolynomialClosure.SmallCounterexamplesGaussianMoments
+public import PolynomialClosure.DualPositivityInverseGram
+public import PolynomialClosure.CasasAlveroPrimePower
+public import PolynomialClosure.CasasAlveroTwoPrimePower
+public import PolynomialClosure.CertainPfaffiansConnectedInverse
+public import PolynomialClosure.BergExplicitInverseAlpha
+public import PolynomialClosure.SqrtDeltaFineRings
+public import PolynomialClosure.WeightSystemExtendGraph
+public import PolynomialClosure.AlpogeJacobianCounterexampleThree
+
+@[expose] public section
 
 set_option autoImplicit false
 

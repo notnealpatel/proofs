@@ -1,5 +1,9 @@
-import Combinatorics.NoncommutingBoxDeficit
-import Combinatorics.NoncommutingProportionalOverlap
+module
+
+public import Combinatorics.NoncommutingBoxDeficit
+public import Combinatorics.NoncommutingProportionalOverlap
+
+public section
 
 set_option autoImplicit false
 

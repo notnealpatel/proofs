@@ -1,4 +1,6 @@
-import NumberComplexity.AdditionChain
+module
+
+public import NumberComplexity.AdditionChain
 
 /-!
 # Eventual doubling stability of addition-chain length
@@ -9,6 +11,8 @@ Harry Altman, *Internal Structure of Addition Chains: Well-Ordering*,
 arXiv:1409.1627. The proof uses a least attained natural-number slack and
 provides no effective bound on the stabilization index.
 -/
+
+public section
 
 set_option autoImplicit false
 

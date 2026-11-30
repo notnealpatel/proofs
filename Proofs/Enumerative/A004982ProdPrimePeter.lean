@@ -10,7 +10,11 @@ Removing multiples of `p` reduces the congruence to products over length-`p`
 blocks. Block shifts preserve those products modulo `p²`; reflection and
 parity splitting establish the core product identity.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

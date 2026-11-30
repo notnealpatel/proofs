@@ -1,5 +1,7 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Lean.Elab.Tactic.Omega
 
 /-!
 # Greedy infinite quasi-barrycade: model and uniqueness
@@ -13,6 +15,8 @@ forbidden partial sums. It does not yet certify the explicit fifth row.
 `partialSum row n` is the sum of the first `n` entries, including the empty
 sum at `n = 0`; only positive lengths are forbidden in earlier rows.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import Combinatorics.PermutationEndpointProfileReversal
+module
+
+public import Combinatorics.PermutationEndpointProfileReversal
+
+@[expose] public section
 
 set_option autoImplicit false
 

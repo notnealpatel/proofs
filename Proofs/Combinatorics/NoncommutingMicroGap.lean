@@ -1,5 +1,9 @@
-import Combinatorics.ElementaryLoomisWhitneySmallError
-import Combinatorics.NoncommutingGoodAnchorGap
+module
+
+public import Combinatorics.ElementaryLoomisWhitneySmallError
+public import Combinatorics.NoncommutingGoodAnchorGap
+
+public section
 
 set_option autoImplicit false
 

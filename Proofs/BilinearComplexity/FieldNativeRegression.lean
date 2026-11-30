@@ -1,4 +1,9 @@
-import BilinearComplexity.FieldNativePath
+module
+
+public import BilinearComplexity.FieldNativePath
+meta import BilinearComplexity.FieldNativePath
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 1000000

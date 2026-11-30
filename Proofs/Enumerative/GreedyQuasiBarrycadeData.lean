@@ -1,5 +1,7 @@
-import Enumerative.GreedyQuasiBarrycade
-import Mathlib.Tactic
+module
+
+public import Enumerative.GreedyQuasiBarrycade
+public import Mathlib.Tactic
 
 /-!
 # The fifth row of the greedy infinite quasi-barrycade
@@ -12,6 +14,8 @@ No literature novelty or all-rows conjecture is claimed.
 
 Entry indices are zero-based: index 16 is the paper's seventeenth entry.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

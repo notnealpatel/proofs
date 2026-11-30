@@ -1,5 +1,9 @@
-import Erdos.Erdos64.SubcubicFunnelZero
-import Erdos.Erdos64.SubcubicFunnelH7
+module
+
+public import Erdos.Erdos64.SubcubicFunnelZero
+public import Erdos.Erdos64.SubcubicFunnelH7
+
+public section
 
 set_option autoImplicit false
 namespace Erdos64.SubcubicFunnel

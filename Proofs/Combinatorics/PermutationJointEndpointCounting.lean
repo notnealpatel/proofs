@@ -1,6 +1,10 @@
-import Combinatorics.PermutationSameEdgeLimit
-import Combinatorics.PermutationTwoAnchorFraction
-import Combinatorics.PermutationCovarianceConsumer
+module
+
+public import Combinatorics.PermutationSameEdgeLimit
+public import Combinatorics.PermutationTwoAnchorFraction
+public import Combinatorics.PermutationCovarianceConsumer
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

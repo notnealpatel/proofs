@@ -1,4 +1,8 @@
-import Erdos.Erdos64.TwoCubicClawCentersRootSeparation
+module
+
+public import Erdos.Erdos64.TwoCubicClawCentersRootSeparation
+
+@[expose] public section
 
 set_option autoImplicit false
 

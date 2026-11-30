@@ -10,7 +10,11 @@ The denominator is positive. Half-integer Gamma identities reduce odd
 inputs to factorial divisibility; even inputs use the original factorial
 ratio. Both divisibilities follow from Landau step inequalities of period `140`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

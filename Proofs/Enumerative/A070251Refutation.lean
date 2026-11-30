@@ -9,7 +9,11 @@ yielding an unbounded family of indices.
 The source's squarefree-value, A055932, n=2p and n∣a(n) sub-conjectures
 are not addressed.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

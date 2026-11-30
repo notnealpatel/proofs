@@ -12,7 +12,11 @@ gives constant 6. The sorting argument removes a least-degree neighbour
 `d₀` from a neighbourhood of size `n`: `d₀ n ≤ M` and
 `√(M/n) + 2√(M(n-1)) ≤ 2√(Mn)`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

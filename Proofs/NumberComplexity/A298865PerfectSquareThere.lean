@@ -14,7 +14,11 @@ to factorizations into two factors of the same parity.
 * "except for the first term" removes `2`, the first term, so the conjectured
   set is `A298865 n ∧ n ≠ 2` among positive nonsquares.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

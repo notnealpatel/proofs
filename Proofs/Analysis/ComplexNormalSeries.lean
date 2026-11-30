@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Complex.Schwarz
-import Mathlib.Analysis.Calculus.SmoothSeries
+module
+
+public import Mathlib.Analysis.Complex.Schwarz
+public import Mathlib.Analysis.Calculus.SmoothSeries
+
+public section
 
 set_option autoImplicit false
 

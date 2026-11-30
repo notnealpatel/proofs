@@ -1,6 +1,10 @@
-import BilinearComplexity.FieldFiveCircuitProfile
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.LinearCombination
+module
+
+public import BilinearComplexity.FieldFiveCircuitProfile
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -12,7 +12,11 @@ Inclusion–exclusion expresses the low-index summands as fixed linear
 combinations of powers. Euler's theorem and prime-power divisibility give
 the period; summands with index at least `m` vanish modulo `m`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

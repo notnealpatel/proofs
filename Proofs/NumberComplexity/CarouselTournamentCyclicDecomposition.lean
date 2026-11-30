@@ -22,7 +22,11 @@ permutations whose arcs are arcs of `T_n` and such that each arc of `T_n` lies i
 exactly one member of `D`.  Translation of a cycle by `t` is conjugation by
 `x ↦ x + t`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

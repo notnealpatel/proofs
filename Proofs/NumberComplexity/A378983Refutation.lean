@@ -26,7 +26,11 @@ The conjecture fails at `k = 970225`:
   for A202274, since `σ 1 0 = 0 = 2^0 - 1`.  A202274's condition is stated as
   `σ 1 k + 1 = 2^m`, avoiding `ℕ` subtraction.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

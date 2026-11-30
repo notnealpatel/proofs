@@ -1,7 +1,11 @@
 /-
   BilinearComplexity/FlipQuantum/Phase2Algebra — algebraic invariants and reduction for flips.
 -/
-import BilinearComplexity.FlipQuantum.Phase1Schemes
+module
+
+public import BilinearComplexity.FlipQuantum.Phase1Schemes
+
+public section
 
 set_option autoImplicit false
 

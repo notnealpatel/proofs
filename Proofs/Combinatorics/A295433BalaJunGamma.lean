@@ -16,8 +16,12 @@ The proof uses the Landau-criterion framework of `Combinatorics.A295431BalaGamma
 * Even `n = 2m`: the ratio is `a(m)`, integral by Landau's criterion with
   `⌊12y⌋ + ⌊y⌋ - ⌊8y⌋ - ⌊3y⌋ - ⌊2y⌋ ≥ 0` (period `24` in `j = ⌊24y⌋`).
 -/
-import Mathlib
-import Combinatorics.A295431BalaGamma
+module
+
+public import Mathlib
+public import Combinatorics.A295431BalaGamma
+
+@[expose] public section
 
 set_option autoImplicit false
 

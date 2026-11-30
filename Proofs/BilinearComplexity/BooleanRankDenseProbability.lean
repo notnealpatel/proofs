@@ -1,6 +1,10 @@
-import BilinearComplexity.BooleanRankDenseDefect
-import BilinearComplexity.BooleanRankProbability
-import Mathlib.Tactic
+module
+
+public import BilinearComplexity.BooleanRankDenseDefect
+public import BilinearComplexity.BooleanRankProbability
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 open scoped BigOperators Classical

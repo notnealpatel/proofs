@@ -46,7 +46,11 @@ This module formalizes the
 determinantal core lemma; the identification of the coefficient of `V` with
 `N(P)` (eq. (1) of the paper) is not formalized here.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

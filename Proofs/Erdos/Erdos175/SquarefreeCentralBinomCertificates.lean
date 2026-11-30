@@ -1,5 +1,9 @@
-import Mathlib.Data.Nat.Digits.Defs
-import Mathlib.Tactic.NormNum.Prime
+module
+
+public import Mathlib.Data.Nat.Digits.Defs
+public import Mathlib.Tactic.NormNum.Prime
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import BilinearComplexity.FiveCircuit
+module
+
+public import BilinearComplexity.FiveCircuit
+
+@[expose] public section
 
 set_option autoImplicit false
 

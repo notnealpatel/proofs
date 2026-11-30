@@ -9,7 +9,11 @@ least one, hence the chosen primorial is even. If `a(n)=2`, the prime
 `prime(n)` would be even and at least `4`. The variant that every odd prime
 occurs is not formalized here.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

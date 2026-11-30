@@ -1,7 +1,11 @@
-import BilinearComplexity.LinearFlattening
-import BilinearComplexity.SchemeReplacement
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.Tactic
+module
+
+public import BilinearComplexity.LinearFlattening
+public import BilinearComplexity.SchemeReplacement
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

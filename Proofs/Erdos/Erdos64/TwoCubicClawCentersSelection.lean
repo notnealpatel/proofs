@@ -1,5 +1,9 @@
-import Erdos.Erdos64.TwoCubicClawCentersCycleSpares
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import Erdos.Erdos64.TwoCubicClawCentersCycleSpares
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+public section
 
 set_option autoImplicit false
 

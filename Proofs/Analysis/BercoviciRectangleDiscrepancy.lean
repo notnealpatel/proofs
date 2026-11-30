@@ -21,7 +21,11 @@ a `B × A` rectangle plus squares with total absolute coefficient 32.
 Iteration amplifies any excess above 4; tiling the enlarged rectangle
 by squares then rules out such an excess.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

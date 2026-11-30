@@ -8,8 +8,12 @@ With rows and columns starting at zero, row `r`, column `c` contains the
 rank of `(2r+1)² * 2^(c+1)`. Every positive rank occurs in the array.
 Abundance is computed in `ℤ`.
 -/
-import Mathlib
-import Enumerative.A016957ContainsSomeBut
+module
+
+public import Mathlib
+public import Enumerative.A016957ContainsSomeBut
+
+@[expose] public section
 
 set_option autoImplicit false
 

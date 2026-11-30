@@ -1,7 +1,11 @@
-import Mathlib.NumberTheory.SumTwoSquares
-import Mathlib.Data.Nat.Bitwise
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.NumberTheory.SumTwoSquares
+public import Mathlib.Data.Nat.Bitwise
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

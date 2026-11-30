@@ -4,7 +4,11 @@ stops at exponent 200 and makes no assertion about the open finiteness
 conjecture.
 -/
 
-import Erdos.Erdos406.Certificates
+module
+
+public import Erdos.Erdos406.Certificates
+
+public section
 
 set_option autoImplicit false
 

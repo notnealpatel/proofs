@@ -9,7 +9,11 @@ The coefficient is identified with the natural sum
 `Σ_{i≤n} C(n,i) (n(n-i))^{(i)}`. Vandermonde and rising-factorial
 congruences then give the result.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

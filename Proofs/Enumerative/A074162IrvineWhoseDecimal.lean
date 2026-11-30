@@ -32,7 +32,11 @@ set.  (Positivity and divisibility alone would not make the remainder nonzero:
 `m = 10^6` is a counterexample.)  As a corollary Zucker's claim is false:
 `a(15625) = 0` although `10 ∤ 15625`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

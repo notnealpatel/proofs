@@ -8,7 +8,11 @@ Consequently, for every positive `k`, `a(n) ≡ 2 (mod k)` for `n ≥ 2k+4`.
 The divisors `1` and `n` contribute `1` each; the other terms have the
 required factorial divisibility.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

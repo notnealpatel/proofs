@@ -10,7 +10,11 @@ For every integer `m` and natural `n`, `a_m(2n+1) = B_m(n+1)²`, where
 Factoring the fourth-order characteristic polynomial and a double-angle
 identity for `B_m` prove the square identity for the entire family.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

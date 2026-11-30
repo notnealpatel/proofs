@@ -13,7 +13,11 @@ The colouring is the completely additive extension
 `c(a) = ∑_{r≤n, r prime} v_r(a) h(r)`. Every edge lies in the cascade
 at the gcd of its endpoints, and `{1,…,n}` is a clique.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

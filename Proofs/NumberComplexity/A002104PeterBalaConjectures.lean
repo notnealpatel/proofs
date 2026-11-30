@@ -16,7 +16,11 @@ of the entry's falling-factorial sum, with e.g.f. `-log(1-x) exp(x)`.
   term is `≡ -m p^(k-1)` by Wilson's theorem for odd `p`; for `p = 2` the two
   exceptional terms sum to a multiple of `M`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

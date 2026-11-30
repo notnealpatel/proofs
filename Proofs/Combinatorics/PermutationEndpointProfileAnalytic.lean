@@ -1,5 +1,9 @@
-import Combinatorics.PermutationEndpointProfileLimit
-import Analysis.FactorialPolynomialExtension
+module
+
+public import Combinatorics.PermutationEndpointProfileLimit
+public import Analysis.FactorialPolynomialExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

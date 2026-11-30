@@ -8,7 +8,11 @@ The proof establishes minimality, not just a solution of the divisor equation.
 Also a(2)=2, so a(2)-1=1 is not prime. The nonzeroness claim for every n,
 part (1), is not addressed; the conjunction is refuted through part (2).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

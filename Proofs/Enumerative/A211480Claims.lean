@@ -1,7 +1,9 @@
-import Enumerative.A211480Definitions
-import Enumerative.A211480Signed
-import Enumerative.A211480Support
-import Enumerative.A211480Arithmetic
+module
+
+public import Enumerative.A211480Definitions
+public import Enumerative.A211480Signed
+public import Enumerative.A211480Support
+public import Enumerative.A211480Arithmetic
 
 /-!
 # A211480: Beck's three-part partition conjecture
@@ -42,6 +44,8 @@ Hurt's ones-in-four-part-partitions comment and Etienne's interleaving comment
 are not proved here. Exact source-object experiments for n=0..100 are in
 `Programs/Enumerative/A211480Experiments.py`; finite checks are not this proof.
 -/
+
+public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import Combinatorics.A400000RankCounting
+module
+
+public import Combinatorics.A400000RankCounting
+
+public section
 
 set_option autoImplicit false
 

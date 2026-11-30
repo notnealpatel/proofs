@@ -1,5 +1,9 @@
-import Combinatorics.PermutationEndpointProfileTail
-import Mathlib.Data.Nat.Factorial.BigOperators
+module
+
+public import Combinatorics.PermutationEndpointProfileTail
+public import Mathlib.Data.Nat.Factorial.BigOperators
+
+public section
 
 set_option autoImplicit false
 

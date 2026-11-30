@@ -5,7 +5,11 @@ The positive-multiplier characterization is due to J. M. Grau and
 A. M. Oller-Marcén, arXiv:1103.2298, §2. Positivity of the multiplier
 excludes primes; this is not the open assertion that the multiplier is one.
 -/
-import NumberComplexity.GiugaStructure
+module
+
+public import NumberComplexity.GiugaStructure
+
+@[expose] public section
 
 set_option autoImplicit false
 

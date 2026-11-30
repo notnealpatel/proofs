@@ -1,4 +1,8 @@
-import Erdos.CoveringNumber
+module
+
+public import Erdos.CoveringNumber
+
+public section
 
 set_option autoImplicit false
 

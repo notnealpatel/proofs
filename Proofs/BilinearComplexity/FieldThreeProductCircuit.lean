@@ -1,5 +1,9 @@
-import BilinearComplexity.FieldNativeMoves
-import Mathlib.Tactic.Ring
+module
+
+public import BilinearComplexity.FieldNativeMoves
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 set_option autoImplicit false
 

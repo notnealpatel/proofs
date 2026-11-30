@@ -9,7 +9,11 @@ root-count divisibility would force `8 ∣ 420`. Thus `a(420) = 0`, while
 `210` is even and not in A061346. The reverse-direction family
 `m ∈ A061346 → a(2m) = 0` is proved separately.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -8,7 +8,11 @@ where a has generating function 1/((1-x)²(1-2x²))
 Fixing the least elements 0<x<y leaves an arbitrary subset of (y,x+y),
 giving b(N)=∑_{0<x<y, x+y≤N} 2^(x-1) and the recurrence.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -8,7 +8,11 @@
 
   AI disclosure: produced with AI assistance (see Proofs/README).
 -/
-import BilinearComplexity.PeelingMoves
+module
+
+public import BilinearComplexity.PeelingMoves
+
+public section
 
 namespace BilinearComplexity
 

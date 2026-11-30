@@ -1,6 +1,10 @@
-import Erdos.InfinitaryReverseResidues
-import Erdos.InfinitarySupportSaturation
-import Erdos.InfinitaryCanonicalSupport
+module
+
+public import Erdos.InfinitaryReverseResidues
+public import Erdos.InfinitarySupportSaturation
+public import Erdos.InfinitaryCanonicalSupport
+
+public section
 
 set_option autoImplicit false
 

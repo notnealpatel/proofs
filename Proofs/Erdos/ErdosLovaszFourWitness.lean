@@ -1,5 +1,9 @@
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Fintype.Fin
+module
+
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Fintype.Fin
+
+@[expose] public section
 
 set_option autoImplicit false
 

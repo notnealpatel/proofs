@@ -26,7 +26,11 @@ lifting step to `p`-adic estimates on iterated differences.
 * For `p = 2`, `Δ` with step `12` raises valuations by `2` on `R` (a finite
   check on `I` mod `4`), and `Δ_{12} L` has valuation exactly `3`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

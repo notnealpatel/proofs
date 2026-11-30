@@ -1,5 +1,9 @@
-import Combinatorics.PermutationAvoidanceCovariance
-import Combinatorics.PermutationOverlapTail
+module
+
+public import Combinatorics.PermutationAvoidanceCovariance
+public import Combinatorics.PermutationOverlapTail
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,8 @@
-import BilinearComplexity.BooleanRankDenseProbability
+module
+
+public import BilinearComplexity.BooleanRankDenseProbability
+
+public section
 
 set_option autoImplicit false
 open scoped BigOperators Classical

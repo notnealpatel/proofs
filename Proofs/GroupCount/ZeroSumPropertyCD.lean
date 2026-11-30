@@ -24,7 +24,11 @@ rather than the paper's case analysis. Only the upper-bound implication of
 Proposition `prop:even` needed for the disproof is formalized; Harborth's
 lower bounds and the equality half are not included.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

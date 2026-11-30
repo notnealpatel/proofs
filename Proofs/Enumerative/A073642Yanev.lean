@@ -9,7 +9,11 @@ the division-form theorem uses exact division by 2. The source guard `n > 0`
 is retained, though the cleared identity also holds at 0.
 The proof uses even/odd recursions and Legendre's digit-sum identity.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

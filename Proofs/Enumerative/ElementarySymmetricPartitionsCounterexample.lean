@@ -11,7 +11,11 @@ Their sizes are 41 and 40: this does not contradict Li's fixed-size
 injectivity theorem. The exponent construction is the pair-sum phenomenon
 attributed to Selfridge–Straus (1958).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

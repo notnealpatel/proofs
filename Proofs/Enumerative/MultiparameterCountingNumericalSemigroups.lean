@@ -15,8 +15,12 @@ An explicit transfer bijection splits according to membership of one free gap;
 genus drops by 1 or 2. Kunz reindexing handles `2m<F`, a piecewise shift handles
 `F<2m`, and both sides are empty when `F=2m`.
 -/
-import Mathlib
-import Enumerative.NumericalSemigroupLeafInternal
+module
+
+public import Mathlib
+public import Enumerative.NumericalSemigroupLeafInternal
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import Combinatorics.NoncommutingBoxWindows
-import Combinatorics.NoncommutingCoveringDensity
-import Combinatorics.NoncommutingProjectionHoles
-import Combinatorics.NoncommutingDenseHalo
+module
+
+public import Combinatorics.NoncommutingBoxWindows
+public import Combinatorics.NoncommutingCoveringDensity
+public import Combinatorics.NoncommutingProjectionHoles
+public import Combinatorics.NoncommutingDenseHalo
+
+public section
 
 set_option autoImplicit false
 

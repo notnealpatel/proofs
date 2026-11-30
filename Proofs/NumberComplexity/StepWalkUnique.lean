@@ -1,4 +1,8 @@
-import NumberComplexity.StepWalk
+module
+
+public import NumberComplexity.StepWalk
+
+public section
 
 set_option autoImplicit false
 

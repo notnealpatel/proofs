@@ -21,7 +21,11 @@ two of them are coprime to `n` and give two distinct representations.  The
 range `11 ≤ n < 2914` is a kernel-checked finite search for two explicit
 representations, and the six exceptional values are counted exactly.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 /- Elaborate the finite checks sequentially to limit peak memory. -/

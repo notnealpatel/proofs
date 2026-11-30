@@ -1,5 +1,9 @@
-import Combinatorics.PermutationJointEndpointProfile
-import Combinatorics.PermutationCovarianceConsumer
+module
+
+public import Combinatorics.PermutationJointEndpointProfile
+public import Combinatorics.PermutationCovarianceConsumer
+
+public section
 
 set_option autoImplicit false
 

@@ -14,8 +14,12 @@
   complexity bound, and is unrelated to `BilinearComplexity.peak`, which
   measures support sizes of residual tensors during peeling.
 -/
-import BilinearComplexity.Peeling
-import Mathlib
+module
+
+public import BilinearComplexity.Peeling
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

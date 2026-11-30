@@ -1,5 +1,9 @@
-import Erdos.InfinitaryReverseBudget
-import Mathlib.FieldTheory.Finite.Basic
+module
+
+public import Erdos.InfinitaryReverseBudget
+public import Mathlib.FieldTheory.Finite.Basic
+
+public section
 
 set_option autoImplicit false
 

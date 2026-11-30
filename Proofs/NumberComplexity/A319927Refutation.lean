@@ -23,11 +23,15 @@ divisibility holds for every `p` and every `k`, term or not
 `k = 2m` with `m` odd, doubling is a bijection from the odd to the even
 non-unitary divisors, so `NU (2m) p = (1 + 2^p) * ONU (2m) p`.
 -/
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.Ring.Abs
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.NumberTheory.Divisors
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.Ring.Abs
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.NumberTheory.Divisors
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 set_option autoImplicit false
 

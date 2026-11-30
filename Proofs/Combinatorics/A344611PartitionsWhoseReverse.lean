@@ -18,7 +18,11 @@ largest part becomes unique), and a doubled partition `μ + μ` to `μ + μ + {1
 odd-length partitions of `2n+1`, are injective, and have disjoint images, since
 the bumped largest part `≥ 2` occurs exactly once.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

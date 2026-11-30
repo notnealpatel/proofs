@@ -1,5 +1,9 @@
-import Combinatorics.PermutationBoundaryPerturbation
-import Combinatorics.PermutationOverlapTail
+module
+
+public import Combinatorics.PermutationBoundaryPerturbation
+public import Combinatorics.PermutationOverlapTail
+
+@[expose] public section
 
 set_option autoImplicit false
 

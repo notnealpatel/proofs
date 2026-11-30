@@ -50,7 +50,11 @@ minimality is *not* formalized here.)
 * Abundance uses Mathlib's `Nat.Abundant` (`n < Σ properDivisors`), shown
   equivalent to `2n < σ(n)` in `abundant_iff_two_mul_lt_sigma`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -11,7 +11,11 @@ At `n = 1` there is one such root, `-1`, but `a(1) = 0`, giving
 the roots of `x^(n+1) + 1` with strictly negative real part and equals
 `a(n)`. The counterexample also applies to the closed half-plane reading.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -18,7 +18,11 @@ formula (2023) is `a(p^e)=p²-p+1`.
    `rad(n)² Σ_{d | n, d squarefree} Π_{p | d} (1/p - 1)/p
      = Π_{p | n} p² (1 + (1/p - 1)/p) = Π_{p | n} (p² - p + 1)`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

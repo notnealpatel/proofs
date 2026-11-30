@@ -7,7 +7,11 @@ For every `n ≥ 2`, `F(6n)` is a Pythagorean perimeter. The converse fails:
 `F(45) = 1134903170 = 344191945 + 320443248 + 470267977`, with the three
 summands forming a Pythagorean triple. This refutes the source biconditional.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

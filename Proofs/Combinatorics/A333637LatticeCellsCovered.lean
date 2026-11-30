@@ -24,7 +24,11 @@ is covered twice iff it is a non-corner point of the rectangle of one of the
 last four generations. Those four layers are disjoint and have
 `((J+1)/2 + 1)(J/2 + 1) - 4` cells each, which sums to `n^2 - n - 15`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

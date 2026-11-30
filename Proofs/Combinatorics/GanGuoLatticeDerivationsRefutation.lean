@@ -35,7 +35,11 @@ a join `j` satisfies `j ≤ u₁, u₂`, so `j 5 = j 6 = 0`, and `3 ⊔ 2 = 4 �
 `j 1 = j (4 ⊓ 5) = (j 4 ⊓ 5) ⊔ (4 ⊓ j 5) ≥ 4 ⊓ 5 = 1` but also
 `j 1 = j (5 ⊓ 6) = (j 5 ⊓ 6) ⊔ (5 ⊓ j 6) = 0`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

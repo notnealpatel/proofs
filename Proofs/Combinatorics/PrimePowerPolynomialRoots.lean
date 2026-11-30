@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Algebra.Polynomial.Eval.Coeff
-import Mathlib.Data.Fintype.Prod
+module
+
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.Polynomial.Eval.Coeff
+public import Mathlib.Data.Fintype.Prod
+
+@[expose] public section
 
 set_option autoImplicit false
 

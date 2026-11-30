@@ -48,8 +48,12 @@ Degree bookkeeping is proved from `Finset` computations on `G.neighborFinset`
 lexicographic arguments are exact.
 -/
 
-import Erdos.Erdos64.Basic
-import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
+module
+
+public import Erdos.Erdos64.Basic
+public import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
+
+public section
 
 set_option autoImplicit false
 

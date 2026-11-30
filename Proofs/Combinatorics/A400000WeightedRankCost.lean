@@ -2,7 +2,11 @@
 A weighted rank bound for distinct positive integer distances. Positions need
 not be ordered: the proof bounds every rank prefix, then telescopes the weights.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+public section
 
 set_option autoImplicit false
 

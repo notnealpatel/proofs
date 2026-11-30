@@ -1,4 +1,8 @@
-import Erdos.Erdos175.NotSquarefree
+module
+
+public import Erdos.Erdos175.NotSquarefree
+
+@[expose] public section
 
 set_option autoImplicit false
 

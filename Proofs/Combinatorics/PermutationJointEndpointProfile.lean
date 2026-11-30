@@ -1,5 +1,9 @@
-import Combinatorics.PermutationJointEndpointProfileWeighted
-import Combinatorics.PermutationJointEndpointCounting
+module
+
+public import Combinatorics.PermutationJointEndpointProfileWeighted
+public import Combinatorics.PermutationJointEndpointCounting
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -18,7 +18,11 @@ Fix a prime `p` and `B = n + 1`.  For `q = p^i`:
 * With `N = n/q ≤ n`: `k · (N/k) ≤ N` for `k ≤ N` and `N/k = 0` for `k > N`,
   so `∑_{k ≤ n} k · (N/k) ≤ N^2`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

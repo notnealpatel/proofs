@@ -17,7 +17,11 @@ representation `a^2 + k b^2` with `k ≥ 2` (up to signs); the second
 representation `1^2 + 2 x N^2` then forces `s N = ± (y - z)`, impossible since
 `|y - z| < N ≤ s N`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

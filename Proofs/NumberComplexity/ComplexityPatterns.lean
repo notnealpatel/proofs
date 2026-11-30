@@ -52,8 +52,12 @@
 
   AI disclosure: produced with AI assistance (see Proofs/README).
 -/
-import Mathlib
-import NumberComplexity.IntComplexity
+module
+
+public import Mathlib
+public import NumberComplexity.IntComplexity
+
+@[expose] public section
 
 set_option autoImplicit false
 -- the packed table `tbl` reads bytes via `256 ^ i` for `i < 720`;

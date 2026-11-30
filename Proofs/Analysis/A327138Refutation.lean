@@ -14,7 +14,11 @@ so `a n = Nat.nth IsTerm (n-1)` and `a 0` is irrelevant to the conjecture.
 The sum-to-product identity gives `IsTerm k ↔ sin(2k+1) < 0`; bounds on `π`
 locate the small terms.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

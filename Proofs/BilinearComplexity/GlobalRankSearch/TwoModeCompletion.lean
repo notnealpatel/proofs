@@ -6,7 +6,11 @@
   coefficients transpose directly into the missing third factors.  The
   finite family of choices used for span witnesses relies on `Classical.choice`.
 -/
-import BilinearComplexity.GlobalRankSearch.SliceCover
+module
+
+public import BilinearComplexity.GlobalRankSearch.SliceCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

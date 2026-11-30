@@ -1,6 +1,10 @@
-import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Algebra.Ring.Parity
+module
+
+public import Mathlib.Data.Nat.Factorial.Basic
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Algebra.Ring.Parity
+
+@[expose] public section
 
 set_option autoImplicit false
 

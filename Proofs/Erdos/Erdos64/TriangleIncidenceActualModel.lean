@@ -1,4 +1,8 @@
-import Erdos.Erdos64.TriangleIncidencePorts
+module
+
+public import Erdos.Erdos64.TriangleIncidencePorts
+
+@[expose] public section
 
 set_option autoImplicit false
 

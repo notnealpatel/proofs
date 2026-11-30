@@ -1,6 +1,10 @@
-import Mathlib.Combinatorics.Enumerative.Partition.Basic
-import Mathlib.Data.Fintype.Card
-import Enumerative.PartitionPerfectPower
+module
+
+public import Mathlib.Combinatorics.Enumerative.Partition.Basic
+public import Mathlib.Data.Fintype.Card
+public import Enumerative.PartitionPerfectPower
+
+@[expose] public section
 
 set_option autoImplicit false
 

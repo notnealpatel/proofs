@@ -12,7 +12,11 @@ The paper treats `z = ±1, ±i`; the formulas here allow arbitrary `z`.
 The proof uses the classical eigenvalue product, then proves a polynomial
 identity over `ℤ` and specializes it to the ring.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

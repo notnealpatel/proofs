@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # A114976: subsets of `{1,…,n}` whose arithmetic mean is an integer dividing `n`
@@ -35,6 +37,8 @@ proofs in this file are, to our knowledge, the first recorded proofs.  The
 prime-pattern iff is folklore.  Claim discipline: "first recorded proof of an
 OEIS observation" — not claimed as a novel research result.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

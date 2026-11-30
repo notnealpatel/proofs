@@ -12,8 +12,12 @@
   checks all 360 residues through `isCoveringSystem_iff`.
 -/
 
-import Mathlib
-import Erdos.Covering.Basic
+module
+
+public import Mathlib
+public import Erdos.Covering.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

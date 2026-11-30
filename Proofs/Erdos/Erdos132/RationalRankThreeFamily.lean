@@ -1,5 +1,9 @@
-import Erdos.Erdos132.RationalRankThreeClassification
-import Erdos.Erdos132.RationalRankThreeNegation
+module
+
+public import Erdos.Erdos132.RationalRankThreeClassification
+public import Erdos.Erdos132.RationalRankThreeNegation
+
+@[expose] public section
 
 set_option autoImplicit false
 

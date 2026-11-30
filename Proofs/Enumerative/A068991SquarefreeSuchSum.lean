@@ -9,7 +9,11 @@ The proof writes the sum as ∏_{p∣k} 2p/(p-1), obtains
 The exceptional 2-adic configuration forces primes 7 and 43 and hence 9∣k,
 contrary to squarefreeness. Von Staudt–Clausen then gives the denominator result.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

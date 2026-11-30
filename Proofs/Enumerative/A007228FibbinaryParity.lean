@@ -6,7 +6,11 @@ with C(4m+3,m) odd (membership in A263133). The quotient is exact.
 The proof uses Pascal's rule and Lucas's theorem at 2.
 The guard is necessary: a(0) = 3 is odd but 0 has no such representation.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

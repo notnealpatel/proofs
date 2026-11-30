@@ -8,7 +8,11 @@ Harvey P. Dale records n=1857 among counterexamples (May 24 2014).
 The convention k≥2 follows the listed terms and the five-shift statement;
 allowing k=1 would instead give a(1)=1.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

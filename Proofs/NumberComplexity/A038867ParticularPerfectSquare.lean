@@ -11,7 +11,11 @@ for every `n ≥ 0`), by a 5-adic valuation argument: if
 `a(n) = 125 (3t^2 + 3t + 1)` and `3t^2 + 3t + 1` is never divisible by `5`,
 so the `5`-adic valuation of `a(n)` is `3`, which is odd.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

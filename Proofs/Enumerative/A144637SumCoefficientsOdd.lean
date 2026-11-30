@@ -10,7 +10,11 @@ from that OEIS equation, not independently proved here.
 The entry also gives A=B²/2 with B the A144636 e.g.f.
 (Vladeta Jovovic, Jan 24 2009). Modulo 2 the scaled equation is z=X²+z².
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -15,7 +15,11 @@ and `e > 0`.
   sends `0` to `0`, as `ArithmeticFunction` requires, and agrees with `ak k` on
   `n > 0`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

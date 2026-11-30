@@ -15,7 +15,11 @@ without that guard `k = 0` satisfies `n π(0) = 0 π(n)` trivially.  The
 case `n = 1` is a second, degenerate counterexample (`π(k) = 0` forces
 `k = 1`), recorded below.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

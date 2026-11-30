@@ -8,7 +8,11 @@ map: `t + 1`, `3t + 1`, and `6t + 1`.
 A003278 uses its direct digit characterization; its alternative greedy
 three-term-progression characterization is not formalized.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

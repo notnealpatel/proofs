@@ -10,7 +10,11 @@ against its data and Stirling formula. The EGF
 `(exp(2x)/(2-exp(2x)))^(3/4)` is not identified formally here.
 No assertion about other moduli is made.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

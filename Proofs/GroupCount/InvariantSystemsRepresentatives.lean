@@ -18,7 +18,11 @@ by `Set (Finset U)`; `m` is any uniform bound, rather than a chosen maximum.
 contribute zero, matching the paper's convention. Double counting the orbit
 weights gives the cardinality bound.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

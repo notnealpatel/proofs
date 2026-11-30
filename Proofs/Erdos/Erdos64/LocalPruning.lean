@@ -7,7 +7,11 @@ remaining vertices retain half of the original edge expansion, while every part 
 minimization has many edges back into the rest of the deleted set.
 -/
 
-import Erdos.Erdos64.FiberExpansion
+module
+
+public import Erdos.Erdos64.FiberExpansion
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

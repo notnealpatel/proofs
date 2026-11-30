@@ -33,7 +33,11 @@ conclusion uses the usual nonzero-constant Jacobian hypothesis.
 Rational polynomial identities use certificates in the ideal `(2s - 1, 3t - 1)`,
 where `s = C (1/2)` and `t = C (1/3)`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

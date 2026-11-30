@@ -6,7 +6,11 @@ For a(n) = ∑_{k=2}^n n!/((n-k)! k) and n ≥ 5, the integer recurrence is
 The proof derives recurrences for auxiliary falling-factorial sums.
 The entry's separate semialgebraic-dimension conjecture is not addressed.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

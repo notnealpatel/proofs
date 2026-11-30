@@ -1,4 +1,8 @@
-import Erdos.Erdos132.RationalRankThreeTransport
+module
+
+public import Erdos.Erdos132.RationalRankThreeTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -34,7 +34,11 @@ No finiteness hypothesis is needed in Lean: Mathlib's Schur–Zassenhaus
 theorem and `orderOf_dvd_natCard` hold with the `Nat.card = 0` convention, so
 the statements below specialise to the paper's finite case.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

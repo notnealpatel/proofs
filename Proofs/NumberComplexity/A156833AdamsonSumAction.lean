@@ -16,7 +16,11 @@ Since `c_0 = 0` and `∑ c_i = n!`, `g_k(m) ≥ 1`.  For prime `p` only `k = 1`
 and `k = p` contribute, giving `a(p) = 0 + p`; a composite `n` has a divisor
 `1 < k < n` contributing `k · g_k(n/k) ≥ k > 0` on top of the `k = n` term `n`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

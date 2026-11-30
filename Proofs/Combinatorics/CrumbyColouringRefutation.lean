@@ -34,7 +34,11 @@ the path need not be induced.
   (`local_gadget`); the constraints fed to it are instances of the crumby
   axioms at specific vertices.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

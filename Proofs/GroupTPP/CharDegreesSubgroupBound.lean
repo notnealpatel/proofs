@@ -1,9 +1,11 @@
-import Mathlib.Algebra.MonoidAlgebra.Basic
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.GroupTheory.Index
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.RingTheory.SimpleModule.Rank
+module
+
+public import Mathlib.Algebra.MonoidAlgebra.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.GroupTheory.Index
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.RingTheory.SimpleModule.Rank
 
 /-!
 # Simple-module dimension bound from an invariant subgroup subspace
@@ -12,6 +14,8 @@ Coset representatives acting on a basis of a nonzero invariant subspace span
 any simple submodule of the complex regular group algebra. No normality or
 commutativity assumption on the subgroup is needed.
 -/
+
+public section
 
 set_option autoImplicit false
 

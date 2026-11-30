@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # A161682: primes not of the form `x ^ 3 - y ^ 2`
@@ -165,6 +167,8 @@ weight, and it re-derives every triple in the kernel.
 
 No `native_decide` is used.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

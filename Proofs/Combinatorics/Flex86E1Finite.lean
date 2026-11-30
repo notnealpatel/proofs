@@ -1,5 +1,9 @@
-import Combinatorics.PermutationEndpointProfileFinite
-import Combinatorics.PermutationEndpointProfileReversal
+module
+
+public import Combinatorics.PermutationEndpointProfileFinite
+public import Combinatorics.PermutationEndpointProfileReversal
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -13,7 +13,11 @@ primes having no such smaller `r` (A082539: 2, 3, 13, 37, 61, 73, ...);
 `range_eq` proves this corrected description, with Dirichlet's theorem on
 primes in arithmetic progressions supplying the reverse inclusion.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

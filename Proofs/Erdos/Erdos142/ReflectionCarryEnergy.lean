@@ -9,8 +9,12 @@ Inspired by the finite carry partition in OAI.Erdos3's
 module is imported or theorem ported. Here k = 0,1,2 is the carry of THREE
 nonnegative low digits, not a sign reindexing of progression residuals.
 -/
-import Erdos.Erdos142.ReflectionMassEnergy
-import Mathlib.Combinatorics.Pigeonhole
+module
+
+public import Erdos.Erdos142.ReflectionMassEnergy
+public import Mathlib.Combinatorics.Pigeonhole
+
+@[expose] public section
 
 set_option autoImplicit false
 

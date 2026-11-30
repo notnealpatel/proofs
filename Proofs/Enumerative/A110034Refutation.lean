@@ -9,7 +9,11 @@ counting interpretation is not formalized.
 The all-natural partial-sum statement fails at `n = 0`, where the sum is
 empty and `|a(0)| = 1`. The identity is proved for every `n ≥ 1`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

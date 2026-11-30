@@ -16,7 +16,11 @@ This file proves it (`not_isTerm_of_squarefree`), together with the full
 characterization `isTerm_iff`: `n` is a term iff some `0 < k ≤ L` satisfy
 `n * k = L ^ 2` and `2 (L - k) + k (k + 1) ≤ 2 n`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

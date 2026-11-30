@@ -8,7 +8,11 @@ At the fifth primorial `11# = 2310`, this least exponent is `37`, not `2309`.
 The conjecture is stated for positive primorial indices: the zeroth
 primorial `1` already fails, whereas `2,6,30,210` satisfy it.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option Elab.async false

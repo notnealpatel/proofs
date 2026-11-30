@@ -59,14 +59,18 @@
 
   AI disclosure: produced with AI assistance (see Proofs/README).
 -/
-import Mathlib.Algebra.CharP.Two
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
-import BilinearComplexity.Support
-import BilinearComplexity.RankCalculus
+module
+
+public import Mathlib.Algebra.CharP.Two
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.LinearCombination
+public import BilinearComplexity.Support
+public import BilinearComplexity.RankCalculus
+
+@[expose] public section
 
 namespace BilinearComplexity
 

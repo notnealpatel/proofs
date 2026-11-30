@@ -9,7 +9,11 @@ no claim is made about the totalized definitions at smaller bases.
 The construction uses separated powers with additive digit sums and
 pigeonhole on their residues.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

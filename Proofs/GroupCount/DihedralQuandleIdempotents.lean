@@ -27,7 +27,11 @@ Elhamdadi–Nelson–Swain–Ditzler conjecture for semi-latin quandles is false
   `S ∈ {0, 1}`; the case `a = -e_x` is excluded by the idempotency equation.
   This replaces the paper's Lemmas 2.2–2.4 and the Parseval count.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

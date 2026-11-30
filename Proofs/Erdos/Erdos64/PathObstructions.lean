@@ -46,7 +46,11 @@ SCOPE. Two layers are formalized.
   counterexample.
 -/
 
-import Erdos.Erdos64.Basic
+module
+
+public import Erdos.Erdos64.Basic
+
+public section
 
 set_option autoImplicit false
 

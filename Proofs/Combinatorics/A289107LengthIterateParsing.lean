@@ -24,7 +24,11 @@ word (`tele`).  The bit length then satisfies
 letter (`len_rec_letter`, a finite check), and the first seven lengths are
 computed directly.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

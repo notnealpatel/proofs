@@ -1,4 +1,9 @@
-import BilinearComplexity.FieldFiveCircuitProfile
+module
+
+public import BilinearComplexity.FieldFiveCircuitProfile
+meta import BilinearComplexity.FieldFiveCircuitProfile
+
+@[expose] public section
 
 set_option autoImplicit false
 

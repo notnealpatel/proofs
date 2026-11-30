@@ -27,7 +27,11 @@ by this family.
   of two nonzero elements (`IsMinGen`).
 * `IsStrong` transcribes the paper's set equality literally.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

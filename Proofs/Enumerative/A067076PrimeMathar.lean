@@ -9,7 +9,11 @@ prime, A005097 is `(oddPrime(n)-1)/2`, and A102781 counts positive
 even integers below the nth prime. Subtractions are in `ℤ` after casting,
 and the division by 2 is exact.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

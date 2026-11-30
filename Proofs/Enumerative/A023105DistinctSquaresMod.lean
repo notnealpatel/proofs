@@ -8,7 +8,11 @@ Membership in A004215 is defined by this explicit form, not by a
 formalization of the three-square theorem. The identity fails at `n = 0`.
 Both counts satisfy `f(n+3) = 2^n + f(n+1)`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

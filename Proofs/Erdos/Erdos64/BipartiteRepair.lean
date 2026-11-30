@@ -1,5 +1,9 @@
-import Erdos.Erdos64.AdjacentDefectRepair
-import Erdos.Erdos64.BipartiteTwoDefectRepair
+module
+
+public import Erdos.Erdos64.AdjacentDefectRepair
+public import Erdos.Erdos64.BipartiteTwoDefectRepair
+
+public section
 
 set_option autoImplicit false
 namespace Erdos64.BipartiteRepair

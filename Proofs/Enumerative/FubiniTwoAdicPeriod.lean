@@ -1,4 +1,6 @@
-import Enumerative.FubiniMod
+module
+
+public import Enumerative.FubiniMod
 
 /-!
 # Exact eventual periods of Fubini numbers modulo powers of two
@@ -9,6 +11,8 @@ allows modulus one. No optimal starting index or novelty is claimed.
 The proof uses Poonen's finite-sum identity from `Enumerative.FubiniMod`,
 the two-adic lifting-the-exponent theorem, and closure of tail periods under gcd.
 -/
+
+public section
 
 set_option autoImplicit false
 

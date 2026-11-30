@@ -11,7 +11,11 @@ Encoding blocks by an admissible surjection and deleting the smallest
 element gives coupled recurrences for total counts and counts with the
 first two blocks separated.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

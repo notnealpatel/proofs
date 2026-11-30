@@ -1,5 +1,9 @@
-import Erdos.Erdos64.TriangleIncidenceCompression
-import Erdos.Erdos64.TriangleIncidenceSlots
+module
+
+public import Erdos.Erdos64.TriangleIncidenceCompression
+public import Erdos.Erdos64.TriangleIncidenceSlots
+
+@[expose] public section
 
 set_option autoImplicit false
 

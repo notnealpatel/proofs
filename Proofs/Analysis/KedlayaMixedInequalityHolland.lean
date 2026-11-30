@@ -19,7 +19,11 @@ from weighted AM–GM and Sedrakyan's Cauchy–Schwarz inequality rather than
 invoking Hölder and Minkowski. The upper-index Vandermonde identity for
 Lemma 1(v) is proved by induction.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -28,7 +28,11 @@ distance `((q-1)n+1)/q`.
 * Distances: `symmDiff`-cardinality for sets (the paper's \(|F\triangle G|\))
   and Mathlib's `hammingDist` for words.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -16,7 +16,11 @@ junk value `φ 0 = 0 ≠ 1 = φ 1` already excludes `k = 0`, so no positivity
 guard changes the statement.  The conjecture is formalized with explicit
 exclusions `k ≠ 1`, `k ≠ 3`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

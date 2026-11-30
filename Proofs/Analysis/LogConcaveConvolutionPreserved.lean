@@ -20,7 +20,11 @@ The proof derives PF₂ from these hypotheses and uses a finite 2×2
 Cauchy–Binet identity. Polynomial multiplication and induction then give
 log-concavity of the geometric-polynomial product.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

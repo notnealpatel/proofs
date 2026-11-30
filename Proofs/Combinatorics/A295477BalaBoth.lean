@@ -19,8 +19,12 @@ Chai Wah Wu (Feb 16 2026) also gave binomial-quotient formulas for `a(n)`.
 * Quarter index, `n = 2m`: `∏_{i<2m} (2m + 4(i+1)) = 2^(2m) ∏_{i<2m} (m + 2(i+1))`,
   so `a(2m/4) = a(m/2)`, which is the half-index case.
 -/
-import Mathlib
-import Combinatorics.A295437BalaJunBoth
+module
+
+public import Mathlib
+public import Combinatorics.A295437BalaJunBoth
+
+@[expose] public section
 
 set_option autoImplicit false
 

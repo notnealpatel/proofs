@@ -14,7 +14,11 @@ Comparing its floor sum with the corresponding real sum gives an error in
 `conjecture_A010786` gives the asymptotic and `tendsto_log_a_div_A085361`
 the limit form.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

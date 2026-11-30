@@ -9,7 +9,11 @@ The triangle A144633 is not reconstructed; the e.g.f. characterization
 (Bala; earlier algebraic formula by Vladeta Jovovic, Jan 24 2009) defines a.
 Rescaling gives y+3y²+6y³=X; modulo 2 this is y+y²=X.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

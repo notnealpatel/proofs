@@ -22,7 +22,11 @@ blocks, and a greedy arrangement (`exists_isChain_ne`) orders the blocks with no
 two equal values adjacent; the runs of the concatenation are then exactly the
 blocks.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

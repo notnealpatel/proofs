@@ -1,6 +1,10 @@
-import Mathlib.Combinatorics.SimpleGraph.Paths
-import Erdos.Erdos64.BipartiteRepairFixtureChecks
-import Erdos.Erdos64.BipartiteRepairDisconnectedFixtureChecks
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Paths
+public import Erdos.Erdos64.BipartiteRepairFixtureChecks
+public import Erdos.Erdos64.BipartiteRepairDisconnectedFixtureChecks
+
+public section
 
 set_option autoImplicit false
 namespace Erdos64.BipartiteRepairFixtures

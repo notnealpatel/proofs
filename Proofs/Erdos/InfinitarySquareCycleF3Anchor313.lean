@@ -1,5 +1,9 @@
-import Erdos.InfinitarySuperperfectSquareInput
-import Erdos.InfinitarySuccessorOrigins
+module
+
+public import Erdos.InfinitarySuperperfectSquareInput
+public import Erdos.InfinitarySuccessorOrigins
+
+public section
 
 set_option autoImplicit false
 

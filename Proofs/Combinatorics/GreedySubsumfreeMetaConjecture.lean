@@ -28,7 +28,11 @@ O. Shtrezi, arXiv:2606.17447.
 * The "in particular" periodicity remark is an immediate reading of the formula and is not
   separately formalized.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

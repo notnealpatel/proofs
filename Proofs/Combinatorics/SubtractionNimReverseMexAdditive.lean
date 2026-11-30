@@ -19,7 +19,11 @@ As a corollary this settles equation (conjecture1) of the paper's pass
 conjecture, part (a), for every `{a, 2an, 2an+a}` (`reverseMex_setA`).
 The general conjecture for arbitrary `{s_1, s_2, s_1+s_2}` remains open.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

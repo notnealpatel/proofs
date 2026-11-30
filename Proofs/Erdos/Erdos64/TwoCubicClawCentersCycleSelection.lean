@@ -1,4 +1,8 @@
-import Erdos.Erdos64.TwoCubicClawCentersSelection
+module
+
+public import Erdos.Erdos64.TwoCubicClawCentersSelection
+
+@[expose] public section
 
 set_option autoImplicit false
 

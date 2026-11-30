@@ -9,7 +9,11 @@ two odd terms and contradicts shift invariance by irrational approximation.
 Here a z n is indexed from zero, hence corresponds to source term a(n+1).
 For z=2, a 2 837=3363 also refutes the bound |a(n)-4n|≤9 at source index 838.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

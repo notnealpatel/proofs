@@ -15,7 +15,11 @@ set of rows summing to a nonzero zero-one vector. Lemma 1 is indexed by
 a finite set rather than `Fin n`. The second proof for elementary abelian
 3-groups (Section 3) is not formalized.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -8,7 +8,11 @@ A104879 is defined by the entry's explicit formula
 its sum-of-powers-triangle interpretation. Geometric sums identify the
 first difference of the antidiagonal sums with that formula.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Tactic.NormNum
+
+public section
 
 set_option autoImplicit false
 

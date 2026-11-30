@@ -10,8 +10,12 @@
   Erdős problem 142.
 -/
 
-import Erdos.Erdos142.ThreeAPCount
-import Erdos.Erdos142.WeightedCapacity
+module
+
+public import Erdos.Erdos142.ThreeAPCount
+public import Erdos.Erdos142.WeightedCapacity
+
+@[expose] public section
 
 set_option autoImplicit false
 

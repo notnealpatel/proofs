@@ -56,8 +56,12 @@ bookkeeping lemmas:
   form in which minimality is applied).
 -/
 
-import Mathlib.Combinatorics.SimpleGraph.Paths
-import Mathlib.Combinatorics.SimpleGraph.Finite
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Paths
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+
+@[expose] public section
 
 set_option autoImplicit false
 

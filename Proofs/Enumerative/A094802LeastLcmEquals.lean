@@ -6,7 +6,11 @@ is the largest prime at most n. The theorem includes prime and composite
 corollaries. The boundary n=4 is exceptional: a(4)=4.
 The proof uses Bertrand's postulate and a factorization argument.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

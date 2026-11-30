@@ -21,7 +21,11 @@ not used. The first three obstructions use `ℂˣ`. For infinite-order elements
 the values are `s² ↦ -1`, `s³ ↦ 1`, rather than `s² ↦ 1`, `s³ ↦ ζ₃`;
 for finite-order elements the value is `s ↦ 2`, rather than `ζ_{n+1}`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

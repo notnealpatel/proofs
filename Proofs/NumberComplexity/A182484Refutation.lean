@@ -19,7 +19,11 @@ Problem A13.
   and equals `1 = 1 ^ 2`, a degenerate counterexample excluded by the guard;
   the refutation below uses `p = 63`, not the degenerate case.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

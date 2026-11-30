@@ -1,5 +1,9 @@
-import BilinearComplexity.FieldFiveToFour
-import BilinearComplexity.FieldNativeExecutablePath
+module
+
+public import BilinearComplexity.FieldFiveToFour
+public import BilinearComplexity.FieldNativeExecutablePath
+
+@[expose] public section
 
 set_option autoImplicit false
 

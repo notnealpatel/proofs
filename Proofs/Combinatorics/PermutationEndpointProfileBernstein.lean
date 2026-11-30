@@ -1,5 +1,9 @@
-import Combinatorics.PermutationFiniteIidEndpointLaw
-import Combinatorics.PermutationEndpointProfileTransfer
+module
+
+public import Combinatorics.PermutationFiniteIidEndpointLaw
+public import Combinatorics.PermutationEndpointProfileTransfer
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,10 @@
-import Analysis.ComplexPolynomialGrowth
-import Analysis.ComplexNormalSeries
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+
+public import Analysis.ComplexPolynomialGrowth
+public import Analysis.ComplexNormalSeries
+public import Mathlib.Analysis.SpecificLimits.Normed
+
+public section
 
 set_option autoImplicit false
 

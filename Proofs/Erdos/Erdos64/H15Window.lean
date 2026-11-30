@@ -22,8 +22,12 @@ replacement graphs; its graph theorem is explicitly conditional on the window
 certificate.
 -/
 
-import Erdos.Erdos64.Basic
-import Erdos.Erdos64.Incidence
+module
+
+public import Erdos.Erdos64.Basic
+public import Erdos.Erdos64.Incidence
+
+@[expose] public section
 
 set_option autoImplicit false
 

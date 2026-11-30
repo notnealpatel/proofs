@@ -20,7 +20,11 @@ modulus repeats. The proof uses roots of unity:
   modulus is `p ^ k` with `k > 0`, then `p` divides its multiplicity (via
   divisibility by the cyclotomic polynomial `Φ_{p^k}` and `Φ_{p^k}(1) = p`).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

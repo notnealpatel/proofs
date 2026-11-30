@@ -18,7 +18,11 @@ arXiv:2610.23487, Section 1.
   length at most two reaching `z ∉ Q` contains a path of length at most two,
   so walks and paths give the same set.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

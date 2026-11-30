@@ -1,4 +1,8 @@
-import Combinatorics.PermutationEndpointReflection
+module
+
+public import Combinatorics.PermutationEndpointReflection
+
+@[expose] public section
 
 set_option autoImplicit false
 

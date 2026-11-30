@@ -1,9 +1,13 @@
-import Erdos.Erdos132.RationalRankThreeFamily
-import Erdos.Erdos132.RationalRankThreeTransport
-import Erdos.Erdos132.RationalRankThreeCommonFactor
-import Erdos.Erdos132.RationalRankThreeDiagonalCount
-import Erdos.Erdos132.RationalRankThreeMixedBranch
-import Erdos.Erdos132.PlanarDiameter
+module
+
+public import Erdos.Erdos132.RationalRankThreeFamily
+public import Erdos.Erdos132.RationalRankThreeTransport
+public import Erdos.Erdos132.RationalRankThreeCommonFactor
+public import Erdos.Erdos132.RationalRankThreeDiagonalCount
+public import Erdos.Erdos132.RationalRankThreeMixedBranch
+public import Erdos.Erdos132.PlanarDiameter
+
+public section
 
 set_option autoImplicit false
 

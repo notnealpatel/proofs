@@ -1,11 +1,15 @@
-import BilinearComplexity.Scheme
-import BilinearComplexity.NormalizedBinaryCarrier
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+
+public import BilinearComplexity.Scheme
+public import BilinearComplexity.NormalizedBinaryCarrier
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 set_option autoImplicit false
 

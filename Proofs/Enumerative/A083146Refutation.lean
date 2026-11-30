@@ -8,7 +8,11 @@ This refutes the exact-index clause and hence the conjunction; it does not
 settle finiteness or Franklin T. Adams-Watters' infinitude conjecture
 (May 16 2006). Positive palindromes are indexed from 1.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

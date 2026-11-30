@@ -6,7 +6,11 @@ Every natural `n` satisfying `s(n) = s(n+s(n))`, where `s` is decimal digit
 sum, is divisible by `9`. This follows from `s(n) ≡ n (mod 9)`.
 Only this necessary condition is asserted, not its converse.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

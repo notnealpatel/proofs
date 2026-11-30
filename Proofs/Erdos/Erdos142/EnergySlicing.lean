@@ -27,9 +27,13 @@
   slicing algebra and its certified arithmetic specialisation.
 -/
 
-import Mathlib.Combinatorics.Pigeonhole
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Tactic
+module
+
+public import Mathlib.Combinatorics.Pigeonhole
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

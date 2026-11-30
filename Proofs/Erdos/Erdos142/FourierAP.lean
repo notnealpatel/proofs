@@ -6,9 +6,13 @@
   identity for three-term progressions, and derives mixed Fourier/L2 bounds.
 -/
 
-import Mathlib.Analysis.Fourier.ZMod
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Fourier.ZMod
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

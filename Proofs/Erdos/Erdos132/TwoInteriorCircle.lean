@@ -1,14 +1,18 @@
-import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
-import Mathlib.Combinatorics.Enumerative.DoubleCounting
-import Mathlib.Analysis.Normed.Affine.AddTorsorBases
-import Mathlib.Analysis.Convex.Strict.Extreme
-import Mathlib.Analysis.InnerProductSpace.Convex
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Analysis.Normed.Module.RCLike.Real
-import Mathlib.Analysis.Convex.Extreme
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Geometry.Euclidean.Basic
-import Mathlib.Data.Sym.Card
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
+public import Mathlib.Combinatorics.Enumerative.DoubleCounting
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.Analysis.Convex.Strict.Extreme
+public import Mathlib.Analysis.InnerProductSpace.Convex
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Analysis.Normed.Module.RCLike.Real
+public import Mathlib.Analysis.Convex.Extreme
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Geometry.Euclidean.Basic
+public import Mathlib.Data.Sym.Card
+
+@[expose] public section
 
 set_option autoImplicit false
 

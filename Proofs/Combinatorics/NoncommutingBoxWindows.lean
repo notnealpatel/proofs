@@ -1,4 +1,8 @@
-import Combinatorics.NoncommutingDenseRectangle
+module
+
+public import Combinatorics.NoncommutingDenseRectangle
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,6 @@
-import ShearEC.ShearCircuit
-import ShearEC.ShearAdditionChains
-import ShearEC.Secp256k1Prime
-import ShearEC.TotalDegreeAeval
+module
+
+public import ShearEC.ShearCircuit
+public import ShearEC.ShearAdditionChains
+public import ShearEC.Secp256k1Prime
+public import ShearEC.TotalDegreeAeval

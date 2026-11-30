@@ -1,6 +1,10 @@
-import Combinatorics.PermutationSixMarginal
-import Combinatorics.PermutationCovarianceRanks
-import Combinatorics.PermutationAvoidanceCovariance
+module
+
+public import Combinatorics.PermutationSixMarginal
+public import Combinatorics.PermutationCovarianceRanks
+public import Combinatorics.PermutationAvoidanceCovariance
+
+@[expose] public section
 
 set_option autoImplicit false
 

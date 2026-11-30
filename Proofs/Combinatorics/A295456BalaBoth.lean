@@ -18,8 +18,12 @@ and fractional factorials mean `x! = Γ(x+1)`.
   `ñ`, and the term inequality becomes Landau's inequality for `a` at `ñ / q`:
   `⌊15y⌋ + ⌊12y⌋ + ⌊10y⌋ + ⌊2y⌋ ≤ ⌊30y⌋ + ⌊5y⌋ + ⌊4y⌋`.
 -/
-import Mathlib
-import Combinatorics.A295437BalaJunBoth
+module
+
+public import Mathlib
+public import Combinatorics.A295437BalaJunBoth
+
+@[expose] public section
 
 set_option autoImplicit false
 

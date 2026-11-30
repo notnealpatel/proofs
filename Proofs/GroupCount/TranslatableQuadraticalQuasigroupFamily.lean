@@ -21,7 +21,11 @@ assume `Odd r`, making `(2 : ZMod r)⁻¹` a genuine inverse. Identification
 of the order-nine member with the paper's `Q2` uses the source's uniqueness
 statement, not an explicit isomorphism formalized here.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

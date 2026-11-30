@@ -12,7 +12,11 @@ determines `n`. Dressler's conjecture says that if `0 < n < m` have the same
 prime factors, some prime lies strictly between them. This file proves the
 equivalence `MOClaim ↔ DresslerConjecture`, not either conjecture.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,11 @@ For a(n) = 2^n ∏_{k<n}(4k+1) / n!, the division is exact and
 The proof uses the recurrence n a(n) = 2(4n-3)a(n-1)
 (R. J. Mathar, Mar 14 2014), block products, and cancellation modulo p².
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

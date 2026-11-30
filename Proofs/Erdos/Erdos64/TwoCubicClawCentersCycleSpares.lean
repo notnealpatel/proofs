@@ -1,4 +1,8 @@
-import Erdos.Erdos64.TwoCubicClawCentersCyclePorts
+module
+
+public import Erdos.Erdos64.TwoCubicClawCentersCyclePorts
+
+public section
 
 set_option autoImplicit false
 

@@ -9,7 +9,11 @@ entry's rational generating function. The six residue-class formulas give
 both descriptions of its nonnegative value set as the Fibonacci numbers,
 and a(6n+2)=-Lucas(3n+1)=-A048876(n). Natural indices include zero.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

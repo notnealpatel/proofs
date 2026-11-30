@@ -1,5 +1,9 @@
-import Combinatorics.AffineRetainedDual
-import Combinatorics.HalfIntervalRetainedFourthMoment
+module
+
+public import Combinatorics.AffineRetainedDual
+public import Combinatorics.HalfIntervalRetainedFourthMoment
+
+public section
 
 set_option autoImplicit false
 open scoped BigOperators

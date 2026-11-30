@@ -19,7 +19,11 @@ Ceilings in the statement are taken in `ℚ` of the integer `i + j - n + 3`
 (casts to `ℤ` happen before the subtraction); for `n ≥ 6` some arguments are
 negative and the true ceiling is used.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

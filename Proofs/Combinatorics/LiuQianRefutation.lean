@@ -17,7 +17,11 @@ Arithmetic conventions: "|A ∔ B| = |A| + |B| - 2" is stated subtraction-free a
 `(rsum A B).card + 2 = A.card + B.card` (equivalent since |A| + |B| ≥ 9), and
 "|A| + |B| ≤ p - 1" as `A.card + B.card + 1 ≤ p` (equivalent since p ≥ 2).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

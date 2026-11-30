@@ -8,7 +8,11 @@ same parity as `R_n(1) = Catalan(n)`. Hence it is odd exactly when
 The sum uses all polynomial coefficients; the source's degree-cutoff
 interpretation is not packaged as a separate formal theorem.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

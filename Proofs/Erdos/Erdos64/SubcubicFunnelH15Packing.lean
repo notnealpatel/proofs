@@ -1,5 +1,9 @@
-import Erdos.Erdos64.SubcubicFunnelPacking
-import Erdos.Erdos64.SubcubicFunnelSymmetricPacking
+module
+
+public import Erdos.Erdos64.SubcubicFunnelPacking
+public import Erdos.Erdos64.SubcubicFunnelSymmetricPacking
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -8,7 +8,11 @@ becomes the chain b = (a+2) % 10. Valid lists are nonempty and all digits are od
 Repeating the block 31975 supplies witnesses when 125 does not divide the odd
 modulus; the endings 5, 75 and 975 rule out multiples of 125.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

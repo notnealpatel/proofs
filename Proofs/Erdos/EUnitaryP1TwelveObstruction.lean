@@ -1,15 +1,19 @@
-import Mathlib.NumberTheory.Divisors
-import Mathlib.Algebra.Squarefree.Basic
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.Ring
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Linarith
-import Lean.Elab.Tactic.Omega
-import Mathlib.Data.Nat.Squarefree
-import Mathlib.Data.Nat.GCD.BigOperators
+module
+
+public import Mathlib.NumberTheory.Divisors
+public import Mathlib.Algebra.Squarefree.Basic
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Tactic.NormNum.Prime
+public import Mathlib.Tactic.Ring
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Linarith
+public import Lean.Elab.Tactic.Omega
+public import Mathlib.Data.Nat.Squarefree
+public import Mathlib.Data.Nat.GCD.BigOperators
+
+@[expose] public section
 
 set_option autoImplicit false
 

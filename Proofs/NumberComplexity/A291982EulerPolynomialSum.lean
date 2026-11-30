@@ -15,7 +15,11 @@ The Euler polynomials are defined by the coefficient recurrence of
    under `j ↦ j + q` modulo `q`; `2^e ∣ 2S` because odd `j` satisfy
    `j^n ≡ 1 (mod 2^e)` and even `j` satisfy `j^n ≡ 0`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

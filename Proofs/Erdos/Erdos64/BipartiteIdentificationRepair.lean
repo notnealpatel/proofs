@@ -3,10 +3,14 @@ Opposite-class nonadjacent identification case of the internal reviewed informal
 bipartite repair argument (BIPARTITE-SIDE-ELIMINATION.md and
 BIPARTITE-REPAIR-REVIEW.md). No novelty or general E64 closure is claimed.
 -/
-import Mathlib.Algebra.Group.Nat.Even
-import Mathlib.Combinatorics.SimpleGraph.Paths
-import Mathlib.Combinatorics.SimpleGraph.Operations
-import Mathlib.Combinatorics.SimpleGraph.Finite
+module
+
+public import Mathlib.Algebra.Group.Nat.Even
+public import Mathlib.Combinatorics.SimpleGraph.Paths
+public import Mathlib.Combinatorics.SimpleGraph.Operations
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+
+@[expose] public section
 
 set_option autoImplicit false
 

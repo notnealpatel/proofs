@@ -42,7 +42,11 @@
     coveringNumber_mono             — F ⊆ F' and ∅ ∉ F' → τ(F) ≤ τ(F')
     coveringNumber_le_card_univ     — ∅ ∉ F → τ(F) ≤ |α|
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

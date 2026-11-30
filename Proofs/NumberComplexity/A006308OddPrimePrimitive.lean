@@ -19,7 +19,11 @@ and every `x ≡ 1 (mod p)` satisfies `x^p ≡ 1 (mod p²)`, the condition
 `p ∣ q^j + q^j'` forces `p² ∣ q^j + q^j'` and holds for exactly one `j'`
 (namely `q^j' = q^(j+(p-1)/2) = -q^j`).  So `Σ h_k² = p(p-1)`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

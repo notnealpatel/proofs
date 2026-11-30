@@ -10,7 +10,11 @@ It still satisfies the residue clause `k ≡ 3 (mod 4)`; the general residue
 clause is not addressed here. Membership is certified by
 `2^k ≡ 206944677598751738 (mod k(k-1))`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

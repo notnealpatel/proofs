@@ -2,9 +2,13 @@
   BilinearComplexity/LinearFlattening — linear matrix-valued tensor
   flattenings, rank bounds, and minor certificates.
 -/
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.Rank
-import BilinearComplexity.Basic
+module
+
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import BilinearComplexity.Basic
+
+public section
 
 set_option autoImplicit false
 

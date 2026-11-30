@@ -1,7 +1,11 @@
-import Mathlib.Data.Finset.Sort
-import Mathlib.Data.Fintype.Perm
-import Mathlib.GroupTheory.Perm.Fin
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.GroupTheory.Perm.Fin
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

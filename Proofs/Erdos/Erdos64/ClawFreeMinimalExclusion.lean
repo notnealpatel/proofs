@@ -1,5 +1,9 @@
-import Erdos.Erdos64.TriangleIncidencePorts
-import Erdos.Erdos64.TriangleIncidenceCycleLiftFinal
+module
+
+public import Erdos.Erdos64.TriangleIncidencePorts
+public import Erdos.Erdos64.TriangleIncidenceCycleLiftFinal
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -6,8 +6,12 @@
   rank-one tensors, and an exact tensor sum.  Elementary flips are invariant under
   refactorization of a rank-one tensor by nonzero scalar rescaling.
 -/
-import Mathlib
-import BilinearComplexity.Peeling
+module
+
+public import Mathlib
+public import BilinearComplexity.Peeling
+
+@[expose] public section
 
 set_option autoImplicit false
 

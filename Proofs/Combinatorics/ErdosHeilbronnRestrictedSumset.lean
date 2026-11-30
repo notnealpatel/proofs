@@ -37,7 +37,11 @@
   (`i + j = |A ∔ B| + 1`) is `C(m, i−1) − C(m, i)`, nonzero mod `p` when
   `i ≠ j` and `m = |A ∔ B| < p` (`anr_core`).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

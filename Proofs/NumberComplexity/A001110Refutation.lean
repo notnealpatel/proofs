@@ -11,7 +11,11 @@ that is both a square and a triangular number.  The bridge `a_eq` identifies
 it with the square of the Pell `y`-sequence for `x^2 - 8y^2 = 1`
 (Mathlib's `Pell.yn` with `a = 3`), via `Pell.eq_pell`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

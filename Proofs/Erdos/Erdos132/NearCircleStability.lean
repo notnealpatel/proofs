@@ -1,7 +1,11 @@
-import Erdos.Erdos132.TwoInteriorCircle
-import Mathlib.Analysis.Convex.StdSimplex
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.MetricSpace.ProperSpace.Real
+module
+
+public import Erdos.Erdos132.TwoInteriorCircle
+public import Mathlib.Analysis.Convex.StdSimplex
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.MetricSpace.ProperSpace.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 

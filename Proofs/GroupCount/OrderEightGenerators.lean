@@ -1,6 +1,10 @@
-import Mathlib.GroupTheory.IndexNormal
-import Mathlib.Data.ZMod.QuotientGroup
-import Mathlib.Tactic
+module
+
+public import Mathlib.GroupTheory.IndexNormal
+public import Mathlib.Data.ZMod.QuotientGroup
+public import Mathlib.Tactic
+
+public section
 
 set_option autoImplicit false
 

@@ -15,7 +15,11 @@ Key reduction: with `m = 3j` and `r = 2k mod 3`, the equation
 `r/3 = (2k mod 3j)/(3j)` holds iff `2k mod 3j = r j`; this forces `j ∣ 2k`,
 and conversely any divisor `j ≡ 1 (mod 3)` of `2k` with `3j ≤ k` works.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

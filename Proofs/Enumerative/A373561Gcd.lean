@@ -8,7 +8,11 @@ the remaining sum is n² times the sum of squares. The theorem also covers n=0,
 when both sides vanish. Int.gcd is nonnegative, including gcd(0,n)=n;
 the natural-number division defining a is proved exact.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

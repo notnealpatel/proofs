@@ -10,7 +10,11 @@ The sum extends Bala's range `2..2n` to `0..2n`; the extra terms vanish for
 positive `n` and give `a(0) = 1`. The interval-relations counting
 interpretation is not reconstructed.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

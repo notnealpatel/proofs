@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # OEIS A064097: a quasi-logarithm and its logarithmic bounds
@@ -24,6 +26,8 @@ Ground truth: `oeis show A064097`, pulled live 2026-07-29; first terms
 Source: OEIS A064097 formulas — Benoit Cloitre (2002-10-30), Robert G. Wilson v
 (2013-08-10). Card: `Formalize/A064097-quasilog-bounds.md`.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

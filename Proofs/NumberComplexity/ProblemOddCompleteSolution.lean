@@ -19,7 +19,11 @@ factorization.
   `s (s + 5^a) = 2^(y-2) 3^y`, whose four branches are closed by mod-4,
   mod-5, size and the Problem 5.2 helper.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+public section
 
 set_option autoImplicit false
 

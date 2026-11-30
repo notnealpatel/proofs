@@ -9,9 +9,13 @@ A term `k` satisfies `6 ∣ k` and is not a square (A394757 module).  Since
 (A016957 module).  `e` even would make `k` a square, so `e = 2j + 1` and
 `k = 2 (2^j s)²`.
 -/
-import Mathlib
-import Enumerative.A016957ContainsSomeBut
-import NumberComplexity.A394757TwinPrimeSigma
+module
+
+public import Mathlib
+public import Enumerative.A016957ContainsSomeBut
+public import NumberComplexity.A394757TwinPrimeSigma
+
+@[expose] public section
 
 set_option autoImplicit false
 

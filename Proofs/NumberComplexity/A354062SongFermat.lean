@@ -35,7 +35,11 @@ the right-hand sum is `≡ 43`, evaluated by `decide +kernel`.
   depend on integrality (Aloff's theorem is not formalized here).
 * `Nat.fermatNumber k = 2 ^ 2 ^ k + 1` is Mathlib's Fermat number.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

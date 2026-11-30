@@ -1,5 +1,7 @@
-import Mathlib.Data.Nat.Digits.Lemmas
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Nat.Digits.Lemmas
+public import Mathlib.Tactic
 
 /-!
 # Decimal digit sums and square divisibility
@@ -8,6 +10,8 @@ An explicit specialization of the polynomial `t_m` of Hare, Laishram and Stoll,
 *Stolarsky's conjecture and the sum of digits of polynomial values*,
 arXiv:1001.4169, §3, with `m = 3`. No novelty claim is intended.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

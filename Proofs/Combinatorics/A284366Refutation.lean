@@ -21,7 +21,11 @@ companion conjecture in A284364.
   `a 2977771 = 5334043`, and `21 * 2977771^2 > 13645861^2` gives the real
   inequality.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

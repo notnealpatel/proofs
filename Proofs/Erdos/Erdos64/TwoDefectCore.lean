@@ -4,11 +4,15 @@ This core theorem itself assumes neither bipartiteness nor connectedness.
 Minimal surviving order replaces the forest/leaf-count argument: the low-count
 invariant forbids order three, so deleting one leaf cannot exhaust the graph.
 -/
-import Mathlib.Combinatorics.SimpleGraph.Paths
-import Mathlib.Combinatorics.SimpleGraph.Finite
-import Mathlib.Tactic.FinCases
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Finset.Max
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Paths
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Finset.Max
+
+@[expose] public section
 
 set_option autoImplicit false
 

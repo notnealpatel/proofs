@@ -21,7 +21,11 @@ These bounds and the full permutation theorem are established below.
 * Case 3 is discharged by explicit witness tables (one permutation per residue),
   checked by `decide`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

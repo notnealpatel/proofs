@@ -25,7 +25,11 @@ meaning that every sequence of length at least `ℓ` has a nonempty zero-sum
 subsequence. The invariant-factor list is explicit; no abstract rank or
 Davenport-constant API is used.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

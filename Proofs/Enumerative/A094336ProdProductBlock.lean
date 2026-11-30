@@ -8,7 +8,11 @@ not a factorial, so its quotient by its largest factorial divisor is greater
 than `1`. The proof treats `5 ≤ n ≤ 39` by finite certificates and
 `n ≥ 40` by Legendre bounds and factorial inequalities.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

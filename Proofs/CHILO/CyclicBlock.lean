@@ -39,10 +39,14 @@
 
   AI disclosure: formalized with AI assistance (see Proofs/README).
 -/
-import Mathlib.Data.Matrix.Composition
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Data.Matrix.Composition
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 open Matrix
 

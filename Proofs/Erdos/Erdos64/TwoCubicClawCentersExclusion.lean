@@ -1,4 +1,8 @@
-import Erdos.Erdos64.TwoCubicClawCentersContractedCycleLift
+module
+
+public import Erdos.Erdos64.TwoCubicClawCentersContractedCycleLift
+
+@[expose] public section
 
 set_option autoImplicit false
 

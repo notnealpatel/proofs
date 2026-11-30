@@ -6,7 +6,11 @@ fails at `p = 643`, with witnesses `k = 68`, `m = 168`, but `2^214 ≡ 1`.
 The necessary direction is proved as `ordowski_only_if`. The separate
 claim about primes `2^k + 3` with `k ≠ 2` is stated but not proved.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

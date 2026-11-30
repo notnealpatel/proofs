@@ -6,7 +6,11 @@ Jaroslav Krizek's injectivity conjecture in OEIS A220846 fails at
 whereas at a prime `p` the value is `p+1`. The sequence is indexed by
 positive integers.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

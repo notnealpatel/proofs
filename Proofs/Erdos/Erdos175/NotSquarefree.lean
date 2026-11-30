@@ -63,13 +63,17 @@
            squarefree?", Hardy-Ramanujan J. 18 (1995), 23–45.
 -/
 
-import Erdos.Erdos175.SquarefreeCentralBinomCertificates
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Mathlib.Data.Nat.Choose.Central
-import Mathlib.Data.Nat.Squarefree
-import Mathlib.Data.Nat.Digits.Defs
-import Mathlib.Algebra.Order.BigOperators.Group.List
-import Mathlib.Tactic.NormNum.Prime
+module
+
+public import Erdos.Erdos175.SquarefreeCentralBinomCertificates
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Mathlib.Data.Nat.Choose.Central
+public import Mathlib.Data.Nat.Squarefree
+public import Mathlib.Data.Nat.Digits.Defs
+public import Mathlib.Algebra.Order.BigOperators.Group.List
+public import Mathlib.Tactic.NormNum.Prime
+
+@[expose] public section
 
 set_option autoImplicit false
 

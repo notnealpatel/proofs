@@ -15,7 +15,11 @@ harmless extension of the paper's `m ≥ 1`. The prime alternatives use Jacobi
 symbols rather than extracting a prime congruent to 3 modulo 4; the growth
 argument uses Wilson's theorem and 2-adic valuation bounds.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

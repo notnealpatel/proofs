@@ -8,7 +8,11 @@ If `k` is odd then `k^2 + 1` is even and greater than `2`.  Modulo `5`,
 `k^2 ≡ 0, 1, 4`.  If `k^2 ≡ 1` then `5 ∣ k^2 + 9 > 5`; if `k^2 ≡ 4` then
 `5 ∣ k^2 + 1 > 5` once `k > 2`.  Hence `2 ∣ k` and `5 ∣ k`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

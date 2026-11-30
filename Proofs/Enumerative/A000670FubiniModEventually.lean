@@ -9,11 +9,15 @@ the required coefficients exists for every such `G`.
 Reference: B. Poonen, *Periodicity of a combinatorial sequence*,
 Fibonacci Quarterly 26 (1988), 70–76.
 -/
-import Mathlib
-import Enumerative.Fubini
-import Enumerative.FubiniMod
-import Enumerative.OrdinaryIntegralEGF
-import Enumerative.OrdinaryIntegralEGFComposition
+module
+
+public import Mathlib
+public import Enumerative.Fubini
+public import Enumerative.FubiniMod
+public import Enumerative.OrdinaryIntegralEGF
+public import Enumerative.OrdinaryIntegralEGFComposition
+
+@[expose] public section
 
 set_option autoImplicit false
 

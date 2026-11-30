@@ -17,7 +17,11 @@ for `k = 24` is also recorded in A280097.
   `σ(N) = (1 + p)(1 + q) ≡ u - u⁻¹`, so `u² = 1`.  Every unit of `ZMod k`
   squaring to `1` forces `k ∣ 24` (pass to `ZMod 16`, `ZMod 9`, `ZMod p`).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

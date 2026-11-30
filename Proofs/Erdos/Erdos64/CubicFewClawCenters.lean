@@ -1,6 +1,8 @@
-import Erdos.Erdos64.CubicFewClawCentersQuotient
-import Erdos.Erdos64.TriangleIncidenceThreeSlots
-import Erdos.Erdos64.UniqueCubicClawCenterCycleIndex
+module
+
+public import Erdos.Erdos64.CubicFewClawCentersQuotient
+public import Erdos.Erdos64.TriangleIncidenceThreeSlots
+public import Erdos.Erdos64.UniqueCubicClawCenterCycleIndex
 
 /-!
 # Original-hypothesis cubic at-most-two-claw-center exclusion
@@ -18,6 +20,8 @@ supplied by the caller. The at-most-two induced-claw-center condition is explici
 this does not prove the unrestricted Erdős–Gyárfás conjecture or reduce arbitrary
 counterexamples to the cubic case.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

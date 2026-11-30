@@ -1,5 +1,9 @@
-import Erdos.Erdos64.BipartiteRepair
-import Erdos.Erdos64.BipartiteRepairCycleCertificate
+module
+
+public import Erdos.Erdos64.BipartiteRepair
+public import Erdos.Erdos64.BipartiteRepairCycleCertificate
+
+public section
 
 set_option autoImplicit false
 namespace Erdos64.BipartiteRepairFixtures

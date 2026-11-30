@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The secp256k1 base-field prime, kernel-checked
@@ -46,6 +48,8 @@ the entire certificate is kernel-checked (`#print axioms secp256k1P_prime`
 confirms). The SageMath computation only *found* the tree; Lean re-verifies
 all of it.
 -/
+
+@[expose] public section
 
 namespace ShearEC.Secp256k1Prime
 

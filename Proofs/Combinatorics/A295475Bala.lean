@@ -18,9 +18,13 @@ The entry also gives binomial-coefficient formulas by Chai Wah Wu (2026).
 * Even `n = 2m`: the ratio is `a(m)`, integral by Landau's criterion with
   `j = ⌊180y⌋` and `⌊j/9⌋ + ⌊j/60⌋ - ⌊j/18⌋ - ⌊j/20⌋ - ⌊j/45⌋ ≥ 0`.
 -/
-import Mathlib
-import Combinatorics.A295431BalaGamma
-import Combinatorics.A295470Bala
+module
+
+public import Mathlib
+public import Combinatorics.A295431BalaGamma
+public import Combinatorics.A295470Bala
+
+@[expose] public section
 
 set_option autoImplicit false
 

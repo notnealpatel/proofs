@@ -19,8 +19,12 @@ which is unimodal when a and b differ in at most two coordinates.
 This restriction is essential to the theorem here; arbitrary type-2 pure
 O-sequences are not treated.
 -/
-import Mathlib
-import Analysis.LogConcaveConvolutionPreserved
+module
+
+public import Mathlib
+public import Analysis.LogConcaveConvolutionPreserved
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -14,7 +14,11 @@ Write `F = a(x) k^2 + b(x) k + c(x)` with `a = (x-1)(4x^2+2x-1)^2`,
 `P+3Q` and `P^2-4PQ-Q^2` are coprime to `Q`, so `(P+3Q)(P^2-4PQ-Q^2)^2 ∣ 128`,
 which leaves a finite search.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

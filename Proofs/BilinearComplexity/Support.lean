@@ -7,7 +7,11 @@
 
   AI disclosure: produced with AI assistance (see Proofs/README).
 -/
-import BilinearComplexity.Basic
+module
+
+public import BilinearComplexity.Basic
+
+@[expose] public section
 
 namespace BilinearComplexity
 

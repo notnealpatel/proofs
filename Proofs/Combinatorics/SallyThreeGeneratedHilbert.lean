@@ -12,7 +12,11 @@ length of `x` in these generators. Then
 `H(k) = #{x ∈ ⟨n₁,n₂,n₃⟩ : ord(x) = k}` is nondecreasing. Neither coprimality
 nor minimality of the generators is assumed: the injection uses neither.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

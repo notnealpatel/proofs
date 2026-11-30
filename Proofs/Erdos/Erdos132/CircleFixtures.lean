@@ -1,4 +1,8 @@
-import Erdos.Erdos132.DoubleEndpoint
+module
+
+public import Erdos.Erdos132.DoubleEndpoint
+
+public section
 
 set_option autoImplicit false
 

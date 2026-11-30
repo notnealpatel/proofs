@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Addition chains and the shortest-chain length function (OEIS A003313)
@@ -83,6 +85,8 @@ particular `a(1..16) = 0, 1, 2, 2, 3, 3, 4, 3, 4, 4, 5, 4, 5, 5, 5, 4`,
 `IsAddChain` used for the development.  Secondary cross-reference:
 `Formalize/A003313-knuth-stolarsky.md`.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -28,7 +28,11 @@ gives a binomial-basis criterion for polynomials and discusses closure for
   at most `1`; non-constant triples come in cyclic orbits of size `3`; on the
   diagonal Fermat gives `c^K_{i,i,i} ≡ [K = i] (mod 3)`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

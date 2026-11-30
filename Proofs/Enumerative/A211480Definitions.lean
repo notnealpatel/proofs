@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 The literal finite classes in OEIS A211480, revision #44 (10 June 2023),
@@ -8,6 +10,8 @@ multisets of positive parts, with multiplicities. Neither count is defined
 by a recurrence. The source's unrelated printed closed formula is retained
 and refuted at n = 1, not silently repaired.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

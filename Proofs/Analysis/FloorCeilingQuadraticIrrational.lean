@@ -18,7 +18,11 @@ For `n = Dm+1` and `s = mα-k`, the floor computation gives `f_α(n)=1`
 when `s` is sufficiently small and `s(a-αD) < 0`. Irrationality makes
 `a-αD` nonzero, and two-sided Dirichlet approximation supplies such `s`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,7 @@
-import Mathlib
+module
+
+public import Mathlib
+meta import Mathlib
 
 /-!
 # OEIS A094870: Hegarty's greedy AP-avoiding permutation of the positive integers
@@ -186,6 +189,8 @@ Hegarty's proofs are followed literally:
 No `native_decide`, no `axiom`, no `@[implemented_by]`/`@[extern]`/`@[csimp]`.  The ground
 check `a_ground` against the OEIS `terms` field is kernel-checked by `decide`.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -12,7 +12,11 @@ At `n = 1547 = 7 * 13 * 17`, the prime indices are `{4,6,7}`. The equation
 `gcd(4,7) = gcd(6,7) = 1`. Thus A364906(1547) = 1 while 1547 is not in
 A319319. The converse inclusion is not proved here.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

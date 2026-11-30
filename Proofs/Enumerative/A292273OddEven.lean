@@ -6,7 +6,11 @@ For a(n)=0 at odd n and a(n)=-μ(n) at even n,
 the source offset. The proof splits modulo 4: odd powers are imaginary,
 powers at n≡2 are -1, and 4∣n forces μ(n)=0.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

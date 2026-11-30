@@ -1,5 +1,9 @@
-import Combinatorics.NoncommutingFiber
-import Mathlib.Data.Int.Interval
+module
+
+public import Combinatorics.NoncommutingFiber
+public import Mathlib.Data.Int.Interval
+
+@[expose] public section
 
 set_option autoImplicit false
 

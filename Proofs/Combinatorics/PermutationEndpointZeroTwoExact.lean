@@ -1,4 +1,8 @@
-import Combinatorics.PermutationSameEdgeLimit
+module
+
+public import Combinatorics.PermutationSameEdgeLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -9,7 +9,11 @@ existence is not assumed at every index. The positivity conjecture quantifies
 over such witnesses, so the counterexample refutes even this weaker reading.
 Both source sequences have offset `2`; no first-counterexample claim is proved.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

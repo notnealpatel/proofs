@@ -13,16 +13,20 @@ non-liar in `[2,p-1]` for all primes `3 ≤ p ≤ q`, modulo `pq`.
 
 Since `2` is a liar for a base-2 pseudoprime, the non-liar is at least `3`.
 -/
-import Mathlib.NumberTheory.FermatPsp
-import Mathlib.Data.Nat.Nth
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Zify
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum.Prime
+module
+
+public import Mathlib.NumberTheory.FermatPsp
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.Zify
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum.Prime
+
+@[expose] public section
 
 set_option autoImplicit false
 

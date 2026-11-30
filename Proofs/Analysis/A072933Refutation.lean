@@ -17,7 +17,11 @@ value of `1/0`; membership explicitly requires `m ≥ 1`. Mathlib's rational
 insensitive to tie-breaking. The OEIS offset is 1: `a 1 = 39`; `a 0` is
 irrelevant to the limit.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

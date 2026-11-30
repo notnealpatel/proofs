@@ -83,11 +83,15 @@ the `C₆` translation (every Levi `C₆` yields a Berge triangle) is likewise n
 proved here; only the construction direction is.
 -/
 
-import Mathlib.Combinatorics.SimpleGraph.Bipartite
-import Mathlib.Combinatorics.SimpleGraph.Finite
-import Mathlib.Combinatorics.SimpleGraph.Paths
-import Mathlib.Combinatorics.SimpleGraph.Walk.Traversal
-import Mathlib.Tactic
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Bipartite
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Combinatorics.SimpleGraph.Paths
+public import Mathlib.Combinatorics.SimpleGraph.Walk.Traversal
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

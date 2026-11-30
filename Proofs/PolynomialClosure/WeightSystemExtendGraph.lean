@@ -35,7 +35,11 @@ is absorbed by the framing-flip identity
 explicit shifts (`twoTs_mulVec`).  The remaining four-term identity at each
 fixed outer state is `pointwise`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

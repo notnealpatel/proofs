@@ -1,7 +1,11 @@
-import Combinatorics.PermutationEndpointBoundaryLower
-import Combinatorics.PermutationSameEdgeLimit
-import Mathlib.RingTheory.Polynomial.Pochhammer
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+
+public import Combinatorics.PermutationEndpointBoundaryLower
+public import Combinatorics.PermutationSameEdgeLimit
+public import Mathlib.RingTheory.Polynomial.Pochhammer
+public import Mathlib.Analysis.SpecificLimits.Normed
+
+public section
 
 set_option autoImplicit false
 

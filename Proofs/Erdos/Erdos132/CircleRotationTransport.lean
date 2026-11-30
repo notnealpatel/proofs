@@ -1,6 +1,10 @@
-import Erdos.Erdos132.CircleRotation
-import Erdos.Erdos132.ThreeInteriorRadial
-import Erdos.Erdos132.RadialTransport
+module
+
+public import Erdos.Erdos132.CircleRotation
+public import Erdos.Erdos132.ThreeInteriorRadial
+public import Erdos.Erdos132.RadialTransport
+
+public section
 
 set_option autoImplicit false
 

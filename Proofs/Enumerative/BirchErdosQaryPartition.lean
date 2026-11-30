@@ -12,7 +12,11 @@ The recurrence and the latter two identities include `n=0` (and block index 0),
 extending the paper's positive-index statements. Asymptotic, density and
 parity results and conjectures for bases `p>2` are outside this module.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

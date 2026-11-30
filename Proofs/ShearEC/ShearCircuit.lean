@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Shear circuits and the degree-doubling engine
@@ -34,6 +36,8 @@ being the same shear with a subtraction. The degree bound holds with **no**
 invertibility assumption on the affine layers — the lower bounds apply a
 fortiori to the reversible-affine subclass.
 -/
+
+@[expose] public section
 
 namespace ShearEC.ShearCircuit
 

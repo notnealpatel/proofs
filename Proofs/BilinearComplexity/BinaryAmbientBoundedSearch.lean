@@ -1,5 +1,11 @@
-import BilinearComplexity.BinaryAmbientFullFrame
-import BilinearComplexity.NormalizedBinaryBoundedSearch
+module
+
+public import BilinearComplexity.BinaryAmbientFullFrame
+public import BilinearComplexity.NormalizedBinaryBoundedSearch
+meta import BilinearComplexity.BinaryAmbientFullFrame
+meta import BilinearComplexity.NormalizedBinaryBoundedSearch
+
+@[expose] public section
 
 set_option autoImplicit false
 

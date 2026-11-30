@@ -8,7 +8,11 @@ The formal relation is k+reverse(k)=2m, without rounding.
 The prime values below 1000 are classified as 2, 11, 101, 181, 383, 727 and 787;
 no unbounded classification is claimed.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

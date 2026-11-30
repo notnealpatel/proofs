@@ -8,7 +8,11 @@ Modulo `9`, exactly one coordinate is divisible by `3`. Each such
 coordinate has three partners modulo `3^e`, giving `3^e` pairs in each
 of the two symmetric cases.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

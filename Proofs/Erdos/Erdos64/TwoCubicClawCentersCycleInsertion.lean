@@ -1,4 +1,8 @@
-import Erdos.Erdos64.TwoCubicClawCentersContraction
+module
+
+public import Erdos.Erdos64.TwoCubicClawCentersContraction
+
+public section
 
 set_option autoImplicit false
 

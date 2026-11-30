@@ -13,7 +13,11 @@ all prime factors `1 mod 3`, including `1`.
   primes `p, r` from Dirichlet's theorem (`Nat.forall_exists_prime_gt_and_eq_mod`):
   `v_q(p²+p+1) = 1` and `r ≡ -p` modulo the cofactor `(p²+p+1)/q`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

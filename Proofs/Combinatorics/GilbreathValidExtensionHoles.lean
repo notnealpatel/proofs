@@ -32,7 +32,11 @@ apex is `1`); applied to the extended sequence this gives `|k - s (n-1)| ≤
 2^{n-1}`, and parity (`even_tri`) halves the candidates. Equality forces the
 gap sequence to double (`gap_eq_of_tight`).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

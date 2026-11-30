@@ -1,6 +1,10 @@
-import Erdos.Erdos64.TriangleIncidenceModel
-import Erdos.Erdos64.UniqueCubicClawCenterCycleIndex
-import Mathlib.Combinatorics.SimpleGraph.Paths
+module
+
+public import Erdos.Erdos64.TriangleIncidenceModel
+public import Erdos.Erdos64.UniqueCubicClawCenterCycleIndex
+public import Mathlib.Combinatorics.SimpleGraph.Paths
+
+public section
 
 set_option autoImplicit false
 

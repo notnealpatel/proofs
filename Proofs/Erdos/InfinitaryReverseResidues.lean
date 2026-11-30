@@ -1,4 +1,8 @@
-import Erdos.InfinitaryReverseProduct
+module
+
+public import Erdos.InfinitaryReverseProduct
+
+public section
 
 set_option autoImplicit false
 

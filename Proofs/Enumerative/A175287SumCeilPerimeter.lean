@@ -8,7 +8,11 @@ of six positive entries on a hollow order-three triangle of magic sum `n+2`.
 Entries need not be distinct. Rotations, but not reflections, are identified.
 Orbit counting reduces the count to corner triples and fixed triangles.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

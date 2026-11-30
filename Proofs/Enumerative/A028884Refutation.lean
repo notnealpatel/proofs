@@ -8,7 +8,11 @@ The conjecture predates N. J. A. Sloane's A079896 offset change (Mar 14 2023).
 The shifted identity `a(n) = A079896(A265284(n-1) + 1)` is checked only for
 `1 ≤ n ≤ 8`, not proved for all indices. A265284 is defined by Rule 94.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

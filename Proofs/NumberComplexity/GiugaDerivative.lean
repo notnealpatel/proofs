@@ -67,7 +67,11 @@
   explicit finset literals and numeral modular arithmetic.  No `native_decide`,
   no range sweeps.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -11,7 +11,11 @@ two distinct earlier terms in exactly one way. The members are exactly
 The greedy-rule theorem identifies the nth enumeration, and its reciprocal
 series has sum `181/144 = 1/4 + 9/16 + 4/9`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

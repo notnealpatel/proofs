@@ -24,9 +24,13 @@
 
   AI disclosure: produced with AI assistance (see Proofs/README).
 -/
-import Mathlib.LinearAlgebra.Matrix.Rank
-import BilinearComplexity.Basic
-import BilinearComplexity.LinearFlattening
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import BilinearComplexity.Basic
+public import BilinearComplexity.LinearFlattening
+
+@[expose] public section
 
 set_option autoImplicit false
 

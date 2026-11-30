@@ -42,9 +42,13 @@
   `(L + 1) / 2` are the ceiling `⌈L/2⌉`, which is correct at `L = 0`.
 -/
 
-import Erdos.Erdos142.ReflectionMassEnergy
-import Mathlib.Combinatorics.Additive.AP.Three.Defs
-import Mathlib.Tactic
+module
+
+public import Erdos.Erdos142.ReflectionMassEnergy
+public import Mathlib.Combinatorics.Additive.AP.Three.Defs
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

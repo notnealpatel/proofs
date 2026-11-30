@@ -8,7 +8,11 @@ For `1 < n`, `a(n)=n` iff `n` is prime. Since `Σ_{d∣n} φ(d)=n`, it
 suffices that each binomial weight is at least one; any divisor `1 < d < n`
 has weight at least two.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # A273929: squarefree `n ≡ 5, 6, 7 (mod 8)` are primitive congruent numbers, on BSD
@@ -201,6 +203,8 @@ pinned A006991 prefix, checked that the A006991 prefix is the disjoint union of 
 explicit triangles used below.  All of that is orientation; every witness it produced is
 re-verified in the kernel here.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

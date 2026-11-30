@@ -9,8 +9,12 @@
   Thus repeated surviving factors retain their multiplicity in the resulting
   cardinality bound.
 -/
-import BilinearComplexity.RankCalculus
-import Mathlib.LinearAlgebra.Matrix.Notation
+module
+
+public import BilinearComplexity.RankCalculus
+public import Mathlib.LinearAlgebra.Matrix.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -8,7 +8,11 @@ the latter is 31-periodic by the five-term state recurrence modulo 2.
 The claimed characteristic polynomial factors as
 `(x^5-x^4-x^3+x²-1)(x^31-1)`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

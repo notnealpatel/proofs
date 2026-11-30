@@ -1,4 +1,8 @@
-import Mathlib.Data.Nat.Factorial.Basic
+module
+
+public import Mathlib.Data.Nat.Factorial.Basic
+
+public section
 
 set_option autoImplicit false
 

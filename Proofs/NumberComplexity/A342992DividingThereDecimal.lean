@@ -14,7 +14,11 @@ multiplier, or `0` when none exists.
 * with `M = m * y` (coprime to `10`) and `j = φ(M)`, Euler gives
   `M ∣ (y + 1)^j - 1`, so `m ∣ R_j / X`, hence `n ∣ R_j`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

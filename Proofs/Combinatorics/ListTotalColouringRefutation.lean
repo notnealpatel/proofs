@@ -26,7 +26,11 @@ The upper bound $\chi''_\ell(G)\le 5$ of Theorem 1.1 is the cited
 Juvan--Mohar--Skrekovski theorem for cubic graphs; it is not needed for
 the refutation and is not formalized here.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

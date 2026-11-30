@@ -1,6 +1,10 @@
-import Erdos.Erdos64.UniqueCubicClawCenterPoleRootArms
-import Erdos.Erdos64.UniqueCubicClawCenterSuppression
-import Erdos.Erdos64.UniqueCubicClawCenterDyadicLift
+module
+
+public import Erdos.Erdos64.UniqueCubicClawCenterPoleRootArms
+public import Erdos.Erdos64.UniqueCubicClawCenterSuppression
+public import Erdos.Erdos64.UniqueCubicClawCenterDyadicLift
+
+public section
 
 set_option autoImplicit false
 

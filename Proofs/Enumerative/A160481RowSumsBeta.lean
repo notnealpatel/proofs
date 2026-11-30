@@ -9,7 +9,11 @@ Summing the triangle recurrence gives a recurrence satisfied by this formula.
 Meijer's alternative three-factor form involving A120778, A000165 and
 A049606 is not formalized.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

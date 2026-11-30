@@ -1,4 +1,9 @@
-import BilinearComplexity.FieldNativePairBridge
+module
+
+public import BilinearComplexity.FieldNativePairBridge
+meta import BilinearComplexity.FieldNativePairBridge
+
+@[expose] public section
 
 set_option autoImplicit false
 

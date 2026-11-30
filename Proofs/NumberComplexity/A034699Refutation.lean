@@ -14,7 +14,11 @@ prime-power factor `19`. The later signed variant is not formalized here.
 is junk outside the OEIS domain and never used: the conjecture only evaluates
 `a` strictly between two primes, hence at arguments `≥ 3`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

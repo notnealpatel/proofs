@@ -19,7 +19,11 @@ Vertices are `Fin 37`, listed in the order of Table 1: indices `0–7` form
 `A`, `8–17` form `B`, `18–36` form `C`.  `part` records the part and `wt`
 the weight `λ`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

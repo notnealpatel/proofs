@@ -1,5 +1,9 @@
-import Combinatorics.OverlapDisjointBlocks
-import Combinatorics.PermutationOrderCounting
+module
+
+public import Combinatorics.OverlapDisjointBlocks
+public import Combinatorics.PermutationOrderCounting
+
+@[expose] public section
 
 set_option autoImplicit false
 

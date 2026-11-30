@@ -11,7 +11,11 @@ https://aperiodical.com/2017/06/13532385396179-doesnt-climb-to-a-prime/ .
 For `n = 0,1` the factorization is empty and `climb` returns `0`,
 whereas A080670 sets `a(1) = 1`. This does not affect the refutation.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

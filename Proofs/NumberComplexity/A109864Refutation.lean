@@ -21,7 +21,11 @@ claimed here.
 * `a 0` is junk (`digits 10 0 = []` is a prefix of everything); the conjecture
   is quantified over `0 < n`, matching the offset.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

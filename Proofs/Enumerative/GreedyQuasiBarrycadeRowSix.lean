@@ -1,4 +1,8 @@
-import Enumerative.GreedyQuasiBarrycadeSixData
+module
+
+public import Enumerative.GreedyQuasiBarrycadeSixData
+
+public section
 
 set_option autoImplicit false
 

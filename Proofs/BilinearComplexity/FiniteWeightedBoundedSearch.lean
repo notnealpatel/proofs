@@ -1,4 +1,9 @@
-import BilinearComplexity.FiniteBoundedSearch
+module
+
+public import BilinearComplexity.FiniteBoundedSearch
+meta import BilinearComplexity.FiniteBoundedSearch
+
+@[expose] public section
 
 set_option autoImplicit false
 

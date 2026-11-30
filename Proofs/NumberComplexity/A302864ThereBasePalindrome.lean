@@ -16,7 +16,11 @@ as `0` if none exists, is always positive.
    choosing `d = 1` for even `q` and `d = 2` for odd `q` makes the cofactor
    odd, so `v₂(P) = n` exactly.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

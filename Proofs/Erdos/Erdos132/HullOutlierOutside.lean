@@ -1,5 +1,9 @@
-import Erdos.Erdos132.ThreeInteriorCounting
-import Erdos.Erdos132.CircleFixtures
+module
+
+public import Erdos.Erdos132.ThreeInteriorCounting
+public import Erdos.Erdos132.CircleFixtures
+
+@[expose] public section
 
 set_option autoImplicit false
 

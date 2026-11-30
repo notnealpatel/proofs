@@ -1,4 +1,8 @@
-import Erdos.Erdos64.TriangleIncidenceCycleAssembly
+module
+
+public import Erdos.Erdos64.TriangleIncidenceCycleAssembly
+
+public section
 
 set_option autoImplicit false
 

@@ -8,7 +8,11 @@ The Collatz map is `x/2` for even `x`, `3x+1` for odd `x`; the stopped orbit
 has `n+2` elements. No global termination assumption is used.
 The companion second-largest assertion for A000975 is not formalized.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

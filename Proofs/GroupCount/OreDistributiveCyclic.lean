@@ -14,7 +14,11 @@ For the interval theorem, distributivity lets one choose an element outside
 every coatom above `H`; adjoining it to `H` gives `G`. This avoids the paper's
 Boolean top-interval lemma. The converse of `ore1` is `ore2` at `H = ⊥`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -9,7 +9,11 @@ Every prime factor of `φ(n!)` is at most `n`, hence divides `n!`, and
 The witness `m = φ(n!)^(k-1)·(n-1)!` need not be least. It also gives
 a fourth-power value for `n = 107`; no bound on that witness is proved.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

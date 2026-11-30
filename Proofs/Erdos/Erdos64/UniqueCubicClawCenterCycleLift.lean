@@ -1,5 +1,9 @@
-import Erdos.Erdos64.UniqueCubicClawCenterSuppression
-import Erdos.Erdos64.UniqueCubicClawCenterCycleList
+module
+
+public import Erdos.Erdos64.UniqueCubicClawCenterSuppression
+public import Erdos.Erdos64.UniqueCubicClawCenterCycleList
+
+public section
 
 set_option autoImplicit false
 

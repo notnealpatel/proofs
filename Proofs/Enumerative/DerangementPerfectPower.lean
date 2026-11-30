@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # A000166: Zhi-Wei Sun's conjecture that `a(4) = 9` is the only perfect-power derangement number
@@ -151,6 +153,8 @@ among `a(3), …, a(200)` and `gcd(a(n), a(n+1)) = 1` throughout.  That run is o
 prefix.  The witness table below was emitted by that script and validated by parsing the emitted
 Lean text back and re-checking every inequality against the source values.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

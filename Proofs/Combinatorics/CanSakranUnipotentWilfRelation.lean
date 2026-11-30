@@ -27,7 +27,11 @@ formalized below: `r_M = 6`, `c_M = 36`, `n_M = 12`, `n = 8` as in the paper,
 and `c = 32`.  The paper prints `c(S) = 34` (and `2 c(S) = 68`); that is a
 typo, since the figure has 24 holes, and `n = 8` forces `c = 8 + 24 = 32`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

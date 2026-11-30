@@ -9,7 +9,11 @@ For `3 < p` with `p` and `p + 2` prime, `p` is odd and `p ≢ 0, 1 (mod 3)`, so
 `p = 6 k + 5` and `p (p + 2) = 9 (4 k ^ 2 + 8 k + 3) + 8`.  The decimal digit sum is
 congruent to its argument modulo 9 (`Nat.modEq_nine_digits_sum`).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -21,7 +21,11 @@ Prime-power element orders then divide one factor's order, giving the
 exponent divisibility. Factorization is encoded pointwise as
 `∀ g, ∃ a ∈ A, ∃ b ∈ B, a * b = g`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+public section
 
 set_option autoImplicit false
 

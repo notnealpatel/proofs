@@ -1,6 +1,5 @@
 name = "proofs"
 version = "0.1.0"
-allowNonModules = true
 defaultTargets = ["BilinearComplexity", "GroupTPP", "Erdos",
                   "AlgComplexity", "ShearEC", "CHILO",
                   "Enumerative", "NumberComplexity", "GroupCount",

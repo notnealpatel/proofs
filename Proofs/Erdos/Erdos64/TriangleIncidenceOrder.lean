@@ -1,5 +1,9 @@
-import Erdos.Erdos64.TriangleIncidenceTriangles
-import Mathlib.Data.Fintype.Card
+module
+
+public import Erdos.Erdos64.TriangleIncidenceTriangles
+public import Mathlib.Data.Fintype.Card
+
+public section
 
 set_option autoImplicit false
 

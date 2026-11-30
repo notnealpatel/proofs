@@ -1,4 +1,8 @@
-import BilinearComplexity.FieldNativeMoves
+module
+
+public import BilinearComplexity.FieldNativeMoves
+
+@[expose] public section
 
 set_option autoImplicit false
 

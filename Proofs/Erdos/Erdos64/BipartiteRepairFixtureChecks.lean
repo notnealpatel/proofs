@@ -1,4 +1,8 @@
-import Mathlib.Combinatorics.SimpleGraph.Finite
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace Erdos64.BipartiteRepairFixtures

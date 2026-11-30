@@ -1,8 +1,12 @@
-import Mathlib.Algebra.Group.Subgroup.Finite
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Prod
-import Mathlib.Tactic
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Finite
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

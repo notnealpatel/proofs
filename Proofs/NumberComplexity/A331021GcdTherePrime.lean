@@ -11,7 +11,11 @@ p^2 ∣ 2^(k-1) - 1; p is odd because k ≥ p ≥ 2 makes 2^(k-1) - 1 odd.  In
 (ℤ/p^2)^× the order of 2 divides k - 1 and φ(p^2) = p(p - 1); since p ∣ k,
 gcd(k - 1, p) = 1, so the order divides p - 1, i.e. p^2 ∣ 2^(p-1) - 1.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

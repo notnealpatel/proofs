@@ -14,7 +14,11 @@ The arithmetic core proves that n is e₂ of at least three positive parts
 iff n∉{0,1,2,4}. A two-part input always gives the single-part partition (n),
 whereas an input with at least three parts gives a different image partition.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

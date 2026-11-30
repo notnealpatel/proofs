@@ -1,7 +1,11 @@
-import Erdos.Erdos64.HighPoleMatching
-import Erdos.Erdos64.HighPoleRootSuppression
-import Erdos.Erdos64.RetainedSuppressionIncidence
-import Erdos.Erdos64.PartialFisherCore
+module
+
+public import Erdos.Erdos64.HighPoleMatching
+public import Erdos.Erdos64.HighPoleRootSuppression
+public import Erdos.Erdos64.RetainedSuppressionIncidence
+public import Erdos.Erdos64.PartialFisherCore
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -29,7 +29,11 @@ so the product map `D(H) × D(K) → D(H)D(K)` is not injective and
 `|D(H × K)| < |D(H)||D(K)|`. The exact cardinality of `D(H × K)` is not
 needed for this strict inequality.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

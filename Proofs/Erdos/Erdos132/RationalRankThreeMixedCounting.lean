@@ -1,6 +1,10 @@
-import Erdos.Erdos132.RationalRankThree
-import Erdos.Erdos132.RationalRankThreeMixed
-import Mathlib.NumberTheory.Real.Irrational
+module
+
+public import Erdos.Erdos132.RationalRankThree
+public import Erdos.Erdos132.RationalRankThreeMixed
+public import Mathlib.NumberTheory.Real.Irrational
+
+@[expose] public section
 
 set_option autoImplicit false
 

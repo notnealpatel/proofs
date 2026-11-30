@@ -25,7 +25,11 @@ argument to the reversed factorization `P.reverse * Q.reverse = (P * Q).reverse`
 `p_{d-1} ∈ {0,1}`; for `d = 4` the middle coefficient follows from `b q_2 = 0` and `r_2`.
 Finally `Q` is `0`-`1` by strong induction on the coefficient index.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

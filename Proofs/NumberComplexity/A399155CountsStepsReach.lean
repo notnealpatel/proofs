@@ -17,7 +17,11 @@ exactly at primes and `4`, and equals `p-2` at `2p` for odd prime `p`.
 * Strictness: an even `m` with an odd prime factor has `g(m) < m / 2`
   (its first decrement is `≥ 3`).  This settles every composite `n ≠ 4`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

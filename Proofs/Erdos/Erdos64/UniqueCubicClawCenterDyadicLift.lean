@@ -1,5 +1,9 @@
-import Erdos.Erdos64.UniqueCubicClawCenterCycleSelection
-import Erdos.Erdos64.UniqueCubicClawCenterPoleRootArms
+module
+
+public import Erdos.Erdos64.UniqueCubicClawCenterCycleSelection
+public import Erdos.Erdos64.UniqueCubicClawCenterPoleRootArms
+
+public section
 
 set_option autoImplicit false
 

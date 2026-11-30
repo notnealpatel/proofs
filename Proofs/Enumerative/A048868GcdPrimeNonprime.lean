@@ -9,7 +9,11 @@ Thus every member of A048868 is even. The general cardinality identity
 with `Nat.totient` is not proved here; the result uses the prime/nonprime
 partition directly.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

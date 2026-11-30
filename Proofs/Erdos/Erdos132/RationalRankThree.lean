@@ -1,6 +1,10 @@
-import Erdos.Erdos132.TwoInteriorCircle
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Matrix.ToLin
+module
+
+public import Erdos.Erdos132.TwoInteriorCircle
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+@[expose] public section
 
 set_option autoImplicit false
 

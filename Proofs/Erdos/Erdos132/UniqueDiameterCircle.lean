@@ -1,5 +1,7 @@
-import Erdos.Erdos132.EvenThreeInteriorCircle
-import Erdos.Erdos132.CircleFixtures
+module
+
+public import Erdos.Erdos132.EvenThreeInteriorCircle
+public import Erdos.Erdos132.CircleFixtures
 
 /-!
 # Unique-diameter circular hull: original-input largest nondiameter class
@@ -220,6 +222,8 @@ not mathematical obligations. This is a complete consumer, not a disconnected
 helper or partial proof, but producer-only checks are not independent review
 or adoption certification.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

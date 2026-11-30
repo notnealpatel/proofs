@@ -5,9 +5,13 @@
   The active indices at `b` are those whose second form does not vanish at
   `b`.  The principal left ideal is `M₃(k)b = range (matrixRightMul b)`.
 -/
-import BilinearComplexity.GlobalRankSearch.BaurM2
-import BilinearComplexity.GlobalRankSearch.MatrixRightIdeal
-import Mathlib.LinearAlgebra.Matrix.Notation
+module
+
+public import BilinearComplexity.GlobalRankSearch.BaurM2
+public import BilinearComplexity.GlobalRankSearch.MatrixRightIdeal
+public import Mathlib.LinearAlgebra.Matrix.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 

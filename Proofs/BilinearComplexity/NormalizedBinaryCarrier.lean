@@ -1,8 +1,12 @@
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Data.Fintype.Card
-import Mathlib.Tactic.NormNum
-import BilinearComplexity.BinaryCircuit
-import BilinearComplexity.Support
+module
+
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Tactic.NormNum
+public import BilinearComplexity.BinaryCircuit
+public import BilinearComplexity.Support
+
+@[expose] public section
 
 set_option autoImplicit false
 

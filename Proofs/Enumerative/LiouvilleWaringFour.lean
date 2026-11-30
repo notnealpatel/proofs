@@ -35,8 +35,12 @@ and each `aᵢ` is again a sum of four squares, so Liouville's identity makes
 each `6 aᵢ²` a sum of `12` fourth powers.  Hence `6 q` is a sum of `48`
 fourth powers and `N` a sum of `48 + 5 = 53`.
 -/
-import Mathlib
-import Enumerative.IdealWaring
+module
+
+public import Mathlib
+public import Enumerative.IdealWaring
+
+public section
 
 set_option autoImplicit false
 

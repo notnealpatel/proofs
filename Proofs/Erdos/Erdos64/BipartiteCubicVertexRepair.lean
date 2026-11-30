@@ -1,5 +1,9 @@
-import Erdos.Erdos64.BipartiteRepairResult
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+module
+
+public import Erdos.Erdos64.BipartiteRepairResult
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+
+@[expose] public section
 
 set_option autoImplicit false
 

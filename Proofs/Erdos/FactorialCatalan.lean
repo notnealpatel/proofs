@@ -1,4 +1,8 @@
-import Mathlib.Combinatorics.Enumerative.Catalan.Basic
+module
+
+public import Mathlib.Combinatorics.Enumerative.Catalan.Basic
+
+public section
 
 set_option autoImplicit false
 

@@ -15,7 +15,11 @@ is itself a term (`2^(2j) = (2^j)² + 0²`, `2^(2j+1) = (2^j)² + (2^j)²`), so
 which Lowell's list "0+2, 0+4, ..." omits.  We record both the positive form
 (`conjecture`) and the literal "barring 0 + 2^k" form (`conjecture_verbatim`).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

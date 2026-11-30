@@ -8,8 +8,12 @@
   remaining terms times the uniform simple-image rank bound.  Violating this
   bound rules out the branch.
 -/
-import BilinearComplexity.PeelingMoves
-import BilinearComplexity.LinearFlattening
+module
+
+public import BilinearComplexity.PeelingMoves
+public import BilinearComplexity.LinearFlattening
+
+public section
 
 set_option autoImplicit false
 

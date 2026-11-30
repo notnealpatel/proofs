@@ -17,7 +17,11 @@ identity `lone (0 :: step r) + lone r = pairs r + #1(r) + 1` valid for every
 word `r`.  The matrix has characteristic polynomial
 `(x - 1)(x^2 - x - 3) = x^3 - 2x^2 - 2x + 3`, whence the recurrence.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

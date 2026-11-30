@@ -1,5 +1,9 @@
-import Combinatorics.PermutationFixedFirstProfileFinite
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import Combinatorics.PermutationFixedFirstProfileFinite
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,6 @@
-import Erdos.Erdos64.BipartiteRegionExclusion
+module
+
+public import Erdos.Erdos64.BipartiteRegionExclusion
 
 /-!
 # Conditional cubicity of bipartite vertex-minimal counterexamples
@@ -7,6 +9,8 @@ Global vertex minimality is among all finite nonempty graphs in the same univers
 not merely bipartite graphs. No counterexample existence or global E64 closure is
 asserted. Joint satisfiability of the counterexample hypotheses is unknown.
 -/
+
+public section
 
 set_option autoImplicit false
 universe u

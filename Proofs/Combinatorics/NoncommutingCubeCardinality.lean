@@ -1,4 +1,8 @@
-import Combinatorics.NoncommutingCubeDeficit
+module
+
+public import Combinatorics.NoncommutingCubeDeficit
+
+public section
 
 set_option autoImplicit false
 

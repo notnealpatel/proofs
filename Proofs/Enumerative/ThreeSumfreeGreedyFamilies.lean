@@ -14,7 +14,11 @@ pattern, not a theorem about the difference-sequence object or its lengths.
 The f=1 specialization gives thm:k=1d=1, and g=2 gives OEIS A026471,
 attributed in the source to Akeran (2004). No general all-seeds theorem is claimed.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

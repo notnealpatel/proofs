@@ -1,11 +1,15 @@
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Finset.Prod
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Push
+module
+
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Push
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Erdos.Erdos132.RationalRankThreeCoordinates
-import Erdos.Erdos132.RationalRankThreePencil
+module
+
+public import Erdos.Erdos132.RationalRankThreeCoordinates
+public import Erdos.Erdos132.RationalRankThreePencil
+
+@[expose] public section
 
 set_option autoImplicit false
 

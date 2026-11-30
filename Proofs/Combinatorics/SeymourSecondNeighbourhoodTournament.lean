@@ -29,7 +29,11 @@ number of forward arcs.  The counting core (`core_count`) is a strong induction
 on the length of the suffix `[a, n)`, splitting at the first *bad* in-neighbour
 of `d`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

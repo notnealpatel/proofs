@@ -1,5 +1,7 @@
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+public import Mathlib.Tactic.NormNum
 
 /-!
 # A necessary dominant-prime bound for tau-sigma witnesses
@@ -9,6 +11,8 @@ This module supplies a necessary bound for the witness families considered in
 The proof uses divisor inclusion and coprime cancellation, then treats the genuine
 `A = 1` boundary in the sole prime-power equality case. No novelty is claimed.
 -/
+
+public section
 
 set_option autoImplicit false
 

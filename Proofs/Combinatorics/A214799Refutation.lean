@@ -10,7 +10,11 @@ The set `witness27` has 27 elements, 351 distinct pairwise gcds, and
 maximum `233757342 < 251658240 = 15 * 2^24`. Thus
 `a(27) ≤ 233757342 < 15 * 2^24`. The least failing index is not determined.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 -- Under the repository's 14 GB virtual-memory cap, asynchronous elaboration of

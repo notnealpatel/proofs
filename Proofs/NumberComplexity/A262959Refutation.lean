@@ -7,7 +7,11 @@ and a positive triangular number fail at `9052` and `11808`.
 The separate conjecture on gaps between consecutive terms is stated
 but not addressed.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option Elab.async false

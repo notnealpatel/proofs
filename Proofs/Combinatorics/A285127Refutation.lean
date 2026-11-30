@@ -10,7 +10,11 @@ Since `a(2) = 11`, every `r < 4` violates the lower bound at `n = 2`.
 In fact no real constant works: `a(1) = 5` forces `r < 5`,
 whereas `a(4) = 23` forces `5 < r`. No unboundedness result is formalized.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

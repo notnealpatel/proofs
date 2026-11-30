@@ -1,4 +1,6 @@
-import Enumerative.FubiniMod
+module
+
+public import Enumerative.FubiniMod
 
 /-!
 # Ordinary-integral input and exponential coefficient periodicity
@@ -16,6 +18,8 @@ This module proves the coefficient theorem, not a formal-power-series
 composition identity for `G(exp X - 1)`. Ordinary integrality is essential;
 unrestricted integral divided-power inputs do not satisfy this theorem.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

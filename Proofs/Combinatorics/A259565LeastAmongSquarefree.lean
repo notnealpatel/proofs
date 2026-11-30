@@ -19,7 +19,11 @@ unused admissible candidate `b = 2t - m < y` with `(y-m)/2 = c`; by (i) the
 greedy choice is not `b`, so the next term is below `b < y`.  Injectivity
 then forces an infinite strictly decreasing run, which is impossible.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

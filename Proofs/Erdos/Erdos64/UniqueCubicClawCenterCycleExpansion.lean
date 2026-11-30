@@ -1,5 +1,9 @@
-import Erdos.Erdos64.UniqueCubicClawCenterCorridor
-import Erdos.Erdos64.UniqueCubicClawCenterBlockInsertion
+module
+
+public import Erdos.Erdos64.UniqueCubicClawCenterCorridor
+public import Erdos.Erdos64.UniqueCubicClawCenterBlockInsertion
+
+public section
 
 set_option autoImplicit false
 

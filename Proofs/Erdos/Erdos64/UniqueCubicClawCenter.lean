@@ -1,5 +1,7 @@
-import Erdos.Erdos64.Basic
-import Mathlib.Combinatorics.SimpleGraph.Clique
+module
+
+public import Erdos.Erdos64.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Clique
 
 /-!
 # Unique cubic claw-center exclusion: construction frontier
@@ -13,6 +15,8 @@ degree-two nodes. Root-pole-arm bookkeeping, suppression, and the arbitrary-cycl
 open, so this module does not export the requested full original-hypothesis `False` theorem.
 It is an unadopted formalization frontier, not a completed branch exclusion.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

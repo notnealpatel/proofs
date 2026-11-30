@@ -46,7 +46,11 @@ any lower bound on `Fintype.card V`.  The `≤ 29` bounds below are upper bounds
 under the stated hypotheses, not a `60`-vertex statement.
 -/
 
-import Erdos.Erdos64.IncidenceCycles
+module
+
+public import Erdos.Erdos64.IncidenceCycles
+
+@[expose] public section
 
 set_option autoImplicit false
 

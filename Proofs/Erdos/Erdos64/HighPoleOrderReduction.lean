@@ -1,6 +1,10 @@
-import Erdos.Erdos64.HighPoleRootSuppression
-import Erdos.Erdos64.HighPoleMatching
-import Erdos.Erdos64.PartialFisherCycle
+module
+
+public import Erdos.Erdos64.HighPoleRootSuppression
+public import Erdos.Erdos64.HighPoleMatching
+public import Erdos.Erdos64.PartialFisherCycle
+
+public section
 
 set_option autoImplicit false
 

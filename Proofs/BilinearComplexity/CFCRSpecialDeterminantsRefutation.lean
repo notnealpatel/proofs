@@ -20,7 +20,11 @@ too.  The unit `1 + ε` is therefore missing, refuting Conjecture 2.
 The exact counts are `c_2(R, 1) = 8` and `c_2(R, 1 + ε) = 0`.
 Their inequality refutes Conjecture 1 with `s = 0` and `b = 1 + ε`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

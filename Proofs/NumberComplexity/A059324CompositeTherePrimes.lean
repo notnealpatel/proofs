@@ -17,7 +17,11 @@ composite, there are no primes `p, q` with `p^2 < q` and `q-p^2 = 6n-4`.
   (cast before subtracting), so no `ℕ`-truncation enters the statement.
 * The side condition `p^2 < q` from the source ("`q > p^2`") is kept.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

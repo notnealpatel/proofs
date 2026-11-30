@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Commuting triples of permutations: the layer of Britnell's identity that is finite
@@ -138,6 +140,8 @@ This module is not yet imported by the library root `Proofs/GroupCount.lean`, so
 `lake build GroupCount` does not reach it; build it with `lake build GroupCount.CommutingTriples`
 until the root import is added.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

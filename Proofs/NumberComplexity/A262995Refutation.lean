@@ -47,7 +47,11 @@ pair.  All computations use `decide +kernel`; no `native_decide`, no axioms.
 `Elab.async false` keeps the kernel checks sequential; under a virtual-memory
 cap the default asynchronous elaboration fails to create its worker threads.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option Elab.async false

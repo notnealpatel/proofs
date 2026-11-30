@@ -41,8 +41,12 @@ The two `example`s at the end are membership sanity checks for `ExternalVertexBo
 outside `S` adjacent to `S` lies in the boundary, and a vertex of `S` never does.
 -/
 
-import Mathlib.Combinatorics.SimpleGraph.Finite
-import Mathlib.Tactic
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

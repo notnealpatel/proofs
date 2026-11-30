@@ -24,7 +24,11 @@ even number `2c + 2m` (`c ≥ 1`) lies in `S` (from `c + m`, or from `c - 1 + m`
 `m` then sit in the `(m - 1)/2` blocks `{m+2j+1, m+2j+2, 2m+2j+1}`, each holding
 at most two gaps, which gives `g(S) ≤ (m - 1) + (m - 1)`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

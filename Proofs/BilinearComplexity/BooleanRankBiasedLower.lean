@@ -1,5 +1,9 @@
-import BilinearComplexity.BooleanRankProbability
-import BilinearComplexity.BooleanRankCounting
+module
+
+public import BilinearComplexity.BooleanRankProbability
+public import BilinearComplexity.BooleanRankCounting
+
+public section
 
 set_option autoImplicit false
 

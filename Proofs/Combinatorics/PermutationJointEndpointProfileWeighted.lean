@@ -1,4 +1,8 @@
-import Combinatorics.PermutationJointEndpointProfileGrid
+module
+
+public import Combinatorics.PermutationJointEndpointProfileGrid
+
+public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Erdos.Erdos64.HighPoleCompletion
-import Erdos.Erdos64.GeneralRootIncidence
+module
+
+public import Erdos.Erdos64.HighPoleCompletion
+public import Erdos.Erdos64.GeneralRootIncidence
+
+@[expose] public section
 
 set_option autoImplicit false
 

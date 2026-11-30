@@ -29,8 +29,12 @@ The helper `casasAlvero_of_charP_core` gives the transfer for arbitrary degree
 `d`, conditional on the absence of characteristic-`p` examples with roots
 `0` and `1` sharing a root with every intermediate Hasse derivative.
 -/
-import Mathlib
-import NumberComplexity.CasasAlveroDegreeFour
+module
+
+public import Mathlib
+public import NumberComplexity.CasasAlveroDegreeFour
+
+public section
 
 set_option autoImplicit false
 

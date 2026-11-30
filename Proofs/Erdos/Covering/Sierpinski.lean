@@ -83,9 +83,13 @@
   Every declaration is sorry-free.  No `native_decide`, no custom axioms.
 -/
 
-import Mathlib
-import Erdos.Covering.Basic
-import Erdos.Covering.FixedDivisor
+module
+
+public import Mathlib
+public import Erdos.Covering.Basic
+public import Erdos.Covering.FixedDivisor
+
+@[expose] public section
 
 set_option autoImplicit false
 

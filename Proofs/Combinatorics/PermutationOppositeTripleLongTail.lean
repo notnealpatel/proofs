@@ -1,4 +1,8 @@
-import Combinatorics.PermutationOppositeTripleBounds
+module
+
+public import Combinatorics.PermutationOppositeTripleBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

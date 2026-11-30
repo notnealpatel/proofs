@@ -18,7 +18,11 @@ IsGS characterizes the unique support and mem_gsBelow_iff relates it to the
 literal greedy computation. The source's general conjectures for f>1,g>2f
 are not addressed.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

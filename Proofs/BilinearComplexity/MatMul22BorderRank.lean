@@ -1,6 +1,8 @@
-import Mathlib.Algebra.Field.ZMod
-import BilinearComplexity.BorderRankCompression
-import BilinearComplexity.KoszulFlattening
+module
+
+public import Mathlib.Algebra.Field.ZMod
+public import BilinearComplexity.BorderRankCompression
+public import BilinearComplexity.KoszulFlattening
 
 /-!
 The `n = 2` specialization of Landsberg--Ottaviani, Corollary 1.2
@@ -10,6 +12,8 @@ uses no division, so the polynomial-closure conclusion holds over every field.
 The general p=n-1 injectivity theorem and the bridge from classical sequential
 border rank to polynomial closure are not asserted here.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

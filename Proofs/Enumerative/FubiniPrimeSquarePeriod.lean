@@ -1,4 +1,6 @@
-import Enumerative.FubiniPrimePeriod
+module
+
+public import Enumerative.FubiniPrimePeriod
 
 /-!
 # Exact eventual Fubini periods modulo odd prime squares
@@ -17,6 +19,8 @@ and the projector `1 - (X - 1) ^ (p - 1)`. A common-tail shift gives gcd
 closure of eventual periods, which combines the lower bound with the
 existing prime-period theorem and totient upper bound.
 -/
+
+public section
 
 set_option autoImplicit false
 open Finset

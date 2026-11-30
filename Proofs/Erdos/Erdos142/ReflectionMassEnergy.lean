@@ -46,10 +46,14 @@
   conditions belong to the downstream use of the counts, not to the counts.
 -/
 
-import Mathlib.Data.Finset.Prod
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Int.Interval
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

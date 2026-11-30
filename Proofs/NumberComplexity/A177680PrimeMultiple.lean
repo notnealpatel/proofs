@@ -6,7 +6,11 @@ For `n ≡ 1,2,3,4 (mod 5)`, respectively `6n-1`, `12n+1`, `12n-1`,
 `6n+1` is divisible by `5` and greater than `5`, contradicting primality.
 The first term `n = 1` is excluded.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

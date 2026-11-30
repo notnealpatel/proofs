@@ -1,4 +1,8 @@
-import Erdos.Erdos64.EdgeContractionRepair
+module
+
+public import Erdos.Erdos64.EdgeContractionRepair
+
+@[expose] public section
 
 set_option autoImplicit false
 universe u

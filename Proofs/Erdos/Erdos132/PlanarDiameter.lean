@@ -1,5 +1,9 @@
-import Erdos.Erdos132.TwoInteriorCircle
-import Erdos.Erdos132.PlanarDiameterUpper
+module
+
+public import Erdos.Erdos132.TwoInteriorCircle
+public import Erdos.Erdos132.PlanarDiameterUpper
+
+public section
 
 set_option autoImplicit false
 

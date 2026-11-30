@@ -11,9 +11,11 @@
 
   AI disclosure: produced with AI assistance (see Proofs/README).
 -/
-import Mathlib
-import NumberComplexity.IntComplexity
-import NumberComplexity.DoublingConjecture
+module
+
+public import Mathlib
+public import NumberComplexity.IntComplexity
+public import NumberComplexity.DoublingConjecture
 
 /-!
 # OEIS A244743 — the complexity drop `‖n-1‖ - ‖n‖`
@@ -178,6 +180,8 @@ and every real statement carries `2 ≤ n`.  `A244743 k = 0` is junk too, and
 which is precisely the failure the conjecture rules out.  `Real.logb 3 n` and
 `Nat.log 3 n` are guarded by `1 ≤ n`.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

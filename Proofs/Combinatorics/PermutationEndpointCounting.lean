@@ -1,4 +1,8 @@
-import Combinatorics.PermutationOrderCounting
+module
+
+public import Combinatorics.PermutationOrderCounting
+
+@[expose] public section
 
 set_option autoImplicit false
 

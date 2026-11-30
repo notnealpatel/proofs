@@ -1,5 +1,7 @@
-import Combinatorics.A400000BoundedBlocks
-import Combinatorics.A400000RecordResetLength
+module
+
+public import Combinatorics.A400000BoundedBlocks
+public import Combinatorics.A400000RecordResetLength
 
 /-!
 # Canonical threshold lengths
@@ -9,6 +11,8 @@ Its total over strict records is unconditionally `o(N)`. These are threshold
 length statements only: no identification with actual replay windows, first
 failure statement, replay mass estimate, or finite-average premise is used.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

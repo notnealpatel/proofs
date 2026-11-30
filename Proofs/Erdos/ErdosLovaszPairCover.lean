@@ -8,7 +8,11 @@ lemma works on arbitrary ground types, including empty and infinite ones.
 The covering-number corollary uses the existing finite-ground definition.
 No archived literature theorem from `ErdosLovasz` is used.
 -/
-import Erdos.ErdosLovasz
+module
+
+public import Erdos.ErdosLovasz
+
+public section
 
 set_option autoImplicit false
 

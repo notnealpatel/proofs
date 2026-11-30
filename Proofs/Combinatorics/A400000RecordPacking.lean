@@ -7,7 +7,11 @@ Record spacing pays for all completed record heights; the last height is
 paid separately by the pointwise index bound. No average-height hypothesis
 or replay interpretation is used.
 -/
-import Combinatorics.A400000GreedyVisibility
+module
+
+public import Combinatorics.A400000GreedyVisibility
+
+public section
 
 set_option autoImplicit false
 

@@ -24,7 +24,11 @@ zero this gives `𝓛((U^α h)^p) ≠ 0` for the original `h` with nonzero const
 term. This replaces the paper's Nullstellensatz reduction and valuations on
 Dedekind overrings.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

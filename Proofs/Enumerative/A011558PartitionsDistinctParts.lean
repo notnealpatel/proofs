@@ -8,7 +8,11 @@ For every n, the number of partitions of n into distinct A084215 parts is
 A011558(n+1). Finite index sets give a bijection with these partitions;
 their sums are x % 4 + 5*(x/4), where x encodes the index set in binary.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

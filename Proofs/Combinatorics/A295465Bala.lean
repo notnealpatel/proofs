@@ -21,7 +21,11 @@ Chai Wah Wu (2026).
 The Landau and Gamma-bridge lemmas follow `Proofs/Combinatorics/A295431BalaGamma.lean`
 (copied, with the period `12` generalized to an arbitrary period).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

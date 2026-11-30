@@ -8,7 +8,11 @@ For `n ≥ 23`, the absent primes at most `n` are precisely the primes among
 A Richert window argument represents all sufficiently large differences
 while avoiding a prescribed prime; the remaining differences have explicit witnesses.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

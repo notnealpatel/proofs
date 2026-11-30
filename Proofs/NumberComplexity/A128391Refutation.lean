@@ -12,9 +12,13 @@ the value `tau(p) + k * (p - 1)`.  Since
 `tau(59) = -5189203740 = -58 * 89469030`, the sequence for `k = 89469030`
 vanishes at `n = 59`.
 -/
-import Mathlib.Data.Nat.Totient
-import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Tactic.NormNum.Prime
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 set_option autoImplicit false
 

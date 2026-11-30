@@ -1,5 +1,9 @@
-import Combinatorics.PermutationFixedFirstLimit
-import Combinatorics.PermutationEndpointProfile
+module
+
+public import Combinatorics.PermutationFixedFirstLimit
+public import Combinatorics.PermutationEndpointProfile
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import BilinearComplexity.NormalizedBinaryFiveCircuitCertificate
-import BilinearComplexity.NormalizedBinaryFiniteAction
+module
+
+public import BilinearComplexity.NormalizedBinaryFiveCircuitCertificate
+public import BilinearComplexity.NormalizedBinaryFiniteAction
+
+@[expose] public section
 
 set_option autoImplicit false
 

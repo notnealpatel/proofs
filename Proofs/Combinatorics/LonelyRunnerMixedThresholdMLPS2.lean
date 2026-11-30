@@ -18,7 +18,11 @@ intervals overlap because `1 ≤ b(1-2d₁) + a(1-2d₂)` on the polygon.
 For necessity, `‖2t‖ ≤ 1 - 2‖t‖`, so speeds `(1,2)` and `(2,1)` force the two
 inequalities. The equal-threshold point `(1/3,1/3)` is the three-runner case.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

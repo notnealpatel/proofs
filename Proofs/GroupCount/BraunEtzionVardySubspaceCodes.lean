@@ -36,7 +36,11 @@ For each complex additive character `χ` of `G` put
   `1`, every other even-dimensional codeword has dimension `≥ 2`).
 * Hence `|G| = #characters ≤ dim ℂ^{F_2^n} = 2^n`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

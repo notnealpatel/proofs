@@ -9,7 +9,11 @@ formula-level treatment; no separate Coxeter-complex counting bridge is proved.
 The entry also gives the e.g.f. exp(x)/(2-exp(2x))
 (Antonio G. Astudillo, Feb 14 2003).
 -/
-import Enumerative.OrdinaryIntegralEGF
+module
+
+public import Enumerative.OrdinaryIntegralEGF
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -8,10 +8,14 @@
   through algebraic closedness, secant varieties, and the relevant topology;
   no such equivalence is claimed or proved here.
 -/
-import Mathlib.Algebra.MvPolynomial.Rename
-import Mathlib.LinearAlgebra.Matrix.MvPolynomial
-import BilinearComplexity.Flattening
-import PolynomialClosure
+module
+
+public import Mathlib.Algebra.MvPolynomial.Rename
+public import Mathlib.LinearAlgebra.Matrix.MvPolynomial
+public import BilinearComplexity.Flattening
+public import PolynomialClosure
+
+@[expose] public section
 
 set_option autoImplicit false
 

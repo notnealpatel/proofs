@@ -24,7 +24,11 @@ this rule on the concatenated digit stream.
   digit" is `List.IsChain StepOk` on the decimal digits, most significant
   first, with `StepOk c d := Even d → c < d`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

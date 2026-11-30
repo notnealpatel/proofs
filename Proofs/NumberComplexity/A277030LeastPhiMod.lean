@@ -16,7 +16,11 @@ At `n = 1` it is `0`.
   `b = 0` forces `m ≠ 0`.
 * `n = 1, 8, 24` are decided directly in `ZMod n`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

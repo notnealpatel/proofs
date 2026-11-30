@@ -1,7 +1,11 @@
-import Erdos.Erdos132.NearCircleStability
-import Erdos.Erdos132.EvenThreeInteriorCircle
-import Erdos.Erdos132.ThreeInteriorCenter
-import Erdos.Erdos132.ThreeInteriorOffCenter
+module
+
+public import Erdos.Erdos132.NearCircleStability
+public import Erdos.Erdos132.EvenThreeInteriorCircle
+public import Erdos.Erdos132.ThreeInteriorCenter
+public import Erdos.Erdos132.ThreeInteriorOffCenter
+
+@[expose] public section
 
 set_option autoImplicit false
 

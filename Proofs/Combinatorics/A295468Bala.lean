@@ -19,8 +19,12 @@ Chai Wah Wu (Feb 16 2026) also gave a binomial-quotient formula for `a(n)`.
   `⌊j/4⌋ + ⌊j/24⌋ + ⌊j/40⌋ + ⌊j/60⌋ - ⌊j/8⌋ - ⌊j/12⌋ - ⌊j/15⌋ - ⌊j/20⌋ -
   ⌊j/120⌋ ≥ 0`.
 -/
-import Mathlib
-import Combinatorics.A295431BalaGamma
+module
+
+public import Mathlib
+public import Combinatorics.A295431BalaGamma
+
+@[expose] public section
 
 set_option autoImplicit false
 

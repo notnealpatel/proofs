@@ -9,7 +9,11 @@ Here `a(371)=371` and `a(119)=371`, by the fixed point 371 and the orbit
 `119 → 731 → 371`. Neither minimality of 119 nor eventual periodicity
 of every input orbit is proved here.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

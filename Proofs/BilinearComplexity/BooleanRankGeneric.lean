@@ -68,9 +68,13 @@
 
   AI disclosure: produced with AI assistance (see Proofs/README).
 -/
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Data.ZMod.Basic
-import BilinearComplexity.BooleanRank
+module
+
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Data.ZMod.Basic
+public import BilinearComplexity.BooleanRank
+
+@[expose] public section
 
 set_option autoImplicit false
 

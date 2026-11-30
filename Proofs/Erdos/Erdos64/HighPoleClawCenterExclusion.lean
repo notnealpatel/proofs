@@ -1,7 +1,11 @@
-import Erdos.Erdos64.HighPoleOrderReduction
-import Erdos.Erdos64.HighPoleFisherRepresentation
-import Erdos.Erdos64.TriangleIncidenceOrderReduction
-import Erdos.Erdos64.TriangleIncidenceCycleLiftFinal
+module
+
+public import Erdos.Erdos64.HighPoleOrderReduction
+public import Erdos.Erdos64.HighPoleFisherRepresentation
+public import Erdos.Erdos64.TriangleIncidenceOrderReduction
+public import Erdos.Erdos64.TriangleIncidenceCycleLiftFinal
+
+public section
 
 set_option autoImplicit false
 

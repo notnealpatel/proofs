@@ -1,4 +1,8 @@
-import BilinearComplexity.NormalizedBinaryCarrier
+module
+
+public import BilinearComplexity.NormalizedBinaryCarrier
+
+public section
 
 set_option autoImplicit false
 

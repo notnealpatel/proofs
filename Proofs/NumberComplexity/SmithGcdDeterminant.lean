@@ -19,7 +19,11 @@ Proof: the factorisation `G = A * diagonal φ * Aᵀ`, where
 `∑_{d ∣ m} φ d = m` (`Nat.sum_totient`) applied to `m = gcd (i+1) (j+1)`; the
 matrix `A` is lower unitriangular, so `det A = 1`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

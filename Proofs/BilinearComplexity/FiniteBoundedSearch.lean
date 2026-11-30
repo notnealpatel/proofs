@@ -1,4 +1,9 @@
-import BilinearComplexity.BinaryCircuit
+module
+
+public import BilinearComplexity.BinaryCircuit
+meta import BilinearComplexity.BinaryCircuit
+
+@[expose] public section
 
 set_option autoImplicit false
 

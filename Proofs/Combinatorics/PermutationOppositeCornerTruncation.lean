@@ -1,4 +1,6 @@
-import Combinatorics.PermutationOppositeTripleLongTail
+module
+
+public import Combinatorics.PermutationOppositeTripleLongTail
 
 /-!
 # Actual-event truncation on an opposite-corner triple
@@ -15,6 +17,8 @@ finite-window anchored standardization / `C_K` law, followed by its connection
 to the fixed-corner first-order normalization. This theorem only discharges
 the uniform conditional tail obligation, using actual finite permutation events.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

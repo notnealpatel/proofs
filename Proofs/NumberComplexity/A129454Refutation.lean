@@ -7,7 +7,11 @@ shift. The product runs over `[1,n-1]³`, not `[1,n]³`. At `n = 4`,
 The corrected identity `v_p(a(n+1)) = ∑_{t≥1} ⌊n/p^t⌋³` is proved by
 counting triples divisible by each prime power.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

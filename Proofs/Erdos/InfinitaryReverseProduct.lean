@@ -1,4 +1,8 @@
-import Erdos.InfinitaryReverseBudget
+module
+
+public import Erdos.InfinitaryReverseBudget
+
+public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import Combinatorics.Flex86E1Finite
+module
+
+public import Combinatorics.Flex86E1Finite
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -10,7 +10,11 @@ denominator of its inverse determinant at `n = 1807` as `2^2342 * 3`.
 This refutes the conjunction containing Wilson's power-of-two claim;
 it does not prove the complete classification of integral values.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

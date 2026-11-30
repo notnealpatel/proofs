@@ -19,7 +19,11 @@ Pick `j` with `A i j ≠ 0`.  The map `(v, c) ↦ update v j c` from
 coordinates off `j`), so `|B i| (q - 1) ≤ |N|`.  Summing over the `d` rows,
 `|⋃ B i| (q - 1) ≤ d |N| < (q - 1) |N|` as `d < q - 1` and `N ≠ ∅`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

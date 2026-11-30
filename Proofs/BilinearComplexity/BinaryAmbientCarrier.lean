@@ -1,5 +1,9 @@
-import BilinearComplexity.NormalizedBinaryCarrier
-import Mathlib.LinearAlgebra.TensorProduct.Basic
+module
+
+public import BilinearComplexity.NormalizedBinaryCarrier
+public import Mathlib.LinearAlgebra.TensorProduct.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

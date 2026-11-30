@@ -27,7 +27,11 @@ So "doesn't lead to a contradiction" is exactly "the new term contains no 9",
 and the greedy rule below is the entry's rule.  The search in `findFrom` is
 bounded by `8·10^(n+1)`, a bound proved sufficient (`exists_cand`).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

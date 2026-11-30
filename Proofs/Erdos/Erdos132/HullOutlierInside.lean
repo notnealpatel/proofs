@@ -1,4 +1,8 @@
-import Erdos.Erdos132.HullOutlierOutside
+module
+
+public import Erdos.Erdos132.HullOutlierOutside
+
+public section
 
 set_option autoImplicit false
 

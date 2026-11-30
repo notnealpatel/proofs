@@ -1,6 +1,10 @@
-import Enumerative.A211480Lattice
+module
+
+public import Enumerative.A211480Lattice
 
 /-! Exact residue arithmetic for the actual finite three-coin count, valid for n ≥ 1. -/
+
+public section
 
 set_option autoImplicit false
 

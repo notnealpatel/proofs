@@ -1,5 +1,9 @@
-import Mathlib.Combinatorics.SimpleGraph.Maps
-import Mathlib.Data.Fintype.Option
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Maps
+public import Mathlib.Data.Fintype.Option
+
+@[expose] public section
 
 set_option autoImplicit false
 

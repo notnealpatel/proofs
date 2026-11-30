@@ -1,6 +1,10 @@
-import BilinearComplexity.BooleanRankProbability
-import BilinearComplexity.BooleanRankCounting
-import Mathlib.Tactic
+module
+
+public import BilinearComplexity.BooleanRankProbability
+public import BilinearComplexity.BooleanRankCounting
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 open scoped BigOperators

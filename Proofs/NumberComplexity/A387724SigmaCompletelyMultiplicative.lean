@@ -28,14 +28,18 @@ deficient term has `σ(A003961 k) ≤ σ(k)^2/k < 2σ(k)`.
   `k · σ(A003961 k) ≤ σ(k)^2` and `σ(A003961 k) < 2 σ(k)`.
 * "Nondeficient" is `2k ≤ σ(k)`.
 -/
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.Data.Nat.Factorization.Induction
-import Mathlib.Data.Nat.Prime.Infinite
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum.Prime
+module
+
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+public import Mathlib.Data.Nat.Factorization.Induction
+public import Mathlib.Data.Nat.Prime.Infinite
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum.Prime
+
+@[expose] public section
 
 set_option autoImplicit false
 

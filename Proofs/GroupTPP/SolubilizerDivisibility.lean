@@ -19,7 +19,11 @@ acts on `A/T` by conjugation.  For nonidentity `h̄ ∈ H/T`, the preimage of
 `C_{K/T}(h̄)` is proper in `K`; induction gives
 `|C_{H/T}(h̄)| ∣ |Fix_{A/T}(h̄)|`.  Cauchy–Frobenius then gives `|H/T| ∣ |A/T|`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

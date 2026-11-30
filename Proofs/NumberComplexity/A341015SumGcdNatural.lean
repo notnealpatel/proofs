@@ -19,7 +19,11 @@ the half-range sum formula.
   while for `m = p^a` an odd prime `q ∣ p - 1`, or `2` when `8 ∣ p - 1`, divides both
   `S1 m` and `cnt m`.  The survivors are `3^a`, `5^a`, `2*3^a` (`2*5^a` fails by parity).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

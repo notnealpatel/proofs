@@ -1,7 +1,11 @@
 /- A kernel-checked two-label model of reducibility marking for one concrete tensor.
 The independence certificates enumerate only the equal-factor classes,
 not arbitrary subsets or unbounded coefficient families. -/
-import BilinearComplexity.FlipQuantum.Phase4FiniteQuery
+module
+
+public import BilinearComplexity.FlipQuantum.Phase4FiniteQuery
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -8,9 +8,13 @@
   `b`.  In Mathlib's column-oriented `mulVec` convention, that row space is
   `range (transpose b).mulVecLin`.
 -/
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.LinearAlgebra.Matrix.Rank
+module
+
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.LinearAlgebra.Matrix.Rank
+
+@[expose] public section
 
 set_option autoImplicit false
 

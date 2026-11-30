@@ -10,7 +10,11 @@ The entry formula gives `a(n) ∈ {2n+1, 2n+2}`. The sequence `b_m` dominates
 `a` termwise, its gap never increases, and `exists_drop_index` gives a
 2-adic choice of index forcing a positive gap to drop.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

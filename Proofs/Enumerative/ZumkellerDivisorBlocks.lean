@@ -1,4 +1,8 @@
-import Enumerative.IsZumkeller
+module
+
+public import Enumerative.IsZumkeller
+
+public section
 
 set_option autoImplicit false
 

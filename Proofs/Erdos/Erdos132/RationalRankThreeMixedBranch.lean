@@ -1,6 +1,10 @@
-import Erdos.Erdos132.RationalRankThreeMixedCounting
-import Erdos.Erdos132.RationalRankThreeNegation
-import Erdos.Erdos132.PlanarDiameter
+module
+
+public import Erdos.Erdos132.RationalRankThreeMixedCounting
+public import Erdos.Erdos132.RationalRankThreeNegation
+public import Erdos.Erdos132.PlanarDiameter
+
+public section
 
 set_option autoImplicit false
 

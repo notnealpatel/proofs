@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Zumkeller numbers (OEIS A083207): definition, decidability, coprime closure
@@ -17,6 +19,8 @@ This file is the shared root of the Zumkeller family of formalizations:
   positive coprime factor is again Zumkeller (cf. Rao–Peng, *On Zumkeller numbers*,
   arXiv:0912.0052; OEIS A083207 comments).
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

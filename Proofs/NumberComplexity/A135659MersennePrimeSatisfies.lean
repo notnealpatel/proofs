@@ -11,7 +11,11 @@ even, `3 = 4 - 1 ∣ 4^k - 1 = M`, so `M = 3`, a contradiction.  Hence
 `n = 2k + 3`, and `2^n = 8 · 4^k ≡ 8 (mod 24)` since `4^k ≡ 1 (mod 3)`.
 So `M ≡ 7 (mod 24)`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

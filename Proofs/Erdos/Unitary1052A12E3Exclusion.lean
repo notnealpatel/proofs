@@ -1,4 +1,8 @@
-import Erdos.Unitary1052A12E3Force61
+module
+
+public import Erdos.Unitary1052A12E3Force61
+
+public section
 
 set_option autoImplicit false
 

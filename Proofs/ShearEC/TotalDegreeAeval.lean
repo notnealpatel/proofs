@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Total degree under polynomial composition (`aeval`)
@@ -36,6 +38,8 @@ These are the enabling lemmas for the shear-circuit degree engine
 coordinate degree `≤ 2 ^ s`, so a target of algebraic degree `D` needs
 `≥ log₂ D` gates.
 -/
+
+public section
 
 namespace ShearEC.TotalDegreeAeval
 

@@ -5,7 +5,11 @@ Using a(n)=∑_{d∣n} F(2d-1) (Peter Bala, Mar 26 2015), the real quotient
 a(n+1)/a(n) tends to φ². For positive n, F(2n-1)≤a(n)≤F(2n-1)+F(n).
 Binet's formula first gives a(n+1)/φ^(2n+2) → 1/(√5 φ), then the ratio limit.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

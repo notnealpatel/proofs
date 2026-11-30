@@ -32,7 +32,11 @@ The prime-power base case is the residue computation of
 `1 + p + ⋯ + p ^ k` modulo `4`; the coprime step uses multiplicativity of
 `σ`.  A perfect odd `n` has `σ n = 2 n ≡ 2 (mod 4)`, so (B) applies.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+public section
 
 set_option autoImplicit false
 

@@ -22,7 +22,11 @@ level by level.
 * The levels `q ∈ {2, 4, 8, 3, 5, 7}` are checked on residues. The deficit there
   is paid by these compensation levels and by the constants `7` and `42`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

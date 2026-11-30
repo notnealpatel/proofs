@@ -7,7 +7,11 @@ constant coefficients. An affine-polynomial bridge identifies these with
 c(n)=φ(n)-μ(n)+[2∣n] μ(n/2). This is nonnegative for every n≥1,
 with value zero at n=1 and n=6.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

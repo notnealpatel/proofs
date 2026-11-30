@@ -21,7 +21,11 @@ Their pair and triple intersection orders give `128` on the intersection
 side and `120` on the order side of the inequality. Finite carrier checks
 are connected to the generated subgroups by closure and reachability lemmas.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

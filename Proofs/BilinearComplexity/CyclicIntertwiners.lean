@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic
+
+public section
 
 set_option autoImplicit false
 

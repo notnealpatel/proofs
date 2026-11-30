@@ -23,7 +23,11 @@ The converse of this restricted statement is not treated.
 * `centeredPolygonal n k = 1 + n · (k (k+1) / 2)`; the division is exact since
   `k (k+1)` is even, so no junk value arises.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

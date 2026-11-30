@@ -1,4 +1,8 @@
-import Enumerative.FactorialProducts
+module
+
+public import Enumerative.FactorialProducts
+
+@[expose] public section
 
 set_option autoImplicit false
 

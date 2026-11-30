@@ -28,7 +28,11 @@ and `t` is `#(s ∩ t) mod 2`, which is `1` on the diagonal and `0` off it, so
 the vectors are linearly independent in `Fin n → ZMod 2`, a space of
 dimension `n`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

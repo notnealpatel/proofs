@@ -20,7 +20,11 @@ Witnesses used here (each checked by `decide` below):
 `k = 1 : (5,5,5)`, `k = 2 : (4,2,2)`, `k = 3 : (3,2,1)`,
 `k = 4 : (2,1,1)`, `k = 5 : (1,1,1)`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

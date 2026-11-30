@@ -16,7 +16,11 @@ With `s = ⌊√N⌋`, the hyperbola identity is
 `H_s-log s-γ` by `1/s`, and comparing `log N` with `2 log s` give the
 explicit error bound.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+public section
 
 set_option autoImplicit false
 

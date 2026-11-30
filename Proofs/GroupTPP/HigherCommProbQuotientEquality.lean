@@ -1,4 +1,8 @@
-import GroupTPP.HigherCommProb
+module
+
+public import GroupTPP.HigherCommProb
+
+public section
 
 set_option autoImplicit false
 

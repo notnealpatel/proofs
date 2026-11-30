@@ -3,7 +3,11 @@ Threshold counting from the rank-window cost. Prefix costs in the public
 statements are literal natural sums, coerced to the reals. No positivity of
 the prefix cost is needed.
 -/
-import Combinatorics.A400000RankWindowCost
+module
+
+public import Combinatorics.A400000RankWindowCost
+
+public section
 
 set_option autoImplicit false
 

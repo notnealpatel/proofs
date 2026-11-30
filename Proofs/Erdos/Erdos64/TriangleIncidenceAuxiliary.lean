@@ -1,4 +1,8 @@
-import Erdos.Erdos64.TriangleIncidenceTriangles
+module
+
+public import Erdos.Erdos64.TriangleIncidenceTriangles
+
+@[expose] public section
 
 set_option autoImplicit false
 

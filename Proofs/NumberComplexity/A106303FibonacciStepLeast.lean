@@ -18,7 +18,11 @@ least one, the least period mod `p^(e+j)` is `t p^j`.  For `p = 2` the start
 is `e = 2`, `t = 12` (finite checks `a(4) = 12`, `M^12 ≢ 1 mod 8`); for `p = 5`
 the finite checks are `a(5) = 781` and `M^781 ≢ 1 mod 25`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

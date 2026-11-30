@@ -8,7 +8,11 @@ integer recurrence. Consecutive ratios of `a` tend to the golden ratio.
 The generic auxiliary theorem treats a Fibonacci recurrence with linearly
 bounded forcing and a positive geometric lower bound.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

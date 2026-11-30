@@ -10,7 +10,11 @@ The basis excludes `0`, which does not affect the greedy choices.
 This uses basis values, as in the source programs, rather than the apparent
 index/value typo in the source's description of the second greedy step.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

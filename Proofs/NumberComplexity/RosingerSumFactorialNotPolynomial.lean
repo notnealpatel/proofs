@@ -31,7 +31,11 @@ Convention: `Polynomial.evalEval x y p` evaluates the inner variable (`C X`)
 at `x` and the outer variable (`X`) at `y`; so `p.evalEval n n!` is the
 paper's `p(n, n!)` with `x` the inner and `y` the outer variable.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

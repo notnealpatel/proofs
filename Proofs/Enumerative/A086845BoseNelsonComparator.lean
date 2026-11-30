@@ -8,7 +8,11 @@ Pairing even and odd terms gives the A086845 recurrence for the partial sums.
 This is a recurrence-level result, not a formal sorting-network interpretation
 of the Bose–Nelson comparator count.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

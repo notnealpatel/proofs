@@ -1,4 +1,6 @@
-import Erdos.Erdos64.RetainedDegreeSuppression
+module
+
+public import Erdos.Erdos64.RetainedDegreeSuppression
 
 /-!
 # Concrete incidences of retained-vertex suppression
@@ -14,6 +16,8 @@ one degree-two intermediate because each original edge was subdivided once.
 Thus retained vertices and their incident neighbors are both nonempty; the
 suppressed graph is `K₄,₄`. This is a mathematical model, not a formal fixture.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

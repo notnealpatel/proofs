@@ -16,7 +16,11 @@ for `13 ≤ q` (proved by strong induction from Bertrand's postulate) gives
 `p * p * q ≤ p * n`.  For `q ≤ 11` one has `p * q ≤ 132`, and the range
 `61 ≤ n ≤ 131` is checked by `decide`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

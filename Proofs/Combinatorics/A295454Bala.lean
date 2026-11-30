@@ -18,9 +18,13 @@ Chai Wah Wu (Feb 15 2026) also gave a binomial-quotient formula for `a(n)`.
   `j = ⌊90y⌋` and
   `⌊j/3⌋ + ⌊j/10⌋ + ⌊j/18⌋ - ⌊j/5⌋ - ⌊j/6⌋ - ⌊j/9⌋ - ⌊j/90⌋ ≥ 0`.
 -/
-import Mathlib
-import Combinatorics.A295431BalaGamma
-import Combinatorics.A295468Bala
+module
+
+public import Mathlib
+public import Combinatorics.A295431BalaGamma
+public import Combinatorics.A295468Bala
+
+@[expose] public section
 
 set_option autoImplicit false
 

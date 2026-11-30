@@ -8,7 +8,11 @@ It follows that 2a(n+1), not 2a(n), is the smallest even distance from n
 to a square. The source's unshifted literal comment fails at n=2;
 Stephan's PARI formula has the same one-index shift.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

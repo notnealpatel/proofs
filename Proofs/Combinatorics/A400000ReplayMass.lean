@@ -1,5 +1,7 @@
-import Combinatorics.A400000RecordResetLength
-import Combinatorics.A400000PartialSumBound
+module
+
+public import Combinatorics.A400000RecordResetLength
+public import Combinatorics.A400000PartialSumBound
 
 /-!
 # Sublinear replay mass at guaranteed reset lengths
@@ -8,6 +10,8 @@ The partial-sum square bound gives a cubic square bound for replay mass.
 Combining this with the quadratic guaranteed-length bound gives a quartic
 estimate in height, and hence an unconditional sublinear aggregate on records.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

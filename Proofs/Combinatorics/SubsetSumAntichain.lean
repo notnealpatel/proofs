@@ -1,5 +1,9 @@
-import Mathlib.Combinatorics.SetFamily.LYM
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import Mathlib.Combinatorics.SetFamily.LYM
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
 
 set_option autoImplicit false
 

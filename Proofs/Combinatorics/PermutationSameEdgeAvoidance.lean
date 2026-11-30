@@ -1,8 +1,12 @@
-import Combinatorics.PermutationEndpointOverlapBound
-import Combinatorics.PermutationEndpointOverlapTail
-import Combinatorics.PermutationMixedEndpointBound
-import Mathlib.Order.Interval.Finset.Fin
-import Mathlib.Tactic
+module
+
+public import Combinatorics.PermutationEndpointOverlapBound
+public import Combinatorics.PermutationEndpointOverlapTail
+public import Combinatorics.PermutationMixedEndpointBound
+public import Mathlib.Order.Interval.Finset.Fin
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

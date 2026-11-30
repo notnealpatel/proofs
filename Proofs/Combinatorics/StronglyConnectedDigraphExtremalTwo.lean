@@ -55,7 +55,11 @@ subgraphs (`card_le_choose_two_add_card_digonGraph`,
 * `IsSaturated A k`: `A` is loopless, `D_k`-free, and adding any missing
   non-loop arc creates a `k`-strongly connected subdigraph.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

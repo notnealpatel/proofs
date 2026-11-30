@@ -1,6 +1,10 @@
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Order.Bounds.Basic
-import Mathlib.Tactic.FinCases
+module
+
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Order.Bounds.Basic
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 set_option autoImplicit false
 

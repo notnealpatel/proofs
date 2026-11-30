@@ -34,7 +34,11 @@ If G is a finite group and p is a prime dividing |G|, then p divides
 * "`≡ -1 (mod p)`" is stated without subtraction as
   `p ∣ Nat.card {x : G // orderOf x = p} + 1`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

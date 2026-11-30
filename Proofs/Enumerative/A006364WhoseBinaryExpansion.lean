@@ -7,7 +7,11 @@ Membership means that `k/2` has even binary digit sum (A000120).
 The offset is `1`, with `a(1) = 0`. A strictly increasing, surjective
 explicit enumeration gives Yanev's formula for every `n ≥ 1`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

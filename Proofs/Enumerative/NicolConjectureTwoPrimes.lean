@@ -49,7 +49,11 @@ is not a root of unity).  `nicol_lp_lq` states this `ℤ[X]` form;
 The proof shows slightly more than the claim: the factor with constant term `±1`
 is the one whose roots are all roots of unity.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+public section
 
 set_option autoImplicit false
 

@@ -9,7 +9,11 @@ A Taylor bound for `(1+t)^(n+1/2)` at `t = 16^(-n)` places the square root
 between an integer `N` and `N+1`. All but the final term of `N` are divisible
 by `16^n`, and the final term is the required factorial quotient.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

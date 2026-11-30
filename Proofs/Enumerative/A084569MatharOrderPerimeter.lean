@@ -8,7 +8,11 @@ with side i given by c(i), e(i), c(i+1).
 Burnside counting gives the parity-dependent quartic formula. Two partial
 sums identify it with A084569, via A084570 and A084263.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

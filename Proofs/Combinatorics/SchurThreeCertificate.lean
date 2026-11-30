@@ -1,6 +1,10 @@
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Data.Fintype.Basic
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Data.Fintype.Basic
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 set_option autoImplicit false
 

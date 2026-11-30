@@ -13,7 +13,11 @@ Mathlib's `Matrix.inv` (`⁻¹`), which is the genuine inverse here because
 depend on the size `n ≥ a` (`M` is lower triangular), and the conjecture is
 stated for every size `n ≥ a`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

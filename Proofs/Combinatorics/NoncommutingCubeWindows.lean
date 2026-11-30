@@ -1,6 +1,10 @@
-import Combinatorics.NoncommutingDenseWindow
-import Combinatorics.NoncommutingProjectionHoles
-import Combinatorics.NoncommutingCoveringDensity
+module
+
+public import Combinatorics.NoncommutingDenseWindow
+public import Combinatorics.NoncommutingProjectionHoles
+public import Combinatorics.NoncommutingCoveringDensity
+
+@[expose] public section
 
 set_option autoImplicit false
 

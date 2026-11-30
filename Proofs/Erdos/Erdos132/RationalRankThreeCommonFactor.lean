@@ -1,6 +1,10 @@
-import Erdos.Erdos132.RationalRankThreeCoordinates
-import Erdos.Erdos132.RationalRankThreeReflection
-import Mathlib.NumberTheory.Real.Irrational
+module
+
+public import Erdos.Erdos132.RationalRankThreeCoordinates
+public import Erdos.Erdos132.RationalRankThreeReflection
+public import Mathlib.NumberTheory.Real.Irrational
+
+@[expose] public section
 
 set_option autoImplicit false
 

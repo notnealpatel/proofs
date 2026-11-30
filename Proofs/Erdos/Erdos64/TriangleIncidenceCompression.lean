@@ -1,6 +1,10 @@
-import Mathlib.Combinatorics.SimpleGraph.Paths
-import Mathlib.Data.Finset.Card
-import Mathlib.Order.Interval.Finset.Nat
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Paths
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Order.Interval.Finset.Nat
+
+@[expose] public section
 
 set_option autoImplicit false
 

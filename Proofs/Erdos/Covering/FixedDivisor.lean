@@ -174,8 +174,12 @@
   Every declaration is sorry-free.  No `native_decide`, no custom axioms.
 -/
 
-import Mathlib
-import Erdos.Covering.Basic
+module
+
+public import Mathlib
+public import Erdos.Covering.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

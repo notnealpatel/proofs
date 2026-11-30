@@ -15,7 +15,11 @@ is `0`; at `n = 1` the empty sum represents `-1 = 0`.
 * Lower bounds: push forward to `ZMod 8` (resp. `ZMod 4`) and decide that `7`
   (resp. `3`) is not a sum of three (resp. two) squares there.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

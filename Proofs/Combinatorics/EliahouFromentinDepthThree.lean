@@ -33,8 +33,12 @@ Proposition `alpha`; `S` is recovered by pulling back along `psi`; `2m + 1`
 separates the two images. For depth `≤ 2` the pull-back inverts `α_b` on genus
 `≥ 1`, giving the Fibonacci recurrence.
 -/
-import Mathlib
-import Enumerative.MultiparameterCountingNumericalSemigroups
+module
+
+public import Mathlib
+public import Enumerative.MultiparameterCountingNumericalSemigroups
+
+@[expose] public section
 
 set_option autoImplicit false
 

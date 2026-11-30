@@ -20,7 +20,11 @@ not formalized here.
   `(c-36)(d-36) = 1261`, `5(cd-12c-12d+12) = 1`, `(7c-72)(7d-72) = 4687`
   and are solved by bounding and finite case splits.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

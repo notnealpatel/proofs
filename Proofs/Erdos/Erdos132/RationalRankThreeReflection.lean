@@ -1,4 +1,8 @@
-import Erdos.Erdos132.TwoInteriorCircle
+module
+
+public import Erdos.Erdos132.TwoInteriorCircle
+
+@[expose] public section
 
 set_option autoImplicit false
 

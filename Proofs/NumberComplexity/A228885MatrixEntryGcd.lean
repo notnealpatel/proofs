@@ -25,7 +25,11 @@ Proof outline.
    multiplicativity of the sign for factors that are not both even
    (`negOnePow_tri_mul`); induction over coprime factorizations closes it.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

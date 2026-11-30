@@ -1,4 +1,8 @@
-import BilinearComplexity.SchemeFlipReduction
+module
+
+public import BilinearComplexity.SchemeFlipReduction
+
+@[expose] public section
 
 set_option autoImplicit false
 

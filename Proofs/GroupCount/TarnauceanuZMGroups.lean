@@ -18,7 +18,11 @@ conversely, each Sylow subgroup has an element of order its exponent. This
 proof avoids the paper's use of Hölder's presentation and Calhoun's subgroup
 classification.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

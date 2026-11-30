@@ -1,6 +1,10 @@
-import Mathlib.Combinatorics.SimpleGraph.CycleGraph
-import Mathlib.Combinatorics.SimpleGraph.Clique
-import Mathlib.Tactic
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
+public import Mathlib.Combinatorics.SimpleGraph.Clique
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

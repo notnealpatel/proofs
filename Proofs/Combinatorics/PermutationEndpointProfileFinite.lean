@@ -1,4 +1,8 @@
-import Combinatorics.PermutationEndpointProfilePolynomial
+module
+
+public import Combinatorics.PermutationEndpointProfilePolynomial
+
+@[expose] public section
 
 set_option autoImplicit false
 

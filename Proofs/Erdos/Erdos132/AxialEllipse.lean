@@ -1,5 +1,9 @@
-import Erdos.Erdos132.TwoInteriorCircle
-import Mathlib.Order.Preorder.Finite
+module
+
+public import Erdos.Erdos132.TwoInteriorCircle
+public import Mathlib.Order.Preorder.Finite
+
+@[expose] public section
 
 set_option autoImplicit false
 

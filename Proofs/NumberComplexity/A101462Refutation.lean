@@ -8,7 +8,11 @@ For `k ≥ 19` the positive difference exceeds each covering prime; for
 `k ≤ 18` it is negative, represented here by truncated subtraction.
 This is the dual of Riesel's covering for `p·2^k - 1`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

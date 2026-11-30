@@ -9,7 +9,11 @@ primes are `37, 41`. The index-shifted reading also fails, at `n = 21`:
 `65 > 27 < 70`, with relevant primes `79, 83`.
 Neither theorem asserts that its counterexample is the smallest.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

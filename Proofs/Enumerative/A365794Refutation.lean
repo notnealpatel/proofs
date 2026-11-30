@@ -9,7 +9,11 @@ values are odd; the residues have period `4`. No positive divisor of
 The identification of the Stirling sum with the displayed fractional-power
 e.g.f. is not formalized; this is a formula-level refutation.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

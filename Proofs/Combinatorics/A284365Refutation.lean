@@ -13,7 +13,11 @@ substitution tree using closed-form block lengths, and `cnt_spec` proves it
 correct. The kernel evaluates `cnt 13 1 …` by `decide`, and `Nat.nth_count`
 turns the zero counts into the value of `a`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

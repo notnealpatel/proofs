@@ -7,7 +7,11 @@ Writing `P(n,m) = (n-2) C(m,2) + m`, each subset of `{1,…,k}` gives a
 linear condition in `n`. For `k ≤ 6`, the at most `2^6` cases rule out a
 split when `5 < n`; the entry supplies the split for `k = 7`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

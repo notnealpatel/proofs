@@ -40,7 +40,11 @@ GAP multiplies left-to-right.  GAP's `{u * g : u ∈ H}` is therefore Mathlib's
 `{g * u : u ∈ H} = g • H`, the same left coset as in the paper.  Points
 `1,…,5` of the paper are `0,…,4 : Fin 5` here.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,10 @@
-import Enumerative.OrdinaryIntegralEGF
-import Mathlib.RingTheory.PowerSeries.Exp
-import Mathlib.RingTheory.PowerSeries.Substitution
-import Mathlib.RingTheory.PowerSeries.Order
-import Mathlib.Data.Nat.Choose.Sum
+module
+
+public import Enumerative.OrdinaryIntegralEGF
+public import Mathlib.RingTheory.PowerSeries.Exp
+public import Mathlib.RingTheory.PowerSeries.Substitution
+public import Mathlib.RingTheory.PowerSeries.Order
+public import Mathlib.Data.Nat.Choose.Sum
 
 /-!
 # Ordinary-integral EGF composition: A000670
@@ -44,6 +46,8 @@ nor an instance of this target. The former pending-composition status was
 closed by the independently reviewed proof adopted at
 `681fd9f3fc307180056776134cc97cadbdc5d802`.
 -/
+
+public section
 
 set_option autoImplicit false
 

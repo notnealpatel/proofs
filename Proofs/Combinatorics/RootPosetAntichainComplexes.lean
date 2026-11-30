@@ -15,8 +15,12 @@ heights `max(v_{i-1},v_i)+1`, with `v₀ = v_{k+1} = 0`; the corresponding
 bargraph has column heights `v_i+1`. Its perimeter is
 `2k + h₁ + ∑ |h_{i+1}-h_i| + h_k`.
 -/
-import Mathlib.Combinatorics.Enumerative.DyckWord
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import Mathlib.Combinatorics.Enumerative.DyckWord
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 set_option autoImplicit false
 

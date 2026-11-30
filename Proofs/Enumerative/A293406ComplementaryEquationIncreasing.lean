@@ -9,7 +9,11 @@ The positive sequence satisfies `a(n+1)/a(n) → φ`, with error at most
 `12/(n+1)`. The proof bounds `b(n)` linearly and `a(n)` quadratically,
 then applies the contracting recurrence for `a(n+1)-φ a(n)`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

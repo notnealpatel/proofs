@@ -55,7 +55,11 @@ arguments also use ordinary structural Lean proofs. No `native_decide`,
 `sorry`, `axiom`, `partial` or `unsafe` is used.
 -/
 
-import Erdos.Erdos64.Basic
+module
+
+public import Erdos.Erdos64.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

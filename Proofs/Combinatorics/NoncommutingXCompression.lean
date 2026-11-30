@@ -1,4 +1,6 @@
-import Combinatorics.NoncommutingFiber
+module
+
+public import Combinatorics.NoncommutingFiber
 
 /-!
 # x-fiber compression can increase the noncommuting mixed sum
@@ -32,6 +34,8 @@ inverse operation, or restricted-class result beyond the one-x-level boundary
 case. In particular, it gives no
 bridge from comparable-box density estimates to an arbitrary dense-box theorem.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

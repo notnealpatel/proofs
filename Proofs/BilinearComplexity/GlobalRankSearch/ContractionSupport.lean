@@ -6,10 +6,14 @@
   matrix functional on the matrix whose `(i,j)` entry is coordinate `(i,j)`;
   equivalently its coefficient at `finProdFinEquiv (i,j)` is `F i j`.
 -/
-import BilinearComplexity.RankCalculus
-import BilinearComplexity.Support
-import BilinearComplexity.LinearFlattening
-import Mathlib.LinearAlgebra.Matrix.Rank
+module
+
+public import BilinearComplexity.RankCalculus
+public import BilinearComplexity.Support
+public import BilinearComplexity.LinearFlattening
+public import Mathlib.LinearAlgebra.Matrix.Rank
+
+@[expose] public section
 
 set_option autoImplicit false
 

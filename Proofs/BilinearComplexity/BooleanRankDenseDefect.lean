@@ -1,4 +1,8 @@
-import BilinearComplexity.BooleanRankCounting
+module
+
+public import BilinearComplexity.BooleanRankCounting
+
+@[expose] public section
 
 set_option autoImplicit false
 

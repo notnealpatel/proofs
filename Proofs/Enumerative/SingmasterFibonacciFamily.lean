@@ -12,7 +12,11 @@ No exact multiplicity or universal Singmaster bound is asserted.
 `solutions` uses `1 ≤ k < n`; `halfSolutions` uses `1 ≤ k`, `2k ≤ n`,
 matching the Erdős problem 849 convention.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

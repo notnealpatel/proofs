@@ -22,7 +22,11 @@ For the second, sum the Desnanot–Jacobi identities
 `a_kk det A = A[ki] A[kj] - A[{k,i},{k,j}] A[{k,j},{k,i}]`
 and use `3(xy + yz + zx) ≤ (x + y + z)²`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

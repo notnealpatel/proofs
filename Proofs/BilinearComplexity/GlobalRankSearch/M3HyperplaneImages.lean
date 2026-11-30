@@ -2,9 +2,13 @@
   BilinearComplexity/GlobalRankSearch/M3HyperplaneImages — dimensions of images of
   hyperplanes under left and right multiplication in `M₃`.
 -/
-import BilinearComplexity.GlobalRankSearch.MatrixRightIdeal
-import Mathlib.LinearAlgebra.Matrix.Bilinear
-import BilinearComplexity.GlobalRankSearch.M3HyperplaneInfrastructure
+module
+
+public import BilinearComplexity.GlobalRankSearch.MatrixRightIdeal
+public import Mathlib.LinearAlgebra.Matrix.Bilinear
+public import BilinearComplexity.GlobalRankSearch.M3HyperplaneInfrastructure
+
+@[expose] public section
 
 set_option autoImplicit false
 

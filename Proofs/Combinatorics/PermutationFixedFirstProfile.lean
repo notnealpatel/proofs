@@ -1,4 +1,8 @@
-import Combinatorics.PermutationFixedFirstProfileAnalysis
+module
+
+public import Combinatorics.PermutationFixedFirstProfileAnalysis
+
+public section
 
 set_option autoImplicit false
 

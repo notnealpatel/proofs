@@ -21,7 +21,11 @@ Upper bound witnesses used below:
 * `n = ab`, `1 < a < b`: `{ab, a(b+1), (a+1)b, (a+1)(b+1)}` (Lemma `ab`).
 * `n = 6`: `{6, 8, 12}`, product `24²`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

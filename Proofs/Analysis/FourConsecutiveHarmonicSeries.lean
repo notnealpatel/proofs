@@ -21,7 +21,11 @@ antidiagonals, gives Euler's identity. An exact partial-sum identity,
 `H_N²/N → 0`, Euler's sum, and the Basel sum give the consecutive-pair
 identity. Each is supplied in real `HasSum` and complex zeta forms.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

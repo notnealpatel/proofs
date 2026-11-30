@@ -11,7 +11,11 @@ The natural parameters include zero and need not be prime, so nonrepresentation
 also holds under stricter readings. At k=0 the truncated 42k-13 gives zero,
 not a pseudoprime; (m+1)p-m does not truncate for p≥1.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option Elab.async false

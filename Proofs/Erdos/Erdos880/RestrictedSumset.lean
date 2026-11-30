@@ -29,7 +29,11 @@
   cmls.polytechnique.fr/perso/plagne/Erdos-Burr.pdf).
 -/
 
-import Mathlib.Algebra.Group.Pointwise.Set.Basic
+module
+
+public import Mathlib.Algebra.Group.Pointwise.Set.Basic
+
+@[expose] public section
 
 namespace Erdos880
 

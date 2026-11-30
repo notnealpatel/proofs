@@ -23,7 +23,11 @@ The paper's two three-state machines become a simultaneous strong induction on `
 `L₀ = R₁`, `L_c = R₂` (`0 < c < b`), `L_b(m) = R₁(m + 1)`, where
 `L_c(m) = ‖((b+1)m + c) ⊖_b m‖`, `R₁(m) = m ⊕_{-b} (-m)`, `R₂(m) = (m+1) ⊕_{-b} (-m)`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

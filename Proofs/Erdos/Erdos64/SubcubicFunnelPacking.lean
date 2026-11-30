@@ -1,7 +1,11 @@
-import Mathlib.Combinatorics.SimpleGraph.Sum
-import Erdos.Erdos64.SubcubicFunnelLocal
-import Erdos.Erdos64.SubcubicFunnelFixtures
-import Erdos.Erdos64.SubcubicFunnelPackingCertificate
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Sum
+public import Erdos.Erdos64.SubcubicFunnelLocal
+public import Erdos.Erdos64.SubcubicFunnelFixtures
+public import Erdos.Erdos64.SubcubicFunnelPackingCertificate
+
+public section
 
 set_option autoImplicit false
 namespace Erdos64.SubcubicFunnel

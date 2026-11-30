@@ -11,7 +11,11 @@ adjacent digits differing by at most one. A025565 uses the middle entry
 `T(n-1,n-1)` of the zero-indexed A025564 array, as fixed by its data;
 the A025565 NAME's row numbering differs. The recurrence is compared in `ℤ`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

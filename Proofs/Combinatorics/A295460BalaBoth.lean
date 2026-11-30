@@ -22,7 +22,11 @@ The entry also gives a binomial-coefficient formula by Chai Wah Wu (2026).
   `v_2((4k+2)!!!!) = k + 1`, `v_2(odd!!!!) = 0`, by cases on `n mod 4`, with
   Legendre's formula and Landau's inequality for `n ≡ 0 (mod 4)`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

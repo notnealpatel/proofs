@@ -13,7 +13,11 @@ separating `1², …, n²` is the first prime strictly above `2n`.
 The guard `n > 2` is load-bearing: for `n = 2` the prime `2` already
 separates `1² = 1` and `2² = 4`, while `a(2) = 5` (see the examples).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

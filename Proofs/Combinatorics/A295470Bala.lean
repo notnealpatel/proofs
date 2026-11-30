@@ -19,8 +19,12 @@ Chai Wah Wu (2026).
   `j = ⌊60y⌋` and
   `⌊j/3⌋ + ⌊j/10⌋ + ⌊j/60⌋ - ⌊j/5⌋ - ⌊j/6⌋ - ⌊j/20⌋ - ⌊j/30⌋ ≥ 0`.
 -/
-import Mathlib
-import Combinatorics.A295431BalaGamma
+module
+
+public import Mathlib
+public import Combinatorics.A295431BalaGamma
+
+@[expose] public section
 
 set_option autoImplicit false
 

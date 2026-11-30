@@ -6,7 +6,11 @@ OEIS A111205, Cino Hilliard: infinitely many nonsquare composites
 For `r = 3t+4`, the family `k = r²+2` lies strictly between `r²` and
 `(r+1)²`; both `k > 3` and `2r+1` are divisible by `3`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -18,8 +18,12 @@
   No `sorry`, no new axioms.
 -/
 
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Algebra.Order.Floor.Ring
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Algebra.Order.Floor.Ring
+
+public section
 
 set_option autoImplicit false
 

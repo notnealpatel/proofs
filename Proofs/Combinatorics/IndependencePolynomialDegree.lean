@@ -1,4 +1,8 @@
-import Combinatorics.IndependencePolynomial
+module
+
+public import Combinatorics.IndependencePolynomial
+
+public section
 
 set_option autoImplicit false
 

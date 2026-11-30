@@ -15,7 +15,11 @@ occurs.
    Since `π(331) = 67`, this forces `n < 331`.
 5. A kernel computation checks `a n ≠ 49` for every `n < 331`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 -- Synchronous elaboration: under the repository's address-space cap, several asynchronous

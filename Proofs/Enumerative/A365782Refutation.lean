@@ -11,7 +11,11 @@ The definition is formula-level: the e.g.f. 1/(3-2 exp(2x))^(1/4)
 is not formally identified with this sum. Finite examples compare the listed
 terms and the entry's independent recurrence, not a general e.g.f. bridge.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

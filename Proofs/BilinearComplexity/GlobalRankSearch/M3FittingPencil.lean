@@ -3,9 +3,13 @@
   factorization induced by a hyperplane algorithm for three-by-three matrix
   multiplication.
 -/
-import BilinearComplexity.GlobalRankSearch.ContractionSupport
-import BilinearComplexity.GlobalRankSearch.M3HyperplaneInfrastructure
-import Mathlib.LinearAlgebra.Matrix.Kronecker
+module
+
+public import BilinearComplexity.GlobalRankSearch.ContractionSupport
+public import BilinearComplexity.GlobalRankSearch.M3HyperplaneInfrastructure
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
+
+@[expose] public section
 
 set_option autoImplicit false
 

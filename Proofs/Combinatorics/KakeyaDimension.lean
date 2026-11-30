@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
-import Mathlib.Data.Finsupp.Fin
-import Mathlib.RingTheory.MvPolynomial.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
+public import Mathlib.Data.Finsupp.Fin
+public import Mathlib.RingTheory.MvPolynomial.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace FiniteFieldKakeya
 

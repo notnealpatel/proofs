@@ -1,5 +1,9 @@
-import Mathlib.Data.Nat.Bitwise
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Data.Nat.Bitwise
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 1000000

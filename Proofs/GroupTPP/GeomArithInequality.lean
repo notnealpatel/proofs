@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # CKSU Lemma `geom->arith`: the geometric-to-arithmetic-mean bound
@@ -50,6 +52,8 @@ over `Fin k`) is provided as `geom_arith_inequality`.
 * [Cohn–Kleinberg–Szegedy–Umans, *Group-theoretic algorithms for matrix
   multiplication*][math/0511460], Lemma `geom->arith` (FOCS 2005, Lemma 2.1).
 -/
+
+public section
 
 open Filter
 

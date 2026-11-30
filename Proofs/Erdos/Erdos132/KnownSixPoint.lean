@@ -1,6 +1,10 @@
-import Erdos.Erdos132.KnownFivePoint
-import Erdos.Erdos132.KnownSixPointGeometry
-import Erdos.Erdos132.KnownSixPointCombinatorics
+module
+
+public import Erdos.Erdos132.KnownFivePoint
+public import Erdos.Erdos132.KnownSixPointGeometry
+public import Erdos.Erdos132.KnownSixPointCombinatorics
+
+public section
 
 set_option autoImplicit false
 

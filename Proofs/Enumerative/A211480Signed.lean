@@ -1,5 +1,7 @@
-import Enumerative.A211480Definitions
-import Enumerative.A211480Lattice
+module
+
+public import Enumerative.A211480Definitions
+public import Enumerative.A211480Lattice
 
 /-!
 A211480: proved cardinalities of two disjoint overflow regions.
@@ -18,6 +20,8 @@ decomposition P(6n+1) = S(n)+P(4n)+P(2n−1) for positive n. Together with
 the lattice residue formulas and proved partition bridge, this supplies the
 remaining counting bridge described in `A211480Claims`.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

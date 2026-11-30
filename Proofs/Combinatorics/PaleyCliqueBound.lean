@@ -26,7 +26,11 @@ two nonzero squares.  The hypothesis is stated on ordered pairs, so `-1` being
 a square is not needed for the counting bound; it is needed only to make the
 Paley adjacency symmetric (`paleyGraph` below).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import Erdos.Erdos64.TwoCubicClawCentersSmallCycle
+module
+
+public import Erdos.Erdos64.TwoCubicClawCentersSmallCycle
+
+public section
 
 set_option autoImplicit false
 

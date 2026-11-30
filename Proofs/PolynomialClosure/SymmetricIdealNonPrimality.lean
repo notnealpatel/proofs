@@ -21,7 +21,11 @@ For `H = exp(xX) ∏ᵢ (Pᵢ(tᵢX) + Qᵢ(tᵢX) exp(tᵢX))`, its coefficient
 `W_S(X) exp((x + t_S)X)` with `deg W_S ≤ ∑ aᵢ`, whose degree-`D` coefficients
 are combinations of powers `(x + t_S)^l` with `∑ aᵢ + r ≤ l`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 open PowerSeries

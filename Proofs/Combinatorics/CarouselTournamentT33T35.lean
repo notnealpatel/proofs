@@ -23,7 +23,11 @@ decomposition is a finite set of such permutations such that every arc of
 `T_n` is `(x, σ x)` for exactly one member `σ`.  The translate `C + t` of a
 cycle with successor `σ` has successor `x ↦ σ (x - t) + t`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

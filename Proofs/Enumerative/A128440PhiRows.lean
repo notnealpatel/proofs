@@ -38,7 +38,11 @@ value `N` would force the integer `k F_{m+1} + j F_m` to equal `N`, hence
 `Set.ncard`.  Not formalized here: Theorem 3 (needs Skolem–Bang),
 Proposition 6 and Theorem 8 (Conjecture 3, A358359).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

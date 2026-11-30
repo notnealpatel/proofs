@@ -1,5 +1,7 @@
-import Erdos.Erdos376.DigitCriterion
-import Erdos.Erdos376.DigitCertificates
+module
+
+public import Erdos.Erdos376.DigitCriterion
+public import Erdos.Erdos376.DigitCertificates
 
 /-!
 # Small A030979 sanity instances
@@ -7,6 +9,8 @@ import Erdos.Erdos376.DigitCertificates
 The digit certificates imply coprimality via the exact Kummer equivalence.
 In particular, there is no need to evaluate `Nat.centralBinom 20007`.
 -/
+
+public section
 
 set_option autoImplicit false
 

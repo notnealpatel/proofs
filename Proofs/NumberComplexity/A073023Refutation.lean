@@ -8,7 +8,11 @@ For `S(n) = Σ_{k=1}^n a(k)`, `S(102) = 1025` and
 `1025^2 = 1050625 < 1061208 = 102^3`, refuting `n^(3/2) < S(n)` for `100 < n`.
 No assertion about a corrected eventual threshold is proved here.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

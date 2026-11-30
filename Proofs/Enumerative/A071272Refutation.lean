@@ -8,7 +8,11 @@ The palindrome 19091 satisfies the stated middle-pair digit bound but
 The broader adjacent-pair no-carry criterion below is only defined and tested;
 its equivalence with sequence membership is not proved.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

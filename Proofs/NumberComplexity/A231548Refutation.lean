@@ -13,7 +13,11 @@ The conjecture is read for `n ≥ 4`, so that `n - 3` is a positive integer
 (for `n ≤ 3` the truncated `n - 3 = 0` gives `antisigma 0 = 0`, which can never
 exceed `antisigma n`, so the guard does not change the truth value).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

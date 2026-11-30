@@ -29,7 +29,11 @@ Proof mechanism: both real embeddings are nonnegative on `M`; the conjugate
 `α ^ k ∣_M 4 ^ m • α ^ (m + k)`, while `α ^ k ∣_M K • α ^ (m + k)` forces
 `1 ≤ K β ^ m`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

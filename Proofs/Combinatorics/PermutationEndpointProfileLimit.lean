@@ -1,4 +1,8 @@
-import Combinatorics.PermutationEndpointProfileTransfer
+module
+
+public import Combinatorics.PermutationEndpointProfileTransfer
+
+public section
 
 set_option autoImplicit false
 

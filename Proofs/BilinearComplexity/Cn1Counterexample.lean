@@ -11,8 +11,12 @@
 
   AI disclosure: produced with AI assistance (see Proofs/README).
 -/
-import Mathlib.Data.ZMod.Basic
-import BilinearComplexity.Conspiracy
+module
+
+public import Mathlib.Data.ZMod.Basic
+public import BilinearComplexity.Conspiracy
+
+@[expose] public section
 
 set_option autoImplicit false
 

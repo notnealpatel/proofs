@@ -1,4 +1,8 @@
-import Erdos.Erdos64.TwoCubicClawCentersForcedAdjacency
+module
+
+public import Erdos.Erdos64.TwoCubicClawCentersForcedAdjacency
+
+@[expose] public section
 
 set_option autoImplicit false
 

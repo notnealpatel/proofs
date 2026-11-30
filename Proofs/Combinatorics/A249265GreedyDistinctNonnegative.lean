@@ -12,7 +12,11 @@ The key collision lemma `fib_ne_evenTerm` shows that, for `i ≥ 1`,
 `F(i+2) + 2(i+1)F(i+1)` is never Fibonacci, using `Nat.fib_add`
 and coprimality of consecutive Fibonacci numbers.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

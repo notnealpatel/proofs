@@ -1,5 +1,9 @@
-import Combinatorics.AffineRetainedVariance
-import Mathlib.Analysis.Fourier.ZMod
+module
+
+public import Combinatorics.AffineRetainedVariance
+public import Mathlib.Analysis.Fourier.ZMod
+
+@[expose] public section
 
 set_option autoImplicit false
 

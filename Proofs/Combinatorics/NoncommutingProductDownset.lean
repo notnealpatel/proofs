@@ -1,4 +1,8 @@
-import Combinatorics.NoncommutingCubeCardinality
+module
+
+public import Combinatorics.NoncommutingCubeCardinality
+
+public section
 
 set_option autoImplicit false
 

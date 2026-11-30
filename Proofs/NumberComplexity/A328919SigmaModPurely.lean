@@ -11,7 +11,11 @@ with `M = T·n·φ(n)`; (2) `n ∣ ∏ e_p(e_p+1)`; (3) a weighted product bound
 The second conjecture follows from periodicity from index `⌊log₂ n⌋` with period
 `φ(n)` and an explicit computation of `σ_{e-1}(2^e) mod 2^e`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

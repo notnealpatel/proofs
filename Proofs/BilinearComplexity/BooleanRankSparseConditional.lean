@@ -1,5 +1,9 @@
-import BilinearComplexity.BooleanRankSparseMoment
-import BilinearComplexity.BooleanRankCounting
+module
+
+public import BilinearComplexity.BooleanRankSparseMoment
+public import BilinearComplexity.BooleanRankCounting
+
+public section
 
 set_option autoImplicit false
 

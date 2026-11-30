@@ -1,11 +1,15 @@
-import Erdos.Erdos64.ClawDiamondRoot
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import Erdos.Erdos64.ClawDiamondRoot
+public import Mathlib.Data.Fintype.BigOperators
 
 /-!
 Generic incidence counting for the canonical maximal-clique root. This is the
 standard clique-root incidence description of a line graph, with no bound on
 clique size. The joint C₄ witness for the hypotheses is checked in ClawDiamondRoot.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,12 @@
-import BilinearComplexity.FieldCircuitContraction
-import BilinearComplexity.FieldNativePairBridge
-import BilinearComplexity.FieldThreeProductCircuit
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Module
+module
+
+public import BilinearComplexity.FieldCircuitContraction
+public import BilinearComplexity.FieldNativePairBridge
+public import BilinearComplexity.FieldThreeProductCircuit
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Module
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000

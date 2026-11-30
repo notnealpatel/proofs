@@ -7,7 +7,11 @@ The proof uses the binomial/double-factorial formula of Benoit Cloitre
 (May 01 2003), corrected by David Fioramonti (May 17 2016).
 The entry credits a proof to Ahaan Kallat (2026, Theorem 59).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,7 @@
-import Enumerative.IsZumkeller
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
+module
+
+public import Enumerative.IsZumkeller
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 
 /-!
 # Zumkeller reduction at a dominant prime
@@ -11,6 +13,8 @@ just the divisors of the cofactor. This supplies a dominant-prime family reducti
 alongside the necessary bound in `Enumerative.TauSigmaDominantPrime`; it does not prove
 Ianakiev's implication and makes no novelty claim.
 -/
+
+public section
 
 set_option autoImplicit false
 

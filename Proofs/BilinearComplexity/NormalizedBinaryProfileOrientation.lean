@@ -1,6 +1,10 @@
-import BilinearComplexity.ProfileInequality
-import BilinearComplexity.NormalizedBinaryModePermutation
-import BilinearComplexity.NormalizedBinaryFiveCircuitCertificate
+module
+
+public import BilinearComplexity.ProfileInequality
+public import BilinearComplexity.NormalizedBinaryModePermutation
+public import BilinearComplexity.NormalizedBinaryFiveCircuitCertificate
+
+@[expose] public section
 
 set_option autoImplicit false
 

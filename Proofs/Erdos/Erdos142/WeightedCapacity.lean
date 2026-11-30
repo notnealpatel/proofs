@@ -10,10 +10,14 @@
   These results only provide certificate infrastructure.  In particular,
   they do not assert a numerical solution of Erdős problem 142.
 -/
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Combinatorics.Additive.AP.Three.Defs
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Combinatorics.Additive.AP.Three.Defs
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,12 @@
-import BilinearComplexity.FieldFiveToFour
-import BilinearComplexity.FieldNativeExecutablePath
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.NormNum
+module
+
+public import BilinearComplexity.FieldFiveToFour
+public import BilinearComplexity.FieldNativeExecutablePath
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Module
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000

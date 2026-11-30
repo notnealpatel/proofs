@@ -14,11 +14,15 @@ Vladimir Shevelev's conjecture in OEIS A209332 says that for positive even
   minimality check (`noHit`, proved sound in `noHit_sound`) and shown
   composite with an explicit proper factor (`smallTable`).
 -/
-import Mathlib.Data.Nat.Digits.Defs
-import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Tactic.Ring
-import Mathlib.Algebra.Group.Nat.Even
-import Mathlib.Data.Nat.Bitwise
+module
+
+public import Mathlib.Data.Nat.Digits.Defs
+public import Mathlib.Tactic.NormNum.Prime
+public import Mathlib.Tactic.Ring
+public import Mathlib.Algebra.Group.Nat.Even
+public import Mathlib.Data.Nat.Bitwise
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -15,7 +15,11 @@ independently. Elementary strong shift equivalence is the existence of
 such `R_i, S_i`, and strong shift equivalence is its reflexive, symmetric,
 transitive closure, as in §Background, "Definitions".
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

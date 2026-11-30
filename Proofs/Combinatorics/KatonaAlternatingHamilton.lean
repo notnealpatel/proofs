@@ -20,7 +20,11 @@ AHC of `B_3`), so no separate `B_3` base case is needed.
 Alternating walks are encoded as lists of elements labelled `false` (valley)
 or `true` (peak); `AltStep` is symmetric, so reversing a segment is free.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

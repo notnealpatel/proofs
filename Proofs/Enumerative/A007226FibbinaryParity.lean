@@ -12,7 +12,11 @@ Permutation Patterns 2005 problem list, arXiv:math/0505504; the relation
 A007226(n) = (2n+1) A000139(n) is recorded by F. Chapoton (Feb 23 2024).
 The proof here uses the explicit quotient directly.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

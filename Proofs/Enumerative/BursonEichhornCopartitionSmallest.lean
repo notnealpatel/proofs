@@ -12,7 +12,11 @@ The certificate extends to `G_{2,2,M}` for every `M ≥ 2`; substitution
 for every `b ≥ 1`, `M ≥ 2`. This is a special case, not the full conjecture;
 nonnegativity, rather than strict positivity, is asserted.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

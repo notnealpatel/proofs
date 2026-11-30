@@ -1,4 +1,8 @@
-import Combinatorics.Sidon
+module
+
+public import Combinatorics.Sidon
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Erdos.Erdos64.HighPoleRootGeometry
-import Erdos.Erdos64.RetainedDegreeSuppression
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import Erdos.Erdos64.HighPoleRootGeometry
+public import Erdos.Erdos64.RetainedDegreeSuppression
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
 
 set_option autoImplicit false
 

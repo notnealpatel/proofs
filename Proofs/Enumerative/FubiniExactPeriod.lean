@@ -1,7 +1,9 @@
-import Enumerative.FubiniPrimePowerPeriod
-import Enumerative.FubiniTwoAdicPeriod
-import Mathlib.Algebra.GCDMonoid.Finset
-import Mathlib.Data.Nat.Factorization.Basic
+module
+
+public import Enumerative.FubiniPrimePowerPeriod
+public import Enumerative.FubiniTwoAdicPeriod
+public import Mathlib.Algebra.GCDMonoid.Finset
+public import Mathlib.Data.Nat.Factorization.Basic
 
 /-!
 # Exact eventual Fubini periods for all positive moduli
@@ -10,6 +12,8 @@ The prime-power classifications combine over the finite prime factorization.
 This is the known Fubini period classification, not an assertion about the
 first index at which periodicity starts. Natural shifts include zero.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

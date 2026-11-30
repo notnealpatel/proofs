@@ -12,7 +12,11 @@ both numbers exceed `3` because `N(p) ≥ 10p ≥ 20`.  The case `p ≡ 0 (mod 3
 is `p = 3`, where `N = 33`, `35` is composite and `31` is prime; the case
 `p = 2` gives `N = 22`, with `24` and `20` both composite.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

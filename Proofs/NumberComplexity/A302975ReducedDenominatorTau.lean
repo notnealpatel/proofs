@@ -18,7 +18,11 @@ Write `t = tau(n)`, `e = v_p(n)`, `b = v_p(t)`.  The reduced denominator is
 
 A natural number all of whose prime exponents are even is a square.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

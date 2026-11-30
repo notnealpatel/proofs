@@ -1,5 +1,7 @@
-import Erdos.Erdos64.BipartiteMinimalCubic
-import Erdos.Erdos64.BipartiteCubicVertexRepair
+module
+
+public import Erdos.Erdos64.BipartiteMinimalCubic
+public import Erdos.Erdos64.BipartiteCubicVertexRepair
 
 /-!
 # Conditional exclusion of properly Bool-colored minimal counterexamples
@@ -14,6 +16,8 @@ The counterexample hypotheses have no known concrete model. Their conjunction wi
 proper coloring and global minimality is precisely what this module disproves;
 a joint satisfiability example for that conjunction would contradict the result.
 -/
+
+public section
 
 set_option autoImplicit false
 universe u

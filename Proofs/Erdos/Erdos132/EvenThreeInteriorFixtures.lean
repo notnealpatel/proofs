@@ -1,5 +1,9 @@
-import Erdos.Erdos132.CircleFixtures
-import Erdos.Erdos132.EvenThreeInteriorCircle
+module
+
+public import Erdos.Erdos132.CircleFixtures
+public import Erdos.Erdos132.EvenThreeInteriorCircle
+
+@[expose] public section
 
 set_option autoImplicit false
 

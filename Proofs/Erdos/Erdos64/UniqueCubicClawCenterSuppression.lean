@@ -1,6 +1,10 @@
-import Erdos.Erdos64.UniqueCubicClawCenter
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import Erdos.Erdos64.UniqueCubicClawCenter
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
 
 set_option autoImplicit false
 

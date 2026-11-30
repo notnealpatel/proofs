@@ -25,7 +25,11 @@ formalized here.
 3. The corollaries: `E_n` and `F_n` are not SE (over `ℤ`, hence over `ℕ`)
    and not SSE over `ℕ` for `n = 15, 21, 37, 45`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

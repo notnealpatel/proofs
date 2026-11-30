@@ -9,7 +9,11 @@
   unitary with one phase-oracle call and one oracle-free unitary per round.
   No asymptotic search or quantum-walk claim is made here.
 -/
-import BilinearComplexity.FlipQuantum.Phase2Algebra
+module
+
+public import BilinearComplexity.FlipQuantum.Phase2Algebra
+
+@[expose] public section
 
 set_option autoImplicit false
 

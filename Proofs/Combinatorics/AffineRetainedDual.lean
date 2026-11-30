@@ -1,4 +1,8 @@
-import Combinatorics.AffineRetainedFourier
+module
+
+public import Combinatorics.AffineRetainedFourier
+
+public section
 
 set_option autoImplicit false
 open scoped BigOperators

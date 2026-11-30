@@ -7,7 +7,11 @@ Starting from one ON cell on `ℤ`, each light-cone row is read as a decimal
 word of zeroes and ones. For every `n > 1`, the parity-dependent floor
 formulas follow from the exact cell shape and an alternating repunit sum.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

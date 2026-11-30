@@ -20,7 +20,11 @@ large `L` this is smaller than `F_L`, excluding equality with `ℤ`. A stable
 positive stage would be a subgroup containing `1` and hence equal to `ℤ`;
 the initial stage is not stable because it excludes zero.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -18,10 +18,14 @@
   asymptotic assertion of Erdős Problem #142.
 -/
 
-import Combinatorics.FiniteAffine
-import Mathlib.Combinatorics.Additive.AP.Three.Defs
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic
+module
+
+public import Combinatorics.FiniteAffine
+public import Mathlib.Combinatorics.Additive.AP.Three.Defs
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

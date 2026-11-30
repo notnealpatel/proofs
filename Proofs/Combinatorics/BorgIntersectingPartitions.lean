@@ -24,7 +24,11 @@ list.  The three numbers 439, 436, 436 are then checked by `decide +kernel`
 over 525 (resp. 436) lists; `Fintype (Nat.Partition 29)` (4565 elements) is
 never enumerated.  The intersecting property of `H` is structural.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

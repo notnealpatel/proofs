@@ -19,7 +19,11 @@ with `e_0 + e_1 + e_2 = 0` in `GF(2)`.  In characteristic `2`,
 whence `F_n = (1+x^3)^(2^(n-1)-1) · ((1+x^3) Q + x^h R)`; the cofactor
 vanishes at `0` (since `F(0) = 0`) and at `1` (since `R(1) = ∑ e_i = 0`).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

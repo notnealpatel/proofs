@@ -1,6 +1,10 @@
-import Mathlib.RingTheory.Polynomial.GaussLemma
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
-import Mathlib.Algebra.Polynomial.Bivariate
+module
+
+public import Mathlib.RingTheory.Polynomial.GaussLemma
+public import Mathlib.FieldTheory.RatFunc.AsPolynomial
+public import Mathlib.Algebra.Polynomial.Bivariate
+
+public section
 set_option autoImplicit false
 open Polynomial
 namespace TreeCluster

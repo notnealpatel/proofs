@@ -19,7 +19,11 @@ give `5^((p-1)/2) = -1`, so `(2M)^p = (1 + s)^p = 1 + s^p = 1 - s`, i.e.
 `F_{2p} ≡ F_4 = 3 (mod 4)` by the period `6` of `F mod 4`.  Proposition
 `prop:pisano_period` is proved from Cassini (the determinant of `M^{n+1}`).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

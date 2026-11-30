@@ -9,7 +9,11 @@ For odd `k`, membership means that `k` does not divide the sum of positive
 are all `3` or `5` modulo `6`). Infinitude and the predicate equivalence
 give the termwise identity of the increasing nth enumerations.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -9,8 +9,12 @@ odd `k` for which the sum of positive `i ≤ k` with Jacobi symbol
 This follows from `Enumerative.A166102OddJacobiSymbol`; both
 enumerations use index `0` for the OEIS index `1`.
 -/
-import Mathlib
-import Enumerative.A166102OddJacobiSymbol
+module
+
+public import Mathlib
+public import Enumerative.A166102OddJacobiSymbol
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -31,13 +31,17 @@
 
   AI disclosure: produced with AI assistance (see Proofs/README).
 -/
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Nat.Find
-import Mathlib.Order.Lattice.Nat
-import Mathlib.Tactic.Choose
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Order.Lattice.Nat
+public import Mathlib.Tactic.Choose
+
+@[expose] public section
 
 set_option autoImplicit false
 

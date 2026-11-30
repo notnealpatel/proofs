@@ -1,6 +1,10 @@
-import Mathlib.GroupTheory.SpecificGroups.Quaternion
-import Mathlib.Data.Set.Card
-import Mathlib.Tactic
+module
+
+public import Mathlib.GroupTheory.SpecificGroups.Quaternion
+public import Mathlib.Data.Set.Card
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

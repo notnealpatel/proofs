@@ -1,5 +1,9 @@
-import Erdos.Erdos64.BipartiteIdentificationRepair
-import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
+module
+
+public import Erdos.Erdos64.BipartiteIdentificationRepair
+public import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
+
+public section
 
 set_option autoImplicit false
 

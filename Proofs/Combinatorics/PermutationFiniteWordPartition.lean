@@ -1,4 +1,8 @@
-import Combinatorics.PermutationBoundaryStandardization
+module
+
+public import Combinatorics.PermutationBoundaryStandardization
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -23,7 +23,11 @@ For `n ≥ 2`, the least-squares numerator is
   "sum of positions of 1's" is `posSum w = ∑ i, (i + 1) * w i`, and the reverse
   word is `w ∘ Fin.rev`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -17,7 +17,11 @@ the third-index assertion is not formalized.
 * Even `n = 2m`: the ratio is `a(m)`, integral by Landau's criterion with
   `⌊12y⌋ + ⌊y⌋ - ⌊6y⌋ - ⌊4y⌋ - ⌊3y⌋ ≥ 0`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -20,7 +20,11 @@ and `0` for odd `N`.  The term of least power of `3` dominates 3-adically by
 the identities `C(2m,2i) C(2m-2i,m-i) C(2i,i) = C(2m,m) C(m,i)^2` and its odd
 analogue, together with `(2i+1) C(2i,i) < 9^i` for `i ≥ 1`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

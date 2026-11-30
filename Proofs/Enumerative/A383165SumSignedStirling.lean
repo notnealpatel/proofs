@@ -9,7 +9,11 @@ Large first-kind Stirling factors vanish modulo the modulus, leaving a
 finite-state recurrence. The identification of the sum with the source's
 e.g.f. `log(1+(exp(2x)-1)/2)^2/2` is not formalized.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

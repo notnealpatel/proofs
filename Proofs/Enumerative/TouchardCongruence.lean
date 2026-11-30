@@ -11,9 +11,13 @@ Thus `f(n) = 0` forces `n mod 78 ∈ {2,20,32,35,41,59,71,74}`.
 This is a supporting restriction, not a proof of Wilf's full nonvanishing
 conjecture or Campbell's finite-fiber theorem.
 -/
-import Mathlib
-import Enumerative.StirlingBellCombinatorial
-import Enumerative.A055203AllenRelationsMod
+module
+
+public import Mathlib
+public import Enumerative.StirlingBellCombinatorial
+public import Enumerative.A055203AllenRelationsMod
+
+@[expose] public section
 
 set_option autoImplicit false
 

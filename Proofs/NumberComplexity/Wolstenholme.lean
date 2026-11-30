@@ -31,7 +31,11 @@ The single number-theoretic input is `∑_{k=1}^{p-1} k⁻² ≡ 0 (mod p)` for
 
 Date: 2026-10-21.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+public section
 
 set_option autoImplicit false
 

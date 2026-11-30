@@ -1,7 +1,11 @@
-import Mathlib.Algebra.MonoidAlgebra.Basic
-import Mathlib.LinearAlgebra.Finsupp.Pi
-import Mathlib.GroupTheory.Index
-import Mathlib.Data.Complex.Basic
+module
+
+public import Mathlib.Algebra.MonoidAlgebra.Basic
+public import Mathlib.LinearAlgebra.Finsupp.Pi
+public import Mathlib.GroupTheory.Index
+public import Mathlib.Data.Complex.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

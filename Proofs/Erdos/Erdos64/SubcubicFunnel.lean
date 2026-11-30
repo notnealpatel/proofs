@@ -1,5 +1,9 @@
-import Erdos.Erdos64.SubcubicFunnelUnique
-import Erdos.Erdos64.SubcubicFunnelFixtures
+module
+
+public import Erdos.Erdos64.SubcubicFunnelUnique
+public import Erdos.Erdos64.SubcubicFunnelFixtures
+
+public section
 
 set_option autoImplicit false
 

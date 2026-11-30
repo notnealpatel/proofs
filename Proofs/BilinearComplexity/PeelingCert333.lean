@@ -17,8 +17,12 @@
 
   AI disclosure: produced with AI assistance (see Proofs/README).
 -/
-import BilinearComplexity.Peeling
-import Mathlib.Data.ZMod.Basic
+module
+
+public import BilinearComplexity.Peeling
+public import Mathlib.Data.ZMod.Basic
+
+@[expose] public section
 
 namespace BilinearComplexity
 

@@ -8,7 +8,11 @@ A000005) fails at `n = 2`: `a(2) = 5`, but the convolution is `4`.
 The identity with A024916 (partial sums of the divisor sum A000203) is
 proved instead, for every natural `n`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

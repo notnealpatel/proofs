@@ -1,4 +1,8 @@
-import Combinatorics.SchurNumbers
+module
+
+public import Combinatorics.SchurNumbers
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -21,7 +21,11 @@ factor `a + 1`).  In `ℚ(a)` all three numbers `1 + cos²(jπ/7)` are squares:
 nonnegative because `√3/2 < a ≤ 1`).  The key identity is then a polynomial
 identity modulo the cubic.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

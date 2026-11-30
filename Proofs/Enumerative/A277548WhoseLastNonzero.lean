@@ -7,7 +7,11 @@ digit 4 equals `4n` iff all base-5 digits of `n` are at most 1, equivalently
 `n` is a sum of distinct powers of 5. The sequence is indexed from 1.
 A recursive counting identity measures the deficit by a sum of digit penalties.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -8,7 +8,11 @@ Writing `X = 10^j`, a candidate multiple of `2X-1` must lie in `[X²,2X²)`;
 its prescribed digits contradict the resulting quotient bounds.
 The argument uses the literal finite insertion range, not a probability model.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

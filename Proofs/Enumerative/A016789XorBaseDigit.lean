@@ -7,7 +7,11 @@ The companion sequences read the negabinary digits of positive and negative
 inputs as binary digits. The proof is a simultaneous strong induction on
 two companion XOR identities, using the digit recursions and a carry lemma.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

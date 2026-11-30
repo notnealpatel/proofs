@@ -27,7 +27,11 @@ polynomial division and a partial-fraction sum give the diagonal values.
 Then `L H Lᵀ = diag(α/(α+2k))` yields the inverse by matrix algebra, without
 separately proving invertibility of `L`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

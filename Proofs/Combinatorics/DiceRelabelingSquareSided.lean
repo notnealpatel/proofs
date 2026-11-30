@@ -29,7 +29,11 @@ With `t_k = [x^k] Φ_q² Φ_{p²q}`:
   and the `j = p-1` summand is `-1`; finally `(p,q) = (3,7)` with `k = 8`.
   For `p ≥ 5` and for `p = 3, q ≠ 7` these regimes cover every `q`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

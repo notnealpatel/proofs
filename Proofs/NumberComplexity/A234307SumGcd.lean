@@ -15,7 +15,11 @@ because `gcd(2n-i, i) = gcd(2n, i)`) and `O = Σ_{j<n} gcd(2j+1, 2n)`,
 
 so the alternating sum equals `4L + 2O - 2O = 4L`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -13,7 +13,11 @@ whose decimal digit sums at `k` and `k²` are both divisible by `9m+5`:
   only at `k = 2*10^L - 1`.
 * `s(K) = s(K^2) = 2n`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

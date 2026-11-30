@@ -11,7 +11,11 @@ Write the largest square divisor as `m * m`.  A square `d * d` divides `n` iff
 `(∑_{d ∣ m} d φ(d)) · σ₁(m²) = σ₂(m²)` is an identity of multiplicative
 functions of `m`, checked on prime powers by multiplying through by `p² - 1`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

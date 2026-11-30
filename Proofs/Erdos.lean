@@ -1,43 +1,45 @@
-import Erdos.Covering.Basic
-import Erdos.Covering.ErdosMinus2k
-import Erdos.Covering.ErdosRows
-import Erdos.Covering.FixedDivisor
-import Erdos.Covering.Sierpinski
-import Erdos.Covering.Selfridge
-import Erdos.CoveringNumber
-import Erdos.ErdosLovasz
-import Erdos.Erdos64.CubicFewClawCenters
-import Erdos.Erdos64.ClawFreeMinimalExclusion
-import Erdos.Erdos64.SubcubicFunnel
-import Erdos.Erdos64.SubcubicFunnelPacking
-import Erdos.Erdos64.SubcubicFunnelSymmetricPacking
-import Erdos.Erdos64.SubcubicFunnelH15Packing
-import Erdos.Erdos64.TwoCubicClawCentersExclusion
-import Erdos.Erdos142.ThreeAPCount
-import Erdos.Erdos142.WeightedCapacity
-import Erdos.Erdos142.RobustCapacity
-import Erdos.Erdos142.AffineTranslationAverage
-import Erdos.Erdos142.SmallPhase
-import Erdos.Erdos142.FourierAP
-import Erdos.Erdos175.KummerDigits
-import Erdos.Erdos175.NotSquarefree
-import Erdos.Erdos175.SquarefreeCentralBinom
-import Erdos.Erdos376.Sanity
-import Erdos.Erdos406.Bounded
-import Erdos.Erdos440.LcmCount
-import Erdos.Erdos673.DivisorRatios
-import Erdos.Erdos880.RestrictedSumset
-import Erdos.Erdos142.Sampling
-import Erdos.Erdos142.SamplingBounds
-import Erdos.Erdos142.EnergySlicing
-import Erdos.Erdos142.SignedShortResidue
-import Erdos.Erdos142.RegularityDiscriminator
-import Erdos.Erdos142.CarryCardinalityCapObstruction
-import Erdos.Erdos142.HalfDigitRelationCap
-import Erdos.Erdos142.ReflectionShadow
-import Erdos.Erdos142.ReflectionMassEnergy
-import Erdos.Erdos142.ReflectionCarryEnergy
-import Erdos.Erdos142.ReflectionMultiplicityCap
-import Erdos.Erdos142.ReflectionEnergyCriterion
-import Erdos.Erdos20.Sunflower
-import Erdos.Erdos64.Reductions
+module
+
+public import Erdos.Covering.Basic
+public import Erdos.Covering.ErdosMinus2k
+public import Erdos.Covering.ErdosRows
+public import Erdos.Covering.FixedDivisor
+public import Erdos.Covering.Sierpinski
+public import Erdos.Covering.Selfridge
+public import Erdos.CoveringNumber
+public import Erdos.ErdosLovasz
+public import Erdos.Erdos64.CubicFewClawCenters
+public import Erdos.Erdos64.ClawFreeMinimalExclusion
+public import Erdos.Erdos64.SubcubicFunnel
+public import Erdos.Erdos64.SubcubicFunnelPacking
+public import Erdos.Erdos64.SubcubicFunnelSymmetricPacking
+public import Erdos.Erdos64.SubcubicFunnelH15Packing
+public import Erdos.Erdos64.TwoCubicClawCentersExclusion
+public import Erdos.Erdos142.ThreeAPCount
+public import Erdos.Erdos142.WeightedCapacity
+public import Erdos.Erdos142.RobustCapacity
+public import Erdos.Erdos142.AffineTranslationAverage
+public import Erdos.Erdos142.SmallPhase
+public import Erdos.Erdos142.FourierAP
+public import Erdos.Erdos175.KummerDigits
+public import Erdos.Erdos175.NotSquarefree
+public import Erdos.Erdos175.SquarefreeCentralBinom
+public import Erdos.Erdos376.Sanity
+public import Erdos.Erdos406.Bounded
+public import Erdos.Erdos440.LcmCount
+public import Erdos.Erdos673.DivisorRatios
+public import Erdos.Erdos880.RestrictedSumset
+public import Erdos.Erdos142.Sampling
+public import Erdos.Erdos142.SamplingBounds
+public import Erdos.Erdos142.EnergySlicing
+public import Erdos.Erdos142.SignedShortResidue
+public import Erdos.Erdos142.RegularityDiscriminator
+public import Erdos.Erdos142.CarryCardinalityCapObstruction
+public import Erdos.Erdos142.HalfDigitRelationCap
+public import Erdos.Erdos142.ReflectionShadow
+public import Erdos.Erdos142.ReflectionMassEnergy
+public import Erdos.Erdos142.ReflectionCarryEnergy
+public import Erdos.Erdos142.ReflectionMultiplicityCap
+public import Erdos.Erdos142.ReflectionEnergyCriterion
+public import Erdos.Erdos20.Sunflower
+public import Erdos.Erdos64.Reductions

@@ -7,8 +7,12 @@ seven-vertex graph is the H7 associated with arXiv:2609.04686; the local
 dichotomy is not attributed to that source. Cycles below are genuine Mathlib
 walk cycles, not induced cycles.
 -/
-import Erdos.Erdos64.Incidence
-import Mathlib.Combinatorics.SimpleGraph.Metric
+module
+
+public import Erdos.Erdos64.Incidence
+public import Mathlib.Combinatorics.SimpleGraph.Metric
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -8,7 +8,11 @@ has at least `n` ternary digits).  It is not the set of exponents occurring in
 Erdős 406.
 -/
 
-import Erdos.Erdos175.KummerDigits
+module
+
+public import Erdos.Erdos175.KummerDigits
+
+@[expose] public section
 
 set_option autoImplicit false
 

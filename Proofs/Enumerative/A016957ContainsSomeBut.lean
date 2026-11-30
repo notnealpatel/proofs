@@ -9,7 +9,11 @@ odd abundance. For every zero-based index `n`, membership is equivalent to
 `n + 1` being an odd term of the partial sums A186423.
 Abundance is taken in `ℤ`, and the index condition avoids truncated subtraction.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

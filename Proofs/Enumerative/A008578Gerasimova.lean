@@ -7,7 +7,11 @@ Membership is defined by the positive integers with no divisors other than
 The composite direction follows from abundancy bounds in terms of the
 numbers of distinct and repeated prime factors.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

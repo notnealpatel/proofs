@@ -9,7 +9,11 @@ prime bookends p+1,q+1 (p≥5), keep the middle value when q=p+2;
 otherwise omit p+2 and q and retain the interior values.
 With one-based sequence indexing, a(n)=Nat.nth InConstruct (n-4) for n>3.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

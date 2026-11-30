@@ -1,6 +1,10 @@
-import Erdos.Erdos132.TwoInteriorCircle
-import Mathlib.Analysis.Convex.Caratheodory
-import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+module
+
+public import Erdos.Erdos132.TwoInteriorCircle
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+
+public section
 
 set_option autoImplicit false
 

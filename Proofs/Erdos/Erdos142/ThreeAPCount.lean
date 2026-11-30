@@ -13,9 +13,13 @@
   Erdős Problem #142 and not a new mathematical supersaturation estimate.
 -/
 
-import Mathlib.Combinatorics.Additive.AP.Three.Defs
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Tactic
+module
+
+public import Mathlib.Combinatorics.Additive.AP.Three.Defs
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

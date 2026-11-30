@@ -14,7 +14,11 @@ using `sin(mπ/2) = χ₄(m)`.
 in `ℚ⟦X⟧`; `coeff_sum_summand_of_le` shows any longer truncation gives the
 same coefficient.  `chi4` is Mathlib's `ZMod.χ₄`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

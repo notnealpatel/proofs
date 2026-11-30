@@ -19,7 +19,11 @@ conditions on the window `kᵢ, …, kᵢ₋ₘ` at each position `i`. The first
 propagates it downward from the zero bits above the top bit of `k`; conversely the
 invariant implies both local conditions.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

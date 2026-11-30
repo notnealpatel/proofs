@@ -43,8 +43,12 @@ The congruent-number corollary clears denominators: from `a² + b² = c²`,
 `ab = 2` one gets `C⁴ - (2D)⁴ = (A² - B²)²` with `A ≠ B` because `√2` is
 irrational.
 -/
-import Mathlib
-import Enumerative.CongruentBSD
+module
+
+public import Mathlib
+public import Enumerative.CongruentBSD
+
+@[expose] public section
 
 set_option autoImplicit false
 

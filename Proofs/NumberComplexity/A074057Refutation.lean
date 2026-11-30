@@ -6,7 +6,11 @@ Michel Marcus's counterexample is `n = 83623937`: `a(n) = 0`, but `n`
 is not a Fermat number. Here `φ(83623935) = 41811968`.
 A second witness is the composite Fermat number `F_5 = 4294967297`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

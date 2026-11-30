@@ -25,7 +25,11 @@ lemma `pre_pmul` says prefix sums turn `×` into the pointwise product. Witnesse
 Also proved: the only unit is `(1)` (`pIsUnit_iff`) and there are no zero divisors
 (`pmul_eq_zero`).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

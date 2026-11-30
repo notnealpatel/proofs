@@ -1,7 +1,11 @@
-import Erdos.Erdos132.ThreeInteriorCounting
-import Erdos.Erdos132.CircleRotationTransport
-import Erdos.Erdos132.CircleRotationOrder
-import Erdos.Erdos132.CircleShortChord
+module
+
+public import Erdos.Erdos132.ThreeInteriorCounting
+public import Erdos.Erdos132.CircleRotationTransport
+public import Erdos.Erdos132.CircleRotationOrder
+public import Erdos.Erdos132.CircleShortChord
+
+@[expose] public section
 
 set_option autoImplicit false
 

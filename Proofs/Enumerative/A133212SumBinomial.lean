@@ -7,7 +7,11 @@ characteristic recurrence prove the identity. No other combinatorial
 interpretations of A038503 are used.
 The guard is necessary: a(0)=1 but 2*A038503(3)=2.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import Erdos.Erdos64.SubcubicFunnelFoundation
+module
+
+public import Erdos.Erdos64.SubcubicFunnelFoundation
+
+@[expose] public section
 
 set_option autoImplicit false
 

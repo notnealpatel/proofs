@@ -1,4 +1,6 @@
-import NumberComplexity.AdditionChain
+module
+
+public import NumberComplexity.AdditionChain
 
 /-!
 # The golden-ratio bound for ascending addition chains
@@ -9,6 +11,8 @@ from adjacent values, independently of the chosen addition witnesses.
 This is the known global mechanism (cf. arXiv:2504.07332, lines 260–290),
 not a novelty claim.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -11,7 +11,11 @@ and is the least fixed point. This defines the infinite greedy sequence, with
 `term 0 = 0` corresponding to the OEIS term `a(1) = 0`.
 No asymptotic assertion about A400000 is proved or assumed here.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

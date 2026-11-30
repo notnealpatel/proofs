@@ -8,7 +8,11 @@ The construction factors 10^(3e)+1=(10^e+1)(10^(2e)-10^e+1), splits on
 n modulo 3, and proves the required digit bounds. Existence, rather than
 minimality of the displayed example witnesses, is the constructive result.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

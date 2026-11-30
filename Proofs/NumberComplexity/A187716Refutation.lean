@@ -12,7 +12,11 @@ class (for example at `k = 29`); minimality within that class is not refuted.
 A Sierpiński number (A076336) is odd and has `m·2^k+1` composite for every
 `k ≥ 1`. These numbers are at least `3`, so nonprimality suffices.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

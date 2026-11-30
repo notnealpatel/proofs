@@ -1,4 +1,8 @@
-import BilinearComplexity.BinaryAmbientCarrier
+module
+
+public import BilinearComplexity.BinaryAmbientCarrier
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,6 @@
-import Erdos.Erdos64.UniqueCubicClawCenter
+module
+
+public import Erdos.Erdos64.UniqueCubicClawCenter
 
 /-!
 # Canonical quotient for cubic graphs with at most two claw centers
@@ -12,6 +14,8 @@ ordinary original-graph cycle and final bounded exclusion are proved downstream 
 `CubicFewClawCenters`. The at-most-two restriction is explicit; these modules do not
 prove the unrestricted Erdős–Gyárfás conjecture.
 -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

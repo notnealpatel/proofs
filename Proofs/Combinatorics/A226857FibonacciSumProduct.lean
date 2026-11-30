@@ -17,7 +17,11 @@ Membership is characterized below by `F_k`, `2 F_k`, or `3 F_k` for `k ≥ 0`.
   recurrence is the Fibonacci recurrence on each of the three interleaved
   progressions `2 F_{t+4} < F_{t+6} < 3 F_{t+4} < 2 F_{t+5}`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

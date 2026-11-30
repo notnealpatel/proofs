@@ -1,9 +1,13 @@
-import BilinearComplexity.BinaryAmbientCarrier
-import Mathlib.LinearAlgebra.Basis.Submodule
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.LinearAlgebra.StdBasis
-import Mathlib.LinearAlgebra.TensorProduct.Basis
-import Mathlib.LinearAlgebra.Basis.VectorSpace
+module
+
+public import BilinearComplexity.BinaryAmbientCarrier
+public import Mathlib.LinearAlgebra.Basis.Submodule
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.LinearAlgebra.StdBasis
+public import Mathlib.LinearAlgebra.TensorProduct.Basis
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -7,7 +7,11 @@ At modulus `27`, any positive period dividing `φ(27) = 18` on `n ≥ 1`
 would force `a(19) ≡ a(1)`, but these residues are `10` and `1`.
 The finite-window examples below do not establish eventual periodicity.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

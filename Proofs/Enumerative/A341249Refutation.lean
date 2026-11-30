@@ -5,7 +5,11 @@ Let r=2+√2, s=√2 and a(n)=floor(r*floor(sn)). At n=2, a(2)=6 and
 rsn-a(n)=4√2-2 exceeds 2, refuting the proposed bound 1<rsn-a(n)<2.
 The proved replacement is 1<rsn-a(n)<4 for every n≥1.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

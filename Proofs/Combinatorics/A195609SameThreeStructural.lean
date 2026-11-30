@@ -21,7 +21,11 @@ the evil indicator `e(k) = 1 - t(k)`.
 Claim 3 needs no extra guard: `1` is not a term (`e(0) = 1`), so every term
 `m` satisfies `3 ≤ m` and `m - 1` is a genuine index of A000069.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 

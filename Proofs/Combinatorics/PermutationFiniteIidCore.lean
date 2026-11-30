@@ -1,7 +1,11 @@
-import Combinatorics.PermutationFiniteWordPartition
-import Combinatorics.PermutationFirstRankRenewal
-import Combinatorics.PermutationEndpointProfileTail
-import Combinatorics.PermutationAvoidanceCovariance
+module
+
+public import Combinatorics.PermutationFiniteWordPartition
+public import Combinatorics.PermutationFirstRankRenewal
+public import Combinatorics.PermutationEndpointProfileTail
+public import Combinatorics.PermutationAvoidanceCovariance
+
+@[expose] public section
 
 set_option autoImplicit false
 
