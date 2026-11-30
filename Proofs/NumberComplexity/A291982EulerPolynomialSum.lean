@@ -393,21 +393,23 @@ theorem eulerPoly_four_eval (x : ℚ) : (eulerPoly 4).eval x = x ^ 4 - 2 * x ^ 3
   ring
 
 /-- `v₂` of an odd number is zero (helper for the examples). -/
-theorem padicValNat_two_eq_zero_of_odd (m : ℕ) (hm : Odd m) : padicValNat 2 m = 0 :=
-  padicValNat.eq_zero_of_not_dvd (by rw [← even_iff_two_dvd, Nat.not_even_iff_odd]; exact hm)
+theorem padicValNat_two_eq_zero_of_odd (m : ℕ) (hm : Odd m) : padicValNat 2 m = 0 := by
+  rw [Nat.padicValNat_def]
+  exact multiplicity_eq_zero_of_not_dvd (by rw [← even_iff_two_dvd, Nat.not_even_iff_odd]; exact hm)
 
 example : a 0 = 1 := by
   rw [a, eulerPoly_zero_eval, padicValNat_two_eq_zero_of_odd 1 odd_one]
   norm_num
 example : a 1 = 3 := by
-  rw [a, eulerPoly_one_eval, show padicValNat 2 (1 + 1) = 1 from padicValNat.self one_lt_two]
+  rw [a, eulerPoly_one_eval, show padicValNat 2 (1 + 1) = 1 from by
+    rw [Nat.padicValNat_def, show 1 + 1 = 2 by rfl, Nat.multiplicity_self one_lt_two]]
   norm_num
 example : a 2 = 6 := by
   rw [a, eulerPoly_two_eval, padicValNat_two_eq_zero_of_odd 3 (by decide)]
   norm_num
 example : a 3 = 161 := by
   rw [a, eulerPoly_three_eval, show padicValNat 2 (3 + 1) = 2 by
-    rw [show 3 + 1 = 2 ^ 2 by rfl, padicValNat.prime_pow]]
+    rw [Nat.padicValNat_def, show 3 + 1 = 2 ^ 2 by rfl, Nat.multiplicity_prime_pow]]
   norm_num
 example : a 4 = 380 := by
   rw [a, eulerPoly_four_eval, padicValNat_two_eq_zero_of_odd 5 (by decide)]
@@ -425,7 +427,9 @@ theorem a291982_conjecture (n : ℕ) (hn : Even n) (h2 : 2 ≤ n) :
   have hodd : ¬ 2 ∣ n + 1 := by
     rw [← even_iff_two_dvd, Nat.even_add_one, not_not]
     exact hn
-  have hv : padicValNat 2 (n + 1) = 0 := padicValNat.eq_zero_of_not_dvd hodd
+  have hv : padicValNat 2 (n + 1) = 0 := by
+    rw [Nat.padicValNat_def]
+    exact multiplicity_eq_zero_of_not_dvd hodd
   obtain ⟨m, hm⟩ := mul_succ_dvd_two_mul_altPowSum n hn hn0
   refine ⟨m, ?_⟩
   rw [a, hv, pow_zero, mul_one, eulerPoly_eval_succ_eq n hn hn0]

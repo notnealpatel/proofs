@@ -22,8 +22,8 @@ theorem walk_cycle_index {W : Type u} {K : SimpleGraph W} {a : W} (p : K.Walk a 
   have hc : Function.Injective c := by
     intro i j hij
     apply Fin.ext
-    apply hp.getVert_injOn' (show i.val ≤ p.length - 1 by omega)
-      (show j.val ≤ p.length - 1 by omega)
+    apply hp.getVert_injOn' (show i.val < p.length by omega)
+      (show j.val < p.length by omega)
     exact hij
   refine ⟨m, hm, hm ▸ hlen, c, hc, ?_⟩
   intro i
