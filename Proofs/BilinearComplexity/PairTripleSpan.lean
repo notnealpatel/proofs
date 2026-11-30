@@ -234,7 +234,7 @@ theorem two_le_rank_of_cols_ne {m n : Type*} [Fintype m] [Fintype n]
   let w : Fin 2 → m → ZMod 2 := ![M.col p, M.col q]
   have hLI : LinearIndependent (ZMod 2) w :=
     pair_linearIndependent_of_ne hp hq hpq
-  rw [Matrix.rank_eq_finrank_span_cols]
+  rw [← Matrix.finrank_span_range_col (M)]
   calc
     2 = Module.finrank (ZMod 2) (Submodule.span (ZMod 2) (Set.range w)) := by
       rw [finrank_span_eq_card hLI, Fintype.card_fin]

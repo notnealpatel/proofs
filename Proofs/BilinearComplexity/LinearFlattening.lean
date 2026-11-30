@@ -17,7 +17,9 @@ variable {k rows cols ι : Type*} [Field k] [Fintype rows] [Fintype cols]
 /-- Natural-valued matrix rank is subadditive over a field. -/
 theorem matrix_rank_add_le (A B : Matrix rows cols k) :
     (A + B).rank ≤ A.rank + B.rank := by
-  rw [Matrix.rank, Matrix.rank, Matrix.rank, Matrix.mulVecLin_add]
+  rw [← Matrix.finrank_range_mulVecLin (A + B),
+    ← Matrix.finrank_range_mulVecLin A, ← Matrix.finrank_range_mulVecLin B,
+    Matrix.mulVecLin_add]
   have hrange : LinearMap.range (A.mulVecLin + B.mulVecLin) ≤
       LinearMap.range A.mulVecLin ⊔ LinearMap.range B.mulVecLin := by
     rintro _ ⟨x, rfl⟩

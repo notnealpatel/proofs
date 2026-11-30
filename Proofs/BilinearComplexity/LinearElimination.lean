@@ -296,7 +296,7 @@ of the associated abstract linear map. -/
 theorem linearMap_rank_eq (c : EliminationCertificate A r) :
     LinearMap.rank A.mulVecLin = (r : Cardinal) := by
   change Module.rank F (LinearMap.range A.mulVecLin) = (r : Cardinal)
-  rw [← Module.finrank_eq_rank]
+  rw [← Module.finrank_eq_rank, Matrix.finrank_range_mulVecLin]
   exact_mod_cast c.matrix_rank_eq
 
 /-- The certified kernel generator is injective because the supplied decoder
@@ -618,8 +618,8 @@ theorem matrix_rank_map_algebraMap {F K rows cols : Type*} [Field F] [Field K]
     exact hf_ind
   have hmapB_rank : (B.map (algebraMap F K)).rank =
       Module.finrank F (Submodule.span F s) := by
-    rw [Matrix.rank_eq_finrank_span_cols, finrank_span_eq_card hmap_ind,
-      Fintype.card_fin]
+    rw [← Matrix.finrank_span_range_col (B.map (algebraMap F K)),
+      finrank_span_eq_card hmap_ind, Fintype.card_fin]
   have hsubmatrix : (A.map (algebraMap F K)).submatrix id c =
       B.map (algebraMap F K) := by
     ext i j
@@ -632,7 +632,7 @@ theorem matrix_rank_map_algebraMap {F K rows cols : Type*} [Field F] [Field K]
     (A.map (algebraMap F K)).rank =
         Module.finrank F (Submodule.span F s) :=
       Nat.le_antisymm hupper hlower
-    _ = A.rank := by rw [Matrix.rank_eq_finrank_span_cols]
+    _ = A.rank := by simpa only [s] using Matrix.finrank_span_range_col A
 
 /-- Over a characteristic-two field, entrywise application of the canonical
 map from `ZMod 2` preserves matrix rank. -/
@@ -651,7 +651,7 @@ theorem mulVecLin_injective_of_rank_eq_card {F rows cols : Type*} [Field F]
   rw [← LinearMap.ker_eq_bot]
   apply Submodule.finrank_eq_zero.mp
   have hnullity := LinearMap.finrank_range_add_finrank_ker A.mulVecLin
-  rw [← Matrix.rank, hA, Module.finrank_pi] at hnullity
+  rw [Matrix.finrank_range_mulVecLin, hA, Module.finrank_pi] at hnullity
   omega
 
 /-- A certified full-column-rank restricted system over `ZMod 2` has no
@@ -809,7 +809,18 @@ theorem linearMap_rank_map_zmod_two
   let VA := LinearMap.range A.mulVecLin
   let nMap := Module.finrank K VMap
   let nA := Module.finrank (ZMod 2) VA
-  have hfin : nMap = nA := matrix_rank_map_zmod_two (K := K) A
+  have hfin : nMap = nA := by
+    change Module.finrank K (LinearMap.range
+        (A.map (ZMod.castHom (dvd_refl 2) K)).mulVecLin) =
+      Module.finrank (ZMod 2) (LinearMap.range A.mulVecLin)
+    calc
+      Module.finrank K (LinearMap.range
+          (A.map (ZMod.castHom (dvd_refl 2) K)).mulVecLin) =
+          (A.map (ZMod.castHom (dvd_refl 2) K)).rank :=
+        Matrix.finrank_range_mulVecLin _
+      _ = A.rank := matrix_rank_map_zmod_two (K := K) A
+      _ = Module.finrank (ZMod 2) (LinearMap.range A.mulVecLin) :=
+        (Matrix.finrank_range_mulVecLin A).symm
   have hMap : (nMap : Cardinal.{max uK uRows}) = Module.rank K VMap :=
     Module.finrank_eq_rank K VMap
   have hA : (nA : Cardinal.{uRows}) = Module.rank (ZMod 2) VA :=
