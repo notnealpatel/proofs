@@ -135,8 +135,11 @@ theorem exists_fundamentalSet_subset (S : AddSubmonoid (Fin d → ℕ))
 `S`. -/
 theorem generatingNumber_spec (S : AddSubmonoid (Fin d → ℕ))
     (hfin : (holeSet S).Finite) :
-    0 < generatingNumber S ∧ fundamentalSet d (generatingNumber S) ⊆ S :=
-  Nat.sInf_mem (exists_fundamentalSet_subset S hfin)
+    0 < generatingNumber S ∧ fundamentalSet d (generatingNumber S) ⊆ S := by
+  unfold generatingNumber
+  apply Nat.sInf_mem (s := {k | 0 < k ∧ fundamentalSet d k ⊆ S})
+  simpa only [Set.Nonempty, Set.mem_setOf_eq] using
+    exists_fundamentalSet_subset S hfin
 
 /-- Every hole lies in the box `[0, r_M(S) - 1]^d`. -/
 theorem holeSet_subset_boxSet (S : AddSubmonoid (Fin d → ℕ))

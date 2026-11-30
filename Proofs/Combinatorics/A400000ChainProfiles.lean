@@ -75,7 +75,8 @@ private theorem reward_false_eq [DecidableEq Resource]
     reward B Q false =
       (∑ e ∈ Q, (B.demand e : ℤ)) -
         ∑ r ∈ neighborhood B Q, (B.capacity r : ℤ) := by
-  simp [reward]
+  classical
+  simpa [reward, neighborhood, Finset.union_empty]
 
 omit [Fintype Event] in
 private theorem reward_true_eq [DecidableEq Resource]
@@ -175,9 +176,10 @@ private theorem reward_cross [DecidableEq Event] [DecidableEq Resource]
 /-- The empty choice witnesses that the unconstrained-zero-boundary profile is nonnegative. -/
 theorem profile_false_false_nonneg (B : Block Event Resource) :
     0 ≤ profile B false false := by
+  classical
   have h := reward_le_profile B ∅ false false
     (Or.inr (Finset.disjoint_empty_left B.incoming))
-  simpa [reward, neighborhood] using h
+  simpa [reward, neighborhood, Finset.union_empty] using h
 
 /-- Allowing events incident with the incoming boundary cannot decrease the profile. -/
 theorem profile_incoming_mono (B : Block Event Resource) (y : Bool) :
@@ -292,7 +294,7 @@ private theorem natScore_nonpos {K : ℕ} (g : ℕ → Bool → Bool → ℤ)
   have hprefixAll : ∀ n, n ≤ K → b n = false → natScore g b n ≤ 0 := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro hn hbn
       by_cases hn0 : n = 0
       · subst n

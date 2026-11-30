@@ -25,8 +25,9 @@ def chi (l : ℕ) : Bool := decide (Even (padicValNat 2 l))
 theorem chi_pow_mul (j u : ℕ) (hu : Odd u) : chi (2 ^ j * u) = decide (Even j) := by
   have hu0 : u ≠ 0 := by rintro rfl; exact absurd hu (by decide)
   have hv : padicValNat 2 (2 ^ j * u) = j := by
-    rw [padicValNat.mul (by positivity) hu0, padicValNat.prime_pow,
-      padicValNat.eq_zero_of_not_dvd (by rwa [← even_iff_two_dvd, Nat.not_even_iff_odd]),
+    rw [Nat.padicValNat_def, Nat.multiplicity_mul (by positivity) hu0,
+      Nat.multiplicity_prime_pow,
+      multiplicity_eq_zero_of_not_dvd (by rwa [← even_iff_two_dvd, Nat.not_even_iff_odd]),
       add_zero]
   simp only [chi, hv]
 
@@ -38,7 +39,9 @@ theorem chi_of_odd (u : ℕ) (hu : Odd u) : chi u = true := by
 /-- Doubling a positive number flips A003159 membership. -/
 theorem chi_two_mul (k : ℕ) (hk : k ≠ 0) : chi (2 * k) = !chi k := by
   have hv : padicValNat 2 (2 * k) = padicValNat 2 k + 1 := by
-    rw [padicValNat.mul (by norm_num) hk, padicValNat.self (by norm_num), add_comm]
+    simp only [Nat.padicValNat_def]
+    rw [Nat.multiplicity_mul (by norm_num) hk,
+      Nat.multiplicity_self (by norm_num), add_comm]
   simp only [chi, hv, Nat.even_add_one, decide_not]
 
 /-- Evaluation helper: `chi n = [j even]` whenever `n = 2^j * u` with `u` odd. -/
