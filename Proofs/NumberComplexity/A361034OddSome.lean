@@ -51,6 +51,7 @@ theorem div_add_three_mul_div_le (q n : ℕ) (hq : 8 ≤ q) :
 `p`-adic valuation of `2520 = 2^3 * 3^2 * 5 * 7`, for every odd prime `p`. -/
 theorem first_term_le (p n : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) :
     n / p + 3 * ((n + 2) / p) ≤ 4 * n / p + padicValNat p 2520 := by
+  simp only [Nat.padicValNat_def]
   haveI : Fact p.Prime := ⟨hp⟩
   by_cases h8 : 8 ≤ p
   · have := div_add_three_mul_div_le p n h8
@@ -59,24 +60,24 @@ theorem first_term_le (p n : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) :
       have h2 := hp.two_le
       interval_cases p <;> simp_all (config := {decide := true})
     rcases hcases with rfl | rfl | rfl
-    · have h3 : 2 ≤ padicValNat 3 2520 :=
-        (padicValNat_dvd_iff_le (by norm_num)).mp (by norm_num)
+    · have h3 : 2 ≤ multiplicity 3 2520 :=
+        (multiplicity_dvd_iff_le (by norm_num)).mp (by norm_num)
       have hr := Nat.mod_lt n (show 0 < 3 by norm_num)
       have hn := Nat.div_add_mod n 3
       generalize n % 3 = r at hr hn
       generalize n / 3 = m at hn
       subst hn
       interval_cases r <;> omega
-    · have h5 : 1 ≤ padicValNat 5 2520 :=
-        (padicValNat_dvd_iff_le (by norm_num)).mp (by norm_num)
+    · have h5 : 1 ≤ multiplicity 5 2520 :=
+        (multiplicity_dvd_iff_le (by norm_num)).mp (by norm_num)
       have hr := Nat.mod_lt n (show 0 < 5 by norm_num)
       have hn := Nat.div_add_mod n 5
       generalize n % 5 = r at hr hn
       generalize n / 5 = m at hn
       subst hn
       interval_cases r <;> omega
-    · have h7 : 1 ≤ padicValNat 7 2520 :=
-        (padicValNat_dvd_iff_le (by norm_num)).mp (by norm_num)
+    · have h7 : 1 ≤ multiplicity 7 2520 :=
+        (multiplicity_dvd_iff_le (by norm_num)).mp (by norm_num)
       have hr := Nat.mod_lt n (show 0 < 7 by norm_num)
       have hn := Nat.div_add_mod n 7
       generalize n % 7 = r at hr hn
@@ -87,17 +88,18 @@ theorem first_term_le (p n : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) :
 /-- For an odd prime `p`, `v_p(n! (n+2)!^3) ≤ v_p(2520 (4n)!)`. -/
 theorem padicValNat_denom_le_of_ne_two (p n : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) :
     padicValNat p (n ! * (n + 2)! ^ 3) ≤ padicValNat p (2520 * (4 * n)!) := by
+  simp only [Nat.padicValNat_def]
   haveI : Fact p.Prime := ⟨hp⟩
   have h3 : 3 ≤ p := by have := hp.two_le; omega
-  rw [padicValNat.mul (factorial_ne_zero _) (pow_ne_zero _ (factorial_ne_zero _)),
-    padicValNat.pow,
-    padicValNat.mul (by norm_num) (factorial_ne_zero _)]
+  rw [Nat.multiplicity_mul (factorial_ne_zero _) (pow_ne_zero _ (factorial_ne_zero _)),
+    Nat.multiplicity_pow,
+    Nat.multiplicity_mul (by norm_num) (factorial_ne_zero _)]
   set b := 4 * n + 3 with hb
   have hlog : ∀ m, m ≤ 4 * n + 2 → Nat.log p m < b := fun m hm =>
     lt_of_le_of_lt (Nat.log_le_self p m) (by omega)
-  rw [padicValNat_factorial (hlog n (by omega)),
-    padicValNat_factorial (hlog (n + 2) (by omega)),
-    padicValNat_factorial (hlog (4 * n) (by omega))]
+  rw [multiplicity_factorial (hlog n (by omega)),
+    multiplicity_factorial (hlog (n + 2) (by omega)),
+    multiplicity_factorial (hlog (4 * n) (by omega))]
   have h1b : 1 < b := by omega
   rw [Finset.sum_eq_sum_Ico_succ_bot h1b, Finset.sum_eq_sum_Ico_succ_bot h1b,
     Finset.sum_eq_sum_Ico_succ_bot h1b, mul_add, Finset.mul_sum]
@@ -111,7 +113,8 @@ theorem padicValNat_denom_le_of_ne_two (p n : ℕ) (hp : p.Prime) (hp2 : p ≠ 2
     calc 8 ≤ 3 ^ 2 := by norm_num
       _ ≤ p ^ 2 := Nat.pow_le_pow_left h3 2
       _ ≤ p ^ i := Nat.pow_le_pow_right (by omega) hi2
-  have hfirst := first_term_le p n hp hp2
+  have hfirst : n / p + 3 * ((n + 2) / p) ≤ 4 * n / p + multiplicity p 2520 := by
+    simpa [Nat.padicValNat_def] using first_term_le p n hp hp2
   simp only [pow_one]
   omega
 
@@ -172,20 +175,22 @@ where `s₂` is the binary digit sum (and `1 ≤ s₂(n+2)`, so the subtraction 
 theorem padicValNat_two_numer (n : ℕ) :
     padicValNat 2 (2520 * (4 * n)!) =
       padicValNat 2 (n ! * (n + 2)! ^ 3) + 3 * ((digits 2 (n + 2)).sum - 1) := by
-  have h2520 : padicValNat 2 2520 = 3 := by
+  simp only [Nat.padicValNat_def]
+  have h2520 : multiplicity 2 2520 = 3 := by
     rw [show (2520 : ℕ) = 2 ^ 3 * 315 by norm_num,
-      padicValNat.mul (by norm_num) (by norm_num), padicValNat.prime_pow,
-      padicValNat.eq_zero_of_not_dvd (by norm_num)]
-  have h4n : padicValNat 2 (4 * n)! = padicValNat 2 n ! + 3 * n := by
-    rw [show 4 * n = 2 * (2 * n) by ring, padicValNat_factorial_mul,
-      padicValNat_factorial_mul]
+      Nat.multiplicity_mul (by norm_num) (by norm_num), Nat.multiplicity_prime_pow,
+      multiplicity_eq_zero_of_not_dvd (by norm_num)]
+  have h4n : multiplicity 2 (4 * n)! = multiplicity 2 n ! + 3 * n := by
+    rw [show 4 * n = 2 * (2 * n) by ring, multiplicity_factorial_mul,
+      multiplicity_factorial_mul]
     ring
-  have hn2 := sub_one_mul_padicValNat_factorial (p := 2) (n + 2)
+  have hn2 := Nat.Prime.sub_one_mul_multiplicity_factorial (p := 2) (n := n + 2)
+    Nat.prime_two
   have hs1 := one_le_sum_digits_two (n + 2) (by omega)
   have hsle := Nat.digit_sum_le 2 (n + 2)
-  rw [padicValNat.mul (by norm_num) (factorial_ne_zero _), h2520, h4n,
-    padicValNat.mul (factorial_ne_zero _) (pow_ne_zero _ (factorial_ne_zero _)),
-    padicValNat.pow]
+  rw [Nat.multiplicity_mul (by norm_num) (factorial_ne_zero _), h2520, h4n,
+    Nat.multiplicity_mul (factorial_ne_zero _) (pow_ne_zero _ (factorial_ne_zero _)),
+    Nat.multiplicity_pow]
   rw [show (2 - 1 : ℕ) = 1 from rfl, one_mul] at hn2
   omega
 
@@ -199,14 +204,27 @@ theorem dvd_numerator (n : ℕ) : n ! * (n + 2)! ^ 3 ∣ 2520 * (4 * n)! := by
   rw [Nat.factorization_def _ hp, Nat.factorization_def _ hp]
   by_cases hp2 : p = 2
   · subst hp2
-    rw [padicValNat_two_numer]
+    have hnum : multiplicity 2 (2520 * (4 * n)!) =
+        multiplicity 2 (n ! * (n + 2)! ^ 3) +
+          3 * ((digits 2 (n + 2)).sum - 1) := by
+      simpa [Nat.padicValNat_def] using padicValNat_two_numer n
+    rw [hnum]
     omega
-  · exact padicValNat_denom_le_of_ne_two p n hp hp2
+  · have hle : multiplicity p (n ! * (n + 2)! ^ 3) ≤
+        multiplicity p (2520 * (4 * n)!) := by
+      simpa [Nat.padicValNat_def] using padicValNat_denom_le_of_ne_two p n hp hp2
+    exact hle
 
 /-- `v₂(a(n)) = 3 (s₂(n+2) - 1)`, with `s₂` the binary digit sum. -/
 theorem padicValNat_two_a (n : ℕ) :
     padicValNat 2 (a n) = 3 * ((digits 2 (n + 2)).sum - 1) := by
-  rw [a, padicValNat.div_of_dvd (dvd_numerator n), padicValNat_two_numer]
+  simp only [Nat.padicValNat_def]
+  rw [a, Nat.multiplicity_div_of_dvd (dvd_numerator n)]
+  have hnum : multiplicity 2 (2520 * (4 * n)!) =
+      multiplicity 2 (n ! * (n + 2)! ^ 3) +
+        3 * ((digits 2 (n + 2)).sum - 1) := by
+    simpa [Nat.padicValNat_def] using padicValNat_two_numer n
+  rw [hnum]
   omega
 
 /-- `a(n)` is positive. -/
@@ -223,16 +241,19 @@ theorem odd_a_iff (n : ℕ) : Odd (a n) ↔ ∃ k : ℕ, 1 ≤ k ∧ n = 2 ^ k -
   have hs1 := one_le_sum_digits_two (n + 2) (by omega)
   have hodd : Odd (a n) ↔ (digits 2 (n + 2)).sum = 1 := by
     rw [Nat.odd_iff, ← Nat.two_dvd_ne_zero]
-    have hv := padicValNat_two_a n
-    have hz := (padicValNat.eq_zero_iff (p := 2) (n := a n))
+    have hv : multiplicity 2 (a n) =
+        3 * ((digits 2 (n + 2)).sum - 1) := by
+      simpa [Nat.padicValNat_def] using padicValNat_two_a n
+    have hz := (Nat.multiplicity_eq_zero_iff (p := 2) (n := a n))
     have hne : a n ≠ 0 := (a_pos n).ne'
     constructor
     · intro hnd
-      have hv0 : padicValNat 2 (a n) = 0 := hz.mpr (Or.inr (Or.inr hnd))
+      have hv0 : multiplicity 2 (a n) = 0 := hz.mpr (Or.inr (Or.inr hnd))
       omega
     · intro h1 hdvd
-      have hpos : 0 < padicValNat 2 (a n) :=
-        (padicValNat_dvd_iff_le (p := 2) hne).mp (by simpa using hdvd)
+      have hdvd' : 2 ^ 1 ∣ a n := by simpa using hdvd
+      have hle : 1 ≤ multiplicity 2 (a n) :=
+        (multiplicity_dvd_iff_le (p := 2) hne).mp hdvd'
       omega
   rw [hodd, sum_digits_two_eq_one_iff]
   constructor

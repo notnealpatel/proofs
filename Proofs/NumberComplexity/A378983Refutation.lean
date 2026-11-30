@@ -85,11 +85,66 @@ theorem nextPrime_eq {p q : ℕ} (hpq : p < q) (hq : q.Prime)
   rw [Nat.find_eq_iff]
   exact ⟨⟨hpq, hq⟩, fun n hn hprime => hgap n hprime.1 hn hprime.2⟩
 
+/-- The prime after `2` is `3`. -/
+theorem nextPrime_two : nextPrime 2 = 3 :=
+  nextPrime_eq (by norm_num) (by norm_num) fun n hlo hhi => by omega
+
+/-- The prime after `3` is `5`. -/
+theorem nextPrime_three : nextPrime 3 = 5 :=
+  nextPrime_eq (by norm_num) (by norm_num) fun n hlo hhi => by
+    obtain rfl : n = 4 := by omega
+    norm_num
+
 /-- The prime after `5` is `7`. -/
 theorem nextPrime_five : nextPrime 5 = 7 :=
   nextPrime_eq (by norm_num) (by norm_num) fun n hlo hhi => by
     obtain rfl : n = 6 := by omega
     norm_num
+
+/-- The prime after `7` is `11`. -/
+theorem nextPrime_seven : nextPrime 7 = 11 :=
+  nextPrime_eq (by norm_num) (by norm_num) fun n hlo hhi => by
+    interval_cases n <;> norm_num
+
+/-- The prime after `11` is `13`. -/
+theorem nextPrime_eleven : nextPrime 11 = 13 :=
+  nextPrime_eq (by norm_num) (by norm_num) fun n hlo hhi => by
+    obtain rfl : n = 12 := by omega
+    norm_num
+
+/-- The prime after `13` is `17`. -/
+theorem nextPrime_thirteen : nextPrime 13 = 17 :=
+  nextPrime_eq (by norm_num) (by norm_num) fun n hlo hhi => by
+    interval_cases n <;> norm_num
+
+/-- The prime after `17` is `19`. -/
+theorem nextPrime_seventeen : nextPrime 17 = 19 :=
+  nextPrime_eq (by norm_num) (by norm_num) fun n hlo hhi => by
+    obtain rfl : n = 18 := by omega
+    norm_num
+
+/-- The prime after `23` is `29`. -/
+theorem nextPrime_twentythree : nextPrime 23 = 29 :=
+  nextPrime_eq (by norm_num) (by norm_num) fun n hlo hhi => by
+    interval_cases n <;> norm_num
+
+/-- The prime after `29` is `31`. -/
+theorem nextPrime_twentynine : nextPrime 29 = 31 :=
+  nextPrime_eq (by norm_num) (by norm_num) fun n hlo hhi => by
+    obtain rfl : n = 30 := by omega
+    norm_num
+
+/-- The prime after `31` is `37`. -/
+theorem nextPrime_thirtyone : nextPrime 31 = 37 :=
+  nextPrime_eq (by norm_num) (by norm_num) fun n hlo hhi => by
+    interval_cases n <;> norm_num
+
+/-- The prime after `41` is `43`. -/
+theorem nextPrime_fortyone : nextPrime 41 = 43 :=
+  nextPrime_eq (by norm_num) (by norm_num) fun n hlo hhi => by
+    obtain rfl : n = 42 := by omega
+    norm_num
+
 
 /-- The prime after `19` is `23`. -/
 theorem nextPrime_nineteen : nextPrime 19 = 23 :=
@@ -112,7 +167,29 @@ theorem nextPrime_197 : nextPrime 197 = 199 :=
 -- `A003961(1..10) = 1, 3, 5, 9, 7, 15, 11, 27, 25, 21` (OEIS A003961).
 example : (List.range 10).map (fun n => a003961 (n + 1)) =
     [1, 3, 5, 9, 7, 15, 11, 27, 25, 21] := by
-  decide +kernel
+  have h1 : a003961 1 = 1 := by simp [a003961]
+  have h2 : a003961 2 = 3 := by
+    rw [← pow_one 2, a003961_prime_pow (by norm_num), nextPrime_two, pow_one]
+  have h3 : a003961 3 = 5 := by
+    rw [← pow_one 3, a003961_prime_pow (by norm_num), nextPrime_three, pow_one]
+  have h4 : a003961 4 = 9 := by
+    rw [show 4 = 2 * 2 by norm_num, a003961_mul (by norm_num) (by norm_num), h2]
+  have h5 : a003961 5 = 7 := by
+    rw [← pow_one 5, a003961_prime_pow (by norm_num), nextPrime_five, pow_one]
+  have h6 : a003961 6 = 15 := by
+    rw [show 6 = 2 * 3 by norm_num, a003961_mul (by norm_num) (by norm_num), h2, h3]
+  have h7 : a003961 7 = 11 := by
+    rw [← pow_one 7, a003961_prime_pow (by norm_num), nextPrime_seven, pow_one]
+  have h8 : a003961 8 = 27 := by
+    rw [show 8 = 2 * 4 by norm_num, a003961_mul (by norm_num) (by norm_num), h2, h4]
+  have h9 : a003961 9 = 25 := by
+    rw [show 9 = 3 * 3 by norm_num, a003961_mul (by norm_num) (by norm_num), h3]
+  have h10 : a003961 10 = 21 := by
+    rw [show 10 = 2 * 5 by norm_num, a003961_mul (by norm_num) (by norm_num), h2, h5]
+  change [a003961 1, a003961 2, a003961 3, a003961 4, a003961 5,
+      a003961 6, a003961 7, a003961 8, a003961 9, a003961 10] =
+    [1, 3, 5, 9, 7, 15, 11, 27, 25, 21]
+  simp only [h1, h2, h3, h4, h5, h6, h7, h8, h9, h10]
 
 /-- `19 ∉ A378983`: `A003961(19) - 38 = -15` does not divide `23 - 21 = 2`. -/
 theorem not_isA378983_nineteen : ¬ IsA378983 19 := by
@@ -139,8 +216,7 @@ theorem not_isA378983_thirtyeight : ¬ IsA378983 38 := by
     rw [show (38 : ℕ) = 2 ^ 1 * 19 ^ 1 by norm_num, a003961_mul (by norm_num) (by norm_num),
       a003961_prime_pow (by norm_num), a003961_prime_pow (by norm_num),
       nextPrime_nineteen]
-    have h2 : nextPrime 2 = 3 := by decide +kernel
-    rw [h2]
+    rw [nextPrime_two]
     norm_num
   have hs : σ 1 38 = 60 := by decide +kernel
   rw [hf, hs] at hdvd
@@ -152,12 +228,98 @@ theorem not_isA378983_thirtyeight : ¬ IsA378983 38 := by
 -- `nextPrime 19` and `nextPrime 37` by `decide` is very slow.)
 example (k : ℕ) (hk : k < 42) :
     IsA378983 k ↔ k ∈ [1, 2, 3, 4, 5, 8, 10, 11, 15, 16, 17, 25, 26, 29, 32, 33, 35, 39, 41] := by
-  interval_cases k
-  all_goals first
-    | exact iff_of_false not_isA378983_nineteen (by decide)
-    | exact iff_of_false not_isA378983_thirtyseven (by decide)
-    | exact iff_of_false not_isA378983_thirtyeight (by decide)
-    | decide +kernel
+  have h0 : a003961 0 = 1 := by simp [a003961]
+  have h1 : a003961 1 = 1 := by simp [a003961]
+  have h2 : a003961 2 = 3 := by
+    rw [← pow_one 2, a003961_prime_pow (by norm_num), nextPrime_two, pow_one]
+  have h3 : a003961 3 = 5 := by
+    rw [← pow_one 3, a003961_prime_pow (by norm_num), nextPrime_three, pow_one]
+  have h4 : a003961 4 = 9 := by
+    rw [show 4 = 2 * 2 by norm_num, a003961_mul (by norm_num) (by norm_num), h2]
+  have h5 : a003961 5 = 7 := by
+    rw [← pow_one 5, a003961_prime_pow (by norm_num), nextPrime_five, pow_one]
+  have h6 : a003961 6 = 15 := by
+    rw [show 6 = 2 * 3 by norm_num, a003961_mul (by norm_num) (by norm_num), h2, h3]
+  have h7 : a003961 7 = 11 := by
+    rw [← pow_one 7, a003961_prime_pow (by norm_num), nextPrime_seven, pow_one]
+  have h8 : a003961 8 = 27 := by
+    rw [show 8 = 2 * 4 by norm_num, a003961_mul (by norm_num) (by norm_num), h2, h4]
+  have h9 : a003961 9 = 25 := by
+    rw [show 9 = 3 * 3 by norm_num, a003961_mul (by norm_num) (by norm_num), h3]
+  have h10 : a003961 10 = 21 := by
+    rw [show 10 = 2 * 5 by norm_num, a003961_mul (by norm_num) (by norm_num), h2, h5]
+  have h11 : a003961 11 = 13 := by
+    rw [← pow_one 11, a003961_prime_pow (by norm_num), nextPrime_eleven, pow_one]
+  have h12 : a003961 12 = 45 := by
+    rw [show 12 = 3 * 4 by norm_num, a003961_mul (by norm_num) (by norm_num), h3, h4]
+  have h13 : a003961 13 = 17 := by
+    rw [← pow_one 13, a003961_prime_pow (by norm_num), nextPrime_thirteen, pow_one]
+  have h14 : a003961 14 = 33 := by
+    rw [show 14 = 2 * 7 by norm_num, a003961_mul (by norm_num) (by norm_num), h2, h7]
+  have h15 : a003961 15 = 35 := by
+    rw [show 15 = 3 * 5 by norm_num, a003961_mul (by norm_num) (by norm_num), h3, h5]
+  have h16 : a003961 16 = 81 := by
+    rw [show 16 = 2 ^ 4 by norm_num, a003961_prime_pow (by norm_num), nextPrime_two]
+    norm_num
+  have h17 : a003961 17 = 19 := by
+    rw [← pow_one 17, a003961_prime_pow (by norm_num), nextPrime_seventeen, pow_one]
+  have h18 : a003961 18 = 75 := by
+    rw [show 18 = 2 * 9 by norm_num, a003961_mul (by norm_num) (by norm_num), h2, h9]
+  have h19 : a003961 19 = 23 := by
+    rw [← pow_one 19, a003961_prime_pow (by norm_num), nextPrime_nineteen, pow_one]
+  have h20 : a003961 20 = 63 := by
+    rw [show 20 = 4 * 5 by norm_num, a003961_mul (by norm_num) (by norm_num), h4, h5]
+  have h21 : a003961 21 = 55 := by
+    rw [show 21 = 3 * 7 by norm_num, a003961_mul (by norm_num) (by norm_num), h3, h7]
+  have h22 : a003961 22 = 39 := by
+    rw [show 22 = 2 * 11 by norm_num, a003961_mul (by norm_num) (by norm_num), h2, h11]
+  have h23 : a003961 23 = 29 := by
+    rw [← pow_one 23, a003961_prime_pow (by norm_num), nextPrime_twentythree, pow_one]
+  have h24 : a003961 24 = 135 := by
+    rw [show 24 = 3 * 8 by norm_num, a003961_mul (by norm_num) (by norm_num), h3, h8]
+  have h25 : a003961 25 = 49 := by
+    rw [show 25 = 5 ^ 2 by norm_num, a003961_prime_pow (by norm_num), nextPrime_five]
+    norm_num
+  have h26 : a003961 26 = 51 := by
+    rw [show 26 = 2 * 13 by norm_num, a003961_mul (by norm_num) (by norm_num), h2, h13]
+  have h27 : a003961 27 = 125 := by
+    rw [show 27 = 3 ^ 3 by norm_num, a003961_prime_pow (by norm_num), nextPrime_three]
+    norm_num
+  have h28 : a003961 28 = 99 := by
+    rw [show 28 = 4 * 7 by norm_num, a003961_mul (by norm_num) (by norm_num), h4, h7]
+  have h29 : a003961 29 = 31 := by
+    rw [← pow_one 29, a003961_prime_pow (by norm_num), nextPrime_twentynine, pow_one]
+  have h30 : a003961 30 = 105 := by
+    rw [show 30 = 5 * 6 by norm_num, a003961_mul (by norm_num) (by norm_num), h5, h6]
+  have h31 : a003961 31 = 37 := by
+    rw [← pow_one 31, a003961_prime_pow (by norm_num), nextPrime_thirtyone, pow_one]
+  have h32 : a003961 32 = 243 := by
+    rw [show 32 = 2 ^ 5 by norm_num, a003961_prime_pow (by norm_num), nextPrime_two]
+    norm_num
+  have h33 : a003961 33 = 65 := by
+    rw [show 33 = 3 * 11 by norm_num, a003961_mul (by norm_num) (by norm_num), h3, h11]
+  have h34 : a003961 34 = 57 := by
+    rw [show 34 = 2 * 17 by norm_num, a003961_mul (by norm_num) (by norm_num), h2, h17]
+  have h35 : a003961 35 = 77 := by
+    rw [show 35 = 5 * 7 by norm_num, a003961_mul (by norm_num) (by norm_num), h5, h7]
+  have h36 : a003961 36 = 225 := by
+    rw [show 36 = 4 * 9 by norm_num, a003961_mul (by norm_num) (by norm_num), h4, h9]
+  have h37 : a003961 37 = 41 := by
+    rw [← pow_one 37, a003961_prime_pow (by norm_num), nextPrime_thirtyseven, pow_one]
+  have h38 : a003961 38 = 69 := by
+    rw [show 38 = 2 * 19 by norm_num, a003961_mul (by norm_num) (by norm_num), h2, h19]
+  have h39 : a003961 39 = 85 := by
+    rw [show 39 = 3 * 13 by norm_num, a003961_mul (by norm_num) (by norm_num), h3, h13]
+  have h40 : a003961 40 = 189 := by
+    rw [show 40 = 8 * 5 by norm_num, a003961_mul (by norm_num) (by norm_num), h8, h5]
+  have h41 : a003961 41 = 43 := by
+    rw [← pow_one 41, a003961_prime_pow (by norm_num), nextPrime_fortyone, pow_one]
+  interval_cases k <;>
+    simp only [IsA378983, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10,
+    h11, h12, h13, h14, h15, h16, h17, h18, h19, h20, h21, h22, h23, h24,
+    h25, h26, h27, h28, h29, h30, h31, h32, h33, h34, h35, h36, h37, h38,
+    h39, h40, h41] <;> decide +kernel
+
 
 /-! ## The conjecture -/
 

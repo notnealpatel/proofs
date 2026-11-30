@@ -56,15 +56,14 @@ theorem sum_a_Icc_102_lt_rpow :
     rw [rpow_three_halves_102_sq]
     norm_num
   rw [hcast]
-  exact lt_of_pow_lt_pow_left₀ 2 hnonneg hsq
+  nlinarith [hsq]
 
+set_option maxRecDepth 8192 in
 /-- **Refutation of Cloitre's conjecture.**  The counterexample is `n = 102`:
 `Sum_{k=1..102} a(k) = 1025` and `1025^2 < 102^3`, so the sum is below
 `102^(3/2)`.  No corrected eventual threshold is proved here. -/
 theorem cloitre_conjecture_false : ¬ Conjecture := by
   intro hconj
-  have h102 := hconj 102 (by norm_num)
-  push_cast at h102
-  exact lt_asymm h102 sum_a_Icc_102_lt_rpow
+  exact (not_lt_of_gt sum_a_Icc_102_lt_rpow) (hconj 102 (by decide))
 
 end Candidates.A073023Refutation
