@@ -55,7 +55,7 @@ theorem exists_actual_conditional_endpoint_limit_with_covariance :
     filter_upwards [eventually_ge_atTop 30] with n hn
     have hn2 : 2 ≤ n := by omega
     have hH := (PermutationCovarianceConsumer.actual_endpoint_covariance_lower hn).1
-    simpa only [actualConditionalEndpointAverage, dif_pos hn2, mean] using
+    simpa only [actualConditionalEndpointAverage, dite_eq_left hn2, mean] using
       (mean_coordinate hn2 hH (⟨0, by omega⟩ : Fin n)).symm
   have hsecond :
       (∫ x in (0 : ℝ)..1, ∫ y in (0 : ℝ)..1, y * P (x, y)) / Z = 1 / 2 := by
@@ -65,7 +65,7 @@ theorem exists_actual_conditional_endpoint_limit_with_covariance :
     filter_upwards [eventually_ge_atTop 30] with n hn
     have hn2 : 2 ≤ n := by omega
     have hH := (PermutationCovarianceConsumer.actual_endpoint_covariance_lower hn).1
-    simpa only [actualConditionalEndpointAverage, dif_pos hn2, mean] using
+    simpa only [actualConditionalEndpointAverage, dite_eq_left hn2, mean] using
       (mean_coordinate hn2 hH (⟨n - 1, by omega⟩ : Fin n)).symm
   have hcentered : (191 / 201600 : ℝ) ≤
       (∫ x in (0 : ℝ)..1, ∫ y in (0 : ℝ)..1,
@@ -77,7 +77,7 @@ theorem exists_actual_conditional_endpoint_limit_with_covariance :
     have hn2 : 2 ≤ n := by omega
     obtain ⟨hH, hcov, _⟩ := PermutationCovarianceConsumer.actual_endpoint_covariance_lower hn
     rw [covariance_eq_centered hn2 hH] at hcov
-    simpa only [actualConditionalEndpointAverage, dif_pos hn2, mean] using hcov
+    simpa only [actualConditionalEndpointAverage, dite_eq_left hn2, mean] using hcov
   refine ⟨P, Z, hcont, hunit, hu, hP, hZ, hZlower, hZpos, hcard, hlimit,
     hfirst, hsecond, ?_, ?_⟩
   · simpa only [hfirst, hsecond] using hcentered

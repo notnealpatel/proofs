@@ -408,7 +408,7 @@ theorem wordScore_nonpos_of_singleRuns {K : ℕ}
   have hg (i : Fin K) : g i.val = f i := by simp [g, i.isLt]
   have hc (j : Fin (K + 1)) : c j.val = b j := by
     dsimp only [c]
-    rw [dif_pos j.isLt]
+    rw [dite_eq_left j.isLt]
   rw [wordScore_eq_natScore f b g c hg hc]
   apply natScore_nonpos g
   · intro i hi

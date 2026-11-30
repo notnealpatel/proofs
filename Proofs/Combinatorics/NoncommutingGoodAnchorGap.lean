@@ -68,7 +68,8 @@ theorem near_box_of_counterexample (hEFKY : EFKY456)
       Real.sqrt (projectionProduct A : ℝ) ≤ (A.card : ℝ) := by linarith
   obtain ⟨X,Y,Z,hbox⟩ := hEFKY A (1 / 1000001) (by norm_num) hnear
   refine ⟨X,Y,Z, ?_⟩
-  convert hbox using 1 <;> ring
+  convert hbox using 1
+  ring
 
 /-- The first anchor block map, with parameters `(x,y,z)`. -/
 def block1 (x0 y0 z0 : ℤ) (t : ℤ × ℤ × ℤ) : ℤ × ℤ × ℤ :=
@@ -111,8 +112,8 @@ theorem sum_mem_of_pair_edges (A : Finset (ℤ × ℤ × ℤ))
   have he : NoncommutingFiber.L0 a + NoncommutingFiber.L1 b +
       NoncommutingFiber.L2 c = (y+z, -x+w, -u-v) := by
     simp only [Prod.mk.injEq] at hea heb hec
-    ext <;> simp [NoncommutingFiber.L0, NoncommutingFiber.L1,
-      NoncommutingFiber.L2, hea.1, hea.2, heb.1, heb.2, hec.1, hec.2] <;> ring
+    ext <;> (simp [NoncommutingFiber.L0, NoncommutingFiber.L1,
+      NoncommutingFiber.L2, hea.1, hea.2, heb.1, heb.2, hec.1, hec.2]; ring)
   rwa [he] at hs
 
 /-- Ordered truncations force the first coordinate of every common output. -/

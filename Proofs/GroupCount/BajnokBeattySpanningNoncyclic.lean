@@ -195,7 +195,7 @@ residue class `r` mod `c` contains at least `k` points of `I(s)`.  No `s`-regula
 hypothesis is needed. -/
 theorem le_classCount {s c k : ℕ} (hc : 2 ≤ c) {a₁ a₂ : ZMod c × ZMod (c * k)}
     (h : IsSSpanning s a₁ a₂) (r : ZMod c × ZMod c) : k ≤ classCount s c r := by
-  haveI : NeZero c := ⟨by omega⟩
+  have : NeZero c := ⟨by omega⟩
   let π : ZMod c × ZMod (c * k) →+ ZMod c × ZMod c :=
     AddMonoidHom.prodMap (AddMonoidHom.id _)
       (ZMod.castHom (dvd_mul_right c k) (ZMod c)).toAddMonoidHom
@@ -518,7 +518,7 @@ theorem card_le_of_spanning_of_lt_card_quotient {G : Type*} [AddCommGroup G] [Fi
     {s p : ℕ} (hp : p.Prime) {a₁ a₂ : G} (h : IsSSpanning s a₁ a₂)
     (hQ : p < Nat.card (G ⧸ (nsmulAddMonoidHom (α := G) p).range)) (r : ZMod p × ZMod p) :
     Nat.card G ≤ p ^ 2 * classCount s p r := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   set H := (nsmulAddMonoidHom (α := G) p).range with hH
   have hkill : ∀ q : G ⧸ H, p • q = 0 := by
     intro q
@@ -526,10 +526,10 @@ theorem card_le_of_spanning_of_lt_card_quotient {G : Type*} [AddCommGroup G] [Fi
     | H x =>
       rw [← QuotientAddGroup.mk_nsmul, QuotientAddGroup.eq_zero_iff]
       exact ⟨x, rfl⟩
-  letI : Module (ZMod p) (G ⧸ H) := AddCommGroup.zmodModule hkill
-  haveI : Fintype G := Fintype.ofFinite G
-  haveI : Fintype (G ⧸ H) := Fintype.ofFinite _
-  haveI : Fintype H := Fintype.ofFinite _
+  let : Module (ZMod p) (G ⧸ H) := AddCommGroup.zmodModule hkill
+  have : Fintype G := Fintype.ofFinite G
+  have : Fintype (G ⧸ H) := Fintype.ofFinite _
+  have : Fintype H := Fintype.ofFinite _
   let π : G →+ G ⧸ H := QuotientAddGroup.mk' H
   let ψ : ZMod p × ZMod p → G ⧸ H := fun m => m.1 • π a₁ + m.2 • π a₂
   have hπψ : ∀ l₁ l₂ : ℤ, π (l₁ • a₁ + l₂ • a₂) = ψ ((l₁ : ZMod p), (l₂ : ZMod p)) := by
@@ -597,7 +597,7 @@ theorem card_le_bbBound_of_not_isAddCyclic {G : Type*} [AddCommGroup G] [Finite 
     (hG : ¬ IsAddCyclic G) {s : ℕ} (hs : 3 ≤ s) {a₁ a₂ : G} (h : IsSSpanning s a₁ a₂) :
     Nat.card G ≤ bbBound s := by
   classical
-  haveI : Fintype G := Fintype.ofFinite G
+  have : Fintype G := Fintype.ofFinite G
   obtain ⟨p, hp, hlt⟩ := exists_prime_lt_card_torsion hG
   have hQ : p < Nat.card (G ⧸ (nsmulAddMonoidHom (α := G) p).range) := by
     rw [card_quotient_eq_card_torsion, Nat.card_eq_fintype_card, Fintype.card_subtype]

@@ -244,7 +244,7 @@ theorem unitOf_injOn {p : ℕ} [Fact p.Prime] {i j : ℕ} (hi : 1 ≤ i) (hip : 
 example : ((unitOf 3 2 : (ZMod 3)ˣ) : ZMod 3) = 2 ∧ unitOf 3 6 = 1 := by
   refine ⟨coe_unitOf (by decide), ?_⟩
   simp only [unitOf]
-  rw [dif_pos (by decide)]
+  rw [dite_eq_left (by decide)]
 
 /-! ## Case `n + 1` prime -/
 
@@ -267,14 +267,14 @@ theorem isPartialIso_unitOf {n : ℕ} [Fact (n + 1).Prime] :
 /-- Non-vacuity: the hypothesis of `exists_isSatisfactory_of_isPartialIso` holds at
 `n = 4`, `G = (ZMod 5)ˣ`. -/
 example : ∃ h : ℕ → Additive (ZMod 5)ˣ, IsPartialIso 4 h := by
-  haveI : Fact (Nat.Prime (4 + 1)) := ⟨by norm_num⟩
+  have : Fact (Nat.Prime (4 + 1)) := ⟨by norm_num⟩
   exact ⟨_, isPartialIso_unitOf⟩
 
 /-- **KöMaL A.506 (Péter Pál Pach); CCP Theorem 1.4(1).**  If `n + 1` is prime, there is an
 `n`-satisfactory colouring of the positive integers with `n` colours. -/
 theorem exists_isSatisfactory_of_prime_succ {n : ℕ} (hp : (n + 1).Prime) :
     ∃ c : ℕ → Fin n, IsSatisfactory n c := by
-  haveI : Fact (n + 1).Prime := ⟨hp⟩
+  have : Fact (n + 1).Prime := ⟨hp⟩
   exact exists_isSatisfactory_of_isPartialIso isPartialIso_unitOf
 
 /-! ## Case `2 n + 1` prime -/
@@ -337,7 +337,7 @@ theorem isPartialIso_sqUnitOf {n p : ℕ} [Fact p.Prime] (hp_def : p = 2 * n + 1
 `n`-satisfactory colouring of the positive integers with `n` colours. -/
 theorem exists_isSatisfactory_of_prime_two_mul_add_one {n : ℕ} (hp : (2 * n + 1).Prime) :
     ∃ c : ℕ → Fin n, IsSatisfactory n c := by
-  haveI : Fact (2 * n + 1).Prime := ⟨hp⟩
+  have : Fact (2 * n + 1).Prime := ⟨hp⟩
   exact exists_isSatisfactory_of_isPartialIso (isPartialIso_sqUnitOf rfl)
 
 end Candidates.SatisfactoryColouringIsomorphism

@@ -32,21 +32,21 @@ private theorem weight_le_potential_sub (k : ℕ) (hk : 3 ≤ k) :
   · have hn0 : (k + 1) % 3 ≠ 0 := by omega
     have hn1 : (k + 1) % 3 = 1 := by omega
     have hd : (k + 1) / 3 = k / 3 := by omega
-    simp only [potential, if_pos h0, if_neg hn0, if_pos hn1, hd]
+    simp only [potential, ite_eq_left h0, ite_eq_right hn0, ite_eq_left hn1, hd]
     field_simp
     linarith
   · by_cases h1 : k % 3 = 1
     · have hn0 : (k + 1) % 3 ≠ 0 := by omega
       have hn1 : (k + 1) % 3 ≠ 1 := by omega
       have hd : (k + 1) / 3 = k / 3 := by omega
-      simp only [potential, if_neg h0, if_pos h1, if_neg hn0, if_neg hn1, hd]
+      simp only [potential, ite_eq_right h0, ite_eq_left h1, ite_eq_right hn0, ite_eq_right hn1, hd]
       field_simp
       linarith
     · have hn0 : (k + 1) % 3 = 0 := by omega
       have hd : (k + 1) / 3 = k / 3 + 1 := by omega
       have hq : (1 : ℝ) ≤ ((k / 3 : ℕ) : ℝ) := by
         exact_mod_cast (show 1 ≤ k / 3 by omega)
-      simp only [potential, if_neg h0, if_neg h1, if_pos hn0, hd,
+      simp only [potential, ite_eq_right h0, ite_eq_right h1, ite_eq_left hn0, hd,
         Nat.factorial_succ, Nat.cast_mul, Nat.cast_add, Nat.cast_one]
       apply (le_sub_iff_add_le).2
       have hqpos : (0 : ℝ) < ((k / 3 : ℕ) : ℝ) + 1 := by positivity
@@ -147,7 +147,7 @@ theorem longOverlapTwo_fraction_le {n : ℕ} [NeZero n] (hn : 3 ≤ n)
     have hv := congrArg Fin.val he
     change 0 = q.val at hv
     omega
-  letI : Nonempty (FixedTwo (0 : Fin n) q m l) := fixedTwo_nonempty 0 q m l hpq hml
+  let : Nonempty (FixedTwo (0 : Fin n) q m l) := fixedTwo_nonempty 0 q m l hpq hml
   have hpos : (0 : ℝ) < Fintype.card (FixedTwo (0 : Fin n) q m l) := by
     exact_mod_cast Fintype.card_pos
   have hunion : longOverlapTwoFinset K q m l =

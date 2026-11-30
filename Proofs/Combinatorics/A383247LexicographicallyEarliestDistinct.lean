@@ -88,7 +88,7 @@ def InA383247 (m : ℕ) : Prop :=
 
 /-- A positive number's decimal string is the reversed `Nat.digits`. -/
 theorem decDigits_of_pos {m : ℕ} (hm : 0 < m) : decDigits m = (Nat.digits 10 m).reverse := by
-  rw [decDigits, if_neg (Nat.pos_iff_ne_zero.mp hm)]
+  rw [decDigits, ite_eq_right (Nat.pos_iff_ne_zero.mp hm)]
 
 /-- Membership in A383247 is the failure of admissibility, for positive numbers. -/
 theorem inA383247_iff (m : ℕ) : InA383247 m ↔ 0 < m ∧ ¬ Admissible m := by
@@ -122,7 +122,7 @@ theorem lt_ten_of_mem_decDigits {m d : ℕ} (h : d ∈ decDigits m) : d < 10 := 
 theorem decDigits_eight_mul_pow (j : ℕ) :
     decDigits (8 * 10 ^ j) = 8 :: List.replicate j 0 := by
   have hne : 8 * 10 ^ j ≠ 0 := by positivity
-  rw [decDigits, if_neg hne, mul_comm, Nat.digits_base_pow_mul (by norm_num) (by norm_num)]
+  rw [decDigits, ite_eq_right hne, mul_comm, Nat.digits_base_pow_mul (by norm_num) (by norm_num)]
   simp
 
 /-- A string of even digits is valid. -/
@@ -177,9 +177,9 @@ theorem findFrom_spec (P : ℕ → Prop) [DecidablePred P] (fuel : ℕ) :
   | succ f ih =>
     rintro k ⟨y, hky, hyk, hy⟩
     by_cases hk : P k
-    · simp only [findFrom, if_pos hk]
+    · simp only [findFrom, ite_eq_left hk]
       exact ⟨hk, fun x hx _ => hx⟩
-    · simp only [findFrom, if_neg hk]
+    · simp only [findFrom, ite_eq_right hk]
       have hyne : y ≠ k := fun h => hk (h ▸ hy)
       obtain ⟨hP, hle⟩ := ih (k + 1) ⟨y, by omega, by omega, hy⟩
       refine ⟨hP, fun x hx hPx => hle x ?_ hPx⟩

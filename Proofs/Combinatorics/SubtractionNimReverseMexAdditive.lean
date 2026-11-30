@@ -236,7 +236,7 @@ def gOdd (b r : ℕ) : ℕ := if b < r then 2 + r % 2 else r % 2
 theorem closedForm_of_even (b y : ℕ) (he : Even b) :
     closedForm b y = gEven b (y % (2 * b)) := by
   have h5 : y % (2 * b) % 2 = y % 2 := Nat.mod_mod_of_dvd y (Dvd.intro b rfl)
-  simp only [closedForm, if_pos he, gEven, h5]
+  simp only [closedForm, ite_eq_left he, gEven, h5]
   split_ifs <;> omega
 
 /-- For odd `b`, the closed form factors through `x mod (2b+1)`; for `b < r`,
@@ -244,7 +244,7 @@ theorem closedForm_of_even (b y : ℕ) (he : Even b) :
 theorem closedForm_of_odd (b y : ℕ) (ho : ¬ Even b) :
     closedForm b y = gOdd b (y % (2 * b + 1)) := by
   have hb : b % 2 = 1 := Nat.not_even_iff.mp ho
-  simp only [closedForm, if_neg ho, gOdd]
+  simp only [closedForm, ite_eq_right ho, gOdd]
   split_ifs <;> omega
 
 /-- For even `b ≥ 2`, the closed form satisfies the Grundy recursion of
@@ -273,22 +273,22 @@ theorem closedForm_even_rec (b y : ℕ) (hb : 2 ≤ b) (he : Even b) :
   · have hp := Nat.mod_two_eq_zero_or_one r
     unfold gEven at hn ⊢
     by_cases hh : b ≤ r
-    · rw [if_pos hh] at hn
+    · rw [ite_eq_left hh] at hn
       have hy : b ≤ y := by omega
       have hr2 : r2 = r - b := by omega
       rcases hp with hp | hp
       · obtain rfl | rfl : n = 0 ∨ n = 1 := by omega
-        · exact Or.inr (Or.inl ⟨hy, by rw [if_neg (by omega)]; omega⟩)
+        · exact Or.inr (Or.inl ⟨hy, by rw [ite_eq_right (by omega)]; omega⟩)
         · by_cases hrb : r = b
-          · exact Or.inl ⟨by omega, by rw [if_neg (by omega)]; omega⟩
-          · exact Or.inr (Or.inr ⟨by omega, by rw [if_neg (by omega)]; omega⟩)
+          · exact Or.inl ⟨by omega, by rw [ite_eq_right (by omega)]; omega⟩
+          · exact Or.inr (Or.inr ⟨by omega, by rw [ite_eq_right (by omega)]; omega⟩)
       · obtain rfl | rfl | rfl : n = 0 ∨ n = 1 ∨ n = 2 := by omega
-        · exact Or.inr (Or.inr ⟨by omega, by rw [if_neg (by omega)]; omega⟩)
-        · exact Or.inr (Or.inl ⟨hy, by rw [if_neg (by omega)]; omega⟩)
-        · exact Or.inl ⟨by omega, by rw [if_pos (by omega)]; omega⟩
-    · rw [if_neg hh] at hn
+        · exact Or.inr (Or.inr ⟨by omega, by rw [ite_eq_right (by omega)]; omega⟩)
+        · exact Or.inr (Or.inl ⟨hy, by rw [ite_eq_right (by omega)]; omega⟩)
+        · exact Or.inl ⟨by omega, by rw [ite_eq_left (by omega)]; omega⟩
+    · rw [ite_eq_right hh] at hn
       obtain rfl : n = 0 := by omega
-      exact Or.inl ⟨by omega, by rw [if_neg (by omega)]; omega⟩
+      exact Or.inl ⟨by omega, by rw [ite_eq_right (by omega)]; omega⟩
 
 /-- For odd `b ≥ 2`, the closed form satisfies the Grundy recursion of
 `{1, b, b+1}`. -/
@@ -316,21 +316,21 @@ theorem closedForm_odd_rec (b y : ℕ) (hb : 2 ≤ b) (ho : ¬ Even b) :
   · have hp := Nat.mod_two_eq_zero_or_one r
     unfold gOdd at hn ⊢
     by_cases hh : b < r
-    · rw [if_pos hh] at hn
+    · rw [ite_eq_left hh] at hn
       have hy : b + 1 ≤ y := by omega
       have hr2 : r2 = r - b := by omega
       have hr3 : r3 = r - (b + 1) := by omega
       rcases hp with hp | hp
       · obtain rfl | rfl : n = 0 ∨ n = 1 := by omega
-        · exact Or.inr (Or.inr ⟨hy, by rw [if_neg (by omega)]; omega⟩)
-        · exact Or.inr (Or.inl ⟨by omega, by rw [if_neg (by omega)]; omega⟩)
+        · exact Or.inr (Or.inr ⟨hy, by rw [ite_eq_right (by omega)]; omega⟩)
+        · exact Or.inr (Or.inl ⟨by omega, by rw [ite_eq_right (by omega)]; omega⟩)
       · obtain rfl | rfl | rfl : n = 0 ∨ n = 1 ∨ n = 2 := by omega
-        · exact Or.inr (Or.inl ⟨by omega, by rw [if_neg (by omega)]; omega⟩)
-        · exact Or.inr (Or.inr ⟨hy, by rw [if_neg (by omega)]; omega⟩)
-        · exact Or.inl ⟨by omega, by rw [if_pos (by omega)]; omega⟩
-    · rw [if_neg hh] at hn
+        · exact Or.inr (Or.inl ⟨by omega, by rw [ite_eq_right (by omega)]; omega⟩)
+        · exact Or.inr (Or.inr ⟨hy, by rw [ite_eq_right (by omega)]; omega⟩)
+        · exact Or.inl ⟨by omega, by rw [ite_eq_left (by omega)]; omega⟩
+    · rw [ite_eq_right hh] at hn
       obtain rfl : n = 0 := by omega
-      exact Or.inl ⟨by omega, by rw [if_neg (by omega)]; omega⟩
+      exact Or.inl ⟨by omega, by rw [ite_eq_right (by omega)]; omega⟩
 
 /-- For even `b ≥ 2`, every value below the closed form at `y` is attained at
 `y + 1`, `y + b` or `y + b + 1`. -/
@@ -353,25 +353,25 @@ theorem closedForm_even_fwd (b y n : ℕ) (hb : 2 ≤ b) (he : Even b) (hn : n <
   have hp := Nat.mod_two_eq_zero_or_one r
   unfold gEven at hn ⊢
   by_cases hh : b ≤ r
-  · rw [if_pos hh] at hn
+  · rw [ite_eq_left hh] at hn
     have hr2 : r2 = r - b := by omega
     rcases hp with hp | hp
     · obtain rfl | rfl : n = 0 ∨ n = 1 := by omega
-      · exact Or.inr (Or.inl (by rw [if_neg (by omega)]; omega))
-      · exact Or.inr (Or.inr (by rw [if_neg (by omega)]; omega))
+      · exact Or.inr (Or.inl (by rw [ite_eq_right (by omega)]; omega))
+      · exact Or.inr (Or.inr (by rw [ite_eq_right (by omega)]; omega))
     · obtain rfl | rfl | rfl : n = 0 ∨ n = 1 ∨ n = 2 := by omega
       · by_cases hr : r + 1 = 2 * b
-        · exact Or.inl (by rw [if_neg (by omega)]; omega)
-        · exact Or.inr (Or.inr (by rw [if_neg (by omega)]; omega))
-      · exact Or.inr (Or.inl (by rw [if_neg (by omega)]; omega))
+        · exact Or.inl (by rw [ite_eq_right (by omega)]; omega)
+        · exact Or.inr (Or.inr (by rw [ite_eq_right (by omega)]; omega))
+      · exact Or.inr (Or.inl (by rw [ite_eq_right (by omega)]; omega))
       · by_cases hr : r + 1 = 2 * b
-        · exact Or.inr (Or.inr (by rw [if_pos (by omega)]; omega))
-        · exact Or.inl (by rw [if_pos (by omega)]; omega)
-  · rw [if_neg hh] at hn
+        · exact Or.inr (Or.inr (by rw [ite_eq_left (by omega)]; omega))
+        · exact Or.inl (by rw [ite_eq_left (by omega)]; omega)
+  · rw [ite_eq_right hh] at hn
     obtain rfl : n = 0 := by omega
     by_cases hr : r + 1 = b
-    · exact Or.inr (Or.inr (by rw [if_neg (by omega)]; omega))
-    · exact Or.inl (by rw [if_neg (by omega)]; omega)
+    · exact Or.inr (Or.inr (by rw [ite_eq_right (by omega)]; omega))
+    · exact Or.inl (by rw [ite_eq_right (by omega)]; omega)
 
 /-- For odd `b ≥ 2`, every value below the closed form at `y` is attained at
 `y + 1`, `y + b` or `y + b + 1`. -/
@@ -394,22 +394,22 @@ theorem closedForm_odd_fwd (b y n : ℕ) (hb : 2 ≤ b) (ho : ¬ Even b) (hn : n
   have hp := Nat.mod_two_eq_zero_or_one r
   unfold gOdd at hn ⊢
   by_cases hh : b < r
-  · rw [if_pos hh] at hn
+  · rw [ite_eq_left hh] at hn
     have hr2 : r2 = r - (b + 1) := by omega
     have hr3 : r3 = r - b := by omega
     rcases hp with hp | hp
     · obtain rfl | rfl : n = 0 ∨ n = 1 := by omega
-      · exact Or.inr (Or.inl (by rw [if_neg (by omega)]; omega))
-      · exact Or.inr (Or.inr (by rw [if_neg (by omega)]; omega))
+      · exact Or.inr (Or.inl (by rw [ite_eq_right (by omega)]; omega))
+      · exact Or.inr (Or.inr (by rw [ite_eq_right (by omega)]; omega))
     · obtain rfl | rfl | rfl : n = 0 ∨ n = 1 ∨ n = 2 := by omega
-      · exact Or.inr (Or.inr (by rw [if_neg (by omega)]; omega))
-      · exact Or.inr (Or.inl (by rw [if_neg (by omega)]; omega))
-      · exact Or.inl (by rw [if_pos (by omega)]; omega)
-  · rw [if_neg hh] at hn
+      · exact Or.inr (Or.inr (by rw [ite_eq_right (by omega)]; omega))
+      · exact Or.inr (Or.inl (by rw [ite_eq_right (by omega)]; omega))
+      · exact Or.inl (by rw [ite_eq_left (by omega)]; omega)
+  · rw [ite_eq_right hh] at hn
     obtain rfl : n = 0 := by omega
     by_cases hr : r = b
-    · exact Or.inr (Or.inr (by rw [if_neg (by omega)]; omega))
-    · exact Or.inl (by rw [if_neg (by omega)]; omega)
+    · exact Or.inr (Or.inr (by rw [ite_eq_right (by omega)]; omega))
+    · exact Or.inl (by rw [ite_eq_right (by omega)]; omega)
 
 /-- **Closed form for `S = {1, b, b+1}`.**  For `b ≥ 2` the Grundy number of
 the subtraction game with set `{1, b, b+1}` is: for even `b`,

@@ -269,7 +269,8 @@ theorem half_odd_dvd (n : ℕ) (hn : ¬ 2 ∣ n) :
       by_cases hp2 : p = 2
       · subst hp2
         rw [card_eq_zero_of_dvd n 2 (4 * n) 2 k hk dvd_rfl hn, add_zero]
-        calc 3 * n / 2 ^ k + 2 * n / 2 ^ k ≤ (3 * n + 2 * n) / 2 ^ k := Nat.add_div_le_add_div _ _ _
+        calc 3 * n / 2 ^ k + 2 * n / 2 ^ k ≤ (3 * n + 2 * n) / 2 ^ k :=
+            Nat.div_add_div_le_add_div
           _ ≤ 9 * n / 2 ^ k := Nat.div_le_div_right (by omega)
       · have hcop : Nat.Coprime (p ^ k) 2 :=
           Nat.Coprime.pow_left k ((Nat.coprime_primes hp Nat.prime_two).2 hp2)
@@ -296,7 +297,8 @@ theorem third_dvd (n : ℕ) (hn : ¬ 3 ∣ n) :
       by_cases hp3 : p = 3
       · subst hp3
         rw [card_eq_zero_of_dvd n 3 n 3 k hk dvd_rfl hn, add_zero]
-        calc 3 * n / 3 ^ k + 2 * n / 3 ^ k ≤ (3 * n + 2 * n) / 3 ^ k := Nat.add_div_le_add_div _ _ _
+        calc 3 * n / 3 ^ k + 2 * n / 3 ^ k ≤ (3 * n + 2 * n) / 3 ^ k :=
+            Nat.div_add_div_le_add_div
           _ ≤ 6 * n / 3 ^ k := Nat.div_le_div_right (by omega)
       · have hcop : Nat.Coprime (p ^ k) 3 :=
           Nat.Coprime.pow_left k ((Nat.coprime_primes hp Nat.prime_three).2 hp3)

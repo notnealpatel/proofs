@@ -224,7 +224,7 @@ theorem lowBlock_eq_iff_isPeriodicPt (m n : ℕ) :
     · rfl
   · intro h j hj
     have := congrFun h j
-    simpa only [trunc, hj, if_true] using this
+    simpa only [trunc, hj, ite_true] using this
 
 /-- The minimal period of the low block `0..m` is a power of two. -/
 theorem exists_minimalPeriod_eq_two_pow (m : ℕ) :

@@ -111,7 +111,7 @@ theorem coeff_sub_mul_add_pow {R : Type*} [CommRing R] (m i j : ℕ) (hij : i + 
   · rcases i with _ | i
     · simp
     · simp only [Nat.add_right_cancel_iff]
-      rw [Finset.sum_ite_eq', if_pos (Finset.mem_range.mpr (by omega)), if_pos (by omega),
+      rw [Finset.sum_ite_eq', ite_eq_left (Finset.mem_range.mpr (by omega)), ite_eq_left (by omega),
         Nat.add_sub_cancel]
   · split_ifs with h
     · rfl
@@ -135,7 +135,7 @@ theorem anr_coeff_ne_zero {p : ℕ} [hp : Fact p.Prime] {m i j : ℕ} (hij : i +
     (if 1 ≤ i then (m.choose (i - 1) : ZMod p) else 0) - m.choose i ≠ 0 := by
   rcases i with _ | i
   · simp
-  · rw [if_pos (by omega), Nat.add_sub_cancel]
+  · rw [ite_eq_left (by omega), Nat.add_sub_cancel]
     intro h
     have hrec : ((m.choose (i + 1) : ℕ) : ZMod p) * ((i + 1 : ℕ) : ZMod p) =
         (m.choose i : ZMod p) * (j : ZMod p) := by

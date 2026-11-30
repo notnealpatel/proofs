@@ -102,7 +102,7 @@ theorem abs_det_le_one_of_incRow : ∀ {m : ℕ} (M : Matrix (Fin m) (Fin m) ℤ
           have hrow : ∀ j, M i j = -(if x = j then 1 else 0) := by
             intro j; simp [hab i, ha, hbi]
           simp only [hrow, mul_neg, neg_mul, mul_ite, mul_one, mul_zero, ite_mul, zero_mul,
-            Finset.sum_neg_distrib, Finset.sum_ite_eq, Finset.mem_univ, if_true, abs_neg,
+            Finset.sum_neg_distrib, Finset.sum_ite_eq, Finset.mem_univ, ite_true, abs_neg,
             abs_mul, abs_pow, abs_one, one_pow, one_mul]
           exact hminor x
       · cases hai : a i with
@@ -114,7 +114,7 @@ theorem abs_det_le_one_of_incRow : ∀ {m : ℕ} (M : Matrix (Fin m) (Fin m) ℤ
           have hrow : ∀ j, M i j = (if x = j then 1 else 0) := by
             intro j; simp [hab i, hb, hai]
           simp only [hrow, mul_ite, mul_one, mul_zero, ite_mul, zero_mul,
-            Finset.sum_ite_eq, Finset.mem_univ, if_true, abs_mul,
+            Finset.sum_ite_eq, Finset.mem_univ, ite_true, abs_mul,
             abs_pow, abs_neg, abs_one, one_pow, one_mul]
           exact hminor x
       · rw [Matrix.det_eq_zero_of_row_eq_zero i (fun j => by simp [hab i, hab'])]

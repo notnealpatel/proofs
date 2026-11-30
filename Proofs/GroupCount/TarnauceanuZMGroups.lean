@@ -50,7 +50,7 @@ abbrev TarnSigma (G : Type*) [Group G] : Type _ :=
 
 /-- `S(G)` is the cardinality of the disjoint union `TarnSigma G`. -/
 theorem tarnS_eq_card_sigma [Finite G] : tarnS G = Nat.card (TarnSigma G) := by
-  letI := Fintype.ofFinite (Subgroup G)
+  let := Fintype.ofFinite (Subgroup G)
   rw [Nat.card_sigma]
   rfl
 
@@ -124,7 +124,7 @@ theorem isZGroup_of_forall_zpowers_eq [Finite G]
     IsZGroup G := by
   refine ⟨fun p hp P => ?_⟩
   have hfact : Fact p.Prime := ⟨hp⟩
-  obtain ⟨n, hn⟩ := IsPGroup.iff_card.mp P.isPGroup'
+  obtain ⟨n, hn⟩ := IsPGroup.iff_card.mp P.isPGroup
   have hdvd : Monoid.exponent P ∣ p ^ n := hn ▸ Group.exponent_dvd_nat_card
   obtain ⟨k, -, hk⟩ := (Nat.dvd_prime_pow hp).mp hdvd
   obtain ⟨g, hg⟩ := hp.exists_orderOf_eq_pow_factorization_exponent (P : Subgroup G)
@@ -167,7 +167,7 @@ theorem cor_1_2 [Finite G] [Group.IsNilpotent G] :
 /-- For a finite cyclic group of order `n`, `φ(G) = φ(n)` (Euler's totient). -/
 theorem tarnPhi_eq_totient [Finite G] [IsCyclic G] : tarnPhi G = (Nat.card G).totient := by
   classical
-  letI := Fintype.ofFinite G
+  let := Fintype.ofFinite G
   rw [tarnPhi, IsCyclic.exponent_eq_card]
   simp only [Nat.card_eq_fintype_card, Fintype.card_subtype]
   exact IsCyclic.card_orderOf_eq_totient dvd_rfl

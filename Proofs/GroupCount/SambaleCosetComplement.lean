@@ -307,11 +307,11 @@ theorem exists_finset_iUnion_smul_eq_univ (g : Fin n → G) (H : Fin n → Subgr
       obtain ⟨z, hz⟩ := Set.ne_univ_iff_exists_notMem _ |>.mp (hno T hTcard)
       refine ⟨fun k => if k < m then t k else z * a⁻¹, fun j k hjk hk => ?_⟩
       have hjm : j < m := by omega
-      simp only [hjm, if_true]
+      simp only [hjm, ite_true]
       by_cases hkm : k < m
-      · simp only [hkm, if_true]
+      · simp only [hkm, ite_true]
         exact ht j k hjk hkm
-      · simp only [hkm, if_false, inv_mul_cancel_right]
+      · simp only [hkm, ite_false, inv_mul_cancel_right]
         intro hzj
         exact hz (Set.mem_biUnion (Finset.mem_image_of_mem t (Finset.mem_range.mpr hjm)) hzj)
   obtain ⟨t, ht⟩ := hext (2 ^ n + 1)

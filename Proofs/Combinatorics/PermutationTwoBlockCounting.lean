@@ -213,7 +213,7 @@ private theorem filter_compl_count {n : ℕ} (A : Finset (Fin n)) (q : Fin n) :
 
 private noncomputable def augmentEquiv {s : ℕ} (r t : Fin (s + 1))
     (p q : Fin (2 * (s + 1))) (hpq : p < q) (k : Fin (s + 2))
-    (hrk : r.val < k.val) (hk : k.val + t.val = q.val) :
+    (_ : r.val < k.val) (hk : k.val + t.val = q.val) :
     {A : {A : Finset (Fin (2 * (s + 1))) // A.card = s + 1} //
       A.val.orderEmbOfFin A.property r = p ∧
       A.valᶜ.orderEmbOfFin (compl_card A.val A.property) t = q} ≃
@@ -240,7 +240,7 @@ private noncomputable def augmentEquiv {s : ℕ} (r t : Fin (s + 1))
       refine ⟨Finset.mem_insert_self _ _, ?_⟩
       have hsum := filter_compl_count A.val.val q
       rw [hq.2] at hsum
-      simp only [Finset.filter_insert, lt_self_iff_false, if_false]
+      simp only [Finset.filter_insert, lt_self_iff_false, ite_false]
       omega
   apply Equiv.ofBijective f
   constructor

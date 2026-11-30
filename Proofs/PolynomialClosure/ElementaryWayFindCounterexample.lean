@@ -69,7 +69,7 @@ def IsKellerMap {n : ℕ} {R : Type*} [CommRing R] (F : Fin n → MvPolynomial (
 def IsPolyAutomorphism {n : ℕ} {R : Type*} [CommRing R]
     (F : Fin n → MvPolynomial (Fin n) R) : Prop :=
   ∃ G : Fin n → MvPolynomial (Fin n) R,
-    (∀ i, bind₁ F (G i) = X i) ∧ (∀ i, bind₁ G (F i) = X i)
+    (∀ i, aeval F (G i) = X i) ∧ (∀ i, aeval G (F i) = X i)
 
 /-- The Jacobian Conjecture in dimension `n` over `R`, injectivity form:
 every Keller map `R^n → R^n` is injective. -/
@@ -81,20 +81,20 @@ Keller map `R^n → R^n` is a polynomial automorphism. -/
 def JacobianConjecture (n : ℕ) (R : Type*) [CommRing R] : Prop :=
   ∀ F : Fin n → MvPolynomial (Fin n) R, IsKellerMap F → IsPolyAutomorphism F
 
-/-- Evaluating a composite `g ∘ F` (as `bind₁ F g`) at `v` is evaluating `g`
+/-- Evaluating a composite `g ∘ F` (as `aeval F g`) at `v` is evaluating `g`
 at `F(v)`. -/
 theorem eval_bind₁_eq {σ τ R : Type*} [CommRing R] (v : σ → R) (F : τ → MvPolynomial σ R)
-    (g : MvPolynomial τ R) : eval v (bind₁ F g) = eval (fun i => eval v (F i)) g :=
-  eval₂Hom_bind₁ _ _ _ _
+    (g : MvPolynomial τ R) : eval v (aeval F g) = eval (fun i => eval v (F i)) g := by
+  simpa only [algebraMap_eq, eval, eval₂Hom_comp_C] using (map_aeval F (eval v) g)
 
 /-- A polynomial map with a polynomial left inverse is injective. -/
 theorem injective_polyMap_of_leftInverse {n : ℕ} {R : Type*} [CommRing R]
-    {F G : Fin n → MvPolynomial (Fin n) R} (hGF : ∀ i, bind₁ F (G i) = X i) :
+    {F G : Fin n → MvPolynomial (Fin n) R} (hGF : ∀ i, aeval F (G i) = X i) :
     Function.Injective (polyMap F) := by
   intro v w hvw
   funext i
-  have hv : eval v (bind₁ F (G i)) = v i := by rw [hGF i, eval_X]
-  have hw : eval w (bind₁ F (G i)) = w i := by rw [hGF i, eval_X]
+  have hv : eval v (aeval F (G i)) = v i := by rw [hGF i, eval_X]
+  have hw : eval w (aeval F (G i)) = w i := by rw [hGF i, eval_X]
   rw [← hv, ← hw, eval_bind₁_eq, eval_bind₁_eq]
   exact congrArg (fun u => eval u (G i)) hvw
 
@@ -306,10 +306,10 @@ noncomputable def vdeL1 : Fin 3 → MvPolynomial (Fin 3) K :=
 
 /-- Final remark of the paper: `L_2 ∘ A ∘ L_1 = F` with
 `L_1 = (x/2, -4y/3, -8z)` and `L_2 = (-x/8, -y/12, z)`, over every field of
-characteristic `≠ 2, 3`.  Composition `A ∘ L_1` is `bind₁ L_1 A`. -/
+characteristic `≠ 2, 3`.  Composition `A ∘ L_1` is `aeval L_1 A`. -/
 theorem vanDenEssen_eq_L2_alpoge_L1 (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) :
-    vanDenEssen K = ![C (-1 / 8) * bind₁ (vdeL1 K) (alpoge K 0),
-      C (-1 / 12) * bind₁ (vdeL1 K) (alpoge K 1), bind₁ (vdeL1 K) (alpoge K 2)] := by
+    vanDenEssen K = ![C (-1 / 8) * aeval (vdeL1 K) (alpoge K 0),
+      C (-1 / 12) * aeval (vdeL1 K) (alpoge K 1), aeval (vdeL1 K) (alpoge K 2)] := by
   have hs : (2 : MvPolynomial (Fin 3) K) * C 2⁻¹ = 1 := by
     rw [← map_ofNat C 2, ← map_mul, mul_inv_cancel₀ h2, map_one]
   have ht := three_mul_C_inv_three K (σ := Fin 3) h3
@@ -325,7 +325,7 @@ theorem vanDenEssen_eq_L2_alpoge_L1 (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) :
   rw [vanDenEssen_eq K]
   simp only [vdeL1, alpoge, c1, c2, c3, c4, c5, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, map_add, map_neg, map_sub, map_mul,
-    map_pow, map_ofNat, bind₁_X_right, Fin.isValue]
+    map_pow, map_ofNat, aeval_X, Fin.isValue]
   set s : MvPolynomial (Fin 3) K := C 2⁻¹
   set t : MvPolynomial (Fin 3) K := C 3⁻¹
   set x : MvPolynomial (Fin 3) K := X 0

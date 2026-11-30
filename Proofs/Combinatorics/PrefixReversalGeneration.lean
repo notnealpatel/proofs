@@ -47,11 +47,11 @@ theorem prefixRevFun_involutive (n i : ℕ) : Function.Involutive (prefixRevFun 
   intro x
   unfold prefixRevFun
   by_cases h : (x : ℕ) < i ∧ i ≤ n
-  · rw [dif_pos h, dif_pos (by simp only; omega)]
+  · rw [dite_eq_left h, dite_eq_left (by simp only; omega)]
     ext
     simp only
     omega
-  · rw [dif_neg h, dif_neg h]
+  · rw [dite_eq_right h, dite_eq_right h]
 
 /-- The prefix reversal `r_i ∈ Sym_n` of the paper (equation (1)): reverse the
 first `i` positions and fix the remaining `n - i`. -/

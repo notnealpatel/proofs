@@ -15,7 +15,7 @@ private theorem linear_primitive (q : ℕ) (hq : 2 ≤ q) :
   have h0 : r ∣ (X : ℚ[X]) := by simpa using hc 0
   have h1 : r ∣ (X ^ q - 1 : ℚ[X]) := by
     simpa only [coeff_add, coeff_C_mul, coeff_X_one, mul_one, coeff_C,
-      if_neg (show (1 : ℕ) ≠ 0 by decide), add_zero] using hc 1
+      ite_eq_right (show (1 : ℕ) ≠ 0 by decide), add_zero] using hc 1
   obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show q ≠ 0 by omega)
   have hp : r ∣ (X : ℚ[X]) ^ (n + 1) := by
     rw [pow_succ]
@@ -34,7 +34,7 @@ private theorem linear_irreducible (q : ℕ) (hq : 2 ≤ q) :
     intro he
     have hc := congrArg (fun p : ℚ[X] => p.coeff q) he
     simp only [coeff_sub, coeff_X_pow, coeff_one,
-      if_neg (show q ≠ 0 by omega), sub_zero, coeff_zero] at hc
+      ite_eq_right (show q ≠ 0 by omega), sub_zero, coeff_zero] at hc
     exact one_ne_zero hc
   rw [degree_add_eq_left_of_degree_lt]
   · rw [degree_mul, degree_C hn, degree_X, zero_add]

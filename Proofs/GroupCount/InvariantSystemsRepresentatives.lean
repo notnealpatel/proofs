@@ -60,7 +60,7 @@ theorem neumann_step (s X : Finset U)
       exact ⟨⟨hf, hfX⟩, hmem⟩
     · rw [mem_leftCoset_iff]
       have hspec := (mem_orbit_iff.mp hmem).choose_spec
-      simp only [g, H, dif_pos hmem, SetLike.mem_coe, mem_stabilizer_iff, mul_smul]
+      simp only [g, H, dite_eq_left hmem, SetLike.mem_coe, mem_stabilizer_iff, mul_smul]
       exact inv_smul_eq_iff.mpr hspec.symm
   have hN := Subgroup.one_le_sum_inv_index_of_leftCoset_cover hcovers
   refine hN.trans (le_of_eq ?_)
@@ -125,8 +125,8 @@ theorem sum_inv_ncard_le_one (T : Finset U) (hT : ∀ y ∈ T, (orbit G y).Finit
     intro y _
     by_cases hxy : x ∈ orbit G y
     · have heq : orbit G x = orbit G y := orbit_eq_iff.mpr hxy
-      rw [if_pos hxy, if_pos (mem_orbit_symm.mp hxy), heq]
-    · rw [if_neg hxy, if_neg (fun h => hxy (mem_orbit_symm.mp h))]
+      rw [ite_eq_left hxy, ite_eq_left (mem_orbit_symm.mp hxy), heq]
+    · rw [ite_eq_right hxy, ite_eq_right (fun h => hxy (mem_orbit_symm.mp h))]
   rw [Finset.sum_congr rfl hterm, ← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
   by_cases hne : (T.filter (fun y => y ∈ orbit G x)).Nonempty
   · obtain ⟨y, hy⟩ := hne

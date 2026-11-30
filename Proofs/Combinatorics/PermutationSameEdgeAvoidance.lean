@@ -265,7 +265,7 @@ theorem overlap_fraction_le_boundary_add_tail {n K : ℕ} [NeZero n]
     have hv := congrArg Fin.val h
     change 0 = q.val at hv
     omega
-  letI : Nonempty (FixedTwo (0 : Fin n) q m l) := fixedTwo_nonempty 0 q m l hpq hml
+  let : Nonempty (FixedTwo (0 : Fin n) q m l) := fixedTwo_nonempty 0 q m l hpq hml
   have hpos : (0 : ℝ) < Fintype.card (FixedTwo (0 : Fin n) q m l) := by
     exact_mod_cast Fintype.card_pos
   let E : Finset (FixedTwo (0 : Fin n) q m l) := Finset.univ.filter
@@ -306,7 +306,7 @@ theorem low_label_fraction {n : ℕ} [NeZero n] (hn : 3 ≤ n)
     have hv := congrArg Fin.val h
     change 0 = q.val at hv
     omega
-  letI : Nonempty (FixedTwo (0 : Fin n) q m l) := fixedTwo_nonempty 0 q m l h0q hml
+  let : Nonempty (FixedTwo (0 : Fin n) q m l) := fixedTwo_nonempty 0 q m l h0q hml
   have hF : (0 : ℝ) < Fintype.card (FixedTwo (0 : Fin n) q m l) := by
     exact_mod_cast Fintype.card_pos
   have hD : (0 : ℝ) < (n - 2 : ℕ) := by exact_mod_cast (show 0 < n - 2 by omega)
@@ -367,7 +367,7 @@ theorem boundaryBad_fraction_le {n K : ℕ} [NeZero n]
     have hv := congrArg Fin.val h
     change 0 = q.val at hv
     omega
-  letI : Nonempty (FixedTwo (0 : Fin n) q m l) := fixedTwo_nonempty 0 q m l h0q hml
+  let : Nonempty (FixedTwo (0 : Fin n) q m l) := fixedTwo_nonempty 0 q m l h0q hml
   have hF : (0 : ℝ) < Fintype.card (FixedTwo (0 : Fin n) q m l) := by
     exact_mod_cast Fintype.card_pos
   have hM : 1 ≤ max m.val l.val := by
@@ -437,7 +437,7 @@ theorem actualAvoid_fraction_bound {n : ℕ} [NeZero n] (K : ℕ)
     have hv := congrArg Fin.val h
     change 0 = q.val at hv
     omega
-  letI : Nonempty (FixedTwo (0 : Fin n) q m l) := fixedTwo_nonempty 0 q m l h0q hml
+  let : Nonempty (FixedTwo (0 : Fin n) q m l) := fixedTwo_nonempty 0 q m l h0q hml
   have hF : (0 : ℝ) < Fintype.card (FixedTwo (0 : Fin n) q m l) := by
     exact_mod_cast Fintype.card_pos
   have hpartition :

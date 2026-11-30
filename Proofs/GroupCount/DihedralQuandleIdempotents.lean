@@ -86,7 +86,7 @@ theorem quandleRingMul_self_apply [NeZero n] (u : ZMod n → ℤ) (z : ZMod n) :
     constructor <;> intro hx
     · rw [← hx]; ring
     · rw [← hx]; ring
-  simp only [hiff, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  simp only [hiff, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 /-- Every `e_x` is idempotent in `ℤ[R_n]` (the quandle is idempotent: `x ▷ x = x`). -/
 theorem quandleRingMul_single_self [NeZero n] (x : ZMod n) :
@@ -191,7 +191,7 @@ theorem coeff_zero_mul_scale_neg_one (a : ZMod n → ℤ) :
     intro y; constructor <;> intro hy
     · linear_combination hy
     · rw [hy]; ring
-  simp only [hiff, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  simp only [hiff, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   ring
 
 /-- The coefficients of `A* · σA` are the coefficients of `u²` in `ℤ[R_n]`. -/
@@ -203,7 +203,7 @@ theorem coeff_scale_neg_one_mul_scale_two (a : ZMod n → ℤ) (z : ZMod n) :
     intro x; constructor <;> intro hx
     · linear_combination hx
     · rw [← hx]; ring
-  simp only [hiff, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  simp only [hiff, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 end Coeff
 

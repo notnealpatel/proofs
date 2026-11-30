@@ -27,13 +27,13 @@ private theorem weight_le_potential_sub (k : ℕ) (hk : 4 ≤ k) :
   by_cases he : k % 2 = 0
   · have hn : (k + 1) % 2 ≠ 0 := by omega
     have hd : (k + 1) / 2 = k / 2 := by omega
-    simp only [potential, if_pos he, if_neg hn, hd]
+    simp only [potential, ite_eq_left he, ite_eq_right hn, hd]
     field_simp
     linarith
   · have hn : (k + 1) % 2 = 0 := by omega
     have hd : (k + 1) / 2 = k / 2 + 1 := by omega
     have hq : (2 : ℝ) ≤ ((k / 2 : ℕ) : ℝ) := by exact_mod_cast (show 2 ≤ k / 2 by omega)
-    simp only [potential, if_neg he, if_pos hn, hd, Nat.factorial_succ, Nat.cast_mul,
+    simp only [potential, ite_eq_right he, ite_eq_left hn, hd, Nat.factorial_succ, Nat.cast_mul,
       Nat.cast_add, Nat.cast_one]
     apply (le_sub_iff_add_le).2
     have hqpos : (0 : ℝ) < ((k / 2 : ℕ) : ℝ) + 1 := by positivity

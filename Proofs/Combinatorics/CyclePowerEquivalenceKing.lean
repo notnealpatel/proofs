@@ -283,11 +283,11 @@ theorem exists_layer_of_ahead {q k L d : ℕ} (hL : k + 1 ≤ 2 ^ L) {u v : Fin 
       · have hjq' : j + 1 = q := by omega
         have hn : q * (k + 1) = (k + 1) * j + (k + 1) := by rw [← hjq']; ring
         refine ⟨0, by omega, by omega, ?_⟩
-        simp only [predBlock, if_true]; omega
+        simp only [predBlock, ite_true]; omega
     obtain ⟨l, hlL, hodd, heven, hhalf⟩ :=
       exists_split_level (L := L) hba (ha.trans_le hL)
     refine ⟨l, hlL, ?_⟩
-    rw [layerLabel_of hu ha, layerLabel_of hv hb, if_pos hodd, if_neg (by omega), hpred,
+    rw [layerLabel_of hu ha, layerLabel_of hv hb, ite_eq_left hodd, ite_eq_right (by omega), hpred,
       hhalf]
 
 /-- The `1 + ⌈log₂(k+1)⌉` layers cover every edge of `C_{q(k+1)}^k`
@@ -478,7 +478,7 @@ theorem two_mul_add_two_le_two_pow {n k t : ℕ} (hk : 1 ≤ k) (hn : 2 * k + 2 
     exact Finset.prod_eq_zero (Finset.mem_univ s)
       (sub_eq_zero.mpr ((classLabel_eq_iff (r s) _ _).mpr hs))
   have hdet : M.det ≠ 0 := by
-    rw [Matrix.det_of_upperTriangular htri]
+    rw [Matrix.det_of_isUpperTriangular htri]
     exact Finset.prod_ne_zero_iff.mpr fun i _ => hdiag i
   have hrank : M.rank = m := by
     rw [Matrix.rank_of_isUnit M ((Matrix.isUnit_iff_isUnit_det M).mpr hdet.isUnit),

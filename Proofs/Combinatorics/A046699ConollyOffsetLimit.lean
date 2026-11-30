@@ -237,7 +237,7 @@ theorem conollyClosed_succ_of_odd {n : ℕ} (hn : 2 ≤ n) (hodd : Odd (conollyC
       omega
     · simp only [Nat.add_sub_cancel] at h
       omega
-  rw [conollyClosed_succ_eq n, if_pos hjump]
+  rw [conollyClosed_succ_eq n, ite_eq_left hjump]
 
 /-- **Halving lemma.** For `m ≥ 2`, `f (m - f (m-1)) = ⌈f m / 2⌉`. -/
 theorem conollyClosed_sub_conollyClosed {m : ℕ} (hm : 2 ≤ m) :
@@ -257,7 +257,7 @@ theorem conollyClosed_sub_conollyClosed {m : ℕ} (hm : 2 ≤ m) :
   have h1 : a005187 1 = 1 := by rw [a005187_eq]; simp [h0]
   have hjx : m - 1 = a005187 x + 1 → x = k - 1 ∧ m - 1 = a005187 (k - 1) + 1 := by
     intro hj
-    rw [if_pos hj] at hstep
+    rw [ite_eq_left hj] at hstep
     have hxk : x = k - 1 := by omega
     refine ⟨hxk, ?_⟩
     rw [← hxk]

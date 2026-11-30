@@ -103,7 +103,7 @@ theorem agreementTwo_fraction {n t : ℕ} (p q m l : Fin n)
     (hab : Disjoint (Set.range a) (Set.range b)) :
     (Fintype.card (AgreementTwo p q m l a b) : ℝ) /
       Fintype.card (FixedTwo p q m l) = 1 / (Nat.factorial t : ℝ) := by
-  letI : Nonempty (FixedTwo p q m l) := fixedTwo_nonempty p q m l hpq hml
+  let : Nonempty (FixedTwo p q m l) := fixedTwo_nonempty p q m l hpq hml
   have hF : (Fintype.card (FixedTwo p q m l) : ℝ) ≠ 0 := by
     exact_mod_cast (Fintype.card_pos.ne' : Fintype.card (FixedTwo p q m l) ≠ 0)
   have hT : (Nat.factorial t : ℝ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero t

@@ -312,16 +312,16 @@ theorem card_le_two_pow_of_not_hasZeroSumOfLength {n r : ℕ} [NeZero n] (hn : E
       rw [count_add, count_replicate, count_replicate, count_nsmul]
       by_cases hc : c = a
       · subst hc
-        rw [if_pos rfl, if_neg (Ne.symm hne)]
+        rw [ite_eq_left rfl, ite_eq_right (Ne.symm hne)]
         have : n - 1 ≤ (n - 1) * count c U := Nat.le_mul_of_pos_right _ hca
         omega
-      · rw [if_neg (Ne.symm hc)]
+      · rw [ite_eq_right (Ne.symm hc)]
         by_cases hcb' : c = b
         · subst hcb'
-          rw [if_pos rfl]
+          rw [ite_eq_left rfl]
           have : n - 1 ≤ (n - 1) * count c U := Nat.le_mul_of_pos_right _ hcb
           omega
-        · rw [if_neg (Ne.symm hcb')]
+        · rw [ite_eq_right (Ne.symm hcb')]
           omega
     · rw [card_add, card_replicate, card_replicate]
       obtain ⟨c, hc⟩ := hn

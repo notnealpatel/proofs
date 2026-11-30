@@ -108,7 +108,7 @@ theorem sum_range_ite_dvd_eq (ζ : ℂ) (d L : ℕ) (a : ℤ) (hd : 0 < d) (hdL 
     have h0 : 0 ≤ a % d := Int.emod_nonneg _ hd'.ne'
     have h1 : a % d < d := Int.emod_lt_of_pos _ hd'
     rw [Finset.mem_range]; omega
-  rw [Finset.sum_ite_eq' _ _ (fun s => ζ ^ (j * d + s)), if_pos hr]
+  rw [Finset.sum_ite_eq' _ _ (fun s => ζ ^ (j * d + s)), ite_eq_left hr]
   rw [pow_add, ← pow_mul, mul_comm, mul_comm j d]
 
 /-- Roots-of-unity identity for an exact covering: if every modulus is at
@@ -134,8 +134,8 @@ theorem sum_root_pow_residue_eq_zero {ι : Type*} [Fintype ι] (d : ι → ℕ) 
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun x _ => ?_
     obtain ⟨i, hi, huniq⟩ := hexact x
-    rw [Finset.sum_eq_single i (fun j _ hji => if_neg fun h => hji (huniq j h))
-      (fun h => absurd (Finset.mem_univ i) h), if_pos hi]
+    rw [Finset.sum_eq_single i (fun j _ hji => ite_eq_right fun h => hji (huniq j h))
+      (fun h => absurd (Finset.mem_univ i) h), ite_eq_left hi]
   -- each class contributes zero unless its modulus is `N`
   have hclass : ∀ i, ∑ x ∈ range L, (if (d i : ℤ) ∣ (x : ℤ) - a i then ζ ^ x else 0) =
       if d i = N then ζ ^ (a i % d i).toNat * ((L / N : ℕ) : ℂ) else 0 := by
@@ -211,7 +211,7 @@ theorem prime_dvd_card_max_modulus {ι : Type*} [Fintype ι] (d : ι → ℕ) (a
   have heval : (S.card : ℤ) = p * g.eval 1 := by
     have h1 : f.eval 1 = S.card := by simp [f, Polynomial.eval_finsetSum]
     obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
-    haveI : Fact p.Prime := ⟨hp⟩
+    have : Fact p.Prime := ⟨hp⟩
     rw [← h1, hg, Polynomial.eval_mul, hN, Polynomial.eval_one_cyclotomic_prime_pow]
   exact Int.natCast_dvd_natCast.mp ⟨_, heval⟩
 
@@ -221,7 +221,7 @@ theorem not_injective_modulus {ι : Type*} [Fintype ι] (d : ι → ℕ) (a : ι
     (hd : ∀ i, 0 < d i) (hexact : IsExactCover d a) (htwo : 1 < Fintype.card ι) :
     ¬ Function.Injective d := by
   intro hinj
-  haveI : Nonempty ι := Fintype.card_pos_iff.mp (by omega)
+  have : Nonempty ι := Fintype.card_pos_iff.mp (by omega)
   obtain ⟨i₀, hmax⟩ := Finite.exists_max d
   obtain ⟨j, hj, hdj⟩ := exists_ne_modulus_eq_of_max d a hd hexact htwo i₀ hmax
   exact hj (hinj hdj)

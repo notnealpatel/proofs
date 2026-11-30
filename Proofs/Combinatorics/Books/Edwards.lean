@@ -222,7 +222,7 @@ theorem edwards_kn_book {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
       ((n : ℝ)/6) * (a G u v *
         ((n : ℝ) - G.degree u - G.degree v + 2 * bookSize G u v)) := by
     by_cases huv : G.Adj u v
-    · simpa only [a, if_pos huv, one_mul] using
+    · simpa only [a, ite_eq_left huv, one_mul] using
         mul_le_mul_of_nonneg_right (hb u v huv) (equal_status_nonneg G u v)
     · simp [a, huv]
   have hbound :

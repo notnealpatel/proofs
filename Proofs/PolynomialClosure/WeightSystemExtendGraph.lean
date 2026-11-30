@@ -174,7 +174,7 @@ lemma compl_mulVec (M : Matrix V V (ZMod 2)) (A : Finset V) (v : V → ZMod 2) (
       simp [hi, and_comm, eq_comm]
     have hadd := add_sum_erase A v hi
     rw [hfilt]
-    simp only [ind, if_pos hi, one_mul]
+    simp only [ind, ite_eq_left hi, one_mul]
     rw [← hadd, add_comm (v i), add_assoc, zmod2_add_self, add_zero]
   · simp [ind, hi]
 
@@ -220,7 +220,7 @@ lemma prod_flip (S₂ C : Finset V) (hC : C ⊆ S₂) (y u : V → ZMod 2) (c : 
       = (if i ∈ C then -sgn (y i) else 1) * wt (y i) (u i + ind C i * (c + 1)) := by
     intro i _
     by_cases hi : i ∈ C
-    · simp only [ind, hi, if_true, one_mul]
+    · simp only [ind, hi, ite_true, one_mul]
       rw [← add_assoc, wt_add_self, add_assoc]
     · simp [ind, hi]
   rw [prod_congr rfl hfac, prod_mul_distrib, prod_ite_mem, inter_eq_right.mpr hC, prod_neg,
@@ -253,8 +253,8 @@ lemma entry_x_eq_ind {M : Matrix V V (ZMod 2)} {S : Finset V} {x a i : V}
     (hi : i ∈ (S.erase x).erase a) : M x i = ind ((nbhd M S x).erase a) i := by
   rw [mem_erase, mem_erase] at hi
   by_cases h : M x i = 1
-  · rw [h, ind, if_pos (mem_erase.mpr ⟨hi.1, mem_nbhd.mpr ⟨hi.2.2, h⟩⟩)]
-  · rw [ind, if_neg (fun hm => h (mem_nbhd.mp (mem_erase.mp hm).2).2)]
+  · rw [h, ind, ite_eq_left (mem_erase.mpr ⟨hi.1, mem_nbhd.mpr ⟨hi.2.2, h⟩⟩)]
+  · rw [ind, ite_eq_right (fun hm => h (mem_nbhd.mp (mem_erase.mp hm).2).2)]
     exact (zmod2_cases _).resolve_right h
 
 /-- For `y` supported in `S \ {x, a}`, `(M y)_x = ∑_{j ∈ A \ {a}} y_j`. -/
@@ -269,8 +269,8 @@ lemma mulVec_x_eq_sum {M : Matrix V V (ZMod 2)} (hdiag : ∀ i, M i i = 0) {S : 
     rw [hy j hj, mul_zero]
   rw [h1, ← sum_subset (erase_nbhd_subset hdiag S x a) (fun j hj hjC => ?_)]
   · refine sum_congr rfl fun j hj => ?_
-    rw [entry_x_eq_ind (M := M) (erase_nbhd_subset hdiag S x a hj), ind, if_pos hj, one_mul]
-  · rw [entry_x_eq_ind (M := M) hj, ind, if_neg hjC, zero_mul]
+    rw [entry_x_eq_ind (M := M) (erase_nbhd_subset hdiag S x a hj), ind, ite_eq_left hj, one_mul]
+  · rw [entry_x_eq_ind (M := M) hj, ind, ite_eq_right hjC, zero_mul]
 
 
 /-- Expansion of `F(G)` over the states on `S \ {x, a}`. -/
@@ -344,11 +344,11 @@ lemma stateSum_compl_expand {M : Matrix V V (ZMod 2)} (hdiag : ∀ i, M i i = 0)
   have hya : y a = 0 := mem_vecs.mp hy a (by simp)
   have hsumA : ∑ j ∈ A, (y + Pi.single a s : V → ZMod 2) j = ∑ j ∈ C, y j + s := by
     simp only [Pi.add_apply]
-    rw [sum_add_distrib, Finset.sum_pi_single' a s A, if_pos ha, ← add_sum_erase A y ha, hya,
+    rw [sum_add_distrib, Finset.sum_pi_single' a s A, ite_eq_left ha, ← add_sum_erase A y ha, hya,
       zero_add]
   rw [← mul_prod_erase (S.erase x) _ haS']
   congr 1
-  · rw [compl_mulVec, hsumA, mulVec_add_single, hdiag, ind, if_pos ha]
+  · rw [compl_mulVec, hsumA, mulVec_add_single, hdiag, ind, ite_eq_left ha]
     simp only [Pi.add_apply, Pi.single_eq_same, hya, zero_add, zero_mul, add_zero, one_mul]
     rw [add_assoc (∑ j ∈ C, y j), zmod2_add_self, add_zero]
   · have hfl := prod_flip ((S.erase x).erase a) C (erase_nbhd_subset hdiag S x a) y
@@ -406,7 +406,7 @@ lemma stateSum_twoTs_compl_expand {M : Matrix V V (ZMod 2)} (hdiag : ∀ i, M i 
     · have hiA : i ∉ A := fun h => hiC (mem_erase.mpr ⟨hi'.1, h⟩)
       simp [compl, ind, hiC, hiA]
   have h2 : (2 : ZMod 2) = 0 := by decide
-  have hindAa : ind A a = 1 := if_pos ha
+  have hindAa : ind A a = 1 := ite_eq_left ha
   rw [twoTs_mulVec, compl_mulVec, compl_mulVec, hcaa, hdiag, hcia, hindA, hsumA, hya, hindAa]
   congr 1
   linear_combination (ind C i * ∑ j ∈ C, y j) * h2
@@ -464,12 +464,12 @@ lemma card_ker_eq (M : Matrix V V (ZMod 2)) (U : Finset V) :
     Nat.card_congr (Equiv.subtypeEquivRight fun w => by simp [LinearMap.mem_ker])
   rw [h1, Nat.card_eq_fintype_card, Fintype.card_subtype]
   let ext : (U → ZMod 2) → V → ZMod 2 := fun w j => if h : j ∈ U then w ⟨j, h⟩ else 0
-  have hext : ∀ w, ext w ∈ vecs U := fun w => mem_vecs.mpr fun j hj => dif_neg hj
+  have hext : ∀ w, ext w ∈ vecs U := fun w => mem_vecs.mpr fun j hj => dite_eq_right hj
   have hNw : ∀ (w : U → ZMod 2) (i : U), (N *ᵥ w) i = (M *ᵥ ext w) i := by
     intro w i
     rw [mulVec_eq_sum_coe M (hext w)]
     simp only [mulVec, dotProduct, hN, Matrix.submatrix_apply, ext]
-    exact sum_congr rfl fun j _ => by rw [dif_pos j.2]
+    exact sum_congr rfl fun j _ => by rw [dite_eq_left j.2]
   refine card_nbij' ext (fun v i => v i) ?_ ?_ ?_ ?_
   · intro w hw
     simp only [coe_filter, mem_univ, true_and, Set.mem_ofPred_eq] at hw

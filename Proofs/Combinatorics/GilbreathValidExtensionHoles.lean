@@ -255,7 +255,7 @@ theorem validExt_finite_and_ncard_le (n : ℕ) (hn : 1 ≤ n) (s : ℕ → ℤ) 
 theorem U_succ_sub (a : ℕ) : U (a + 1) - U a = 2 ^ a := by
   rcases Nat.eq_zero_or_pos a with ha | ha
   · subst ha; simp [U]
-  · simp only [U, Nat.add_one_ne_zero, if_false, (Nat.pos_iff_ne_zero.mp ha), pow_succ]
+  · simp only [U, Nat.add_one_ne_zero, ite_false, (Nat.pos_iff_ne_zero.mp ha), pow_succ]
     ring
 
 /-- Every row `b ≥ 1` of the triangle of `U` is `(1, 2, 4, 8, …)`. -/

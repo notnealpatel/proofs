@@ -148,7 +148,7 @@ theorem lowFraction_eq {n a r b : ℕ} (hn : 3 ≤ n) (hr : r < a) (ha : a < n -
     lowFraction n a r b = actualTripleFraction hn ⟨a, by omega⟩ ⟨r, by omega⟩
       ⟨n - 1 - b, by omega⟩ := by
   have H : 3 ≤ n ∧ r < a ∧ a < n - 1 - b := ⟨hn, hr, ha⟩
-  simp only [lowFraction, dif_pos H]
+  simp only [lowFraction, dite_eq_left H]
 
 example : lowFraction 3 0 0 0 = 0 := by simp [lowFraction]
 example : lowFraction 6 1 0 0 = actualTripleFraction (by decide) (1 : Fin 6) 0 5 :=

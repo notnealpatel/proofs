@@ -163,8 +163,8 @@ def edgeListAux (x y : Vert) : Finset ℕ :=
 theorem edgeListAux_comm (x y : Vert) : edgeListAux x y = edgeListAux y x := by
   unfold edgeListAux
   by_cases h : x.blk = y.blk
-  · rw [if_pos h, if_pos h.symm, h]
-  · rw [if_neg h, if_neg (Ne.symm h), crossList_comm]
+  · rw [ite_eq_left h, ite_eq_left h.symm, h]
+  · rw [ite_eq_right h, ite_eq_right (Ne.symm h), crossList_comm]
 
 /-- The list of an edge (as an unordered pair). -/
 def edgeList (e : Sym2 Vert) : Finset ℕ := Sym2.lift ⟨edgeListAux, edgeListAux_comm⟩ e

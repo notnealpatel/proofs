@@ -94,7 +94,7 @@ theorem exists_binary_pivot {I J : Type*} [Fintype I] [Fintype J]
       (if f i j = 1 then c (i,j) else 0) ≤
         ∑ k, ∑ l, (f i j * f k l - f i l * f k j) ^ 2 := by
     by_cases he : f i j = 1
-    · simp only [he, if_true, one_mul, c]
+    · simp only [he, ite_true, one_mul, c]
       apply le_of_eq
       apply Finset.sum_congr rfl
       intro k hk
@@ -102,7 +102,7 @@ theorem exists_binary_pivot {I J : Type*} [Fintype I] [Fintype J]
       intro l hl
       congr 1
       ring
-    · simp only [he, if_false]
+    · simp only [he, ite_false]
       exact Finset.sum_nonneg fun k hk => Finset.sum_nonneg fun l hl => sq_nonneg _
   have hcost : (∑ p ∈ s, c p) ≤ L := by
     calc

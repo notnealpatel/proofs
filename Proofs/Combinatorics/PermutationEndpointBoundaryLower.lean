@@ -232,11 +232,11 @@ private theorem boundary_covers {n K k : ℕ} (hK : 3 ≤ K)
   constructor
   · refine ⟨⟨k - 2, by omega⟩, ?_⟩
     change (if k - 2 < K - 2 then k - 2 + 1 else _) = k - 1
-    rw [if_pos (by omega)]
+    rw [ite_eq_left (by omega)]
     omega
   · refine ⟨⟨2 * K - k - 3, by omega⟩, ?_⟩
     change (if 2 * K - k - 3 < K - 2 then _ else _) = n - k
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
     change n - K + 1 + (2 * K - k - 3 - (K - 2)) = n - k
     omega
 

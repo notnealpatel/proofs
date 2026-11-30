@@ -332,11 +332,11 @@ theorem main_triple (b : ℕ) (hb : 2 ≤ b) (m : ℕ) :
       rw [stateL_rec b hb b q a le_rfl ha, Nat.mod_self, hq]
       rcases lt_or_eq_of_le (Nat.succ_le_of_lt ha) with h1 | h1
       · rw [show b * q + a + 1 = b * q + (a + 1) by ring, stateR1_rec b hb q (a + 1) h1,
-          if_neg (by omega), ihB _ (by omega) h1]
+          ite_eq_right (by omega), ihB _ (by omega) h1]
         simp
       · have hab : a + 1 = b := h1
         rw [show b * q + a + 1 = b * (q + 1) + 0 by rw [Nat.add_assoc, hab]; ring,
-          stateR1_rec b hb (q + 1) 0 hb0, if_pos rfl, hab, ihC]
+          stateR1_rec b hb (q + 1) 0 hb0, ite_eq_left rfl, hab, ihC]
         simp
 
 

@@ -277,33 +277,33 @@ theorem exists_not_prime_witness (p : ℕ → ℕ) (hp : IsProfile p) (h0 : p �
         have hm : pre p i ≤ pre p (i + 1) := pre_mono p (Nat.le_succ i)
         have hp' := hpos1 (i + 1) (by omega)
         rcases lt_or_eq_of_le hi with hih | rfl
-        · rw [if_pos hi, if_pos (by omega)]
+        · rw [ite_eq_left hi, ite_eq_left (by omega)]
           nlinarith
-        · rw [if_pos le_rfl, if_neg (by omega), ← hconst (i + 1) le_rfl]
+        · rw [ite_eq_left le_rfl, ite_eq_right (by omega), ← hconst (i + 1) le_rfl]
           nlinarith)
       (by intro i hi; split_ifs <;> omega)
     obtain ⟨hs, hS⟩ := ofPrefix (fun n => if n ≤ h then c * n else c * h + 1) h
       (by simp) (by
         intro i hi
         rcases lt_or_eq_of_le hi with hih | rfl
-        · rw [if_pos hi, if_pos (by omega)]
+        · rw [ite_eq_left hi, ite_eq_left (by omega)]
           nlinarith
-        · rw [if_pos le_rfl, if_neg (by omega)]
+        · rw [ite_eq_left le_rfl, ite_eq_right (by omega)]
           omega)
       (by intro i hi; split_ifs <;> omega)
     refine ⟨_, _, hq, hr, pdvd_of_pre hs fun n => ?_, fun hd => ?_, fun hd => ?_⟩
     · rw [pre_pmul, hQ, hR, hS]
       rcases Nat.eq_zero_or_pos n with rfl | hn
       · simp
-      · rw [if_neg hn.ne']
+      · rw [ite_eq_right hn.ne']
         split_ifs with hnh
         · ring
         · rw [hconst n (by omega)]
     · obtain ⟨s, -, hpre⟩ := pre_of_pdvd hd
       have htop := hpre (h + 1)
       have hbot := hpre 1
-      rw [hconst (h + 1) le_rfl, hQ, if_neg (show h + 1 ≠ 0 by omega)] at htop
-      rw [hQ, if_neg (show (1 : ℕ) ≠ 0 by omega)] at hbot
+      rw [hconst (h + 1) le_rfl, hQ, ite_eq_right (show h + 1 ≠ 0 by omega)] at htop
+      rw [hQ, ite_eq_right (show (1 : ℕ) ≠ 0 by omega)] at hbot
       have hs1 : pre s (h + 1) = 1 := by
         have := Nat.eq_of_mul_eq_mul_left (by omega : 0 < c) (htop.trans (mul_one c).symm)
         exact this
@@ -312,7 +312,7 @@ theorem exists_not_prime_witness (p : ℕ → ℕ) (hp : IsProfile p) (h0 : p �
       omega
     · obtain ⟨s, -, hpre⟩ := pre_of_pdvd hd
       have htop := hpre (h + 1)
-      rw [hconst (h + 1) le_rfl, hR, if_neg (show ¬ h + 1 ≤ h by omega)] at htop
+      rw [hconst (h + 1) le_rfl, hR, ite_eq_right (show ¬ h + 1 ≤ h by omega)] at htop
       have hdvd : c ∣ c * h + 1 := ⟨_, htop.symm⟩
       have hc1 := Nat.le_of_dvd one_pos ((Nat.dvd_add_right (dvd_mul_right c h)).mp hdvd)
       omega
@@ -329,7 +329,7 @@ theorem pre_one (n : ℕ) : pre one n = if n = 0 then 0 else 1 := by
 
 /-- `(1)` is a profile. -/
 theorem isProfile_one : IsProfile one :=
-  ⟨⟨1, fun i hi => by simp only [one, Pi.single_apply]; exact if_neg (by omega)⟩,
+  ⟨⟨1, fun i hi => by simp only [one, Pi.single_apply]; exact ite_eq_right (by omega)⟩,
     fun i hi => absurd (by simp [one]) hi⟩
 
 /-- `(1)` is a unit. -/
@@ -347,7 +347,7 @@ theorem pIsUnit_iff (p : ℕ → ℕ) : PIsUnit p ↔ p = one := by
   split_ifs with hn
   · rw [hn, pre_zero]
   · have hn' := hpre n
-    rw [pre_one, if_neg hn] at hn'
+    rw [pre_one, ite_eq_right hn] at hn'
     exact Nat.eq_one_of_mul_eq_one_right hn'
 
 /-- A profile with `p 0 = 0` is the zero profile. -/

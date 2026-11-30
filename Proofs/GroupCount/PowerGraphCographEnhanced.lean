@@ -56,7 +56,7 @@ theorem isCyclic_closure_pair_iff (x y : G) :
       ∃ g : G, x ∈ zpowers g ∧ y ∈ zpowers g := by
   constructor
   · intro hcyc
-    obtain ⟨g, hg⟩ := (closure ({x, y} : Set G)).isCyclic_iff_exists_zpowers_eq_top.mp hcyc
+    obtain ⟨g, hg⟩ := (closure ({x, y} : Set G)).isCyclic_iff_exists_zpowers_eq.mp hcyc
     refine ⟨g, ?_, ?_⟩
     · rw [hg]; exact subset_closure (by simp)
     · rw [hg]; exact subset_closure (by simp)

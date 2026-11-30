@@ -192,7 +192,7 @@ lemma card_colourVertices_le (hG : G.IsRegularOfDegree 3) (c : TotalColouring G 
     rw [card_eq_sum_ones]
     refine sum_congr rfl (fun v hv => ?_)
     have hvj : c.vertexColour v = j := by simpa [colourVertices] using hv
-    rw [card_incident_colour hG, if_neg (hvj ▸ hij)]
+    rw [card_incident_colour hG, ite_eq_right (hvj ▸ hij)]
   rw [hlhs] at h
   rw [h, card_eq_sum_ones (c.colourEdges i)]
   exact sum_le_sum (fun e he => c.card_mem_edge_colourVertices_le (mem_filter.mp he).1 j)

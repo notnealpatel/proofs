@@ -92,10 +92,10 @@ theorem count_bind_children (j : ℕ) (s : Multiset (ℤ × ℤ)) (x y : ℤ) :
     obtain ⟨a1, a2⟩ := a
     rw [Multiset.cons_bind, Multiset.count_add, ih]
     by_cases hj : j % 2 = 0
-    · simp only [children, hj, if_true, Multiset.insert_eq_cons, Multiset.count_cons,
+    · simp only [children, hj, ite_true, Multiset.insert_eq_cons, Multiset.count_cons,
         Multiset.count_singleton, Prod.mk.injEq]
       split_ifs <;> omega
-    · simp only [children, hj, if_false, Multiset.insert_eq_cons, Multiset.count_cons,
+    · simp only [children, hj, ite_false, Multiset.insert_eq_cons, Multiset.count_cons,
         Multiset.count_singleton, Prod.mk.injEq]
       split_ifs <;> omega
 
@@ -112,11 +112,11 @@ theorem count_generation (j : ℕ) (x y : ℤ) :
     by_cases hj : j % 2 = 0
     · have h1 : (j + 1 + 1) / 2 = (j + 1) / 2 + 1 := by omega
       have h2 : (j + 1) / 2 = j / 2 := by omega
-      rw [if_pos hj, ih, ih, h1, walk, h2]
+      rw [ite_eq_left hj, ih, ih, h1, walk, h2]
       ring
     · have h1 : (j + 1 + 1) / 2 = (j + 1) / 2 := by omega
       have h2 : (j + 1) / 2 = j / 2 + 1 := by omega
-      rw [if_neg hj, ih, ih, h1, h2, walk.eq_2 y (j / 2)]
+      rw [ite_eq_right hj, ih, ih, h1, h2, walk.eq_2 y (j / 2)]
       ring
 
 /-- Support of `walk h`: `x ∈ [-h, h]` with `x ≡ h (mod 2)`. -/

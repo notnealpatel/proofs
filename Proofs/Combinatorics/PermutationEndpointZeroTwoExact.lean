@@ -507,7 +507,7 @@ theorem one_sub_F_eq_event_sum {n : ℕ} [NeZero n] (hn : 3 ≤ n) :
   have hc := PermutationSameEdgeAvoidance.card_avoidTwo_add_card_overlap
     (⟨n - 1, by omega⟩ : Fin n) (0 : Fin n) ⟨2, by omega⟩
   rw [hB, hsum] at hc
-  letI : Nonempty (FixedTwo (0 : Fin n) ⟨n - 1, by omega⟩ 0 ⟨2, by omega⟩) := by
+  let : Nonempty (FixedTwo (0 : Fin n) ⟨n - 1, by omega⟩ 0 ⟨2, by omega⟩) := by
     apply fixedTwo_nonempty
     · intro he
       have hv := congrArg Fin.val he
@@ -539,7 +539,7 @@ theorem event_fraction_of_count {n k t : ℕ} [NeZero n] (hn : 3 ≤ n)
     (eventFinset hn k).card /
         (Fintype.card (FixedTwo (0 : Fin n) ⟨n - 1, by omega⟩ 0 ⟨2, by omega⟩) : ℝ) =
       (1 / (Nat.factorial t : ℝ)) / ((n : ℝ) - 2) := by
-  letI : Nonempty (FixedTwo (0 : Fin n) ⟨n - 1, by omega⟩ 0 ⟨2, by omega⟩) := by
+  let : Nonempty (FixedTwo (0 : Fin n) ⟨n - 1, by omega⟩ 0 ⟨2, by omega⟩) := by
     apply fixedTwo_nonempty
     · intro he
       have hv := congrArg Fin.val he
@@ -575,7 +575,7 @@ theorem one_sub_F_zero_two {n : ℕ} (hn : 3 ≤ n) :
         (if Odd n then 1 / (Nat.factorial ((n - 3) / 2) : ℝ) else 0)) /
           ((n : ℝ) - 2) := by
   classical
-  letI : NeZero n := ⟨by omega⟩
+  let : NeZero n := ⟨by omega⟩
   let D : ℝ := Fintype.card
     (FixedTwo (0 : Fin n) ⟨n - 1, by omega⟩ 0 ⟨2, by omega⟩)
   let c : ℝ := 1 / (Nat.factorial ((n - 3) / 2) : ℝ)
@@ -590,14 +590,14 @@ theorem one_sub_F_zero_two {n : ℕ} (hn : 3 ≤ n) :
       omega
     by_cases hhalf : k ≤ n / 2
     · have hno : ¬ (Odd n ∧ k = n / 2 + 1) := by omega
-      simp only [hhalf, if_pos, hno, if_false, add_zero]
+      simp only [hhalf, ite_eq_left, hno, ite_false, add_zero]
       apply event_fraction_of_count hn
       rw [card_eventFinset hn hkn]
       exact card_short_event hn hk hkn (by omega)
     · by_cases hexc : Odd n ∧ k = n / 2 + 1
       · have hsize := hpar.mpr hexc
         have hfac : k - 2 = (n - 3) / 2 := by omega
-        rw [if_neg hhalf, if_pos hexc, zero_add]
+        rw [ite_eq_right hhalf, ite_eq_left hexc, zero_add]
         dsimp only [c]
         apply event_fraction_of_count hn
         rw [card_eventFinset hn hkn, ← hfac]

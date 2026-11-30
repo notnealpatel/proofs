@@ -305,7 +305,7 @@ lemma charVec_ne_zero (h2 : ∀ g : G, g + g = 0)
     · have hne : χ x ≠ 1 := by
         rw [h]
         norm_num
-      simp only [ε, hne, if_false]
+      simp only [ε, hne, ite_false]
       push_cast
       rw [h]
   have hsum : ∑ v, (charVec f χ).ofLp v = 0 := by

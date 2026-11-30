@@ -55,7 +55,7 @@ def a (n : ℕ) : ℕ := if h : 2 < n then Nat.find (exists_isMaxBase h) else 1
 smaller base maximizes. -/
 theorem a_eq_iff {n b : ℕ} (hn : 2 < n) :
     a n = b ↔ IsMaxBase n b ∧ ∀ c < b, ¬ IsMaxBase n c := by
-  rw [a, dif_pos hn, Nat.find_eq_iff]
+  rw [a, dite_eq_left hn, Nat.find_eq_iff]
 
 /-! ## Examples from the listed terms -/
 

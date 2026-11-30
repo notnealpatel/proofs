@@ -215,7 +215,7 @@ theorem pullback_sep {n : ℕ} (hn : 10 ≤ n) (c : Fin 3 → ZMod n → ℕ)
     (hclique : ∀ s u v, u ≠ v → c s u = c s v → (cyclePower n 3).Adj u v)
     (s : Fin 3) (i j : ℤ) (h4 : 4 ≤ j - i) (h6 : j - i ≤ 6) :
     c s (i : ZMod n) ≠ c s (j : ZMod n) := by
-  haveI : NeZero n := ⟨by omega⟩
+  have : NeZero n := ⟨by omega⟩
   intro heq
   obtain ⟨m, hm⟩ : ∃ m : ℕ, j - i = m := ⟨(j - i).toNat, by omega⟩
   have hd := cycDist_intCast (n := n) i j m (by omega) (by omega) hm
@@ -233,7 +233,7 @@ theorem pullback_cov {n : ℕ} (hn : 10 ≤ n) (c : Fin 3 → ZMod n → ℕ)
     (hcover : ∀ u v, (cyclePower n 3).Adj u v → ∃ s, c s u = c s v)
     (i j : ℤ) (h0 : 0 < j - i) (h3 : j - i ≤ 3) :
     ∃ s, c s (i : ZMod n) = c s (j : ZMod n) := by
-  haveI : NeZero n := ⟨by omega⟩
+  have : NeZero n := ⟨by omega⟩
   obtain ⟨m, hm⟩ : ∃ m : ℕ, j - i = m := ⟨(j - i).toNat, by omega⟩
   have hd := cycDist_intCast (n := n) i j m (by omega) (by omega) hm
   have hne : (i : ZMod n) ≠ (j : ZMod n) := by
@@ -408,7 +408,7 @@ theorem val_three {n : ℕ} (hn : 3 < n) : (3 : ZMod n).val = 3 := by
 /-- **Paper direction.**  For `4 ∣ n`, `n > 4`, the three layers of
 `stdCover` cover `C_n^3`. -/
 theorem eqCoverable_of_four_dvd {n : ℕ} (hn : 4 < n) (h4 : 4 ∣ n) : EqCoverable n 3 3 := by
-  haveI : NeZero n := ⟨by omega⟩
+  have : NeZero n := ⟨by omega⟩
   obtain ⟨q, rfl⟩ := h4
   -- linear facts about the values used by `stdCover`
   have hfacts : ∀ u v : ZMod (4 * q),

@@ -616,10 +616,10 @@ measured kernel-evaluation wall. -/
 (`isCyclic_of_prime_card`), and cyclic groups of equal order are isomorphic
 (`mulEquivOfCyclicCardEq`).  This certifies A000001 at every prime index at once. -/
 theorem gnu_prime {p : ℕ} (hp : p.Prime) : gnu p = 1 := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   refine gnu_eq_one_iff.mpr ⟨hp.one_lt.le, fun S T => ?_⟩
-  haveI : IsCyclic S.Carrier := isCyclic_of_prime_card S.natCard_carrier
-  haveI : IsCyclic T.Carrier := isCyclic_of_prime_card T.natCard_carrier
+  have : IsCyclic S.Carrier := isCyclic_of_prime_card S.natCard_carrier
+  have : IsCyclic T.Carrier := isCyclic_of_prime_card T.natCard_carrier
   exact (GroupStructure.iso_iff_nonempty_mulEquiv S T).mpr
     ⟨mulEquivOfCyclicCardEq (by rw [S.natCard_carrier, T.natCard_carrier])⟩
 
@@ -668,12 +668,12 @@ theorem gnu_four : gnu 4 = 2 := by
       rcases isCyclic_or_isKleinFour (G := S.Carrier) S.card_carrier with hc | hk
       · refine ⟨false, ?_⟩
         show (GroupStructure.cyclic 4).Iso S
-        haveI := hc
+        have := hc
         exact (GroupStructure.iso_iff_nonempty_mulEquiv _ S).mpr
           ⟨mulEquivOfCyclicCardEq (by simp)⟩
       · refine ⟨true, ?_⟩
         show GroupStructure.klein.Iso S
-        haveI := hk
+        have := hk
         exact (GroupStructure.iso_iff_nonempty_mulEquiv _ S).mpr IsKleinFour.nonempty_mulEquiv
     · intro i j hij
       cases i <;> cases j
@@ -760,8 +760,8 @@ example : Fintype.card Bool ≤ gnu 4 :=
 private theorem isEmpty_mulEquiv_zmod4_klein :
     IsEmpty (Multiplicative (ZMod 4) ≃* Multiplicative (ZMod 2 × ZMod 2)) := by
   refine ⟨fun e => ?_⟩
-  haveI : IsCyclic (Multiplicative (ZMod 4)) := inferInstance
-  haveI : IsCyclic (Multiplicative (ZMod 2 × ZMod 2)) :=
+  have : IsCyclic (Multiplicative (ZMod 4)) := inferInstance
+  have : IsCyclic (Multiplicative (ZMod 2 × ZMod 2)) :=
     isCyclic_of_surjective e.toMonoidHom e.surjective
   exact IsKleinFour.not_isCyclic this
 
@@ -771,10 +771,10 @@ example : 2 ≤ gnu 4 :=
 -- `gnu_eq_one_of_forall_mulEquiv` discharged at `n = 2`, using no `gnu` value.
 example : gnu 2 = 1 :=
   gnu_eq_one_of_forall_mulEquiv (by omega) fun G H _ _ _ _ hG hH => by
-    haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-    haveI : IsCyclic G := isCyclic_of_prime_card (p := 2)
+    have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+    have : IsCyclic G := isCyclic_of_prime_card (p := 2)
       (by rw [Nat.card_eq_fintype_card, hG])
-    haveI : IsCyclic H := isCyclic_of_prime_card (p := 2)
+    have : IsCyclic H := isCyclic_of_prime_card (p := 2)
       (by rw [Nat.card_eq_fintype_card, hH])
     exact ⟨mulEquivOfCyclicCardEq
       (by rw [Nat.card_eq_fintype_card, Nat.card_eq_fintype_card, hG, hH])⟩
@@ -790,11 +790,11 @@ example : Nonempty ((GroupStructure.cyclic 3).Carrier ≃* Multiplicative (ZMod 
 `not_injective_isoClass_prod_four` shows). It is exhibited satisfiable here at
 `i = j = 1`: the source is a subsingleton, hence every map out of it is injective. -/
 example : Function.Injective fun p : IsoClass 1 × IsoClass 1 => IsoClass.prod p.1 p.2 := by
-  haveI : Subsingleton (IsoClass 1) := Fintype.card_le_one_iff_subsingleton.mp gnu_one.le
+  have : Subsingleton (IsoClass 1) := Fintype.card_le_one_iff_subsingleton.mp gnu_one.le
   exact fun a b _ => Subsingleton.elim a b
 
 example : gnu 1 * gnu 1 ≤ gnu (1 * 1) := by
-  haveI : Subsingleton (IsoClass 1) := Fintype.card_le_one_iff_subsingleton.mp gnu_one.le
+  have : Subsingleton (IsoClass 1) := Fintype.card_le_one_iff_subsingleton.mp gnu_one.le
   exact mul_gnu_le_gnu_of_injective fun a b _ => Subsingleton.elim a b
 
 section NondegenerateWitnesses
@@ -805,10 +805,10 @@ open GroupStructure
 -- both sides equal `2`, not the collapsed `1 ≤ 1`.
 private theorem prod_iso_cancel_one_left {j : ℕ} (S : GroupStructure 1)
     {T T' : GroupStructure j} (h : (S.prod T).Iso (S.prod T')) : T.Iso T' := by
-  haveI hss : Subsingleton S.Carrier :=
+  have hss : Subsingleton S.Carrier :=
     Fintype.card_le_one_iff_subsingleton.mp (by rw [S.card_carrier])
-  haveI : Inhabited S.Carrier := ⟨1⟩
-  haveI : Unique S.Carrier := Unique.mk' S.Carrier
+  have : Inhabited S.Carrier := ⟨1⟩
+  have : Unique S.Carrier := Unique.mk' S.Carrier
   obtain ⟨k⟩ := (iso_iff_nonempty_mulEquiv _ _).mp h
   refine iso_of_mulEquiv ?_
   exact (MulEquiv.uniqueProd (N := S.Carrier) (M := T.Carrier)).symm.trans
@@ -817,7 +817,7 @@ private theorem prod_iso_cancel_one_left {j : ℕ} (S : GroupStructure 1)
 
 private theorem prod_injective_one_left (j : ℕ) :
     Function.Injective fun p : IsoClass 1 × IsoClass j => IsoClass.prod p.1 p.2 := by
-  haveI : Subsingleton (IsoClass 1) := Fintype.card_le_one_iff_subsingleton.mp gnu_one.le
+  have : Subsingleton (IsoClass 1) := Fintype.card_le_one_iff_subsingleton.mp gnu_one.le
   rintro ⟨a₁, a₂⟩ ⟨b₁, b₂⟩ h
   have hfst : a₁ = b₁ := Subsingleton.elim _ _
   subst hfst

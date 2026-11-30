@@ -188,7 +188,7 @@ theorem pderiv_coeff_succ_det (a b : Fin n) (k : ℕ) :
       · rfl
   have hoff : ∀ i j, i ≠ b → oneAddTMul (genericMatrix R n) i j = N₀ i j := by
     intro i j hi
-    rw [hN₀_apply, if_neg (fun h => hi (Prod.mk.inj h).1)]
+    rw [hN₀_apply, ite_eq_right (fun h => hi (Prod.mk.inj h).1)]
     simp only [oneAddTMul, genericMatrix, Matrix.add_apply, Matrix.smul_apply,
       Matrix.map_apply, Matrix.of_apply, smul_eq_mul]
   have hdecomp : oneAddTMul (genericMatrix R n) = N₀.updateRow b

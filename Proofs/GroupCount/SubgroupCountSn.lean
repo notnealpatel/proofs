@@ -181,7 +181,7 @@ definition of `numSubgroupsSymm` uses `SetLike.instFintype` — propositionally 
 instance, but not one that unifies. -/
 theorem numSubgroupsSymm_of_le_one {n : ℕ} (hn : n ≤ 1) : numSubgroupsSymm n = 1 := by
   rw [numSubgroupsSymm, Fintype.card_eq_one_iff]
-  haveI : Subsingleton (Equiv.Perm (Fin n)) := by
+  have : Subsingleton (Equiv.Perm (Fin n)) := by
     refine Fintype.card_le_one_iff_subsingleton.mp ?_
     rw [Fintype.card_perm, Fintype.card_fin]
     interval_cases n <;> decide
@@ -193,8 +193,8 @@ theorem card_subgroup_of_card_eq_two {G : Type*} [Group G] [Fintype G] [Fintype 
     (h : Fintype.card G = 2) : Fintype.card (Subgroup G) = 2 := by
   classical
   have hnat : Nat.card G = 2 := by rw [Nat.card_eq_fintype_card, h]
-  haveI : Nontrivial G := Fintype.one_lt_card_iff_nontrivial.mp (by omega)
-  haveI : IsSimpleOrder (Subgroup G) := by
+  have : Nontrivial G := Fintype.one_lt_card_iff_nontrivial.mp (by omega)
+  have : IsSimpleOrder (Subgroup G) := by
     refine ⟨fun H => ?_⟩
     have hdvd : Nat.card H ∣ 2 := hnat ▸ H.card_subgroup_dvd_card
     rcases Nat.prime_two.eq_one_or_self_of_dvd _ hdvd with h1 | h2

@@ -117,11 +117,11 @@ theorem patternWeight_path_tendsto {k : ℕ} (σ : Equiv.Perm (Fin k))
       atTop (𝓝 (bernsteinPatternWeight σ x y)) := by
   by_cases hk : 0 < k
   · simpa only [PermutationFiniteIidEndpointLaw.patternWeight, bernsteinPatternWeight,
-      dif_pos hk] using
+      dite_eq_left hk] using
       (anchorWeight_path_tendsto (σ ⟨0, hk⟩) a x ha).mul
         (anchorWeight_path_tendsto (σ ⟨k - 1, by omega⟩) b y hb)
   · simpa only [PermutationFiniteIidEndpointLaw.patternWeight, bernsteinPatternWeight,
-      dif_neg hk] using (tendsto_const_nhds : Tendsto (fun _ : ℕ => (0 : ℝ)) atTop (𝓝 0))
+      dite_eq_right hk] using (tendsto_const_nhds : Tendsto (fun _ : ℕ => (0 : ℝ)) atTop (𝓝 0))
 
 /-- Finite iid avoiding-pattern sums converge to the global Bernstein polynomial. -/
 theorem patternSum_path_tendsto (K : ℕ) (a b : (j : ℕ) → Fin (j + 2)) (x y : ℝ)

@@ -122,7 +122,7 @@ theorem exists_valuationSubring_natCast_mem_maximalIdeal {L : Type*} [Field L] [
     rw [Ne, Ideal.span_singleton_eq_top]
     exact natCast_prime_not_isUnit_bot hp
   obtain ⟨M, hM, hIM⟩ := Ideal.exists_le_maximal _ hI
-  haveI : M.IsPrime := hM.isPrime
+  have : M.IsPrime := hM.isPrime
   let A1 : LocalSubring L := LocalSubring.ofPrime A0 M
   obtain ⟨B, hB⟩ := A1.exists_le_valuationSubring
   obtain ⟨hle, hloc⟩ := LocalSubring.le_def.mp hB
@@ -147,7 +147,7 @@ theorem exists_mem_ne_zero_forall_div_mem {L : Type*} [Field L] (B : ValuationSu
   have hδ0 : δ ≠ 0 := by
     intro h
     have hle := hmax x hx
-    rw [h, map_zero, le_zero_iff, Valuation.zero_iff] at hle
+    rw [h, map_zero, nonpos_iff_eq_zero, Valuation.zero_iff] at hle
     exact hx0 hle
   refine ⟨δ, hδ, hδ0, fun y hy => ?_⟩
   rw [← B.valuation_le_one_iff, map_div₀]
@@ -218,7 +218,7 @@ theorem eq_of_mem_of_taylor_coeff_eq_zero {L : Type*} [Field L] [CharZero L] {p 
   let γ : L → B := fun x => if hx : (x - x0) / (b - x0) ∈ B then ⟨_, hx⟩ else 0
   have hγ : ∀ x ∈ s, ((γ x : B) : L) = (x - x0) / (b - x0) := by
     intro x hx
-    simp only [γ, dif_pos (hγmem x hx)]
+    simp only [γ, dite_eq_left (hγmem x hx)]
   have hγ0 : γ x0 = 0 := by
     apply Subtype.ext
     rw [hγ x0 hx0, sub_self, zero_div]

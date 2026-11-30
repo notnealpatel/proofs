@@ -104,30 +104,30 @@ def actualSampleFiberEquiv {m n : ℕ} [NeZero n] (hm : 2 ≤ m) (hn : 2*m ≤ n
       · have he : selectedPosition hm hn q hq i = 0 := by
           apply Fin.ext
           change (if i.val = 0 then 0 else _) = (0 : Fin n).val
-          rw [if_pos h0]
+          rw [ite_eq_left h0]
           rfl
         rw [he]
         change π.val.val 0 = (if h : i.val = 0 then a else _)
-        rw [dif_pos h0]
+        rw [dite_eq_left h0]
         exact π.val.property.1
       · by_cases h1 : i.val = 1
         · have he : selectedPosition hm hn q hq i = q := by
             apply Fin.ext
             change (if i.val = 0 then 0 else if i.val = 1 then q.val else _) = q.val
-            rw [if_neg h0, if_pos h1]
+            rw [ite_eq_right h0, ite_eq_left h1]
           rw [he]
           change π.val.val q = (if h : i.val = 0 then a else if h : i.val = 1 then b else _)
-          rw [dif_neg h0, dif_pos h1]
+          rw [dite_eq_right h0, dite_eq_left h1]
           exact π.val.property.2
         · have he : selectedPosition hm hn q hq i = freePosition hm hn ⟨i.val-2, by omega⟩ := by
             apply Fin.ext
             change (if i.val = 0 then 0 else if i.val = 1 then q.val else _) = _
-            rw [if_neg h0, if_neg h1]
+            rw [ite_eq_right h0, ite_eq_right h1]
             rfl
           rw [he]
           change π.val.val (freePosition hm hn ⟨i.val-2, by omega⟩) =
             (if h : i.val = 0 then a else if h : i.val = 1 then b else _)
-          rw [dif_neg h0, dif_neg h1]
+          rw [dite_eq_right h0, dite_eq_right h1]
           exact congrFun π.property ⟨i.val-2, by omega⟩⟩
   let backward (π : {π : Equiv.Perm (Fin n) // ∀ i,
       π (selectedPosition hm hn q hq i) = selectedLabel a b hab z hz i}) :
@@ -142,7 +142,7 @@ def actualSampleFiberEquiv {m n : ℕ} [NeZero n] (hm : 2 ≤ m) (hn : 2*m ≤ n
         if i.val+2-2 < m-1 then i.val+2-2+1 else n-m+(i.val+2-2-(m-1)), _⟩ =
         (if h : i.val+2=0 then a else if h : i.val+2=1 then b else z ⟨i.val+2-2, _⟩) at hi
       simp only [show i.val+2 ≠ 0 by omega, show i.val+2 ≠ 1 by omega,
-        if_false, dite_false, Nat.add_sub_cancel] at hi
+        ite_false, dite_false, Nat.add_sub_cancel] at hi
       calc
         π.val (freePosition hm hn i) = π.val ⟨if i.val < m-1 then i.val+1 else
             n-m+(i.val-(m-1)), by split_ifs <;> omega⟩ := by
@@ -192,7 +192,7 @@ theorem actualSample_words {m n : ℕ} [NeZero n] (hm : 2 ≤ m) (hn : 2*m ≤ n
       congr 1
       apply Fin.ext
       change (if i.val-1 < m-1 then i.val-1+1 else _) = i.val
-      rw [if_pos (by omega)]
+      rw [ite_eq_left (by omega)]
       omega
   · funext i
     dsimp [sampledRight]
@@ -206,7 +206,7 @@ theorem actualSample_words {m n : ℕ} [NeZero n] (hm : 2 ≤ m) (hn : 2*m ≤ n
       congr 1
       apply Fin.ext
       change (if m-1+i.val < m-1 then _ else n-m+(m-1+i.val-(m-1))) = i.val+(n-m)
-      rw [if_neg (by omega)]
+      rw [ite_eq_right (by omega)]
       omega
 
 /-- Sample avoidance of an actual restriction is actual short avoidance. -/
@@ -266,7 +266,7 @@ theorem actual_good_sample_identity_repaired {m n : ℕ} [NeZero n]
     Finset.mem_filter.mpr ⟨Finset.mem_univ _, actualSample_good hm hn q a b hq π⟩⟩
   refine ⟨hG, ?_⟩
   have htotal := card_actualSample_event hm hn q a b hq hab (fun _ => True)
-  simp only [and_true, Finset.filter_const, Finset.card_univ, if_true] at htotal
+  simp only [and_true, Finset.filter_const, Finset.card_univ, ite_true] at htotal
   have hevent := card_actualSample_event hm hn q a b hq hab
     (SampleAvoid (by omega : 0 < m) a b)
   have hsource : Finset.univ.filter (fun π =>

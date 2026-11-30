@@ -53,7 +53,7 @@ theorem mem_iff_orderOf_dvd_card (H : Subgroup G) (x : G) :
     x ∈ H ↔ orderOf x ∣ Nat.card H := by
   refine ⟨fun hx => H.orderOf_dvd_natCard hx, fun hdvd => ?_⟩
   classical
-  haveI : Fintype G := Fintype.ofFinite G
+  have : Fintype G := Fintype.ofFinite G
   set d := Nat.card H with hd
   have hd0 : 0 < d := Nat.card_pos
   by_contra hxH
@@ -172,7 +172,7 @@ theorem exists_forall_notMem_of_distrib (H : Subgroup G)
         intro hle
         rw [sup_eq_left.mpr hle] at htop
         exact hM.1.1 htop
-      obtain ⟨a, haN, haM⟩ := SetLike.not_le_iff_exists.mp hnle
+      obtain ⟨a, haN, haM⟩ := IsConcreteLE.not_le_iff_exists.mp hnle
       refine ⟨a * b, fun N hN => ?_⟩
       rcases Finset.mem_insert.mp hN with rfl | hNs
       · intro hab
@@ -198,9 +198,9 @@ theorem exists_sup_zpowers_eq_top_of_distrib [Finite G] (H : Subgroup G)
     (hd : ∀ A B C : Subgroup G, H ≤ A → H ≤ B → H ≤ C → A ⊔ (B ⊓ C) = (A ⊔ B) ⊓ (A ⊔ C)) :
     ∃ g : G, H ⊔ zpowers g = ⊤ := by
   classical
-  haveI : Finite (Subgroup G) :=
+  have : Finite (Subgroup G) :=
     Finite.of_injective (fun K : Subgroup G => (K : Set G)) SetLike.coe_injective
-  haveI : Fintype (Subgroup G) := Fintype.ofFinite _
+  have : Fintype (Subgroup G) := Fintype.ofFinite _
   let s : Finset (Subgroup G) := Finset.univ.filter fun M => IsCoatom M ∧ H ≤ M
   obtain ⟨g, hg⟩ := exists_forall_notMem_of_distrib H hd s
     (fun M hM => (Finset.mem_filter.mp hM).2)

@@ -95,14 +95,14 @@ lemma IsHomogeneous.eq_sum_C_mul_X {L : MvPolynomial (Fin n) k}
   · obtain ⟨i, rfl⟩ := exists_single_of_degree_eq_one hm
     rw [Finset.sum_eq_single i
       (fun j _ hj => by
-        rw [if_neg (fun hEq => hj (by
+        rw [ite_eq_right (fun hEq => hj (by
           have := Finsupp.single_left_injective (α := Fin n) one_ne_zero hEq
           exact this)), mul_zero])
       (fun h => absurd (Finset.mem_univ i) h)]
-    rw [if_pos rfl, mul_one]
+    rw [ite_eq_left rfl, mul_one]
   · rw [hL.coeff_eq_zero hm]
     refine (Finset.sum_eq_zero fun j _ => ?_).symm
-    rw [if_neg, mul_zero]
+    rw [ite_eq_right, mul_zero]
     intro hEq
     exact hm (by rw [← hEq, Finsupp.degree_single])
 

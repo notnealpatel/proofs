@@ -148,7 +148,7 @@ independent set `Q` from which every vertex is reachable by a directed path of
 length at most two.  Cited in arXiv:2610.23487, Section 1, as [CL]. -/
 theorem exists_isQuasiKernel [Finite V] (G : Digraph V) : ∃ Q, IsQuasiKernel G Q := by
   classical
-  letI : Fintype V := Fintype.ofFinite V
+  let : Fintype V := Fintype.ofFinite V
   obtain ⟨Q, -, hind, hreach⟩ := exists_relQuasiKernel G (Finset.univ : Finset V)
   refine ⟨Q, hind, fun z => ?_⟩
   rcases hreach z (Finset.mem_univ z) with h | h | ⟨q, hq, w, -, h₁, h₂⟩

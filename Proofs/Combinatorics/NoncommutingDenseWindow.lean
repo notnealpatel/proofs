@@ -56,7 +56,7 @@ theorem overlapWindow_geometry (u v t : ℤ) (_hu : 1 ≤ u) (hv : 1 ≤ v)
       overlapWindow u v t ⊆ Finset.Icc 0 (max u v - 1) := by
   by_cases hp : u ≤ t ∧ t < v
   · have hs : ¬(u ≤ t ∧ v ≤ t) := by omega
-    simp only [overlapWindow, overlapMark, if_pos hp, if_neg hs]
+    simp only [overlapWindow, overlapMark, ite_eq_left hp, ite_eq_right hs]
     constructor
     · intro x hx
       simp only [overlap, Finset.mem_inter, Finset.mem_Icc] at hx ⊢
@@ -67,7 +67,7 @@ theorem overlapWindow_geometry (u v t : ℤ) (_hu : 1 ≤ u) (hv : 1 ≤ v)
       · intro x hx
         simp only [Finset.mem_Icc] at hx ⊢
         omega
-  · simp only [overlapWindow, if_neg hp]
+  · simp only [overlapWindow, ite_eq_right hp]
     refine ⟨Finset.Subset.refl _, ?_, ?_⟩
     · simp only [overlapMark]
       split_ifs <;> simp only [overlap, Finset.mem_inter, Finset.mem_Icc] <;> omega
@@ -93,7 +93,7 @@ theorem overlapWindow_card_le (u v t : ℤ) (κ : ℝ) (hu : 1 ≤ u)
     (hκ : 1 ≤ κ) (hvu : (v : ℝ) ≤ κ * (u : ℝ)) :
     ((overlapWindow u v t).card : ℝ) ≤ κ * (overlap u v t).card := by
   by_cases hp : u ≤ t ∧ t < v
-  · rw [overlapWindow, if_pos hp, Int.card_Icc,
+  · rw [overlapWindow, ite_eq_left hp, Int.card_Icc,
       overlap_card_of_plateau u v t hu hp.1 hp.2]
     have htn : 0 ≤ t + 1 - 0 := by omega
     have hun : 0 ≤ u := by omega
@@ -105,7 +105,7 @@ theorem overlapWindow_card_le (u v t : ℤ) (κ : ℝ) (hu : 1 ≤ u)
     have htv : (t : ℝ) + 1 ≤ (v : ℝ) := by exact_mod_cast (show t + 1 ≤ v by omega)
     push_cast
     linarith
-  · rw [overlapWindow, if_neg hp]
+  · rw [overlapWindow, ite_eq_right hp]
     exact le_mul_of_one_le_left (Nat.cast_nonneg _) hκ
 
 /-- A marked point has only the two possible source parameters `q` and
@@ -128,7 +128,7 @@ theorem card_overlapMark_fiber_le_two (u v q : ℤ) (T : Finset ℤ) :
 theorem overlapWindow_eq_overlap_of_eq_sides (u t : ℤ) :
     overlapWindow u u t = overlap u u t := by
   have hp : ¬(u ≤ t ∧ t < u) := by omega
-  simp only [overlapWindow, if_neg hp]
+  simp only [overlapWindow, ite_eq_right hp]
 
 example : 1 ≤ (2 : ℤ) ∧ 1 ≤ (4 : ℤ) ∧ 0 ≤ (2 : ℤ) ∧
     (2 : ℤ) ≤ 2 + 4 - 2 ∧ (1 : ℝ) ≤ 2 ∧ (4 : ℝ) ≤ 2 * (2 : ℝ) := by norm_num

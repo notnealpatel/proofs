@@ -219,7 +219,7 @@ theorem valleyHeights_replicate_D_append_U (x b : ℕ) (hb : 1 ≤ b) (t : List 
     · obtain ⟨c, rfl⟩ : ∃ c, b = c + 1 := ⟨b - 1, by omega⟩
       rw [replicate_succ, cons_append, valleyHeights.eq_3, ih (x - 1) hb']
       simp only [replicate_succ, cons_append, head?_cons, Option.some.injEq, reduceCtorEq,
-        if_false]
+        ite_false]
       rw [show x - 1 - (c + 1) = x - (c + 1 + 1) by omega]
 
 open List in

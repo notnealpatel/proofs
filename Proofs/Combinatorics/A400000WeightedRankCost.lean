@@ -86,7 +86,7 @@ theorem weighted_rank_cost (q : ℕ) (B : ℤ) (hB : (q : ℤ) ≤ B)
     simp [a, hp, hu]
   have ha_inj : ∀ ⦃p r⦄, p < q → r < q → a p = a r → p = r := by
     intro p r hp hr h
-    simp only [a, dif_pos hp, dif_pos hr] at h
+    simp only [a, dite_eq_left hp, dite_eq_left hr] at h
     exact congrArg Fin.val (hinj h)
   have hprefix : ∀ n, n ≤ q →
       (n : ℤ) * ((n : ℤ) + 1) ≤

@@ -304,7 +304,7 @@ theorem det_fromBlocks_submatrix_mem {κ ρ ρ' : Type*} (A : Matrix κ κ R)
       have hcount : (Finset.univ.filter fun i => (f (i0.succAbove i)).isLeft).card + 1 =
           (Finset.univ.filter fun i => (f i).isLeft).card := by
         rw [Finset.card_filter, Finset.card_filter, Fin.sum_univ_succAbove _ i0, hi0]
-        simp only [if_true]
+        simp only [ite_true]
         ring
       rw [Matrix.det_succ_row _ i0]
       refine Ideal.sum_mem _ fun c _ => Ideal.mul_mem_left _ _ ?_

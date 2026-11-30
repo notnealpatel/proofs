@@ -284,8 +284,8 @@ theorem exists_sylow_forall_mul {p : ℕ} [hp : Fact p.Prime] [Finite G] {A B : 
     rw [card_map_of_injective A.subtype_injective, Sylow.card_eq_multiplicity]
   have hB0card : Nat.card B0 = p ^ (Nat.card B).factorization p := by
     rw [card_map_of_injective B.subtype_injective, Sylow.card_eq_multiplicity]
-  obtain ⟨P1, hP1⟩ := IsPGroup.exists_le_sylow (SA.isPGroup'.map A.subtype)
-  obtain ⟨P2, hP2⟩ := IsPGroup.exists_le_sylow (SB.isPGroup'.map B.subtype)
+  obtain ⟨P1, hP1⟩ := IsPGroup.exists_le_sylow (SA.isPGroup.map A.subtype)
+  obtain ⟨P2, hP2⟩ := IsPGroup.exists_le_sylow (SB.isPGroup.map B.subtype)
   obtain ⟨c, hc⟩ := MulAction.exists_smul_eq G P1 P2
   obtain ⟨b, hb, a, ha, rfl⟩ := hBA c
   refine ⟨a • P1, ?_⟩
@@ -318,7 +318,7 @@ theorem exists_sylow_forall_mul {p : ℕ} [hp : Fact p.Prime] [Finite G] {A B : 
   set X : Subgroup G := A ⊓ (P : Subgroup G) with hXdef
   set Y : Subgroup G := B ⊓ (P : Subgroup G) with hYdef
   have hXY : Nat.card (Y ⊓ X : Subgroup G) ≤ p ^ (Nat.card (B ⊓ A : Subgroup G)).factorization p :=
-    card_le_of_isPGroup_of_le (P.isPGroup'.to_le (inf_le_right.trans inf_le_right))
+    card_le_of_isPGroup_of_le (P.isPGroup.to_le (inf_le_right.trans inf_le_right))
       (inf_le_inf inf_le_left inf_le_left)
   have hPcard := Sylow.card_eq_multiplicity P
   -- valuation identity from `|B ⊓ A| * |G| = |A| * |B|`
@@ -373,12 +373,12 @@ theorem prime_pow_dvd_card_or_of_orderOf_eq {p : ℕ} [hp : Fact p.Prime] [Finit
     obtain ⟨a, ⟨haA, haP⟩, b, ⟨hbB, hbP⟩, hab⟩ := hP y y.2
     exact ⟨⟨a, haP⟩, by simpa [mem_subgroupOf] using haA, ⟨b, hbP⟩,
       by simpa [mem_subgroupOf] using hbB, Subtype.ext hab⟩
-  have hle := orderOf_le_max_of_isPGroup P.isPGroup' hfac ⟨g₁, hg₁P⟩
+  have hle := orderOf_le_max_of_isPGroup P.isPGroup hfac ⟨g₁, hg₁P⟩
   rw [orderOf_mk, hord] at hle
   -- the factor orders are powers of `p` dividing `|A|` and `|B|`
   have hcardX : ∀ C : Subgroup G, ∃ n, Nat.card (C.subgroupOf P) = p ^ n ∧ p ^ n ∣ Nat.card C := by
     intro C
-    obtain ⟨n, hn⟩ := IsPGroup.iff_card.mp (P.isPGroup'.to_subgroup (C.subgroupOf P))
+    obtain ⟨n, hn⟩ := IsPGroup.iff_card.mp (P.isPGroup.to_subgroup (C.subgroupOf P))
     refine ⟨n, hn, ?_⟩
     rw [← hn, ← card_map_of_injective (P : Subgroup G).subtype_injective, subgroupOf_map_subtype]
     exact card_dvd_of_le inf_le_left
@@ -399,7 +399,7 @@ theorem exponent_dvd_lcm_card_of_forall_mul [Finite G] (A B : Subgroup G)
   intro g
   rw [Nat.dvd_iff_prime_pow_dvd_dvd]
   intro p k hp hpk
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have hord : orderOf (g ^ (orderOf g / p ^ k)) = p ^ k :=
     orderOf_pow_orderOf_div (orderOf_pos g).ne' hpk
   rcases prime_pow_dvd_card_or_of_orderOf_eq hAB hord with h | h

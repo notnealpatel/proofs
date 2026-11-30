@@ -35,7 +35,7 @@ example : A 2 2 = 0 := by simp [A]
 example (n a : ℕ) (h : 1 ≤ n ∧ a < n) :
     A n a = (Nat.card {π : FixedFirst (⟨0, by omega⟩ : Fin n) ⟨a, h.2⟩ // FullAvoid π.val} : ℝ) /
       Nat.card (FixedFirst (⟨0, by omega⟩ : Fin n) ⟨a, h.2⟩) := by
-  simp only [A, dif_pos h]
+  simp only [A, dite_eq_left h]
 
 private theorem event_le {X : Type*} [Finite X] (P Q : X → Prop)
     (h : ∀ x, P x → Q x) : Nat.card {x // P x} ≤ Nat.card {x // Q x} :=
@@ -46,7 +46,7 @@ private theorem event_le {X : Type*} [Finite X] (P Q : X → Prop)
 theorem A_mem (n a : ℕ) : A n a ∈ Set.Icc (0 : ℝ) 1 := by
   classical
   by_cases h : 1 ≤ n ∧ a < n
-  · rw [A, dif_pos h]
+  · rw [A, dite_eq_left h]
     let X := FixedFirst (⟨0, by omega⟩ : Fin n) ⟨a, h.2⟩
     have hp : (0 : ℝ) < Nat.card X := by
       exact_mod_cast (Nat.card_pos_iff.mpr ⟨fixedFirst_nonempty _ _, inferInstance⟩ : 0 < Nat.card X)
@@ -96,7 +96,7 @@ private theorem sandwich (K n : ℕ) (hK : 4 ≤ K) (hn : 2 * K - 2 ≤ n)
     exact_mod_cast (Nat.card_pos_iff.mpr ⟨fixedFirst_nonempty _ _, inferInstance⟩ : 0 < Nat.card X)
   have hr₁ : (Nat.card {π // P π} : ℝ) ≤ Nat.card {π // Q π} := by exact_mod_cast hc₁
   have hr₂ : (Nat.card {π // Q π} : ℝ) ≤ Nat.card {π // P π} + Nat.card {π // D π} := by exact_mod_cast hc₂
-  rw [A, dif_pos (show 1 ≤ n ∧ m.val < n from ⟨by omega, m.isLt⟩)]
+  rw [A, dite_eq_left (show 1 ≤ n ∧ m.val < n from ⟨by omega, m.isLt⟩)]
   change |(Nat.card {π // P π} : ℝ) / Nat.card X - (Nat.card {π // Q π} : ℝ) / Nat.card X| ≤ _
   rw [← sub_div, abs_div, abs_of_pos hp, abs_of_nonpos (by linarith : (Nat.card {π // P π} : ℝ) - Nat.card {π // Q π} ≤ 0)]
   apply le_trans _ ht
@@ -195,7 +195,7 @@ private theorem full_le_short (K n : ℕ) (hK : 4 ≤ K) (hn : 2 * K - 2 ≤ n)
     A n m.val ≤
       (Nat.card {π : FixedFirst (⟨0, by omega⟩ : Fin n) m // ShortAvoid K π.val} : ℝ) /
         Nat.card (FixedFirst (⟨0, by omega⟩ : Fin n) m) := by
-  rw [A, dif_pos (show 1 ≤ n ∧ m.val < n from ⟨by omega, m.isLt⟩)]
+  rw [A, dite_eq_left (show 1 ≤ n ∧ m.val < n from ⟨by omega, m.isLt⟩)]
   apply div_le_div_of_nonneg_right _ (by positivity)
   exact_mod_cast event_le (fun π : FixedFirst (⟨0, by omega⟩ : Fin n) m => FullAvoid π.val)
     (fun π => ShortAvoid K π.val)

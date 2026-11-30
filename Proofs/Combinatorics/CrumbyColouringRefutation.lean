@@ -95,7 +95,7 @@ def HasK4Minor {V : Type*} (G : SimpleGraph V) : Prop :=
 /-- `K4` has a `K4` minor (singleton branch sets). -/
 example : HasK4Minor (⊤ : SimpleGraph (Fin 4)) := by
   refine ⟨fun i => {i}, fun i => ?_, fun i j hij => ?_, fun i j hij => ⟨i, rfl, j, rfl, hij⟩⟩
-  · haveI : Nonempty ({i} : Set (Fin 4)) := ⟨⟨i, rfl⟩⟩
+  · have : Nonempty ({i} : Set (Fin 4)) := ⟨⟨i, rfl⟩⟩
     exact ⟨fun a b => Subsingleton.elim a b ▸ SimpleGraph.Reachable.refl a⟩
   · exact Set.disjoint_singleton.2 hij
 
@@ -186,8 +186,8 @@ theorem hasK4Minor_of_elim {G G' : SimpleGraph V} (v : V)
       by_cases ha : a.1 = v
       · have hb : b.1 ≠ v := fun hb => hab'.ne (ha.trans hb.symm)
         have hva : v ∈ B i := ha ▸ a.2
-        have hfa : f a = ⟨d i, hdS⟩ := dif_pos ha
-        have hfb : f b = ⟨b.1, b.2, fun h' => hb h'⟩ := dif_neg hb
+        have hfa : f a = ⟨d i, hdS⟩ := dite_eq_left ha
+        have hfb : f b = ⟨b.1, b.2, fun h' => hb h'⟩ := dite_eq_right hb
         rw [hfa, hfb]
         by_cases hdb : d i = b.1
         · have : (⟨d i, hdS⟩ : S') = ⟨b.1, b.2, fun h' => hb h'⟩ := Subtype.ext hdb
@@ -196,26 +196,26 @@ theorem hasK4Minor_of_elim {G G' : SimpleGraph V} (v : V)
             (h2 (d i) b.1 (hdadj i hva) (ha ▸ hab') hdb)
       · by_cases hb : b.1 = v
         · have hvb : v ∈ B i := hb ▸ b.2
-          have hfa : f a = ⟨a.1, a.2, fun h' => ha h'⟩ := dif_neg ha
-          have hfb : f b = ⟨d i, hdS⟩ := dif_pos hb
+          have hfa : f a = ⟨a.1, a.2, fun h' => ha h'⟩ := dite_eq_right ha
+          have hfb : f b = ⟨d i, hdS⟩ := dite_eq_left hb
           rw [hfa, hfb]
           by_cases had : a.1 = d i
           · have : (⟨a.1, a.2, fun h' => ha h'⟩ : S') = ⟨d i, hdS⟩ := Subtype.ext had
             rw [this]
           · exact Relation.ReflTransGen.single
               (h2 a.1 (d i) (hb ▸ hab'.symm) (hdadj i hvb) had)
-        · have hfa : f a = ⟨a.1, a.2, fun h' => ha h'⟩ := dif_neg ha
-          have hfb : f b = ⟨b.1, b.2, fun h' => hb h'⟩ := dif_neg hb
+        · have hfa : f a = ⟨a.1, a.2, fun h' => ha h'⟩ := dite_eq_right ha
+          have hfb : f b = ⟨b.1, b.2, fun h' => hb h'⟩ := dite_eq_right hb
           rw [hfa, hfb]
           exact Relation.ReflTransGen.single (h1 a.1 b.1 ha hb hab')
-    haveI : Nonempty S' := ⟨⟨d i, hdS⟩⟩
+    have : Nonempty S' := ⟨⟨d i, hdS⟩⟩
     refine ⟨fun x y => ?_⟩
     have hxy := (SimpleGraph.reachable_iff_reflTransGen _ _).1
       ((hconn i).preconnected ⟨x.1, x.2.1⟩ ⟨y.1, y.2.1⟩)
     have hlift : Relation.ReflTransGen (G'.induce S').Adj (f ⟨x.1, x.2.1⟩) (f ⟨y.1, y.2.1⟩) :=
       Relation.ReflTransGen.lift' f hedge _ _ hxy
-    have hfx : f ⟨x.1, x.2.1⟩ = x := dif_neg fun h' => x.2.2 h'
-    have hfy : f ⟨y.1, y.2.1⟩ = y := dif_neg fun h' => y.2.2 h'
+    have hfx : f ⟨x.1, x.2.1⟩ = x := dite_eq_right fun h' => x.2.2 h'
+    have hfy : f ⟨y.1, y.2.1⟩ = y := dite_eq_right fun h' => y.2.2 h'
     rw [hfx, hfy] at hlift
     exact (SimpleGraph.reachable_iff_reflTransGen _ _).2 hlift
   · exact (hdisj hij).mono Set.sdiff_subset Set.sdiff_subset

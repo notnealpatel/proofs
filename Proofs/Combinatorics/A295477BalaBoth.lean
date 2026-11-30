@@ -114,11 +114,11 @@ theorem card_dvd_add_succ (a L q : ℕ) :
     have hsucc := Nat.succ_div (a := a + L) (b := q)
     rw [show a + (L + 1) = a + L + 1 by ring]
     by_cases hd : q ∣ a + L + 1
-    · rw [if_pos hd, card_insert_of_notMem (by simp), ih]
-      rw [if_pos hd] at hsucc
+    · rw [ite_eq_left hd, card_insert_of_notMem (by simp), ih]
+      rw [ite_eq_left hd] at hsucc
       omega
-    · rw [if_neg hd, ih]
-      rw [if_neg hd] at hsucc
+    · rw [ite_eq_right hd, ih]
+      rw [ite_eq_right hd] at hsucc
       omega
 
 /-- A lift of `n / d` modulo `q`: for `q` coprime to `d > 0`, there are `ñ, t` with
@@ -178,7 +178,7 @@ theorem half_odd_dvd (n : ℕ) (hn : ¬ 2 ∣ n) :
       · subst hp2
         rw [card_eq_zero_of_dvd n 2 (2 * n) 2 k hk dvd_rfl hn, add_zero]
         calc 6 * n / 2 ^ k + 4 * n / 2 ^ k ≤ (6 * n + 4 * n) / 2 ^ k :=
-              Nat.add_div_le_add_div _ _ _
+              Nat.div_add_div_le_add_div
           _ ≤ 12 * n / 2 ^ k := Nat.div_le_div_right (by omega)
       · set q := p ^ k with hqdef
         have hq : 0 < q := pow_pos hp.pos k
@@ -213,7 +213,7 @@ theorem quarter_odd_dvd (n : ℕ) (hn : ¬ 2 ∣ n) :
       · subst hp2
         rw [card_eq_zero_of_dvd n 4 n 2 k hk (by norm_num) hn, add_zero]
         calc 3 * n / 2 ^ k + 2 * n / 2 ^ k ≤ (3 * n + 2 * n) / 2 ^ k :=
-              Nat.add_div_le_add_div _ _ _
+              Nat.div_add_div_le_add_div
           _ ≤ 6 * n / 2 ^ k := Nat.div_le_div_right (by omega)
       · set q := p ^ k with hqdef
         have hq : 0 < q := pow_pos hp.pos k

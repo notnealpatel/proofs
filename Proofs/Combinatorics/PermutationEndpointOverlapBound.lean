@@ -133,7 +133,7 @@ theorem eventTwo_fraction_le {n : ℕ} [NeZero n] (k : ℕ)
     have hv := congrArg Fin.val he
     change 0 = q.val at hv
     omega
-  letI : Nonempty (FixedTwo (0 : Fin n) q m l) :=
+  let : Nonempty (FixedTwo (0 : Fin n) q m l) :=
     fixedTwo_nonempty 0 q m l hpq hml
   have hF : (0 : ℝ) < Fintype.card (FixedTwo (0 : Fin n) q m l) := by
     exact_mod_cast (Fintype.card_pos : 0 < Fintype.card (FixedTwo (0 : Fin n) q m l))

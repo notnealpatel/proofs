@@ -396,7 +396,7 @@ theorem IsLabelledAHC.exists_isAltHamCycle [Fintype α] {C : List (α × Bool)}
       rw [hD i hi, getElem_append_right (by omega)] at this
       simpa only [getElem_singleton] using this
     have hrot : e (finRotate _ i) = c₀ := by
-      rw [he _ 0 h0 (by rw [val_finRotate, if_pos hlast]), hc₀]
+      rw [he _ 0 h0 (by rw [val_finRotate, ite_eq_left hlast]), hc₀]
     rcases hstep with ⟨-, h2, -⟩ | ⟨h1, -, hlt⟩
     · simp at h2
     · rw [h1] at hli
@@ -407,7 +407,7 @@ theorem IsLabelledAHC.exists_isAltHamCycle [Fintype α] {C : List (α × Bool)}
   · have hi1 : (i : ℕ) + 1 < C.length := by have := i.2; omega
     have hstep : AltStep C[(i : ℕ)] C[(i : ℕ) + 1] := hch.left_of_append.getElem i hi1
     have hrot : e (finRotate _ i) = C[(i : ℕ) + 1].1 :=
-      he _ _ hi1 (by rw [val_finRotate, if_neg hlast])
+      he _ _ hi1 (by rw [val_finRotate, ite_eq_right hlast])
     rw [hrot, hxi]
     rcases hstep with ⟨h1, -, hlt⟩ | ⟨h1, -, hlt⟩
     · rw [h1] at hli

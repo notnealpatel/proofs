@@ -234,13 +234,13 @@ theorem length_word_next_three (s : Bool × List Blk) :
   · simp only [Function.iterate_succ_apply', Function.iterate_zero_apply, next,
       List.flatMap_append, length_word, wt_append] at h3 ⊢
     have h11 : wt (([Blk.one, Blk.one].flatMap sigma)) = 6 := rfl
-    simp only [if_true, if_false, Bool.false_eq_true] at h3 ⊢
+    simp only [ite_true, ite_false, Bool.false_eq_true] at h3 ⊢
     omega
   · simp only [Function.iterate_succ_apply', Function.iterate_zero_apply, next,
       List.flatMap_append, length_word, wt_append] at h3 ⊢
     have h11 : wt [Blk.one, Blk.one] = 4 := rfl
     have h22 : wt (([Blk.one, Blk.one].flatMap sigma).flatMap sigma) = 8 := rfl
-    simp only [if_true, if_false, Bool.false_eq_true] at h3 ⊢
+    simp only [ite_true, ite_false, Bool.false_eq_true] at h3 ⊢
     omega
 
 /-- Length of the `n`-th iterate of `00`. -/

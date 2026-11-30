@@ -29,7 +29,7 @@ theorem homogeneousComponent_totalDegree_ne_zero {σ F : Type*} [Field F]
   have hdeg : s.degree = p.totalDegree := hd.symm
   intro hzero
   have hc := congrArg (coeff s) hzero
-  rw [coeff_homogeneousComponent, if_pos hdeg, coeff_zero] at hc
+  rw [coeff_homogeneousComponent, ite_eq_left hdeg, coeff_zero] at hc
   exact (mem_support_iff.mp hs) hc
 
 /-- The value at zero of a positive-degree homogeneous component is zero. -/

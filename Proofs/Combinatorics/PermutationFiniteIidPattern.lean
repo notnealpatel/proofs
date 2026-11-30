@@ -88,7 +88,7 @@ theorem assemble_restrict {m n k : ℕ} (ht : 2 ≤ k) (hk : k ≤ m)
     omega
   · change (if hi : i.val-(2*(m-1)-(k-1))+(m-k)=m-1 then b else
       z ⟨m-1+(i.val-(2*(m-1)-(k-1))+(m-k)), _⟩) = z i
-    rw [dif_neg (by omega)]
+    rw [dite_eq_right (by omega)]
     congr 1
     apply Fin.ext
     simp only
@@ -113,11 +113,11 @@ def commonCellEquiv {m n k : ℕ} (ht : 2 ≤ k) (hk : k ≤ m)
     let h := (common_iff_rank _ _ hk σ).mp z.property
     ((⟨⟨_, h.1⟩, by
           change (if h : (0 : ℕ)=0 then a else z.val ⟨0, by omega⟩) = a
-          rw [dif_pos rfl], h.2.2.1⟩ :
+          rw [dite_eq_left rfl], h.2.2.1⟩ :
         {f : Fin k ↪ Fin n // f ⟨0, by omega⟩ = a ∧ PermutationBoundaryStandardization.rank f = σ}),
       (⟨⟨_, h.2.1⟩, by
           change (if h : k-1+(m-k)=m-1 then b else _) = b
-          rw [dif_pos (show k-1+(m-k)=m-1 by omega)], h.2.2.2⟩ :
+          rw [dite_eq_left (show k-1+(m-k)=m-1 by omega)], h.2.2.2⟩ :
         {g : Fin k ↪ Fin n // g ⟨k-1, by omega⟩ = b ∧ PermutationBoundaryStandardization.rank g = σ}))
       |> fun p => (p, fun i : Fin (2*(m-k)) => z.val ⟨k-1+i.val, by omega⟩)
   let backward (p : ({f : Fin k ↪ Fin n // f ⟨0, by omega⟩ = a ∧
@@ -190,7 +190,7 @@ theorem normalized_common_cell {m n k : ℕ} (ht : 2 ≤ k) (hk : k ≤ m)
   rw [card_common_cell ht hk a b σ]
   have hnR : (n : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hn)
   have he : 2*(m-1) = (k-1)+(k-1)+2*(m-k) := by omega
-  simp only [Nat.cast_mul, Nat.cast_pow, patternWeight, dif_pos (by omega : 0 < k),
+  simp only [Nat.cast_mul, Nat.cast_pow, patternWeight, dite_eq_left (by omega : 0 < k),
     anchorWeight]
   rw [he, pow_add, pow_add]
   field_simp

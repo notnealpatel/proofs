@@ -192,7 +192,7 @@ theorem isTerm_of_bounds {n L k : ℕ} (hk : 0 < k) (hkL : k ≤ L)
     refine ⟨p, (partsMean_eq_multMean_iff hnpos p).mpr ?_⟩
     have hcard : Multiset.card p.parts = L := Multiset.card_replicate L L
     have htf : p.parts.toFinset.card = 1 := by
-      simp only [p, Multiset.toFinset_replicate, hLpos.ne', if_false,
+      simp only [p, Multiset.toFinset_replicate, hLpos.ne', ite_false,
         Finset.card_singleton]
     rw [hcard, htf, hsq]
   · -- `k ≥ 2`: the parts `1, …, k - 1`, a part `m ≥ k`, and `L - k` ones.

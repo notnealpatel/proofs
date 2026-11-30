@@ -52,7 +52,7 @@ theorem range_pow_le_of_range_pow_succ_le (T : Module.End R V) (U : Submodule R 
   have hid : (T ^ k) (((T - 1) ^ j) x) - ((T - 1) ^ j) x =
       ((T - 1) ^ (j + 1)) ((∑ i ∈ range k, T ^ i) x) := by
     have h := LinearMap.congr_fun (pow_sub_one_mul_pow_eq T k j) x
-    simpa only [Module.End.mul_apply, LinearMap.sub_apply, Module.End.one_apply] using h
+    simpa only [mul_apply_eq_comp, LinearMap.sub_apply, one_apply_eq_self] using h
   have hdiff : (T ^ k) (((T - 1) ^ j) x) - ((T - 1) ^ j) x ∈ U := by
     rw [hid]
     exact hj ⟨_, rfl⟩
@@ -112,7 +112,7 @@ theorem shift_pow_apply (K : Type*) [Field K] (n : ℕ) [NeZero n] (k : ℕ) (x 
   induction k generalizing i with
   | zero => simp
   | succ k ih =>
-    rw [pow_succ', Module.End.mul_apply]
+    rw [pow_succ', mul_apply_eq_comp]
     change (shift K n ^ k) x (i - 1) = _
     rw [ih, Nat.cast_succ, sub_sub, add_comm (1 : ZMod n)]
 

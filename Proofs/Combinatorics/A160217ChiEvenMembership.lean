@@ -161,22 +161,22 @@ theorem next_formula (n : ℕ) (hn : 1 ≤ n) :
   cases hcn : chi n
   · -- `n` is even, so `n + 1` is odd
     have hodd : chi (n + 1) = true := chi_of_odd _ (even_of_chi_eq_false n hcn).add_one
-    rw [hodd, if_neg (by simp), if_pos rfl]
+    rw [hodd, ite_eq_right (by simp), ite_eq_left rfl]
     exact next_eq_succ _ _ (by rw [show 2 * n + 2 + 1 = 2 * n + 3 by ring, h3])
-  · rw [if_pos rfl]
+  · rw [ite_eq_left rfl]
     cases hcn1 : chi (n + 1)
     · -- `n + 1` is even, so `n + 2` is odd and `2n + 4` is a non-member
       have hn2 : chi (n + 2) = true :=
         chi_of_odd _ (by simpa [add_assoc] using (even_of_chi_eq_false _ hcn1).add_one)
       have h4 : chi (2 * n + 4) = false := by
         rw [show 2 * n + 4 = 2 * (n + 2) by ring, chi_two_mul _ (by omega), hn2]; rfl
-      rw [if_neg (by simp)]
+      rw [ite_eq_right (by simp)]
       refine next_eq _ _ _ (by omega) (by rw [show 2 * (n + 1) + 2 = 2 * n + 4 by ring]; exact h4) ?_
       intro k hk hk'
       rcases (show k = 2 * n + 2 ∨ k = 2 * n + 3 by omega) with rfl | rfl
       · rw [h2, hcn1]; decide
       · rw [h3]; decide
-    · rw [if_pos rfl]
+    · rw [ite_eq_left rfl]
       refine next_eq _ _ _ (by omega) (by rw [show 2 * (n + 1) + 1 = 2 * n + 3 by ring]; exact h3) ?_
       intro k hk hk'
       obtain rfl : k = 2 * n + 2 := by omega

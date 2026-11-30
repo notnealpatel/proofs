@@ -84,7 +84,7 @@ theorem grundy0_of_moves (S : Finset ℕ) (x : ℕ) (T : Finset ℕ) (hT : legal
 theorem grundy1_of_moves (S : Finset ℕ) (x : ℕ) (T : Finset ℕ) (hT : legal S x = T)
     (hne : T.Nonempty) :
     grundy1 S x = mex (insert (grundy0 S x) (T.image (fun s => grundy1 S (x - s)))) := by
-  rw [grundy1, hT, if_pos hne]
+  rw [grundy1, hT, ite_eq_left hne]
   congr 1
   ext v
   simp

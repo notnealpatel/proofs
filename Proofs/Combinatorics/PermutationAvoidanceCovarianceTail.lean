@@ -165,7 +165,7 @@ theorem all_tail_fraction_le {n : ℕ} (hn : 30 ≤ n) :
         intro k hk
         have hk' := Finset.mem_Ico.mp hk
         have hkn : k < n := by omega
-        simpa only [overlapAt, dif_pos hkn] using
+        simpa only [overlapAt, dite_eq_left hkn] using
           overlap_fraction_le (by omega : 1 ≤ k) hkn (by omega : 2*k ≤ n)
       _ ≤ _ := by norm_num [Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ, Nat.factorial]
   have hl := longOverlaps_fraction_le (n := n) 16 (by omega)

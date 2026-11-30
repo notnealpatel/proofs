@@ -55,7 +55,7 @@ theorem exists_continuous_profile_limit :
   have hp : ∀ z ∈ S, Tendsto (fun K => profileApprox K z) atTop (𝓝 (P z)) := by
     intro z hz
     dsimp only [P]
-    rw [dif_pos hz]
+    rw [dite_eq_left hz]
     exact (hex z hz).choose_spec
   have hu := hc.tendstoUniformlyOn_of_tendsto hp
   refine ⟨P, hu.continuousOn ?_, ?_, hu, ?_⟩

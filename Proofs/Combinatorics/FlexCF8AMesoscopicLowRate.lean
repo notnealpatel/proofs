@@ -609,8 +609,7 @@ theorem overlap_iff_high_prefix_witness {n k : ℕ} [NeZero n]
   convert hcomp using 1
   · rfl
   · simp only [SameOrder, PermutationEndpointZeroTwoExact.segment,
-      Function.Embedding.coeFn_mk, f, g, Fin.val_castSucc, Nat.add_zero,
-      Nat.add_sub_cancel]
+      Function.Embedding.coeFn_mk, f, g, Fin.val_castSucc, Nat.add_zero]
     rfl
 
 theorem prefix_dominant_count {n k : ℕ} [NeZero n]
@@ -893,7 +892,7 @@ theorem global_bad_high_bound {n : ℕ} (p q r a b c : Fin n) (S : Finset (Fin n
     apply Fintype.card_congr
     apply Equiv.subtypeEquivRight
     intro π
-    simp only [not_forall, Classical.not_imp, not_lt]
+    simp only [not_forall, not_lt]
     constructor
     · rintro ⟨x, hx, hxr, hh⟩
       exact ⟨⟨x, hx, hxr⟩, hh⟩
@@ -946,7 +945,7 @@ theorem isolated_union_sandwich {n : ℕ} {J : Type*} [Fintype J]
     obtain ⟨j, hj⟩ := hcover π hU
     by_cases hg : ∀ x ∈ S, x ≠ r j → max a.val b.val < (π.val x).val
     · exact Or.inl ⟨⟨j, π, hj, hg⟩, rfl⟩
-    · simp only [not_forall, Classical.not_imp, not_lt] at hg
+    · simp only [not_forall, not_lt] at hg
       obtain ⟨x, hx, hxr, hlow⟩ := hg
       exact Or.inr ⟨x, hx, r j, hrS j, hxr, hlow, hRlow j π hj⟩
   let g : {π // U π} → (Σ j, D j) ⊕ B := fun π =>
@@ -1471,7 +1470,6 @@ theorem normalized_count_bounds (C f N H A F d M t : ℝ)
   have heL : t / N * (1 / f) * (1 - d * M / H) =
       t * (H - d * M) / (N * f * H) := by
     field_simp
-    <;> ring
   rw [heC, heL, heU]
   constructor
   · apply (div_le_div_iff₀ (mul_pos (mul_pos hN hf) hH) (mul_pos hA hF)).mpr
@@ -1515,7 +1513,7 @@ theorem isolated_pair_normalized {n K : ℕ} [NeZero n] (hn : 4 ≤ n)
         (((lowPositions n K).card * ((a.val + b.val - 1) * F) * max a.val b.val : ℕ) : ℝ) := by exact_mod_cast hh
     rw [Nat.cast_mul, Nat.cast_sub hc.1] at hcast
     simpa only [Nat.cast_mul] using hcast
-  letI : Nonempty (FixedTwo (0 : Fin n) ⟨n - 1, by omega⟩ a b) :=
+  let : Nonempty (FixedTwo (0 : Fin n) ⟨n - 1, by omega⟩ a b) :=
     fixedTwo_nonempty 0 ⟨n - 1, by omega⟩ a b
       (by intro he; have hv := congrArg Fin.val he; change 0 = n - 1 at hv; omega) hab
   have hF : (0 : ℝ) < F := by exact_mod_cast Fintype.card_pos
@@ -1562,7 +1560,7 @@ theorem actual_F_short_sandwich {n K : ℕ} [NeZero n]
     intro π
     exact mem_longOverlapTwoFinset (K + 1) q a b π
   have habv : a.val ≠ b.val := by intro he; exact hab (Fin.ext he)
-  letI := PermutationSameEdgeLimit.terminal_fiber_nonempty hn a.isLt b.isLt habv
+  let := PermutationSameEdgeLimit.terminal_fiber_nonempty hn a.isLt b.isLt habv
   have hp : (0 : ℝ) < Fintype.card (FixedTwo (0 : Fin n) q a b) := by
     exact_mod_cast Fintype.card_pos
   have he : 1 - PermutationSameEdgeLimit.F n a.val b.val =
@@ -1652,7 +1650,7 @@ theorem longOverlapTwo_fraction_le_low {n : ℕ} [NeZero n] (hn : 3 ≤ n)
     have hv := congrArg Fin.val he
     change 0 = q.val at hv
     omega
-  letI : Nonempty (FixedTwo (0 : Fin n) q m l) := fixedTwo_nonempty 0 q m l hpq hml
+  let : Nonempty (FixedTwo (0 : Fin n) q m l) := fixedTwo_nonempty 0 q m l hpq hml
   have hpos : (0 : ℝ) < Fintype.card (FixedTwo (0 : Fin n) q m l) := by
     exact_mod_cast Fintype.card_pos
   have hunion : longOverlapTwoFinset K q m l =
@@ -1729,8 +1727,8 @@ theorem eventually_valid_moving_experiment (a b : ℕ → ℕ)
     hab, hA, eventually_ge_atTop 4] with n hv hd hpos hn
   exact ⟨hn, hv.2.1, hv.2.2, hd, hpos⟩
 
-example : (∀ᶠ n : ℕ in atTop, (0 : ℕ) ≠ 2) ∧
-    (∀ᶠ n : ℕ in atTop, 1 ≤ (0 : ℕ) + 2 - 1) ∧
+example : (∀ᶠ _ : ℕ in atTop, (0 : ℕ) ≠ 2) ∧
+    (∀ᶠ _ : ℕ in atTop, 1 ≤ (0 : ℕ) + 2 - 1) ∧
     Tendsto (fun n : ℕ => ((max (0 : ℕ) 2 : ℕ) : ℝ) / (n : ℝ)) atTop (𝓝 0) := by
   refine ⟨Eventually.of_forall (fun _ => by decide), Eventually.of_forall (fun _ => by decide), ?_⟩
   have ht : Tendsto (fun n : ℕ => (2 : ℝ) / n) atTop (𝓝 0) :=
@@ -1852,7 +1850,7 @@ private theorem upper_finite {n K : ℕ} [NeZero n] (hn : 4 ≤ n) (hK : 5 ≤ K
   let cL : ℝ := ((longOverlapTwoFinset (K + 1) q a b).card : ℝ)
   have hS := (actual_F_short_sandwich hn2 hshort a b hab).2
   have hU := (actual_short_union_sandwich hshort a b).2
-  letI : Nonempty (FixedTwo (0 : Fin n) q a b) :=
+  let : Nonempty (FixedTwo (0 : Fin n) q a b) :=
     fixedTwo_nonempty 0 q a b
       (by intro he; have hv := congrArg Fin.val he; change 0 = n - 1 at hv; omega) hab
   have hFc : 0 < Fc := by
@@ -1973,12 +1971,12 @@ theorem tendsto_F_moving_mesoscopic (a b : ℕ → ℕ)
     (fun K n => r n * s K + 8 * (K : ℝ) ^ 2 * ρ n * r n + r n * T K) s (fun K => s K + T K)
   · refine Eventually.of_forall (fun K => ?_)
     filter_upwards [hvalid, eventually_ge_atTop (2 * K)] with n hv hnK
-    haveI : NeZero n := ⟨by omega⟩
+    have : NeZero n := ⟨by omega⟩
     exact lower_finite hv.1 hnK ⟨a n, hv.2.1⟩ ⟨b n, hv.2.2.1⟩
       (fun he => hv.2.2.2.1 (congrArg Fin.val he)) hv.2.2.2.2
   · filter_upwards [eventually_ge_atTop 5] with K hK
     filter_upwards [hvalid, eventually_ge_atTop (2 * K)] with n hv hnK
-    haveI : NeZero n := ⟨by omega⟩
+    have : NeZero n := ⟨by omega⟩
     exact upper_finite hv.1 hK hnK ⟨a n, hv.2.1⟩ ⟨b n, hv.2.2.1⟩
       (fun he => hv.2.2.2.1 (congrArg Fin.val he)) hv.2.2.2.2
   · intro K

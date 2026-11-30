@@ -211,7 +211,7 @@ private theorem ternary_attached (a H B : ℤ) (y : ℤ → ℤ)
           nlinarith
 
 private theorem attachment_block (a H B Y p z g : ℤ)
-    (ha : 0 < a) (hp : a ≤ p) (hz : 0 < z) (hza : z < a)
+    (ha : 0 < a) (hp : a ≤ p) (_ : 0 < z) (hza : z < a)
     (hδ : 0 ≤ H-B) (hg : 1 ≤ g) (htail : 2*(H-B) < 3*g)
     (hdrop : g ≤ B-Y) (hnear : 3*z ≤ 2*a ∨ 2*g ≤ B-Y) :
     z*(H-B)-p*(B-Y) < 0 := by
@@ -336,15 +336,18 @@ lemma full_translate (a s : ℤ) (f y : ℤ → ℤ) (hy : Full a y)
       clearance f i t j = clearance y (i-s) (t-s) (j-s) := by
     convert clearance_translate f y s (i-s) (t-s) (j-s)
       (heq _ (by omega) (by omega)) (heq _ (by omega) (by omega))
-      (heq _ (by omega) (by omega)) using 1 <;> congr 1 <;> ring
+      (heq _ (by omega) (by omega)) using 1
+    congr 1 <;> ring
   have hh := hy (i-s) (j-s) (by omega) (by omega) (by omega)
     (fun t ht htj => by
       have h := hv (s+t) (by omega) (by omega)
       rw [row (s+t) (by omega) (by omega)] at h
-      convert h using 1 <;> congr 1 <;> ring)
+      convert h using 1
+      congr 1
+      ring)
   intro t hit htj
   rw [row t hit htj]
-  convert hh (t-s) (by omega) (by omega) using 1 <;> congr 1 <;> omega
+  convert hh (t-s) (by omega) (by omega) using 1 <;> (congr 1; omega)
 
 lemma attached_right (a H s : ℤ) (f y : ℤ → ℤ) (hy : Attached a H y)
     (hs : f s = H) (heq : ∀ d, 0 < d → d < a → f (s+d) = y d)
@@ -354,15 +357,18 @@ lemma attached_right (a H s : ℤ) (f y : ℤ → ℤ) (hy : Attached a H y)
   have row (t : ℤ) (ht : s < t) (htj : t < j) :
       clearance f s t j = (j-s-(t-s))*H-(j-s)*y (t-s)+(t-s)*y (j-s) := by
     convert clearance_attached_right f y H s (t-s) (j-s) hs
-      (heq _ (by omega) (by omega)) (heq _ (by omega) (by omega)) using 1 <;>
-      congr 1 <;> ring
+      (heq _ (by omega) (by omega)) (heq _ (by omega) (by omega)) using 1
+    congr 1 <;> ring
   have hh := hy (j-s) (by omega) (by omega) (fun t ht htj => by
     have h := hv (s+t) (by omega) (by omega)
     rw [row (s+t) (by omega) (by omega)] at h
-    convert h using 1 <;> congr 1 <;> ring)
+    convert h using 1
+    congr 1 <;> ring)
   intro t ht htj
   rw [row t ht htj]
-  convert hh (t-s) (by omega) (by omega) using 1 <;> congr 1 <;> omega
+  convert hh (t-s) (by omega) (by omega) using 1
+  congr 1
+  omega
 
 lemma attached_left (a H s : ℤ) (f y : ℤ → ℤ) (hy : Attached a H y)
     (hs : f s = H) (heq : ∀ d, 0 < d → d < a → f (s-d) = y d)
@@ -372,18 +378,20 @@ lemma attached_left (a H s : ℤ) (f y : ℤ → ℤ) (hy : Attached a H y)
   have row (t : ℤ) (ht : i < t) (hts : t < s) :
       clearance f i t s = (s-i-(s-t))*H-(s-i)*y (s-t)+(s-t)*y (s-i) := by
     convert clearance_attached_left f y H s (s-t) (s-i) hs
-      (heq _ (by omega) (by omega)) (heq _ (by omega) (by omega)) using 1 <;>
-      congr 1 <;> ring
+      (heq _ (by omega) (by omega)) (heq _ (by omega) (by omega)) using 1
+    congr 1 <;> ring
   have hh := hy (s-i) (by omega) (by omega) (fun t ht hti => by
     have h := hv (s-t) (by omega) (by omega)
     rw [row (s-t) (by omega) (by omega)] at h
-    convert h using 1 <;> congr 1 <;> ring)
+    convert h using 1
+    congr 1 <;> ring)
   intro t ht hts
   rw [row t ht hts]
   have h := hh (s-t) (by omega) (by omega)
   convert h using 1
   · rw [max_comm]
-    congr 1 <;> ring
+    congr 1
+    ring
 
 /-- A clear interval crossing a peak has peak-height endpoints. This uses
     only upper bounds, not the child clearance hypotheses. -/
@@ -418,11 +426,11 @@ lemma ternary_low (a H : ℤ) (y : ℤ → ℤ) (ha : 0 < a)
     (d : ℤ) (hd : 0 < d) (hd3 : d < 3*a) (hn1 : d ≠ a) (hn2 : d ≠ 2*a) :
     ternary a H y d ≤ H-1 := by
   by_cases h1 : d < a
-  · simpa only [ternary, if_pos h1] using hupper d hd h1
+  · simpa only [ternary, ite_eq_left h1] using hupper d hd h1
   by_cases h2 : d < 2*a
-  · simpa only [ternary, if_neg h1, if_neg hn1, if_pos h2] using
+  · simpa only [ternary, ite_eq_right h1, ite_eq_right hn1, ite_eq_left h2] using
       hupper (d-a) (by omega) (by omega)
-  · simpa only [ternary, if_neg h1, if_neg hn1, if_neg h2, if_neg hn2] using
+  · simpa only [ternary, ite_eq_right h1, ite_eq_right hn1, ite_eq_right h2, ite_eq_right hn2] using
       hupper (d-2*a) (by omega) (by omega)
 
 lemma ternary_le_peak (a H : ℤ) (y : ℤ → ℤ) (ha : 0 < a)

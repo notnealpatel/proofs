@@ -130,7 +130,7 @@ theorem linFactor_mem_W (A : Finset (Fin n)) (ℓ : ℕ) :
       (∑ i ∈ A, supInd {i}) - (ℓ : ℚ) • supInd ∅ := by
     funext X
     simp only [Pi.sub_apply, Finset.sum_apply, Pi.smul_apply, supInd, singleton_subset_iff,
-      empty_subset, if_true, smul_eq_mul, mul_one, sum_boole]
+      empty_subset, ite_true, smul_eq_mul, mul_one, sum_boole]
     congr 2
   rw [hfun]
   refine Submodule.sub_mem _ (Submodule.sum_mem _ fun i _ => supInd_mem_W ?_)

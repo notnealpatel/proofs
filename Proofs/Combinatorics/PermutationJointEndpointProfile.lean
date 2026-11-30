@@ -59,7 +59,7 @@ theorem actualEndpointNumerator_eq {n : ℕ} (hn : 2 ≤ n) (phi : ℝ × ℝ �
       (∑ a : Fin n, ∑ b : Fin n with a ≠ b,
         phi ((a.val : ℝ) / ((n : ℝ) - 1), (b.val : ℝ) / ((n : ℝ) - 1)) *
           PermutationSameEdgeLimit.F n a.val b.val) / ((n : ℝ) * ((n : ℝ) - 1)) := by
-  rw [actualEndpointNumerator, dif_pos hn]
+  rw [actualEndpointNumerator, dite_eq_left hn]
   exact PermutationJointEndpointCounting.weighted_actual_disintegration hn (fun x y => phi (x, y))
 
 /-- The constant test numerator is exactly the probability of actual full avoidance. -/
@@ -76,7 +76,7 @@ theorem actualConditionalEndpointAverage_eq {n : ℕ} (hn : 2 ≤ n)
         (((avoiding n).card : ℝ) / (Fintype.card (Equiv.Perm (Fin n)) : ℝ)) := by
   have hp : (Fintype.card (Equiv.Perm (Fin n)) : ℝ) ≠ 0 := by
     exact_mod_cast (ne_of_gt Fintype.card_pos)
-  simp only [actualConditionalEndpointAverage, actualEndpointNumerator, dif_pos hn]
+  simp only [actualConditionalEndpointAverage, actualEndpointNumerator, dite_eq_left hn]
   exact (div_div_div_cancel_right₀ hp _ _).symm
 
 /-- The weighted profile limit is the actual unconditional full-avoidance numerator limit. -/

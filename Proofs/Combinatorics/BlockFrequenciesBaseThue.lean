@@ -97,19 +97,19 @@ theorem t32_three_mul (n : ℕ) : t32 (3 * n) = t32 (2 * n) := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · rfl
   · obtain ⟨m, hm⟩ : ∃ m, 3 * n = m + 1 := ⟨3 * n - 1, by omega⟩
-    rw [hm, t32, if_neg (by omega)]
+    rw [hm, t32, ite_eq_right (by omega)]
     congr 2
     omega
 
 /-- `t_{3/2}(3n+1) = t_{3/2}(2n)`. -/
 theorem t32_three_mul_add_one (n : ℕ) : t32 (3 * n + 1) = t32 (2 * n) := by
-  rw [t32, if_neg (by omega)]
+  rw [t32, ite_eq_right (by omega)]
   congr 2
   omega
 
 /-- `t_{3/2}(3n+2) = t_{3/2}(2n+1) + 1`. -/
 theorem t32_three_mul_add_two (n : ℕ) : t32 (3 * n + 2) = t32 (2 * n + 1) + 1 := by
-  rw [show 3 * n + 2 = (3 * n + 1) + 1 by ring, t32, if_pos (by omega)]
+  rw [show 3 * n + 2 = (3 * n + 1) + 1 by ring, t32, ite_eq_left (by omega)]
   congr 3
   omega
 
@@ -399,19 +399,19 @@ theorem tDek_three_mul (n : ℕ) : tDek (3 * n) = tDek (2 * n) := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · rfl
   · obtain ⟨m, hm⟩ : ∃ m, 3 * n = m + 1 := ⟨3 * n - 1, by omega⟩
-    rw [hm, tDek, if_neg (by omega)]
+    rw [hm, tDek, ite_eq_right (by omega)]
     congr 2
     omega
 
 /-- `t' (3n+1) = t' (2n) + 1`. -/
 theorem tDek_three_mul_add_one (n : ℕ) : tDek (3 * n + 1) = tDek (2 * n) + 1 := by
-  rw [tDek, if_pos (by omega)]
+  rw [tDek, ite_eq_left (by omega)]
   congr 3
   omega
 
 /-- `t' (3n+2) = t' (2n)`. -/
 theorem tDek_three_mul_add_two (n : ℕ) : tDek (3 * n + 2) = tDek (2 * n) := by
-  rw [show 3 * n + 2 = (3 * n + 1) + 1 by ring, tDek, if_neg (by omega)]
+  rw [show 3 * n + 2 = (3 * n + 1) + 1 by ring, tDek, ite_eq_right (by omega)]
   congr 2
   omega
 

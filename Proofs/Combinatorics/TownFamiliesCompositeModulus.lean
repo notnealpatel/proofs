@@ -180,12 +180,12 @@ theorem addOrderOf_dvd_of_rel [DecidableEq α] [Nonempty α] [Fintype ι] [Decid
         intro i
         by_cases hi : i = i0
         · subst hi
-          rw [Finset.inter_self, hsize, if_pos rfl]
+          rw [Finset.inter_self, hsize, ite_eq_left rfl]
           ring
         · rw [hinter (some i0) (some i) (fun h => hi (Option.some_injective _ h).symm),
-            if_neg hi, add_zero]
+            ite_eq_right hi, add_zero]
       rw [Finset.sum_congr rfl fun i _ => hterm i, Finset.sum_add_distrib,
-        Finset.sum_ite_eq' Finset.univ i0, if_pos (Finset.mem_univ _)]
+        Finset.sum_ite_eq' Finset.univ i0, ite_eq_left (Finset.mem_univ _)]
     rw [hA] at hB
     simpa using hB
   intro c
@@ -271,7 +271,7 @@ theorem card_le_of_isTownFamily {k a b n : ℕ} (hn : 0 < n) (hab : (a : ZMod k)
         have hAB : (A : Finset (Fin n)) = B := h
         exact hBS (hAB ▸ A.2)
       | some A' => exact fun h => hcc' (congrArg some (Subtype.ext h))
-  haveI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
+  have : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
   exact false_of_townConfig k a b hab F (fun c => hsize _ (hmem c))
     (fun c c' hcc' => hinter _ (hmem c) _ (hmem c') (hinj c c' hcc'))
     (by rw [Fintype.card_fin, Fintype.card_coe, hScard])
@@ -320,7 +320,7 @@ theorem isTownFamily_singletons (k n : ℕ) :
   by_cases hij : i = j
   · subst hij; simp
   · have hne : ({i} : Finset (Fin n)) ≠ {j} := by simpa using hij
-    rw [if_neg hne, Finset.singleton_inter_of_notMem (by simpa using hij)]
+    rw [ite_eq_right hne, Finset.singleton_inter_of_notMem (by simpa using hij)]
     simp
 
 /-- The Oddtown singletons on `[3]` satisfy the hypotheses of `thm_1_4`

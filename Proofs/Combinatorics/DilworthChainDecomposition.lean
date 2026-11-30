@@ -209,7 +209,7 @@ theorem exists_chain_labelling_of_antichain_card_le (s : Finset α) (w : ℕ)
       obtain ⟨hzs, hzi⟩ := hz
       dsimp only at hyi hzi
       by_cases hyR : y ∈ R <;> by_cases hzR : z ∈ R <;>
-        simp only [hyR, hzR, if_true, if_false] at hyi hzi
+        simp only [hyR, hzR, ite_true, ite_false] at hyi hzi
       · exact hf0 i ⟨hyR, hyi⟩ ⟨hzR, hzi⟩ hyz
       · have := hf0w y hyR
         omega
@@ -244,7 +244,7 @@ theorem exists_chain_labelling_of_antichain_card_le (s : Finset α) (w : ℕ)
       obtain ⟨hzs, hzi⟩ := hz
       dsimp only at hyi hzi
       by_cases hya : y = a <;> by_cases hza : z = a <;>
-        simp only [hya, hza, if_true, if_false] at hyi hzi
+        simp only [hya, hza, ite_true, ite_false] at hyi hzi
       · exact absurd (hya.trans hza.symm) hyz
       · have := hgw z (mem_erase.mpr ⟨hza, hzs⟩)
         omega

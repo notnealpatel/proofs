@@ -151,7 +151,7 @@ theorem e_apply (k j : Fin r) :
   · subst hkj
     simp [e]
   · have hne : e p r k ≠ e p r j := fun h => hkj (e_inj h)
-    rw [if_neg hne]
+    rw [ite_eq_right hne]
     simp [e, Ne.symm hkj]
 
 /-- Over a sequence of basis vectors, coordinate `j` of the sum counts the copies
@@ -184,7 +184,7 @@ theorem count_basisSeq (j : Fin r) : (basisSeq p r).count (e p r j) = p - 1 := b
   rw [Finset.sum_eq_single j]
   · simp
   · intro k _ hkj
-    rw [if_neg fun h => hkj (e_inj h)]
+    rw [ite_eq_right fun h => hkj (e_inj h)]
   · simp
 
 /-- **Lower bound construction** (arXiv:2208.12895, proof of Theorem

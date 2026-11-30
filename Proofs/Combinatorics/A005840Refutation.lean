@@ -77,7 +77,7 @@ lemma connected_of_dominating {V : Type*} (G : SimpleGraph V) (v : V)
     by_cases ha : a = v
     · rw [ha]
     · exact (hv a ha).reachable.symm
-  haveI : Nonempty V := ⟨v⟩
+  have : Nonempty V := ⟨v⟩
   exact ⟨fun a b => (hreach a).trans (hreach b).symm⟩
 
 /-- The graph on `Fin 4` with the listed edges. -/

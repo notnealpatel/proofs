@@ -232,7 +232,7 @@ theorem boundaryEmbedding_zero (K n : ℕ) (hK : 2 ≤ K) (hn : 2 * K - 2 ≤ n)
     [NeZero n] [NeZero (2 * K - 2)] : boundaryEmbedding K n hK hn 0 = 0 := by
   apply Fin.ext
   change (if 0 < K - 1 then 0 else n - (K - 1) + (0 - (K - 1))) = 0
-  rw [if_pos (by omega)]
+  rw [ite_eq_left (by omega)]
 
 /-- Every position of a short prefix is embedded without change. -/
 theorem boundaryEmbedding_prefix (K n : ℕ) (hK : 2 ≤ K) (hn : 2 * K - 2 ≤ n)
@@ -240,7 +240,7 @@ theorem boundaryEmbedding_prefix (K n : ℕ) (hK : 2 ≤ K) (hn : 2 * K - 2 ≤ 
     boundaryEmbedding K n hK hn ⟨i.val, by omega⟩ = ⟨i.val, by omega⟩ := by
   apply Fin.ext
   change (if i.val < K - 1 then i.val else n - (K - 1) + (i.val - (K - 1))) = i.val
-  rw [if_pos (by omega)]
+  rw [ite_eq_left (by omega)]
 
 /-- Every position of a short suffix is embedded in the corresponding suffix. -/
 theorem boundaryEmbedding_suffix (K n : ℕ) (hK : 2 ≤ K) (hn : 2 * K - 2 ≤ n)
@@ -250,7 +250,7 @@ theorem boundaryEmbedding_suffix (K n : ℕ) (hK : 2 ≤ K) (hn : 2 * K - 2 ≤ 
   apply Fin.ext
   change (if i.val + (2 * K - 2 - k) < K - 1 then i.val + (2 * K - 2 - k)
     else n - (K - 1) + (i.val + (2 * K - 2 - k) - (K - 1))) = i.val + (n - k)
-  rw [if_neg (by omega)]
+  rw [ite_eq_right (by omega)]
   omega
 
 /-- Actual prefix/suffix overlap is unchanged by boundary standardization. -/
@@ -307,13 +307,13 @@ theorem shortAvoid_fraction (K n : ℕ) (hK : 2 ≤ K) (hn : 2 * K - 2 ≤ n) :
       ShortAvoid K π.val} : ℝ) /
       Fintype.card (FixedFirst (⟨0, by omega⟩ : Fin (2 * K - 2)) ⟨0, by omega⟩) := by
   classical
-  letI : NeZero n := ⟨by omega⟩
-  letI : NeZero (2 * K - 2) := ⟨by omega⟩
+  let : NeZero n := ⟨by omega⟩
+  let : NeZero (2 * K - 2) := ⟨by omega⟩
   have hzN : (⟨0, by omega⟩ : Fin n) = 0 := by apply Fin.ext; simp
   have hzL : (⟨0, by omega⟩ : Fin (2 * K - 2)) = 0 := by apply Fin.ext; simp
   rw [hzN, hzL]
   simp only [← Nat.card_eq_fintype_card]
-  letI : Nonempty (FixedFirst (0 : Fin n) 0) := fixedFirst_nonempty 0 0
+  let : Nonempty (FixedFirst (0 : Fin n) 0) := fixedFirst_nonempty 0 0
   let e := boundaryEmbedding K n hK hn
   have he : e 0 = 0 := boundaryEmbedding_zero K n hK hn
   have hu (ρ σ : FixedFirst (0 : Fin (2 * K - 2)) 0) :

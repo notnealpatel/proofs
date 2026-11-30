@@ -45,7 +45,7 @@ theorem xor_add_two_mul_and (x y : ℕ) : (x ^^^ y) + 2 * (x &&& y) = x + y := b
     set_option linter.unusedSimpArgs false in
     cases a <;> cases y.bodd <;> simp only [Nat.bit_val, Bool.toNat, Bool.bne_true,
       Bool.bne_false, Bool.not_true, Bool.not_false, Bool.and_true, Bool.and_false,
-      cond_true, cond_false] <;> omega
+      Bool.cond_true, Bool.cond_false] <;> omega
 
 /-- If the bits of `y` are among those of `z`, then `x + y = z` iff `x = z ^^^ y`. -/
 theorem add_eq_iff_eq_xor_of_and_eq {x y z : ℕ} (hyz : z &&& y = y) :
@@ -86,7 +86,7 @@ theorem clmul_eleven (k : ℕ) : clmul 11 k = k ^^^ (k <<< 1) ^^^ (k <<< 3) := b
   simp only [List.range_succ, List.range_zero, List.nil_append, List.map_cons, List.map_nil,
     List.cons_append, List.cons.injEq] at hb
   obtain ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, -⟩ := hb
-  simp only [h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, if_true, if_false, Bool.false_eq_true,
+  simp only [h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, ite_true, ite_false, Bool.false_eq_true,
     Nat.zero_xor, Nat.shiftLeft_zero]
 
 /-- `clmul 13 k = k ⊕ 4k ⊕ 8k`, since `13 = 1101₂`. -/
@@ -99,7 +99,7 @@ theorem clmul_thirteen (k : ℕ) : clmul 13 k = k ^^^ (k <<< 2) ^^^ (k <<< 3) :=
   simp only [List.range_succ, List.range_zero, List.nil_append, List.map_cons, List.map_nil,
     List.cons_append, List.cons.injEq] at hb
   obtain ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, -⟩ := hb
-  simp only [h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, if_true, if_false,
+  simp only [h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, ite_true, ite_false,
     Bool.false_eq_true, Nat.zero_xor, Nat.shiftLeft_zero]
 
 /-! ## Reduction of the carryless products to three shifts -/
@@ -127,23 +127,23 @@ theorem foldl_range_of_three_bits (a k p q r : ℕ) (hpq : p < q) (hqr : q < r)
       ite_lt_succ_eq_xor p, ite_lt_succ_eq_xor q, ite_lt_succ_eq_xor r]
     by_cases hp : n = p
     · subst hp
-      simp only [(ha n).mpr (Or.inl rfl), if_true, show n ≠ q by omega, show n ≠ r by omega,
-        if_false, Nat.xor_zero]
+      simp only [(ha n).mpr (Or.inl rfl), ite_true, show n ≠ q by omega, show n ≠ r by omega,
+        ite_false, Nat.xor_zero]
       ac_rfl
     by_cases hq : n = q
     · subst hq
-      simp only [(ha n).mpr (Or.inr (Or.inl rfl)), if_true, hp, show n ≠ r by omega,
-        if_false, Nat.xor_zero]
+      simp only [(ha n).mpr (Or.inr (Or.inl rfl)), ite_true, hp, show n ≠ r by omega,
+        ite_false, Nat.xor_zero]
       ac_rfl
     by_cases hr : n = r
     · subst hr
-      simp only [(ha n).mpr (Or.inr (Or.inr rfl)), if_true, hp, hq, if_false, Nat.xor_zero]
+      simp only [(ha n).mpr (Or.inr (Or.inr rfl)), ite_true, hp, hq, ite_false, Nat.xor_zero]
       ac_rfl
     have hn : a.testBit n = false := by
       rcases hb : a.testBit n with _ | _
       · rfl
       · rcases (ha n).mp hb with h | h | h <;> contradiction
-    simp only [hn, hp, hq, hr, Bool.false_eq_true, if_false, Nat.xor_zero]
+    simp only [hn, hp, hq, hr, Bool.false_eq_true, ite_false, Nat.xor_zero]
 
 /-- Carryless product by an `a` with exactly three set bits `p < q < r`. -/
 theorem clmul_of_three_bits (a k p q r : ℕ) (hpq : p < q) (hqr : q < r)

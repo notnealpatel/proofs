@@ -225,7 +225,7 @@ theorem compl_alpha {S : AddSubmonoid ℕ} {m : ℕ} {b : Bool} (hm : HasMultipl
     · refine iff_of_true ?_ (by simp)
       rintro (h | h | h | h) <;> simp_all
     · refine iff_of_false (fun h => h (Or.inr (Or.inr (Or.inl ⟨rfl, rfl⟩)))) ?_
-      simp only [if_true, Set.mem_singleton_iff]
+      simp only [ite_true, Set.mem_singleton_iff]
       omega
   obtain ⟨y, rfl⟩ := exists_psi_eq hxm hx2
   have hE : psi m y ∉ (if b then ({m} : Set ℕ) else {m, 2 * m + 1}) := by
@@ -250,7 +250,7 @@ theorem genus_alpha {S : AddSubmonoid ℕ} {m : ℕ} {b : Bool} (hm : HasMultipl
   rw [compl_alpha hm hd, Set.ncard_union_eq hdisj (hfin.image _) hEfin,
     Set.ncard_image_of_injective _ (psi_strictMono m).injective]
   cases b
-  · simp only [Bool.false_eq_true, if_false]
+  · simp only [Bool.false_eq_true, ite_false]
     rw [Set.ncard_pair (by omega)]
   · simp
 
@@ -538,12 +538,12 @@ theorem depthLe_two_eq_union (k : ℕ) :
     obtain ⟨b, S, j, hS, rfl, hj⟩ := exists_alpha_eq hT
     cases b
     · have hjk : j = k := by
-        simp only [Bool.false_eq_true, if_false] at hj
+        simp only [Bool.false_eq_true, ite_false] at hj
         omega
       right
       exact ⟨S, by simpa [hjk] using hS, rfl⟩
     · have hjk : j = k + 1 := by
-        simp only [if_true] at hj
+        simp only [ite_true] at hj
         omega
       left
       exact ⟨S, by simpa [hjk] using hS, rfl⟩
@@ -559,7 +559,7 @@ theorem depthLe_two_one : depthLe 2 1 = alphaMap true '' depthLe 2 0 := by
     cases b
     · simp at hj
     · have hj0 : j = 0 := by
-        simp only [if_true] at hj
+        simp only [ite_true] at hj
         omega
       exact ⟨S, by simpa [hj0] using hS, rfl⟩
   · rintro _ ⟨S, hS, rfl⟩

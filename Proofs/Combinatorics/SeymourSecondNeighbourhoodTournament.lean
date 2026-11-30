@@ -192,7 +192,7 @@ theorem core_count (n : ℕ) (T : ℕ → ℕ → Prop) [DecidableRel T]
       rw [card_filter_Ico_split _ hiI.1 hiI.2, card_filter_Ico_split _ hiI.1 hiI.2]
       have hni : ¬ T n i := hasymm i n hin
       have hgi : ¬ (T i n ∧ ∃ i' ∈ Ico a i, T n i' ∧ T i' i) := fun h => hibad h.2
-      simp only [hni, hgi, if_false]
+      simp only [hni, hgi, ite_false]
       omega
     · have heq : (Ico a n).filter (fun j => T j n ∧ ∃ i ∈ Ico a j, T n i ∧ T i j) =
           (Ico a n).filter (T · n) := by

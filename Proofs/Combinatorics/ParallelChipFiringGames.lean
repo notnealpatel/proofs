@@ -173,7 +173,7 @@ lemma low_density (σ : V → ℕ) (T : ℕ) (hT : 0 < T) (q : ℕ)
   have hwait : ∀ v, ¬ G.degree v ≤ (step G)^[τ v] σ v := by
     intro v hfire
     have h := hτmin v (τ v) (hτT v).le
-    rw [firings_succ, if_pos hfire] at h
+    rw [firings_succ, ite_eq_left hfire] at h
     push_cast at h
     have hTq : (T : ℤ) ≤ q := by linarith
     omega
@@ -181,7 +181,7 @@ lemma low_density (σ : V → ℕ) (T : ℕ) (hT : 0 < T) (q : ℕ)
       (T : ℤ) * firings G σ v t - q * (t : ℤ) := by
     intro v t ht
     have h := hτmin v t ht
-    rw [firings_succ, if_neg (hwait v)] at h
+    rw [firings_succ, ite_eq_right (hwait v)] at h
     push_cast at h
     linarith
   have hcharge : ∀ v w, ((firings G σ v (τ v) : ℤ) - firings G σ w (τ v)) +
@@ -238,7 +238,7 @@ lemma high_density (σ : V → ℕ) (T : ℕ) (hT : 0 < T) (q : ℕ)
     intro v
     by_contra hwait
     have h := hτmax v (τ v) (hτT v).le
-    rw [firings_succ, if_neg hwait] at h
+    rw [firings_succ, ite_eq_right hwait] at h
     push_cast at h
     have hq0 : (q : ℤ) ≤ 0 := by linarith
     omega
@@ -246,7 +246,7 @@ lemma high_density (σ : V → ℕ) (T : ℕ) (hT : 0 < T) (q : ℕ)
       (T : ℤ) * firings G σ v (τ v) - q * (τ v : ℤ) + (T - q) := by
     intro v t ht
     have h := hτmax v t ht
-    rw [firings_succ, if_pos (hfire v)] at h
+    rw [firings_succ, ite_eq_left (hfire v)] at h
     push_cast at h
     linarith
   have hcharge : ∀ v w, 0 ≤ ((firings G σ v (τ v) : ℤ) - firings G σ w (τ v)) +

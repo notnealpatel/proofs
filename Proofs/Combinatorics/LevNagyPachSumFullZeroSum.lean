@@ -248,7 +248,7 @@ theorem IsLNPMatrix.addColumn_erase {ι : Type*} [DecidableEq ι] {S : Finset ι
     have hiS : i ∈ S := Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hi)
     have h := hM.rowSum i hiS
     rw [← Finset.add_sum_erase S _ hk₁, ← Finset.add_sum_erase _ _ hk₂, hcol i hi] at h
-    simp only [addColumn, Finset.sum_add_distrib, Finset.sum_ite_eq', hk₃, if_true]
+    simp only [addColumn, Finset.sum_add_distrib, Finset.sum_ite_eq', hk₃, ite_true]
     omega
 
 /-- Case 3b of the proof of Lemma 1, lifting step: with all diagonal entries
@@ -403,11 +403,11 @@ theorem isLNPMatrix_reprMatrix {G : Type*} [DecidableEq G] (A : Finset G) (b c :
     simp only [reprMatrix]
     split_ifs <;> omega
   offDiag a _ x _ hax := by
-    simp only [reprMatrix, if_neg (Ne.symm hax)]
+    simp only [reprMatrix, ite_eq_right (Ne.symm hax)]
     split_ifs <;> omega
   rowSum a ha := by
     simp only [reprMatrix, Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.sum_ite_eq',
-      if_pos (hb a ha), if_pos (hc a ha), if_pos ha]
+      ite_eq_left (hb a ha), ite_eq_left (hc a ha), ite_eq_left ha]
     norm_num
 
 /-- Every row of the representation matrix is orthogonal to the vector of
@@ -418,7 +418,7 @@ theorem sum_reprMatrix_smul {G : Type*} [AddCommGroup G] [DecidableEq G] (A : Fi
     ∑ x ∈ A, reprMatrix b c a x • x = 0 := by
   simp only [reprMatrix, sub_smul, add_smul, ite_smul, one_smul, zero_smul,
     Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.sum_ite_eq',
-    if_pos (hb a ha), if_pos (hc a ha), if_pos ha, hbc a ha, sub_self]
+    ite_eq_left (hb a ha), ite_eq_left (hc a ha), ite_eq_left ha, hbc a ha, sub_self]
 
 /-- **Lev–Nagy–Pach, Theorem 1** (arXiv:2101.02586), solving Problem 1 of
 Banakh–Ravsky (arXiv:1903.03577) and Zaimi's MathOverflow question 16857: if
@@ -451,8 +451,8 @@ theorem exists_zero_sum_of_isSumFull {G : Type*} [AddCommGroup G] (A : Finset G)
   have hsel : ∀ x ∈ A, (∑ i ∈ I, M i x) • x = if ∑ i ∈ I, M i x = 1 then x else 0 :=
     fun x hx => by
       rcases hcol x hx with h0 | h1
-      · rw [h0, zero_smul, if_neg (by norm_num)]
-      · rw [h1, one_smul, if_pos rfl]
+      · rw [h0, zero_smul, ite_eq_right (by norm_num)]
+      · rw [h1, one_smul, ite_eq_left rfl]
   rw [Finset.sum_congr rfl hsel, ← Finset.sum_filter] at horth
   exact horth
 

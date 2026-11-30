@@ -87,7 +87,7 @@ theorem tm_two_mul_add_one (k : ℕ) : tm (2 * k + 1) + tm k = 1 := by
   have h1 : (2 * k + 1) % 2 = 1 := by omega
   have h2 : (2 * k + 1) / 2 = k := by omega
   rw [h1, h2, List.count_cons]
-  simp only [beq_self_eq_true, if_true]
+  simp only [beq_self_eq_true, ite_true]
   omega
 
 /-- `t(4j) = t(j)`. -/
@@ -124,8 +124,8 @@ theorem count_isEvil_two_mul (k : ℕ) : Nat.count IsEvil (2 * k) = k := by
     rw [show 2 * (k + 1) = 2 * k + 1 + 1 by ring, Nat.count_succ, Nat.count_succ, ih]
     simp only [isEvil_iff_tm_eq_zero]
     rcases tm_eq_zero_or_one k with h | h
-    · rw [hd, h, if_pos rfl, if_neg (by omega)]
-    · rw [hd, h, if_neg (by omega), if_pos (by omega)]
+    · rw [hd, h, ite_eq_left rfl, ite_eq_right (by omega)]
+    · rw [hd, h, ite_eq_right (by omega), ite_eq_left (by omega)]
 
 /-- The `k`-th evil number (`0`-indexed) is `2k + t(k)`. -/
 theorem nth_isEvil (k : ℕ) : Nat.nth IsEvil k = 2 * k + tm k := by
@@ -138,7 +138,7 @@ theorem nth_isEvil (k : ℕ) : Nat.nth IsEvil k = 2 * k + tm k := by
     rw [hc, h]; rfl
   · have hev : IsEvil (2 * k + 1) := (isEvil_iff_tm_eq_zero _).mpr (by omega)
     have hc := Nat.nth_count hev
-    rw [Nat.count_succ, count_isEvil_two_mul, if_neg (by
+    rw [Nat.count_succ, count_isEvil_two_mul, ite_eq_right (by
       rw [isEvil_iff_tm_eq_zero, hd, h]; omega)] at hc
     rw [Nat.add_zero] at hc
     rw [hc, h]

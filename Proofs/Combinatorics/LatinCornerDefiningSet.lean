@@ -90,11 +90,11 @@ example : ¬ IsLatin (fun (_ _ : Fin 2) => (0 : Fin 2)) := by
 /-- The cyclic square `B_n` is a Latin square. -/
 theorem cyclic_isLatin (n : ℕ) : IsLatin (cyclic n) := by
   refine ⟨fun r => ?_, fun c => ?_⟩
-  · haveI : NeZero n := NeZero.of_pos r.pos
+  · have : NeZero n := NeZero.of_pos r.pos
     refine Function.Injective.bijective_of_finite ?_
     intro a b hab
     exact add_left_cancel (hab : r + a = r + b)
-  · haveI : NeZero n := NeZero.of_pos c.pos
+  · have : NeZero n := NeZero.of_pos c.pos
     refine Function.Injective.bijective_of_finite ?_
     intro a b hab
     exact add_right_cancel (hab : a + c = b + c)
@@ -111,7 +111,7 @@ theorem cell_forced {n : ℕ} {L : Fin n → Fin n → Fin n} (hL : IsLatin L)
     (hprev : ∀ i : Fin n, i.val < r.val → ∀ c', L i c' = cyclic n i c')
     (hright : ∀ j : Fin n, c.val < j.val → L r j = cyclic n r j) :
     L r c = cyclic n r c := by
-  haveI : NeZero n := NeZero.of_pos r.pos
+  have : NeZero n := NeZero.of_pos r.pos
   by_contra hne
   set j : Fin n := L r c - r with hjdef
   have hj : r + j = L r c := by rw [hjdef]; abel

@@ -134,7 +134,7 @@ theorem even_card_superset_of_lt {n : ℕ} (S : Finset (Finset (Fin n)))
       exact hwx
     obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero hne
     have h2 : ((2 : ℕ) : ZMod 2) = 0 := rfl
-    rw [if_neg hwx, hk, Nat.cast_pow, h2, zero_pow (Nat.succ_ne_zero k), Nat.cast_zero]
+    rw [ite_eq_right hwx, hk, Nat.cast_pow, h2, zero_pow (Nat.succ_ne_zero k), Nat.cast_zero]
 
 /-! ### Lemma 1: a permutation with odd common-superset counts -/
 

@@ -92,13 +92,13 @@ theorem shortAvoid_twoAnchor_fraction (K n : ℕ) (hK : 2 ≤ K)
   have hep : e i = p := by
     apply Fin.ext
     change (if 0 < K - 1 then 0 else n - (K - 1) + (0 - (K - 1))) = 0
-    rw [if_pos (by omega)]
+    rw [ite_eq_left (by omega)]
   have heq : e j = q := by
     apply Fin.ext
     change (if L - 1 < K - 1 then L - 1
       else n - (K - 1) + (L - 1 - (K - 1))) = n - 1
     dsimp [L]
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
     omega
   let S := ∑ σ : {σ : Equiv.Perm (Fin L) // ShortAvoid K σ ∧ σ i < σ j},
     Nat.choose a.val (σ.val i).val *

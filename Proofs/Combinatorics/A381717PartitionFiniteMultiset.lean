@@ -238,17 +238,17 @@ theorem exists_isChain_ne {α β : Type*} [DecidableEq β] (f : α → β) (n : 
         by_cases hc : c = f a
         · subst hc
           have h1 := hall (f a)
-          rw [hcount, if_pos rfl] at h1
+          rw [hcount, ite_eq_left rfl] at h1
           omega
         · have h1 := hother c hc
-          rw [hcount, if_neg (Ne.symm hc)] at h1
+          rw [hcount, ite_eq_right (Ne.symm hc)] at h1
           omega)
       (by
         intro c hc
         rw [Option.some_inj] at hc
         subst hc
         have h1 := hall (f a)
-        rw [hcount, if_pos rfl] at h1
+        rw [hcount, ite_eq_left rfl] at h1
         omega)
     refine ⟨a :: l, by rw [← Multiset.cons_coe, hl], ?_, ?_⟩
     · refine hchain.cons ?_

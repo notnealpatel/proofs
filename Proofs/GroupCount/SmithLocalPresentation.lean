@@ -292,7 +292,7 @@ theorem exists_isLocal_generating (hK : ∀ k : K, ∃ r, r ^ 2 = k) {X₀ : Set
   have hf : ∀ g k, (g, k) ∈ Γ → f g = k := by
     intro g k hk
     have h : ∃ k, (g, k) ∈ Γ := ⟨k, hk⟩
-    simp only [f, dif_pos h]
+    simp only [f, dite_eq_left h]
     exact hΓ.functional h.choose_spec hk
   refine ⟨Prod.fst '' Γ, fun x hx => ⟨(x, f₀ x), hΓmax.prop.1 ⟨hx, rfl⟩, rfl⟩, ⟨⟨(1, 1), hΓ.1, rfl⟩,
     ?_⟩, hgen, f, ⟨hf 1 1 hΓ.1, ?_⟩, fun x hx => hf x (f₀ x) (hΓmax.prop.1 ⟨hx, rfl⟩)⟩

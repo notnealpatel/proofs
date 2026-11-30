@@ -33,7 +33,7 @@ theorem F_eq_actual {n a b : ℕ} [NeZero n]
         (⟨n - 1, by omega⟩ : Fin n) ⟨a, ha⟩ ⟨b, hb⟩) : ℝ) /
         Fintype.card (FixedTwo (0 : Fin n) ⟨n - 1, by omega⟩ ⟨a, ha⟩ ⟨b, hb⟩) := by
   have h : 2 ≤ n ∧ a < n ∧ b < n ∧ a ≠ b := ⟨hn, ha, hb, hab⟩
-  simp only [F, dif_pos h]
+  simp only [F, dite_eq_left h]
 
 example : F 0 0 1 = 0 := by simp [F]
 example (n a : ℕ) : F n a a = 0 := by simp [F]
@@ -67,9 +67,9 @@ fraction (including the invalid zero extension) never exceeds one. -/
 theorem F_le_one (n a b : ℕ) : F n a b ≤ 1 := by
   classical
   by_cases h : 2 ≤ n ∧ a < n ∧ b < n ∧ a ≠ b
-  · letI : NeZero n := ⟨by omega⟩
+  · let : NeZero n := ⟨by omega⟩
     rw [F_eq_actual h.1 h.2.1 h.2.2.1 h.2.2.2]
-    letI := terminal_fiber_nonempty h.1 h.2.1 h.2.2.1 h.2.2.2
+    let := terminal_fiber_nonempty h.1 h.2.1 h.2.2.1 h.2.2.2
     have hp : (0 : ℝ) < Fintype.card (FixedTwo (0 : Fin n)
         ⟨n - 1, by omega⟩ ⟨a, h.2.1⟩ ⟨b, h.2.2.1⟩) := by
       exact_mod_cast Fintype.card_pos
@@ -85,7 +85,7 @@ theorem one_sub_F_le {n a b K : ℕ} (hK : 3 ≤ K) (hn : 2 * K ≤ n)
     1 - F n a b ≤
       (2 * (K : ℝ) - 4) * (((max a b : ℕ) : ℝ) - 1) / ((n : ℝ) - 2) +
         6 / (K / 3).factorial := by
-  letI : NeZero n := ⟨by omega⟩
+  let : NeZero n := ⟨by omega⟩
   rw [F_eq_actual (by omega) ha hb hab]
   exact actualAvoid_fraction_bound K hK hn ⟨n - 1, by omega⟩
     (by dsimp; omega) ⟨a, ha⟩ ⟨b, hb⟩ (fun he => hab (congrArg Fin.val he))

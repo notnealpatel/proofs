@@ -200,19 +200,19 @@ theorem enum_of_lt {m : ℕ} (hm : m < 6) : enum m = m := by
 theorem enum_six (t : ℕ) : enum (6 + 3 * t) = 2 * fib (t + 4) := by
   have h1 : (6 + 3 * t - 6) % 3 = 0 := by omega
   have h2 : (6 + 3 * t - 6) / 3 = t := by omega
-  simp only [enum, if_neg (by omega : ¬ 6 + 3 * t < 6), h1, h2]
+  simp only [enum, ite_eq_right (by omega : ¬ 6 + 3 * t < 6), h1, h2]
 
 /-- `enum (7 + 3t) = F_{t+6}`. -/
 theorem enum_seven (t : ℕ) : enum (7 + 3 * t) = fib (t + 6) := by
   have h1 : (7 + 3 * t - 6) % 3 = 1 := by omega
   have h2 : (7 + 3 * t - 6) / 3 = t := by omega
-  simp only [enum, if_neg (by omega : ¬ 7 + 3 * t < 6), h1, h2]
+  simp only [enum, ite_eq_right (by omega : ¬ 7 + 3 * t < 6), h1, h2]
 
 /-- `enum (8 + 3t) = 3 F_{t+4}`. -/
 theorem enum_eight (t : ℕ) : enum (8 + 3 * t) = 3 * fib (t + 4) := by
   have h1 : (8 + 3 * t - 6) % 3 = 2 := by omega
   have h2 : (8 + 3 * t - 6) / 3 = t := by omega
-  simp only [enum, if_neg (by omega : ¬ 8 + 3 * t < 6), h1, h2]
+  simp only [enum, ite_eq_right (by omega : ¬ 8 + 3 * t < 6), h1, h2]
 
 /-- Every index `m ≥ 6` lies in one of the three residue blocks. -/
 theorem exists_block {m : ℕ} (hm : 6 ≤ m) :

@@ -391,7 +391,7 @@ theorem gen_mem_S (m : ℕ) (hm : 1 ≤ m) (k : Fin 8) : gen m k ∈ S m := by
 generates `B_m`. -/
 theorem closure_S_eq_top (m : ℕ) (hm : 1 ≤ m) :
     AddSubgroup.closure {x | x ∈ S m} = ⊤ := by
-  haveI : NeZero m := ⟨by omega⟩
+  have : NeZero m := ⟨by omega⟩
   set H := AddSubgroup.closure {x | x ∈ S m} with hH
   have hgen : ∀ k, gen m k ∈ H := fun k => AddSubgroup.subset_closure (gen_mem_S m hm k)
   have he : e m ∈ H := hgen 0

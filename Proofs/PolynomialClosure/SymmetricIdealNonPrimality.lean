@@ -51,7 +51,7 @@ theorem degLE_mul {R : Type*} [CommRing R] {d e : ℕ} {φ ψ : R⟦X⟧}
 /-- The power series `1` has degree at most `0`. -/
 theorem degLE_one {R : Type*} [CommRing R] : DegLE 0 (1 : R⟦X⟧) := by
   intro j hj
-  rw [coeff_one, if_neg (by omega)]
+  rw [coeff_one, ite_eq_right (by omega)]
 
 /-- Degree bounds add over finite products. -/
 theorem degLE_prod {R : Type*} [CommRing R] {ι : Type*} (s : Finset ι) (d : ι → ℕ) (f : ι → R⟦X⟧)
@@ -142,7 +142,7 @@ theorem prod_pow_mem_span_of_oneVar {A : Type*} [CommRing A] [Algebra ℚ A] {ι
     have hu0 : ∀ i, constantCoeff (u i) = 1 := by
       intro i
       have h := hlead i
-      rw [hu i, coeff_X_pow_mul', if_pos le_rfl, Nat.sub_self,
+      rw [hu i, coeff_X_pow_mul', ite_eq_left le_rfl, Nat.sub_self,
         coeff_zero_eq_constantCoeff_apply] at h
       exact h
     have hφg : ∀ i, φ i (g i) = C (t i ^ (2 * a i + 1)) * X ^ (2 * a i + 1) * φ i (u i) := by
@@ -167,7 +167,7 @@ theorem prod_pow_mem_span_of_oneVar {A : Type*} [CommRing A] [Algebra ℚ A] {ι
     have hH : H = X ^ D * (C (∏ i, t i ^ (2 * a i + 1)) * (expScale x * ∏ i, φ i (u i))) := by
       simp only [H, hprod]
       ring
-    rw [hH, coeff_X_pow_mul', if_pos le_rfl, Nat.sub_self, coeff_C_mul,
+    rw [hH, coeff_X_pow_mul', ite_eq_left le_rfl, Nat.sub_self, coeff_C_mul,
       coeff_zero_eq_constantCoeff_apply, hconst, mul_one]
   -- Claim 2: the `D`-th coefficient of `H` lies in the ideal.
   have hφexp : ∀ i, φ i (exp ℚ) = expScale (t i) := by
@@ -234,7 +234,7 @@ theorem degLE_zero_series {R : Type*} [CommRing R] (d : ℕ) : DegLE d (0 : R⟦
 theorem degLE_C_mul_X_pow {R : Type*} [CommRing R] {d k : ℕ} (hk : k ≤ d) (c : R) :
     DegLE d (C c * X ^ k) := by
   intro j hj
-  rw [coeff_C_mul_X_pow, if_neg (by omega)]
+  rw [coeff_C_mul_X_pow, ite_eq_right (by omega)]
 
 -- `X²` has degree at most `2` but not at most `1`.
 example : DegLE 2 (X ^ 2 : ℚ⟦X⟧) := by
@@ -249,7 +249,7 @@ theorem coeff_expScale_mul_C_mul_X_pow {A : Type*} [CommRing A] [Algebra ℚ A] 
     coeff n (expScale y * (C c * X ^ k)) =
       c * (algebraMap ℚ A (1 / (n - k).factorial) * y ^ (n - k)) := by
   rw [show expScale y * (C c * X ^ k) = X ^ k * (C c * expScale y) by ring, coeff_X_pow_mul',
-    if_pos hk, coeff_C_mul, coeff_expScale]
+    ite_eq_left hk, coeff_C_mul, coeff_expScale]
 
 /-- Mapping `q Xᵏ` from `ℚ⟦X⟧` to `A⟦X⟧`. -/
 theorem map_C_mul_X_pow {A : Type*} [CommRing A] [Algebra ℚ A] (q : ℚ) (k : ℕ) :
@@ -378,10 +378,10 @@ theorem polyCoeff_coeff_expScale_X_mul (g : ℚ⟦X⟧) {n b : ℕ} (hb : b ≤ 
   rw [coeff_mul, Polynomial.finsetSum_coeff]
   simp only [hterm, Polynomial.coeff_C_mul_X_pow]
   rw [Finset.sum_eq_single (n - b, b)]
-  · rw [if_pos rfl]
+  · rw [ite_eq_left rfl]
   · intro p hp hne
     rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
-    rw [if_neg]
+    rw [ite_eq_right]
     intro h
     exact hne (Prod.ext h.symm (by omega))
   · intro h
@@ -399,10 +399,10 @@ theorem exists_oneVar (a : ℕ) : ∃ P Q : ℚ⟦X⟧, DegLE a P ∧ DegLE a Q 
     simp only [polyCoeff_coeff_expScale_X_mul _ hb, Polynomial.coeff_one] at h'
     by_cases hbn : b = 2 * a + 1
     · subst hbn
-      rw [Nat.sub_self, if_pos rfl, Nat.factorial_zero, Nat.cast_one, div_one, one_mul] at h'
-      rw [if_pos rfl, ← h']
-    · rw [if_neg (by omega)] at h'
-      rw [if_neg hbn]
+      rw [Nat.sub_self, ite_eq_left rfl, Nat.factorial_zero, Nat.cast_one, div_one, one_mul] at h'
+      rw [ite_eq_left rfl, ← h']
+    · rw [ite_eq_right (by omega)] at h'
+      rw [ite_eq_right hbn]
       have hfac : (1 / ((2 * a + 1 - b).factorial : ℚ)) ≠ 0 := by
         have := Nat.factorial_ne_zero (2 * a + 1 - b)
         positivity
@@ -410,8 +410,8 @@ theorem exists_oneVar (a : ℕ) : ∃ P Q : ℚ⟦X⟧, DegLE a P ∧ DegLE a Q 
   refine ⟨P, Q, hP, hQ, ?_, ?_⟩
   · rw [X_pow_dvd_iff]
     intro m hm
-    rw [hc m hm.le, if_neg hm.ne]
-  · rw [hc _ le_rfl, if_pos rfl]
+    rw [hc m hm.le, ite_eq_right hm.ne]
+  · rw [hc _ le_rfl, ite_eq_left rfl]
 
 
 

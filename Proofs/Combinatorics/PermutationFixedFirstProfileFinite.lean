@@ -135,7 +135,7 @@ theorem A_eq_row {n : ℕ} (hn : 2 ≤ n) (m : Fin n) :
   have hpartR : (Nat.card {π : FixedFirst p m // FullAvoid π.val} : ℝ) =
       ∑ b : B, (Nat.card {π : FixedTwo p q m b.val // FullAvoid π.val} : ℝ) := by
     exact_mod_cast hpart
-  rw [A, dif_pos (show 1 ≤ n ∧ m.val < n from ⟨by omega, m.isLt⟩)]
+  rw [A, dite_eq_left (show 1 ≤ n ∧ m.val < n from ⟨by omega, m.isLt⟩)]
   change (Nat.card {π : FixedFirst p m // FullAvoid π.val} : ℝ) /
     Nat.card (FixedFirst p m) = _
   rw [hpartR, htotal]

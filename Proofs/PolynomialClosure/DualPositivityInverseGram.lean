@@ -204,10 +204,10 @@ theorem lem_2_1 [DecidableEq V] {T : SimpleGraph V} [DecidableRel T.Adj] (hT : T
     (hν : treeForm T wt *ᵥ ν = Pi.single v 1) : ∀ x, 0 < ν x := by
   refine dual_pos_of_posDef hT.connected hpd ?_ ?_ v hν
   · intro u w huw
-    simp only [treeForm, if_neg huw]
+    simp only [treeForm, ite_eq_right huw]
     split_ifs <;> norm_num
   · intro u w huw
-    simp only [treeForm, if_neg (T.ne_of_adj huw), if_pos huw]
+    simp only [treeForm, ite_eq_right (T.ne_of_adj huw), ite_eq_left huw]
     norm_num
 
 /-- Matrix form of Lemma 2.1 of arXiv:2610.27095: the inverse Gram matrix of a
@@ -217,10 +217,10 @@ theorem treeForm_inv_pos [DecidableEq V] {T : SimpleGraph V} [DecidableRel T.Adj
     0 < (treeForm T wt)⁻¹ u v := by
   refine inv_pos_of_posDef hT.connected hpd ?_ ?_ u v
   · intro a b hab
-    simp only [treeForm, if_neg hab]
+    simp only [treeForm, ite_eq_right hab]
     split_ifs <;> norm_num
   · intro a b hab
-    simp only [treeForm, if_neg (T.ne_of_adj hab), if_pos hab]
+    simp only [treeForm, ite_eq_right (T.ne_of_adj hab), ite_eq_left hab]
     norm_num
 
 /-! ## The two-vertex path with weights `2` (the `A₂` lattice) -/
@@ -228,7 +228,7 @@ theorem treeForm_inv_pos [DecidableEq V] {T : SimpleGraph V} [DecidableRel T.Adj
 /-- The path on two vertices is a tree. -/
 theorem pathGraph_two_isTree : (SimpleGraph.pathGraph 2).IsTree := by
   rw [SimpleGraph.isTree_iff_connected_and_card]
-  refine ⟨SimpleGraph.pathGraph_connected 1, ?_⟩
+  refine ⟨SimpleGraph.connected_pathGraph_add_one 1, ?_⟩
   rw [SimpleGraph.pathGraph_two_eq_top, Nat.card_eq_fintype_card, SimpleGraph.card_edgeSet,
     SimpleGraph.card_edgeFinset_top_eq_card_choose_two]
   simp

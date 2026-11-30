@@ -89,7 +89,7 @@ theorem ev_two_mul_add_one (k : ℕ) : ev (2 * k + 1) + ev k = 1 := by
   have h1 : (2 * k + 1) % 2 = 1 := by omega
   have h2 : (2 * k + 1) / 2 = k := by omega
   rw [h1, h2, List.count_cons]
-  simp only [beq_self_eq_true, if_true]
+  simp only [beq_self_eq_true, ite_true]
   omega
 
 /-- `e(4j) = e(j)`. -/
@@ -126,8 +126,8 @@ theorem count_isOdious_two_mul (k : ℕ) : Nat.count IsOdious (2 * k) = k := by
     rw [show 2 * (k + 1) = 2 * k + 1 + 1 by ring, Nat.count_succ, Nat.count_succ, ih]
     simp only [isOdious_iff_ev_eq_zero]
     rcases ev_eq_zero_or_one k with h | h
-    · rw [hd, h, if_pos rfl, if_neg (by omega)]
-    · rw [hd, h, if_neg (by omega), if_pos (by omega)]
+    · rw [hd, h, ite_eq_left rfl, ite_eq_right (by omega)]
+    · rw [hd, h, ite_eq_right (by omega), ite_eq_left (by omega)]
 
 /-- The `k`-th odious number (`0`-indexed) is `2k + e(k)`. -/
 theorem nth_isOdious (k : ℕ) : Nat.nth IsOdious k = 2 * k + ev k := by
@@ -140,7 +140,7 @@ theorem nth_isOdious (k : ℕ) : Nat.nth IsOdious k = 2 * k + ev k := by
     rw [hc, h]; rfl
   · have hod : IsOdious (2 * k + 1) := (isOdious_iff_ev_eq_zero _).mpr (by omega)
     have hc := Nat.nth_count hod
-    rw [Nat.count_succ, count_isOdious_two_mul, if_neg (by
+    rw [Nat.count_succ, count_isOdious_two_mul, ite_eq_right (by
       rw [isOdious_iff_ev_eq_zero, hd, h]; omega)] at hc
     rw [Nat.add_zero] at hc
     rw [hc, h]

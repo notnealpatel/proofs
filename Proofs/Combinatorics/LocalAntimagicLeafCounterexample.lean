@@ -140,6 +140,7 @@ private theorem edgeLabel_eq_edgeIndex_add_one {e : Sym2 V} (he : e ∈ G.edgeSe
     edgeLabel G f e = edgeIndex G f e + 1 := by
   simp [edgeLabel, edgeIndex, he]
 
+omit [DecidableEq V] in
 private theorem edgeIndex_injOn (v : V) :
     Set.InjOn (edgeIndex G f) (G.incidenceFinset v : Set (Sym2 V)) := by
   intro e₁ he₁ e₂ he₂ h
@@ -159,6 +160,7 @@ private theorem weight_eq_sum_image_add_degree (v : V) :
   rw [SimpleGraph.mem_incidenceFinset] at he
   exact edgeLabel_eq_edgeIndex_add_one G f he.1
 
+omit [DecidableEq V] in
 private theorem image_edgeIndex_subset_range (v : V) :
     (G.incidenceFinset v).image (edgeIndex G f) ⊆ Finset.range m := by
   intro x hx
@@ -214,6 +216,7 @@ theorem weight_mem_Icc (v : V) :
       rw [hk, Nat.add_sub_cancel_left]; ring
     omega
 
+omit [DecidableEq V] in
 /-- A leaf has induced weight equal to the label of its unique edge. -/
 private theorem exists_weight_eq_of_degree_eq_one {v : V} (hv : G.degree v = 1) :
     ∃ e ∈ G.incidenceFinset v, weight G f v = edgeLabel G f e := by

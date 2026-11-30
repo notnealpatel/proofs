@@ -86,8 +86,8 @@ theorem val_finRotate (n : ℕ) (i : Fin n) :
     have hlast : i = Fin.last m ↔ (i : ℕ) + 1 = m + 1 := by
       rw [Fin.ext_iff, Fin.val_last]; omega
     by_cases h : (i : ℕ) + 1 = m + 1
-    · rw [if_pos (hlast.mpr h), if_pos h]
-    · rw [if_neg (fun h' => h (hlast.mp h')), if_neg h]
+    · rw [ite_eq_left (hlast.mpr h), ite_eq_left h]
+    · rw [ite_eq_right (fun h' => h (hlast.mp h')), ite_eq_right h]
 
 /-- On a cycle of length at least `2`, a position differs from its successor. -/
 theorem finRotate_ne_self {n : ℕ} (hn : 2 ≤ n) (i : Fin n) : finRotate n i ≠ i := by
@@ -258,11 +258,11 @@ theorem upper_even (m p : ℕ) (hp : p < 2 * m + 2) :
     (zz (2 * m + 2) p + 1) * (zz (2 * m + 2) (if p + 1 = 2 * m + 2 then 0 else p + 1) + 1)
       ≤ (m + 1) * (m + 3) := by
   by_cases hlast : p + 1 = 2 * m + 2
-  · rw [if_pos hlast]
+  · rw [ite_eq_left hlast]
     have h1 : zz (2 * m + 2) p = m + 1 := by unfold zz; split_ifs <;> omega
     have h0 : zz (2 * m + 2) 0 = 0 := by unfold zz; simp
     rw [h1, h0]; nlinarith
-  · rw [if_neg hlast]
+  · rw [ite_eq_right hlast]
     rcases Nat.even_or_odd' p with ⟨q, hq | hq⟩
     · have h1 : zz (2 * m + 2) p = q := by unfold zz; split_ifs <;> omega
       have h2 : zz (2 * m + 2) (p + 1) = 2 * m + 1 - q := by unfold zz; split_ifs <;> omega
@@ -280,11 +280,11 @@ theorem upper_odd (k p : ℕ) (hk : 1 ≤ k) (hp : p < 2 * k + 1) :
     (zz (2 * k + 1) p + 1) * (zz (2 * k + 1) (if p + 1 = 2 * k + 1 then 0 else p + 1) + 1)
       ≤ (k + 1) * (k + 2) := by
   by_cases hlast : p + 1 = 2 * k + 1
-  · rw [if_pos hlast]
+  · rw [ite_eq_left hlast]
     have h1 : zz (2 * k + 1) p = k := by unfold zz; split_ifs <;> omega
     have h0 : zz (2 * k + 1) 0 = 0 := by unfold zz; simp
     rw [h1, h0]; nlinarith
-  · rw [if_neg hlast]
+  · rw [ite_eq_right hlast]
     rcases Nat.even_or_odd' p with ⟨q, hq | hq⟩
     · have h1 : zz (2 * k + 1) p = q := by unfold zz; split_ifs <;> omega
       have h2 : zz (2 * k + 1) (p + 1) = 2 * k - q := by unfold zz; split_ifs <;> omega
@@ -318,13 +318,13 @@ theorem a_eq_formula (n : ℕ) (hn : 3 ≤ n) :
     a n = if Odd n then (n + 1) * (n + 3) / 4 else n * (n + 4) / 4 := by
   rcases Nat.even_or_odd' n with ⟨k, rfl | rfl⟩
   · have hnot : ¬ Odd (2 * k) := Nat.not_odd_iff_even.mpr (even_two_mul k)
-    rw [if_neg hnot]
+    rw [ite_eq_right hnot]
     obtain ⟨m, rfl⟩ : ∃ m, k = m + 1 := ⟨k - 1, by omega⟩
     have hn' : 2 * (m + 1) = 2 * m + 2 := by ring
     have hval : 2 * (m + 1) * (2 * (m + 1) + 4) = 4 * ((m + 1) * (m + 3)) := by ring
     rw [hval, Nat.mul_div_cancel_left _ (by norm_num), hn', a_even m (by omega)]
   · have hodd : Odd (2 * k + 1) := ⟨k, rfl⟩
-    rw [if_pos hodd]
+    rw [ite_eq_left hodd]
     have hval : (2 * k + 1 + 1) * (2 * k + 1 + 3) = 4 * ((k + 1) * (k + 2)) := by ring
     rw [hval, Nat.mul_div_cancel_left _ (by norm_num), a_odd k (by omega)]
 

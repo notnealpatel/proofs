@@ -165,7 +165,7 @@ theorem exists_nowhereZero_mulVec_nowhereZero_of_det_ne_zero (d : ℕ)
 `2 + 2 ≤ 5` and `[[1, 1], [1, 4]]` has nonzero rows. -/
 example : ∃ v : Fin 2 → ZMod 5, (∀ j, v j ≠ 0) ∧
     ∀ i, ((!![1, 1; 1, 4] : Matrix (Fin 2) (Fin 2) (ZMod 5)) *ᵥ v) i ≠ 0 := by
-  haveI : Fact (Nat.Prime 5) := ⟨by norm_num⟩
+  have : Fact (Nat.Prime 5) := ⟨by norm_num⟩
   refine exists_nowhereZero_mulVec_nowhereZero (F := ZMod 5) 2 ?_ _ ?_
   · simp [ZMod.card]
   · intro i h

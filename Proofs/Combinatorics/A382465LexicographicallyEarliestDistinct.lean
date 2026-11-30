@@ -161,7 +161,7 @@ theorem next_spec (l : List ℕ) (hl : List.IsChain StepOk (stream l)) :
   classical
   have hex := exists_admissible l hl
   have hnext : next l = Nat.find hex := by
-    rw [next, dif_pos hex]
+    rw [next, dite_eq_left hex]
   rw [hnext]
   exact ⟨Nat.find_spec hex, fun c hc => Nat.find_min' hex hc⟩
 

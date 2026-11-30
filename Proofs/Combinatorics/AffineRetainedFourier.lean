@@ -43,7 +43,7 @@ theorem orthogonality (u : ZMod p) :
     (∑ t : ZMod p, ZMod.stdAddChar (t * u)) = if u = 0 then (p : ℂ) else 0 := by
   by_cases hu : u = 0
   · simp [hu]
-  · rw [if_neg hu]
+  · rw [ite_eq_right hu]
     simpa only [AddChar.mulShift_apply, mul_comm] using
       AddChar.sum_eq_zero_of_ne_one (ZMod.isPrimitive_stdAddChar p hu)
 

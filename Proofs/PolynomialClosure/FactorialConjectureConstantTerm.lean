@@ -174,7 +174,7 @@ theorem factL_monomial_one_mul {σ R : Type*} [Fintype σ] [CommSemiring R] (β 
   have hG : monomial β 1 * G = ∑ γ ∈ G.support, monomial (β + γ) (G.coeff γ) := by
     conv_lhs => rw [G.as_sum]
     rw [Finset.mul_sum]
-    exact Finset.sum_congr rfl fun γ _ => by rw [monomial_mul, one_mul]
+    exact Finset.sum_congr rfl fun γ _ => by rw [monomial_mul_monomial, one_mul]
   rw [hG, map_sum, weightL_eq_sum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun γ _ => ?_
   rw [factL, weightL_monomial, factWeight_add, Nat.cast_mul]
@@ -200,7 +200,7 @@ theorem weightL_shiftWeight_pow_char {σ k : Type*} [Fintype σ] [CommRing k] (p
     obtain ⟨m, hm⟩ := dvd_shiftWeight_smul (Fact.out : p.Prime).pos β d hd
     rw [hm, Nat.cast_mul, CharP.cast_eq_zero, zero_mul, mul_zero]
   · intro h0
-    haveI : Nontrivial k := CharP.nontrivial_of_char_ne_one (Fact.out : p.Prime).one_lt.ne'
+    have : Nontrivial k := CharP.nontrivial_of_char_ne_one (Fact.out : p.Prime).one_lt.ne'
     rw [mem_support_iff, not_not, hg] at h0
     exact absurd h0 one_ne_zero
 
@@ -215,12 +215,12 @@ instance isJacobsonRing_int : IsJacobsonRing ℤ := by
   by_cases hbot : P = ⊥
   · subst hbot
     refine le_antisymm (fun x hx => ?_) le_jacobson
-    rw [mem_jacobson_bot] at hx
+    rw [jacobson_bot, Ring.mem_jacobson_iff] at hx
     have hu := hx x
     rw [Int.isUnit_iff] at hu
     rw [Ideal.mem_bot]
     rcases hu with h | h <;> nlinarith [sq_nonneg x]
-  · haveI : P.IsMaximal := hP.isMaximal hbot
+  · have : P.IsMaximal := hP.isMaximal hbot
     exact jacobson_eq_self_of_isMaximal
 
 /-- A nontrivial commutative ring of finite type over `ℤ` has a rational prime that
@@ -230,8 +230,8 @@ maximal ideal. -/
 theorem exists_prime_not_isUnit_of_finiteType (A : Type*) [CommRing A] [Nontrivial A]
     [Algebra.FiniteType ℤ A] : ∃ p : ℕ, p.Prime ∧ ¬ IsUnit (p : A) := by
   obtain ⟨m, hm⟩ := Ideal.exists_maximal A
-  letI : Field (A ⧸ m) := Ideal.Quotient.field m
-  haveI : Module.Finite ℤ (A ⧸ m) := finite_of_finite_type_of_isJacobsonRing ℤ (A ⧸ m)
+  let : Field (A ⧸ m) := Ideal.Quotient.field m
+  have : Module.Finite ℤ (A ⧸ m) := finite_of_finite_type_of_isJacobsonRing ℤ (A ⧸ m)
   have hmax : (RingHom.ker (algebraMap ℤ (A ⧸ m))).IsMaximal := by
     rw [RingHom.ker_eq_comap_bot]
     exact Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (algebraMap ℤ (A ⧸ m))
@@ -249,7 +249,7 @@ theorem exists_prime_not_isUnit_of_finiteType (A : Type*) [CommRing A] [Nontrivi
   obtain ⟨n, hn, hn0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hne
   rw [RingHom.mem_ker, eq_intCast] at hn
   set q := ringChar (A ⧸ m) with hq
-  haveI : CharP (A ⧸ m) q := ringChar.charP (A ⧸ m)
+  have : CharP (A ⧸ m) q := ringChar.charP (A ⧸ m)
   have hq0 : q ≠ 0 := by
     intro h0
     rw [CharP.intCast_eq_zero_iff (A ⧸ m) q, h0, Nat.cast_zero, zero_dvd_iff] at hn
@@ -269,7 +269,7 @@ theorem exists_charP_quotient_of_not_isUnit {A : Type*} [CommRing A] {p : ℕ}
     ∃ m : Ideal A, m.IsMaximal ∧ CharP (A ⧸ m) p := by
   obtain ⟨m, hm, hmem⟩ := exists_max_ideal_of_mem_nonunits (show (p : A) ∈ nonunits A from hu)
   refine ⟨m, hm, ?_⟩
-  letI : Field (A ⧸ m) := Ideal.Quotient.field m
+  let : Field (A ⧸ m) := Ideal.Quotient.field m
   rw [CharP.charP_iff_prime_eq_zero hp, ← map_natCast (Ideal.Quotient.mk m)]
   exact Ideal.Quotient.eq_zero_iff_mem.mpr hmem
 
@@ -282,7 +282,7 @@ theorem exists_prime_forall_weightL_shiftWeight_pow_ne_zero {σ K : Type*} [Fint
     [CommRing K] [Nontrivial K] (h : MvPolynomial σ K) (h0 : h.coeff 0 = 1) :
     ∃ p : ℕ, p.Prime ∧ ∀ β : σ →₀ ℕ, weightL (shiftWeight β) (h ^ p) ≠ 0 := by
   let A : Subalgebra ℤ K := Algebra.adjoin ℤ (h.coeffs : Set K)
-  haveI : Algebra.FiniteType ℤ A := Algebra.FiniteType.adjoin_of_finite (Finset.finite_toSet _)
+  have : Algebra.FiniteType ℤ A := Algebra.FiniteType.adjoin_of_finite (Finset.finite_toSet _)
   have hrange : h ∈ Set.range (map (A.val : A →+* K)) := by
     rw [mem_range_map_iff_coeffs_subset]
     intro c hc
@@ -294,7 +294,7 @@ theorem exists_prime_forall_weightL_shiftWeight_pow_ne_zero {σ K : Type*} [Fint
     rw [← coeff_map, hmap, h0, map_one]
   obtain ⟨p, hp, hpu⟩ := exists_prime_not_isUnit_of_finiteType A
   obtain ⟨m, hm, hchar⟩ := exists_charP_quotient_of_not_isUnit hp hpu
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   refine ⟨p, hp, fun β hne => ?_⟩
   have hk0 : (map (Ideal.Quotient.mk m) hA).coeff 0 = 1 := by
     rw [coeff_map, hA0, map_one]
@@ -304,7 +304,7 @@ theorem exists_prime_forall_weightL_shiftWeight_pow_ne_zero {σ K : Type*} [Fint
     apply hinj
     rw [map_weightL, map_pow, hmap, hne, map_zero]
   rw [hzeroA, map_zero] at hone
-  haveI : Nontrivial (A ⧸ m) := Ideal.Quotient.nontrivial_iff.mpr hm.ne_top
+  have : Nontrivial (A ⧸ m) := Ideal.Quotient.nontrivial_iff.mpr hm.ne_top
   exact zero_ne_one hone
 
 /-- Positive form of Proposition 4.7 over any field of characteristic zero: if `h`
@@ -315,7 +315,7 @@ theorem exists_prime_factL_pow_ne_zero {σ K : Type*} [Fintype σ] [Field K] [Ch
   set c := h.coeff 0 with hc
   set h' : MvPolynomial σ K := c⁻¹ • h with hh'
   have hh'0 : h'.coeff 0 = 1 := by
-    rw [hh', MvPolynomial.coeff_smul, smul_eq_mul, ← hc, inv_mul_cancel₀ h0]
+    rw [hh', AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, ← hc, inv_mul_cancel₀ h0]
   have hh : h = c • h' := by
     rw [hh', smul_smul, mul_inv_cancel₀ h0, one_smul]
   obtain ⟨p, hp, hne⟩ := exists_prime_forall_weightL_shiftWeight_pow_ne_zero h' hh'0
@@ -421,7 +421,7 @@ theorem thm_4_9 : FactorialConjecture 1 :=
 example : ∃ p : ℕ, p.Prime ∧ factL ((monomial 0 1 * (1 - X 0)) ^ p :
     MvPolynomial (Fin 1) ℂ) ≠ 0 := by
   apply exists_prime_factL_pow_ne_zero
-  rw [MvPolynomial.coeff_sub, coeff_one, coeff_X, if_pos rfl, if_neg]
+  rw [AddMonoidAlgebra.coeff_sub_apply, coeff_one, coeff_X, ite_eq_left rfl, ite_eq_right]
   · norm_num
   · intro h
     have := congrArg (fun d : Fin 1 →₀ ℕ => d 0) h

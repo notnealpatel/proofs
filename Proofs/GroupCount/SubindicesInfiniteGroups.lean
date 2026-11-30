@@ -254,7 +254,7 @@ theorem exists_pow_lt_fib (N : ℕ) : ∃ l : ℕ, (4 * (l + 1)) ^ 2 ^ N < Nat.f
 /-- `Dif^N(F) ≠ ℤ` for every `N`. -/
 theorem difIter_fibSet_ne_univ (N : ℕ) : difIter fibSet N ≠ Set.univ := by
   obtain ⟨l, hl⟩ := exists_pow_lt_fib N
-  haveI : NeZero (Nat.fib (l + 1)) := ⟨(Nat.fib_pos.2 (Nat.succ_pos l)).ne'⟩
+  have : NeZero (Nat.fib (l + 1)) := ⟨(Nat.fib_pos.2 (Nat.succ_pos l)).ne'⟩
   let S : Finset (ZMod (Nat.fib (l + 1))) :=
     (Finset.range (4 * (l + 1))).image fun i => (Nat.fib i : ZMod (Nat.fib (l + 1)))
   have hS : ∀ a ∈ fibSet, (a : ZMod (Nat.fib (l + 1))) ∈ S := by

@@ -286,7 +286,7 @@ theorem codes_ok (m : ℕ) (hm : m ∈ codes) :
 /-- For the circulant code with support `4` on `8` neurons there are at least
 728 neural ring endomorphisms (computer enumeration gives exactly 728). -/
 theorem le_card_nre_eight_four : 728 ≤ Nat.card {φ // IsNRE 8 4 φ} := by
-  haveI : Finite ((Fin 8 → ZMod 2) →+* (Fin 8 → ZMod 2)) := DFunLike.finite _
+  have : Finite ((Fin 8 → ZMod 2) →+* (Fin 8 → ZMod 2)) := DFunLike.finite _
   have hnodup : codes.Nodup := (List.isChain_iff_pairwise.mp codes_isChain).nodup
   let f : Fin codes.length → {φ // IsNRE 8 4 φ} := fun k =>
     ⟨pullback (decode8 (codes.get k)), isNRE_pullback_of_admB _ (codes_ok _ (List.get_mem _ _)).1⟩

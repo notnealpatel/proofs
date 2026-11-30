@@ -135,7 +135,7 @@ theorem shortFraction_le_one {n : ℕ} [NeZero n] (hn : 2 ≤ n)
     have hv := congrArg Fin.val he
     change 0 = q.val at hv
     omega
-  letI := fixedTwo_nonempty 0 q a b hpq hab
+  let := fixedTwo_nonempty 0 q a b hpq hab
   have hd : (0 : ℝ) < Fintype.card (FixedTwo (0 : Fin n) q a b) := by
     exact_mod_cast Fintype.card_pos
   apply (div_le_one hd).mpr

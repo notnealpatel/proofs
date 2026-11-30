@@ -114,7 +114,7 @@ theorem conjecture_iff :
 exactly, then `r` is not a sum of two squares. -/
 theorem not_sq_add_sq_of_cert (r q k m : ℕ) (hq : q.Prime) (hq3 : q % 4 = 3)
     (hr : r = q ^ (2 * k + 1) * m) (hm : ¬ q ∣ m) : ¬ ∃ x y, r = x ^ 2 + y ^ 2 := by
-  haveI : Fact q.Prime := ⟨hq⟩
+  have : Fact q.Prime := ⟨hq⟩
   have hm0 : m ≠ 0 := by
     rintro rfl
     exact hm (dvd_zero q)

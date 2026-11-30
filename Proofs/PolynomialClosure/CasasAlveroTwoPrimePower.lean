@@ -84,7 +84,7 @@ theorem coeff_eq_zero_of_not_dvd {F : Type*} [Field F] {p : ℕ} [hp : Fact p.Pr
           simp
         · by_cases hqn : q ∣ n + j
           · obtain ⟨t, ht⟩ := hqn
-            rw [ht, hqdef, choose_mul_eq k t j, if_neg hqj, zero_mul]
+            rw [ht, hqdef, choose_mul_eq k t j, ite_eq_right hqj, zero_mul]
           · rcases lt_or_ge (n + j) (2 * q) with hlt | hge
             · rw [ih (2 * q - (n + j)) (by omega) (n + j) rfl (by omega) hlt hqn, mul_zero]
             · have hne : n + j ≠ 2 * q := fun he => hqn (he ▸ dvd_mul_left q 2)
@@ -107,17 +107,17 @@ theorem eq_trinomial {F : Type*} [Field F] {p : ℕ} [hp : Fact p.Prime] [CharP 
   simp only [coeff_add, coeff_X_pow, coeff_C_mul, coeff_C]
   by_cases h2 : n = 2 * p ^ k
   · subst h2
-    rw [if_pos rfl, if_neg (by omega), if_neg (by omega), ← hd, hm.coeff_natDegree]
+    rw [ite_eq_left rfl, ite_eq_right (by omega), ite_eq_right (by omega), ← hd, hm.coeff_natDegree]
     ring
   by_cases h1 : n = p ^ k
   · subst h1
-    rw [if_neg (by omega), if_pos rfl, if_neg (by omega)]
+    rw [ite_eq_right (by omega), ite_eq_left rfl, ite_eq_right (by omega)]
     ring
   by_cases h0 : n = 0
   · subst h0
-    rw [if_neg (by omega), if_neg (by omega), if_pos rfl]
+    rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left rfl]
     ring
-  rw [if_neg h2, if_neg h1, if_neg h0]
+  rw [ite_eq_right h2, ite_eq_right h1, ite_eq_right h0]
   rcases lt_or_ge n (2 * p ^ k) with hlt | hge
   · have hnd : ¬ p ^ k ∣ n := by
       rintro ⟨t, rfl⟩
@@ -146,7 +146,7 @@ theorem charP_core {F : Type*} [Field F] {p : ℕ} [hp : Fact p.Prime] [CharP F 
   obtain ⟨r, hr0, hr1⟩ := h (p ^ k) hq (by omega)
   have hD : hasseDeriv (p ^ k) g = C 2 * X ^ (p ^ k) + C b := by
     have hch : ((2 * p ^ k).choose (p ^ k) : F) = 2 := by
-      rw [mul_comm, choose_mul_eq k 2 (p ^ k), if_pos dvd_rfl, Nat.div_self hq]
+      rw [mul_comm, choose_mul_eq k 2 (p ^ k), ite_eq_left dvd_rfl, Nat.div_self hq]
       norm_num
     rw [hg, map_add, map_add, X_pow_eq_monomial, C_mul_X_pow_eq_monomial, hasseDeriv_monomial,
       hasseDeriv_monomial, hasseDeriv_C _ _ hq, hch, Nat.choose_self, Nat.sub_self,
@@ -277,7 +277,7 @@ theorem eq_X_sub_C_pow_of_charP_core {L : Type u} [Field L] [IsAlgClosed L] [Cha
   let lift : L → B := fun x => if hx : x ∈ B then ⟨x, hx⟩ else 0
   have hlift : ∀ x ∈ B, ((lift x : B) : L) = x := by
     intro x hx
-    simp only [lift, dif_pos hx]
+    simp only [lift, dite_eq_left hx]
   let ι : B →+* L := B.subtype
   have hι : Function.Injective ι := Subtype.val_injective
   let γ : L → L := fun α => (α - a0) / δ
@@ -323,7 +323,7 @@ theorem eq_X_sub_C_pow_of_charP_core {L : Type u} [Field L] [IsAlgClosed L] [Cha
     rw [hasseDeriv_map, ← hγ, eval_map, eval₂_at_apply] at h2
     exact (map_eq_zero_iff ι hι).mp h2
   let π := IsLocalRing.residue B
-  haveI : CharP (IsLocalRing.ResidueField B) p :=
+  have : CharP (IsLocalRing.ResidueField B) p :=
     (CharP.charP_iff_prime_eq_zero hp).mpr (residue_prime_eq_zero B hB)
   have hev : ∀ α ∈ F.roots, ∀ i, (derivative^[i] F).eval α = 0 →
       (hasseDeriv i (g0.map π)).eval (π (lift (γ α))) = 0 := by
@@ -409,7 +409,7 @@ some `a ∈ K`. -/
 theorem casasAlvero_two_mul_prime_pow {K : Type u} [Field K] [CharZero K] (f : K[X])
     (hm : f.Monic) {p k : ℕ} (hp : p.Prime) (hd : f.natDegree = 2 * p ^ k)
     (h : SharesFactorWithDerivatives f) : ∃ a : K, f = (X - C a) ^ f.natDegree := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   exact casasAlvero_of_charP_core hp
     (fun F _ _ g hgm hgd hg0 hg1 hgi => charP_core k g hgm hgd hg0 hg1 hgi) f hm hd h
 

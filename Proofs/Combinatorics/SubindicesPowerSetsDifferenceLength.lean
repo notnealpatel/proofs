@@ -221,7 +221,7 @@ theorem difIter_ne_succ_of_subset (k : ℕ) (hk : 2 ≤ k) {A : Set ℤ}
     (hsub : A ⊆ insert 0 (powSet k)) (hA : A.Nonempty)
     (hd : (k : ℤ) - 1 ∈ difIter A 1) (N : ℕ) : difIter A (N + 1) ≠ difIter A (N + 2) := by
   obtain ⟨L, hL⟩ := exists_pow_lt_pow k hk (N + 1)
-  haveI : NeZero (k ^ L) := ⟨pow_ne_zero L (by omega)⟩
+  have : NeZero (k ^ L) := ⟨pow_ne_zero L (by omega)⟩
   let S : Finset (ZMod (k ^ L)) :=
     (Finset.range (L + 1)).image fun r => (k : ZMod (k ^ L)) ^ r
   have hS : ∀ a ∈ A, (a : ZMod (k ^ L)) ∈ S := by

@@ -271,7 +271,7 @@ theorem u_eq_one_of_count (N c : ℕ) (h1 : Nat.count (fun i => u i = 1) N = c)
     (h2 : Nat.count (fun i => u i = 1) (N + 1) = c + 1) : u N = 1 := by
   rw [Nat.count_succ, h1] at h2
   by_contra hne
-  rw [if_neg hne] at h2
+  rw [ite_eq_right hne] at h2
   omega
 
 /-- If letter `N` of `u` is `1`, it is the `(count + 1)`-th 1, at position `N + 1`. -/

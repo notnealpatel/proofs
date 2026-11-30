@@ -64,8 +64,8 @@ theorem key_identity (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) :
     q01Core p q * (1 - X) * (1 - X ^ (p ^ 2)) =
       (1 - X ^ q) ^ 2 * (∑ j ∈ range p, (X : ℤ[X]) ^ j) *
         ∑ i ∈ range p, (X ^ (p * q) : ℤ[X]) ^ i := by
-  haveI := Fact.mk hp
-  haveI := Fact.mk hq
+  have := Fact.mk hp
+  have := Fact.mk hq
   have hΦq : cyclotomic q ℤ * (1 - X) = 1 - X ^ q := by
     rw [cyclotomic_prime]; exact geom_sum_mul_neg _ _
   have hΦp : cyclotomic p ℤ * (1 - X) = 1 - X ^ p := by
@@ -104,7 +104,7 @@ theorem coeff_S1_S2 (m N n : ℕ) (hm : 0 < m) (hn : n < N) :
       ((n / m + 1 : ℕ) : ℤ) := by
   have hS1 : ∀ d, (∑ i ∈ range N, (X : ℤ[X]) ^ i).coeff d = if d < N then 1 else 0 := by
     intro d
-    simp [finsetSum_coeff, coeff_X_pow]
+    simp [coeff_X_pow]
   rw [mul_sum, finsetSum_coeff]
   simp_rw [← pow_mul, coeff_mul_X_pow', hS1]
   have hfilt : ∀ i ∈ range N, (if m * i ≤ n then (if n - m * i < N then (1:ℤ) else 0) else 0)
@@ -242,8 +242,8 @@ theorem case4_term (m u v p q k j : ℕ) (hm : 0 < m) (hv0 : 0 < v) (hvm : v < m
   have e2 : k - (q + j) = (p - 1 - j) + (u + 1) * m := by subst hq hk; omega
   have e3 : k - (2 * q + j) = m - v + (p - 1 - j) := by subst hq hk; omega
   unfold shiftCount
-  rw [if_pos (by subst hq hk; omega), if_pos (by subst hq hk; omega),
-    if_pos (by subst hq hk; omega), e1, e2, e3, Nat.add_mul_div_right _ _ hm,
+  rw [ite_eq_left (by subst hq hk; omega), ite_eq_left (by subst hq hk; omega),
+    ite_eq_left (by subst hq hk; omega), e1, e2, e3, Nat.add_mul_div_right _ _ hm,
     Nat.add_mul_div_right _ _ hm, Nat.div_eq_of_lt (a := p - 1 - j) (by omega)]
   push_cast
   ring

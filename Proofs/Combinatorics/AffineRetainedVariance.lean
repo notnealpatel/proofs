@@ -112,7 +112,7 @@ private theorem pair_sum_eq (C : Finset F) (j k : F) :
   · subst k
     simp_rw [indicator_sq, sum_translate, sum_indicator]
     simp
-  · rw [pair_sum C j k hjk, if_neg hjk, add_zero]
+  · rw [pair_sum C j k hjk, ite_eq_right hjk, add_zero]
 
 private theorem sum_Y_sq_all (C J : Finset F) :
     (∑ a : F, ∑ b : F, Y C J a b ^ 2) =

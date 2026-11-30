@@ -390,7 +390,7 @@ theorem exists_state_eq (m : ℕ) (hm : m % 2 = 1) : ∃ k, (state k).1 = m := b
   let N : ℕ := (Finset.range m).sup f
   have hN : ∀ m' < m, m' % 2 = 1 → ∃ k ≤ N, (state k).1 = m' := by
     intro m' hm' hodd
-    have hfm : f m' = Classical.choose (IH m' hm' hodd) := dif_pos ⟨hm', hodd⟩
+    have hfm : f m' = Classical.choose (IH m' hm' hodd) := dite_eq_left ⟨hm', hodd⟩
     refine ⟨f m', Finset.le_sup (f := f) (Finset.mem_range.2 hm'), ?_⟩
     rw [hfm]
     exact Classical.choose_spec (IH m' hm' hodd)

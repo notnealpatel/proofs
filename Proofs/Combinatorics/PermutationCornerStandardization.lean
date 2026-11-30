@@ -682,16 +682,16 @@ theorem finiteConsumer_proof : FiniteConsumer := by
   have he0 : e x = (⟨0, by omega⟩ : Fin n) := by
     apply Fin.ext
     change (if 0 < K + 1 - 1 then 0 else n - (K + 1 - 1) + (0 - (K + 1 - 1))) = 0
-    rw [if_pos (by omega)]
+    rw [ite_eq_left (by omega)]
   have he1 : e y = (⟨1, by omega⟩ : Fin n) := by
     apply Fin.ext
     change (if 1 < K + 1 - 1 then 1 else n - (K + 1 - 1) + (1 - (K + 1 - 1))) = 1
-    rw [if_pos (by omega)]
+    rw [ite_eq_left (by omega)]
   have hez : e z = (⟨n - 1, by omega⟩ : Fin n) := by
     apply Fin.ext
     change (if 2 * (K + 1) - 2 - 1 < K + 1 - 1 then 2 * (K + 1) - 2 - 1
       else n - (K + 1 - 1) + (2 * (K + 1) - 2 - 1 - (K + 1 - 1))) = n - 1
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
     omega
   have H := standardize_error (by omega : 4 ≤ n) (by omega : 3 ≤ 2 * (K + 1) - 2)
     e x y z hxy hxz hyz (⟨a, by omega⟩ : Fin n) ⟨r, by omega⟩ ⟨n - 1 - b, by omega⟩

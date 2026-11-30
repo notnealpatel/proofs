@@ -77,7 +77,7 @@ theorem closedForm_two_mul {i : ℕ} (hi : 4 ≤ i) : closedForm (2 * i) = fib (
   have h1 : ¬ 2 * i < 8 := by omega
   have h2 : 2 * i % 2 = 0 := by omega
   have h3 : 2 * i / 2 = i := by omega
-  simp only [closedForm, h1, h2, h3, if_false, if_true]
+  simp only [closedForm, h1, h2, h3, ite_false, ite_true]
 
 /-- The closed form at index `2i+1` (`i ≥ 3`) is `evenTerm i`. -/
 theorem closedForm_two_mul_add_one {i : ℕ} (hi : 3 ≤ i) :
@@ -87,7 +87,7 @@ theorem closedForm_two_mul_add_one {i : ℕ} (hi : 3 ≤ i) :
   have h1 : ¬ 2 * i + 1 < 8 := by omega
   have h2 : ¬ (2 * i + 1) % 2 = 0 := by omega
   have h3 : (2 * i + 1) / 2 = i := by omega
-  simp only [closedForm, h1, h2, h3, if_false]
+  simp only [closedForm, h1, h2, h3, ite_false]
 
 /-- `closedPrefix n` lists the first `n` values of `closedForm`. -/
 def closedPrefix (n : ℕ) : List ℕ := (List.range n).map closedForm

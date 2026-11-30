@@ -138,7 +138,7 @@ lemma integral_Wc_pow_mul_Zc_pow_of_ne {a b : ℕ} (hab : a ≠ b) :
     rw [integral_map (f := fun p => Wc p ^ a * Zc p ^ b)
       (ContinuousLinearMap.rotation θ).continuous.measurable.aemeasurable
       ((continuous_Wc.pow a).mul (continuous_Zc.pow b)).aestronglyMeasurable]
-    simp_rw [Wc_rotation, Zc_rotation, mul_pow, ← Complex.exp_nat_mul]
+    simp_rw [Wc_rotation, Zc_rotation, mul_pow, ← Complex.exp_natCast_mul]
     have hc : cexp (↑a * (↑θ * I)) * cexp (↑b * -(↑θ * I)) = -1 := by
       rw [← Complex.exp_add]
       have hexp : (↑a * (↑θ * I) + ↑b * -(↑θ * I) : ℂ) = (Real.pi : ℂ) * I := by
@@ -290,7 +290,7 @@ lemma integral_Wc_pow_mul_eval_Zc (k : ℕ) (R : Polynomial ℂ) :
     congr 1; ext p; ring
   simp_rw [hterm]
   rw [Finset.sum_eq_single k]
-  · rw [if_pos rfl, mul_comm]
+  · rw [ite_eq_left rfl, mul_comm]
   · intro i _ hik
     simp [Ne.symm hik]
   · intro hk

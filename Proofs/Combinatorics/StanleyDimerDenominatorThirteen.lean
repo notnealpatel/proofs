@@ -190,7 +190,7 @@ example : stanleyQ 2 = 1 - X - X ^ 2 := by
   have hU : Finset.Icc 1 (2 / 2) = {1} := by decide
   have hne : (∅ : Finset ℕ) ≠ {1} := by decide
   have hP : ({1} : Finset ℕ).powerset = {∅, {1}} := by decide
-  rw [stanleyQ, if_pos (by decide), hU, hP, Finset.prod_pair hne]
+  rw [stanleyQ, ite_eq_left (by decide), hU, hP, Finset.prod_pair hne]
   have hA0 : stanleyA 2 ∅ = stanleyCbar 2 1 := by simp [stanleyA]
   have hA1 : stanleyA 2 {1} = stanleyC 2 1 := by simp [stanleyA]
   rw [hA0, hA1]
@@ -247,7 +247,7 @@ theorem stanleyQ_not_squarefree_of_add_one_eq (k h : ℕ) (hh : 0 < h) (hk : k +
     stanleyA_sq_eq_of_prod_eq k S₀ T₀ hS₀U hT₀U hb
   set f : Finset ℕ → ℝ[X] := fun S => 1 - C (stanleyA k S ^ 2) * X ^ 2 with hf
   have hQ : stanleyQ k = ∏ S ∈ U.powerset, f S := by
-    rw [stanleyQ, if_neg hodd]
+    rw [stanleyQ, ite_eq_right hodd]
   have hdvd : f S₀ * f S₀ ∣ stanleyQ k := by
     have hpair : f S₀ * f S₀ = ∏ S ∈ ({S₀, T₀} : Finset (Finset ℕ)), f S := by
       rw [Finset.prod_pair hne, hf]

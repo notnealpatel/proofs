@@ -280,7 +280,7 @@ theorem avoidTwo_fraction_le {n : ℕ} [NeZero n] (hn : 3 ≤ n)
     have hv := congrArg Fin.val he
     simp only [Fin.val_zero] at hv
     omega
-  letI : Nonempty (FixedTwo (0 : Fin n) q m l) :=
+  let : Nonempty (FixedTwo (0 : Fin n) q m l) :=
     fixedTwo_nonempty 0 q m l h0q hml
   have hF : (0 : ℝ) < Fintype.card (FixedTwo (0 : Fin n) q m l) := by
     exact_mod_cast (Fintype.card_pos : 0 < Fintype.card (FixedTwo (0 : Fin n) q m l))

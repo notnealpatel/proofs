@@ -323,7 +323,7 @@ subgroup `S` (the elements of order dividing `|S|` number at most `|S|`). -/
 theorem mem_of_pow_card_eq_one {X : Type*} [Group X] [Finite X] [IsCyclic X]
     (S : Subgroup X) {z : X} (hz : z ^ Nat.card S = 1) : z ∈ S := by
   classical
-  letI : Fintype X := Fintype.ofFinite X
+  let : Fintype X := Fintype.ofFinite X
   set F : Finset X := Finset.univ.filter (fun x : X => x ^ Nat.card S = 1) with hF
   have hsub : (S : Set X).toFinset ⊆ F := by
     intro x hx

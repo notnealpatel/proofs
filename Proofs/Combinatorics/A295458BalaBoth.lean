@@ -220,7 +220,7 @@ theorem third_dvd (n : ℕ) (hn : ¬ 3 ∣ n) :
         rw [card_eq_zero_of_dvd (5 * n) 3 n 3 k hk dvd_rfl h5,
           card_eq_zero_of_dvd (4 * n) 3 (2 * n) 3 k hk dvd_rfl h4, add_zero, add_zero]
         calc 5 * n / 3 ^ k + 2 * n / 3 ^ k ≤ (5 * n + 2 * n) / 3 ^ k :=
-              Nat.add_div_le_add_div _ _ _
+              Nat.div_add_div_le_add_div
           _ ≤ 10 * n / 3 ^ k := Nat.div_le_div_right (by omega)
       · set q := p ^ k with hqdef
         have hq : 0 < q := pow_pos hp.pos k

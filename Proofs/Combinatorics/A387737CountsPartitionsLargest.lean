@@ -84,12 +84,12 @@ theorem decParts_ofList {n : ℕ} (L : List ℕ) (hpos : ∀ x ∈ L, 0 < x) (hs
 
 /-- `A387737(1) = 1` (first data term): the only partition `(1)` qualifies. -/
 example : a387737 1 = 1 := by
-  rw [a387737, Finset.univ_unique, Finset.filter_singleton, if_pos (by decide)]
+  rw [a387737, Finset.univ_unique, Finset.filter_singleton, ite_eq_left (by decide)]
   rfl
 
 /-- `A387736(1) = 0` (data term at offset 1): the only partition `(1)` has a part `< 2`. -/
 example : a387736 1 = 0 := by
-  rw [a387736, Finset.univ_unique, Finset.filter_singleton, if_neg]
+  rw [a387736, Finset.univ_unique, Finset.filter_singleton, ite_eq_right]
   · rfl
   · rintro ⟨-, -, h⟩
     exact absurd (h 1 (by decide)) (by decide)
