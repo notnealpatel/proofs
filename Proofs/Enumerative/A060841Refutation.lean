@@ -58,7 +58,7 @@ theorem gcdMatrix_eq (n : ℕ) :
     gcdMatrix n = divMatrix n * diagonal (fun k => (Nat.totient (k.val + 1) : ℚ)) *
       (divMatrix n)ᵀ := by
   ext i j
-  simp only [mul_apply, diagonal, of_apply, transpose_apply, divMatrix, gcdMatrix]
+  simp only [Matrix.mul_apply, diagonal, of_apply, transpose_apply, divMatrix, gcdMatrix]
   have hg0 : Nat.gcd (i.val + 1) (j.val + 1) ≠ 0 := by positivity
   have hgn : Nat.gcd (i.val + 1) (j.val + 1) ≤ n :=
     (Nat.gcd_le_left _ (Nat.succ_pos _)).trans i.isLt

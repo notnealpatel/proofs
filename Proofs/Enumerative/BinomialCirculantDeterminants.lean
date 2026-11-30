@@ -122,7 +122,7 @@ theorem det_rcir_eq_prod {R : Type*} [CommRing R] [IsDomain R] {n : ℕ} [NeZero
       rw [← pow_mul, mul_comm, pow_mul, hω.pow_eq_one, one_pow]
     have hcol := congrFun (rcir_mulVec_pow v hroot) i
     simp only [mulVec, dotProduct, Pi.smul_apply, smul_eq_mul] at hcol
-    rw [mul_diagonal, mul_apply]
+    rw [mul_diagonal, Matrix.mul_apply]
     simp only [hW, of_apply, hcol]
     simp only [← pow_mul, mul_comm]
   have hdet := congrArg det hmul

@@ -82,7 +82,7 @@ noncomputable def f (m : ℕ) : ℚ := (partialF (m + 1)).coeff m
 noncomputable def F : ℚ⟦X⟧ := PowerSeries.mk f
 
 /-- `A(x) = x F'(x) / F(x)`, the g.f. of A381355. -/
-noncomputable def A : ℚ⟦X⟧ := PowerSeries.X * d⁄dX ℚ F * F⁻¹
+noncomputable def A : ℚ⟦X⟧ := PowerSeries.X * d⁄dX F * F⁻¹
 
 /-- `a n = [x^n] A(x)`, the terms of A381355. -/
 noncomputable def a (n : ℕ) : ℚ := coeff n A
@@ -199,17 +199,17 @@ theorem constantCoeff_FZ : constantCoeff FZ = 1 := by
 
 /-- The derivative commutes with the coefficient map `ℤ → ℚ`. -/
 theorem map_derivative (φ : ℤ⟦X⟧) :
-    PowerSeries.map (Int.castRingHom ℚ) (d⁄dX ℤ φ) =
-      d⁄dX ℚ (PowerSeries.map (Int.castRingHom ℚ) φ) := by
+    PowerSeries.map (Int.castRingHom ℚ) (d⁄dX φ) =
+      d⁄dX (PowerSeries.map (Int.castRingHom ℚ) φ) := by
   ext k
   rw [coeff_map, coeff_derivative, coeff_derivative, coeff_map, map_mul]
   simp
 
 /-- The integer series `A_ℤ = x F_ℤ' F_ℤ⁻¹`. -/
-noncomputable def AZ : ℤ⟦X⟧ := PowerSeries.X * d⁄dX ℤ FZ * invOfUnit FZ 1
+noncomputable def AZ : ℤ⟦X⟧ := PowerSeries.X * d⁄dX FZ * invOfUnit FZ 1
 
 /-- `A_ℤ F_ℤ = x F_ℤ'`. -/
-theorem AZ_mul_FZ : AZ * FZ = PowerSeries.X * d⁄dX ℤ FZ := by
+theorem AZ_mul_FZ : AZ * FZ = PowerSeries.X * d⁄dX FZ := by
   rw [AZ, mul_assoc, mul_comm (invOfUnit FZ 1) FZ,
     mul_invOfUnit FZ 1 (by rw [constantCoeff_FZ, Units.val_one]), mul_one]
 
@@ -229,7 +229,7 @@ theorem a_eq_coeff_AZ (n : ℕ) : a n = ((coeff n AZ : ℤ) : ℚ) := by
 
 /-- Logarithmic-derivative identity for the power: `x (F_ℤ^q)' = q A_ℤ F_ℤ^q`. -/
 theorem X_mul_derivative_FZ_pow (q : ℕ) (hq : 1 ≤ q) :
-    PowerSeries.X * d⁄dX ℤ (FZ ^ q) = (q : ℤ⟦X⟧) * (AZ * FZ ^ q) := by
+    PowerSeries.X * d⁄dX (FZ ^ q) = (q : ℤ⟦X⟧) * (AZ * FZ ^ q) := by
   obtain ⟨r, rfl⟩ : ∃ r, q = r + 1 := ⟨q - 1, by omega⟩
   rw [derivative_pow, Nat.add_sub_cancel, pow_succ]
   linear_combination (-((r + 1 : ℕ) : ℤ⟦X⟧) * FZ ^ r) * AZ_mul_FZ
@@ -326,7 +326,7 @@ theorem prime_dvd_a (n : ℕ) (hn : 2 ≤ n) : ∃ z : ℤ, a n = z ∧ (prime n
 /-! ## Examples -/
 
 /-- `A F = x F'`, the defining identity of `A = x F'/F`. -/
-theorem A_mul_F : A * F = PowerSeries.X * d⁄dX ℚ F := by
+theorem A_mul_F : A * F = PowerSeries.X * d⁄dX F := by
   rw [A, mul_assoc, PowerSeries.inv_mul_cancel F (by rw [constantCoeff_F]; exact one_ne_zero),
     mul_one]
 

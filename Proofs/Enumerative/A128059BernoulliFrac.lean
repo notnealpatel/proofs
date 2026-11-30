@@ -57,6 +57,7 @@ example : f 1 = 1 / 3 := by
 example : f 2 = 63 / 5 := by
   have h4 : bernoulli 4 = -1 / 30 := by
     rw [bernoulli_eq_bernoulli'_of_ne_one (by norm_num), bernoulli'_four]
+    norm_num [div_eq_mul_inv]
   have hl : lcmUpTo 2 = 2 := by decide
   simp only [f, hl, Nat.cast_ofNat, Nat.reduceAdd, sum_range_succ, range_one, sum_singleton,
     mul_zero, bernoulli_zero, Int.fract_one, Nat.choose, Nat.cast_one, mul_one, bernoulli_two,
