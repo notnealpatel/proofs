@@ -363,8 +363,8 @@ theorem one_mem_span_oneVarGens (a : ℕ) : (1 : Polynomial ℚ) ∈ Submodule.s
 /-- Coefficient extraction: the `Y^(n-b)` coefficient of the `n`-th coefficient of
 `exp (Y X) * g` equals `g_b / (n-b)!`. -/
 theorem polyCoeff_coeff_expScale_X_mul (g : ℚ⟦X⟧) {n b : ℕ} (hb : b ≤ n) :
-    Polynomial.coeff (coeff n (expScale (Polynomial.X : Polynomial ℚ) *
-      map (algebraMap ℚ (Polynomial ℚ)) g)) (n - b) = 1 / (n - b).factorial * coeff b g := by
+    (coeff n (expScale (Polynomial.X : Polynomial ℚ) *
+      map (algebraMap ℚ (Polynomial ℚ)) g)).coeff (n - b) = 1 / (n - b).factorial * coeff b g := by
   have hterm : ∀ p : ℕ × ℕ, coeff p.1 (expScale (Polynomial.X : Polynomial ℚ)) *
       coeff p.2 (map (algebraMap ℚ (Polynomial ℚ)) g) =
       Polynomial.C (1 / p.1.factorial * coeff p.2 g) * Polynomial.X ^ p.1 := by

@@ -530,7 +530,7 @@ theorem not_GMC_four : ¬ GMC 4 := by
 /-- Restriction `ℝⁿ → ℝ⁴` to the first four coordinates is measurable. -/
 lemma measurable_restrictFour {n : ℕ} (hn : 4 ≤ n) :
     Measurable (fun (x : Fin n → ℝ) (j : Fin 4) => x (Fin.castLE hn j)) :=
-  measurable_pi_lambda _ fun _ => measurable_pi_apply _
+  Measurable.of_eval fun j => measurable_pi_apply (Fin.castLE hn j)
 
 /-- The first four coordinates of a standard Gaussian vector in `ℝⁿ` (`4 ≤ n`) form a
 standard Gaussian vector in `ℝ⁴`. -/

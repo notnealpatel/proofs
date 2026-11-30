@@ -50,12 +50,12 @@ theorem weightL_monomial {σ R : Type*} [CommSemiring R] (w : (σ →₀ ℕ) �
     rw [coe_basisMonomials]
   rw [hb, weightL, Module.Basis.constr_basis]
 
-/-- Coefficient formula: `weightL w f = ∑_d coeff d f · w d`. -/
+/-- Coefficient formula: `weightL w f = ∑_d f.coeff d · w d`. -/
 theorem weightL_eq_sum {σ R : Type*} [CommSemiring R] (w : (σ →₀ ℕ) → ℕ)
-    (f : MvPolynomial σ R) : weightL w f = ∑ d ∈ f.support, coeff d f * w d := by
+    (f : MvPolynomial σ R) : weightL w f = ∑ d ∈ f.support, f.coeff d * w d := by
   conv_lhs => rw [f.as_sum]
   rw [map_sum]
-  exact Finset.sum_congr rfl fun d _ => weightL_monomial w d (coeff d f)
+  exact Finset.sum_congr rfl fun d _ => weightL_monomial w d (f.coeff d)
 
 /-- A weighted functional commutes with any change of coefficient ring. -/
 theorem map_weightL {σ R S : Type*} [CommSemiring R] [CommSemiring S] (φ : R →+* S)
@@ -167,7 +167,7 @@ theorem dvd_shiftWeight_smul {σ : Type*} [Fintype σ] {p : ℕ} (hp : 0 < p) (�
 theorem factL_monomial_one_mul {σ R : Type*} [Fintype σ] [CommSemiring R] (β : σ →₀ ℕ)
     (G : MvPolynomial σ R) :
     factL (monomial β 1 * G) = (factWeight β : R) * weightL (shiftWeight β) G := by
-  have hG : monomial β 1 * G = ∑ γ ∈ G.support, monomial (β + γ) (coeff γ G) := by
+  have hG : monomial β 1 * G = ∑ γ ∈ G.support, monomial (β + γ) (G.coeff γ) := by
     conv_lhs => rw [G.as_sum]
     rw [Finset.mul_sum]
     exact Finset.sum_congr rfl fun γ _ => by rw [monomial_mul, one_mul]
@@ -182,9 +182,9 @@ theorem factL_monomial_one_mul {σ R : Type*} [Fintype σ] [CommSemiring R] (β 
 of `g^p` is `1`: `g^p = ∑ c_d^p U^{p d}`, every term with `d ≠ 0` has weight
 divisible by `p`, and the `d = 0` term is `1`. -/
 theorem weightL_shiftWeight_pow_char {σ k : Type*} [Fintype σ] [CommRing k] (p : ℕ)
-    [Fact p.Prime] [CharP k p] (β : σ →₀ ℕ) (g : MvPolynomial σ k) (hg : coeff 0 g = 1) :
+    [Fact p.Prime] [CharP k p] (β : σ →₀ ℕ) (g : MvPolynomial σ k) (hg : g.coeff 0 = 1) :
     weightL (shiftWeight β) (g ^ p) = 1 := by
-  have hpow : g ^ p = ∑ d ∈ g.support, monomial (p • d) (coeff d g ^ p) := by
+  have hpow : g ^ p = ∑ d ∈ g.support, monomial (p • d) (g.coeff d ^ p) := by
     conv_lhs => rw [g.as_sum]
     rw [sum_pow_char]
     exact Finset.sum_congr rfl fun d _ => monomial_pow
@@ -230,7 +230,8 @@ theorem exists_prime_not_isUnit_of_finiteType (A : Type*) [CommRing A] [Nontrivi
   haveI : Module.Finite ℤ (A ⧸ m) := finite_of_finite_type_of_isJacobsonRing ℤ (A ⧸ m)
   have hmax : (RingHom.ker (algebraMap ℤ (A ⧸ m))).IsMaximal := by
     rw [RingHom.ker_eq_comap_bot]
-    exact Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (⊥ : Ideal (A ⧸ m))
+    exact Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (algebraMap ℤ (A ⧸ m))
+      (fun x => Algebra.IsIntegral.isIntegral x) (⊥ : Ideal (A ⧸ m))
   have hne : RingHom.ker (algebraMap ℤ (A ⧸ m)) ≠ ⊥ := by
     intro hbot
     rw [hbot] at hmax
@@ -274,7 +275,7 @@ theorem exists_charP_quotient_of_not_isUnit {A : Type*} [CommRing A] {p : ℕ}
 is a prime `p` such that every shifted functional `weightL (shiftWeight β)`
 is nonzero on `h^p`. -/
 theorem exists_prime_forall_weightL_shiftWeight_pow_ne_zero {σ K : Type*} [Fintype σ]
-    [CommRing K] [Nontrivial K] (h : MvPolynomial σ K) (h0 : coeff 0 h = 1) :
+    [CommRing K] [Nontrivial K] (h : MvPolynomial σ K) (h0 : h.coeff 0 = 1) :
     ∃ p : ℕ, p.Prime ∧ ∀ β : σ →₀ ℕ, weightL (shiftWeight β) (h ^ p) ≠ 0 := by
   let A : Subalgebra ℤ K := Algebra.adjoin ℤ (h.coeffs : Set K)
   haveI : Algebra.FiniteType ℤ A := Algebra.FiniteType.adjoin_of_finite (Finset.finite_toSet _)
@@ -284,14 +285,14 @@ theorem exists_prime_forall_weightL_shiftWeight_pow_ne_zero {σ K : Type*} [Fint
     exact ⟨⟨c, Algebra.subset_adjoin hc⟩, rfl⟩
   obtain ⟨hA, hmap⟩ := hrange
   have hinj : Function.Injective (A.val : A →+* K) := Subtype.val_injective
-  have hA0 : coeff 0 hA = 1 := by
+  have hA0 : hA.coeff 0 = 1 := by
     apply hinj
     rw [← coeff_map, hmap, h0, map_one]
   obtain ⟨p, hp, hpu⟩ := exists_prime_not_isUnit_of_finiteType A
   obtain ⟨m, hm, hchar⟩ := exists_charP_quotient_of_not_isUnit hp hpu
   haveI : Fact p.Prime := ⟨hp⟩
   refine ⟨p, hp, fun β hne => ?_⟩
-  have hk0 : coeff 0 (map (Ideal.Quotient.mk m) hA) = 1 := by
+  have hk0 : (map (Ideal.Quotient.mk m) hA).coeff 0 = 1 := by
     rw [coeff_map, hA0, map_one]
   have hone := weightL_shiftWeight_pow_char p β (map (Ideal.Quotient.mk m) hA) hk0
   rw [← map_pow, ← map_weightL] at hone
@@ -305,12 +306,12 @@ theorem exists_prime_forall_weightL_shiftWeight_pow_ne_zero {σ K : Type*} [Fint
 /-- Positive form of Proposition 4.7 over any field of characteristic zero: if `h`
 has nonzero constant term, then for some prime `p`, `𝓛((U^α h)^p) ≠ 0`. -/
 theorem exists_prime_factL_pow_ne_zero {σ K : Type*} [Fintype σ] [Field K] [CharZero K]
-    (α : σ →₀ ℕ) (h : MvPolynomial σ K) (h0 : coeff 0 h ≠ 0) :
+    (α : σ →₀ ℕ) (h : MvPolynomial σ K) (h0 : h.coeff 0 ≠ 0) :
     ∃ p : ℕ, p.Prime ∧ factL ((monomial α 1 * h) ^ p) ≠ 0 := by
-  set c := coeff 0 h with hc
+  set c := h.coeff 0 with hc
   set h' : MvPolynomial σ K := c⁻¹ • h with hh'
-  have hh'0 : coeff 0 h' = 1 := by
-    rw [hh', coeff_smul, smul_eq_mul, ← hc, inv_mul_cancel₀ h0]
+  have hh'0 : h'.coeff 0 = 1 := by
+    rw [hh', MvPolynomial.coeff_smul, smul_eq_mul, ← hc, inv_mul_cancel₀ h0]
   have hh : h = c • h' := by
     rw [hh', smul_smul, mul_inv_cancel₀ h0, one_smul]
   obtain ⟨p, hp, hne⟩ := exists_prime_forall_weightL_shiftWeight_pow_ne_zero h' hh'0
@@ -327,7 +328,7 @@ theorem exists_prime_factL_pow_ne_zero {σ K : Type*} [Fintype σ] [Field K] [Ch
 characteristic zero: the Factorial Conjecture holds for `f = U^α h` whenever `h`
 has nonzero constant term. -/
 theorem factorialConjectureHolds_monomial_mul {σ K : Type*} [Fintype σ] [Field K]
-    [CharZero K] (α : σ →₀ ℕ) (h : MvPolynomial σ K) (h0 : coeff 0 h ≠ 0) :
+    [CharZero K] (α : σ →₀ ℕ) (h : MvPolynomial σ K) (h0 : h.coeff 0 ≠ 0) :
     FactorialConjectureHolds (monomial α 1 * h) := by
   intro hL
   obtain ⟨p, hp, hne⟩ := exists_prime_factL_pow_ne_zero α h h0
@@ -337,13 +338,13 @@ theorem factorialConjectureHolds_monomial_mul {σ K : Type*} [Fintype σ] [Field
 holds for `f ∈ ℂ[U_1,…,U_n]` of the form `f = M h`, `M` a monomial and `h` with
 nonzero constant term. -/
 theorem prop_4_7 {n : ℕ} (α : Fin n →₀ ℕ) (h : MvPolynomial (Fin n) ℂ)
-    (h0 : coeff 0 h ≠ 0) : FactorialConjectureHolds (monomial α 1 * h) :=
+    (h0 : h.coeff 0 ≠ 0) : FactorialConjectureHolds (monomial α 1 * h) :=
   factorialConjectureHolds_monomial_mul α h h0
 
 /-- Proposition 4.8 over any field of characteristic zero: the Factorial
 Conjecture holds for every `f` with nonzero constant term. -/
 theorem factorialConjectureHolds_of_coeff_zero_ne_zero {σ K : Type*} [Fintype σ]
-    [Field K] [CharZero K] (f : MvPolynomial σ K) (h0 : coeff 0 f ≠ 0) :
+    [Field K] [CharZero K] (f : MvPolynomial σ K) (h0 : f.coeff 0 ≠ 0) :
     FactorialConjectureHolds f := by
   have hf : f = monomial 0 1 * f := by
     rw [monomial_zero', C_1, one_mul]
@@ -352,23 +353,25 @@ theorem factorialConjectureHolds_of_coeff_zero_ne_zero {σ K : Type*} [Fintype �
 
 /-- Proposition 4.8 (arXiv 1008.3962, label `const`): the Factorial Conjecture
 holds for `f ∈ ℂ[U_1,…,U_n]` having nonzero constant term. -/
-theorem prop_4_8 {n : ℕ} (f : MvPolynomial (Fin n) ℂ) (h0 : coeff 0 f ≠ 0) :
+theorem prop_4_8 {n : ℕ} (f : MvPolynomial (Fin n) ℂ) (h0 : f.coeff 0 ≠ 0) :
     FactorialConjectureHolds f :=
   factorialConjectureHolds_of_coeff_zero_ne_zero f h0
 
 /-! ## One variable -/
 
 /-- If every exponent in the support of `f` dominates `α`, and `α` is in the
-support, then `f = U^α h` with `h` having constant term `coeff α f`. -/
+support, then `f = U^α h` with `h` having constant term `f.coeff α`. -/
 theorem eq_monomial_mul_divMonomial {σ R : Type*} [CommSemiring R] (f : MvPolynomial σ R)
     (α : σ →₀ ℕ) (hle : ∀ d ∈ f.support, α ≤ d) :
-    f = monomial α 1 * f.divMonomial α ∧ coeff 0 (f.divMonomial α) = coeff α f := by
+    f = monomial α 1 * f.divMonomial α ∧ (f.divMonomial α).coeff 0 = f.coeff α := by
   refine ⟨?_, ?_⟩
   · have hmod : f.modMonomial α = 0 := by
       ext s
       by_cases hs : α ≤ s
-      · rw [coeff_modMonomial_of_le f hs, coeff_zero]
-      · rw [coeff_modMonomial_of_not_le f hs, coeff_zero]
+      · rw [coeff_modMonomial_of_le f hs]
+        simp
+      · rw [coeff_modMonomial_of_not_le f hs]
+        simp
         by_contra hne
         exact hs (hle s (mem_support_iff.mpr hne))
     conv_lhs => rw [← divMonomial_add_modMonomial f α]
@@ -378,7 +381,7 @@ theorem eq_monomial_mul_divMonomial {σ R : Type*} [CommSemiring R] (f : MvPolyn
 /-- In one variable, every nonzero `f` has the form `U^α h` with `h(0) ≠ 0`. -/
 theorem exists_eq_monomial_mul_of_ne_zero {R : Type*} [CommSemiring R]
     (f : MvPolynomial (Fin 1) R) (hf : f ≠ 0) :
-    ∃ (α : Fin 1 →₀ ℕ) (h : MvPolynomial (Fin 1) R), coeff 0 h ≠ 0 ∧
+    ∃ (α : Fin 1 →₀ ℕ) (h : MvPolynomial (Fin 1) R), h.coeff 0 ≠ 0 ∧
       f = monomial α 1 * h := by
   have hne : f.support.Nonempty := support_nonempty.mpr hf
   obtain ⟨α, hα, hmin⟩ := f.support.exists_min_image (fun d => d 0) hne
@@ -414,7 +417,7 @@ theorem thm_4_9 : FactorialConjecture 1 :=
 example : ∃ p : ℕ, p.Prime ∧ factL ((monomial 0 1 * (1 - X 0)) ^ p :
     MvPolynomial (Fin 1) ℂ) ≠ 0 := by
   apply exists_prime_factL_pow_ne_zero
-  rw [coeff_sub, coeff_one, coeff_X, if_pos rfl, if_neg]
+  rw [MvPolynomial.coeff_sub, coeff_one, coeff_X, if_pos rfl, if_neg]
   · norm_num
   · intro h
     have := congrArg (fun d : Fin 1 →₀ ℕ => d 0) h
