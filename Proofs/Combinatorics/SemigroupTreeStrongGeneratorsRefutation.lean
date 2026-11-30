@@ -398,8 +398,9 @@ theorem two_mul_numStrong_le_genus {S : Set ℕ} (hS : IsNumericalSemigroup S)
   have hC : genus S = (m - 1) + Q.card := by
     have hgaps : Sᶜ = ↑(Finset.Ioo 0 m ∪ Q) := by
       ext y
-      rw [Set.mem_compl_iff, Finset.coe_union, Set.mem_union, Finset.coe_Ioo, Set.mem_Ioo,
-        Finset.coe_filter, Set.mem_ofPred_eq, Finset.mem_Ioo]
+      change y ∉ S ↔ y ∈ Finset.Ioo 0 m ∪ Q
+      rw [Finset.mem_union, Finset.mem_Ioo]
+      rw [hQ_def, Finset.mem_filter, Finset.mem_Ioo]
       constructor
       · intro hy
         have hyc := lt_conductor_of_not_mem hS hy

@@ -467,7 +467,8 @@ lemma two_le_odd (n t : ℕ) (hn : n = 2 * t + 1) :
     show 6 * n = 4 * (3 * t + 1) + 2 by omega, v2_four_mul_add_two (3 * t + 1),
     show 4 * n = 4 * (2 * t + 1) by omega, v2_four_mul (2 * t + 1)]
   have h := Nat.factorization_factorial_le_div_pred Nat.prime_two (2 * t + 1)
-  norm_num at h
+  have hfac : (2 * t + 1).factorial.factorization 2 ≤ 2 * t + 1 := by
+    simpa [Nat.multiplicity_eq_factorization Nat.prime_two] using h
   omega
 
 /-- The prime `2`, `n ≡ 2 (mod 4)`. -/
@@ -484,7 +485,8 @@ lemma two_le_two_mod_four (n s : ℕ) (hn : n = 4 * s + 2) :
     show 6 * n = 4 * (6 * s + 3) by omega, v2_four_mul (6 * s + 3),
     show 4 * n = 4 * (4 * s + 2) by omega, v2_four_mul (4 * s + 2)]
   have h1 := Nat.factorization_factorial_le_div_pred Nat.prime_two (4 * s + 2)
-  norm_num at h1
+  have h1fac : (4 * s + 2).factorial.factorization 2 ≤ 4 * s + 2 := by
+    simpa [Nat.multiplicity_eq_factorization Nat.prime_two] using h1
   have hd : (10 * s + 5).factorial * (6 * s + 3).factorial ∣ (30 * s + 15).factorial :=
     (Nat.factorial_mul_factorial_dvd_factorial_add _ _).trans
       (Nat.factorial_dvd_factorial (by omega))

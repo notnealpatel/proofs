@@ -310,8 +310,8 @@ theorem rightRun_eq_rightRun_two_pow_padicValNat (n : ℕ) (hn : 1 ≤ n) :
     · simp
     · rw [succ_le_rightRun_iff n hn, succ_le_rightRun_iff _ hpos]
       obtain ⟨e, he⟩ := exists_minimalPeriod_eq_two_pow m
-      rw [he, padicValNat_dvd_iff_le (by omega),
-        Nat.pow_dvd_pow_iff_le_right (by norm_num)]
+      rw [he, multiplicity_dvd_iff_le (by omega), Nat.pow_dvd_pow_iff_le_right (by norm_num),
+        Nat.padicValNat_def]
   exact le_antisymm ((hiff _).mp le_rfl) ((hiff _).mpr le_rfl)
 
 /-- Equivalent form: `a(n)` depends only on `v₂(n)`. -/

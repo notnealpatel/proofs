@@ -209,7 +209,14 @@ def dead₂ : List (ℕ × ℕ) := [(3, 4), (5, 6), (6, 7), (8, 9), (9, 8), (11,
 theorem clEq_25_9_iff_clEq_19_15 :
     ∀ q, ∀ p ∈ bisimS, (ClEq 25 9 q p.1.1 p.1.2 ↔ ClEq 19 15 q p.2.1 p.2.2) :=
   clEq_iff_of_bisim 25 9 19 15 bisimS dead₁ dead₂ (by decide) (by decide) (by decide)
-    (by decide) (by decide) (by decide)
+    (by decide) (by decide)
+    (by
+      intro p hp b hb
+      simp [bisimS] at hp
+      rcases hp with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+      all_goals
+        interval_cases b <;>
+          simp_all [bisimS, dead₁, dead₂, OkBit, nextState] <;> aesop)
 
 /-! ## The conjecture -/
 

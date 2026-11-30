@@ -74,7 +74,7 @@ theorem expo_eq_iff {i j k l : ℕ} : expo k l = expo i j ↔ k = i ∧ l = j :=
 
 /-- Coefficient of `x^i y^j` in the monomial `x^k y^l`. -/
 theorem coeff_X_pow_mul_X_pow {R : Type*} [CommRing R] (i j k l : ℕ) :
-    coeff (expo i j) (X 0 ^ k * X 1 ^ l : MvPolynomial (Fin 2) R) =
+    AddMonoidAlgebra.coeff (X 0 ^ k * X 1 ^ l : MvPolynomial (Fin 2) R) (expo i j) =
       if k = i ∧ l = j then 1 else 0 := by
   rw [X_pow_eq_monomial, X_pow_eq_monomial, monomial_mul, coeff_monomial, one_mul]
   exact if_congr expo_eq_iff rfl rfl
@@ -82,12 +82,12 @@ theorem coeff_X_pow_mul_X_pow {R : Type*} [CommRing R] (i j k l : ℕ) :
 /-- Coefficient of `x^i y^j` (with `i + j = m + 1`) in `(x - y) (x + y)^m`:
 it is `C(m, i - 1) - C(m, i)`, with the convention `C(m, -1) = 0`. -/
 theorem coeff_sub_mul_add_pow {R : Type*} [CommRing R] (m i j : ℕ) (hij : i + j = m + 1) :
-    coeff (expo i j) ((X 0 - X 1) * (X 0 + X 1) ^ m : MvPolynomial (Fin 2) R) =
+    AddMonoidAlgebra.coeff ((X 0 - X 1) * (X 0 + X 1) ^ m : MvPolynomial (Fin 2) R) (expo i j) =
       (if 1 ≤ i then (m.choose (i - 1) : R) else 0) - m.choose i := by
   rw [add_pow, Finset.mul_sum, coeff_sum]
   have key : ∀ k ∈ range (m + 1),
-      coeff (expo i j) ((X 0 - X 1) * (X 0 ^ k * X 1 ^ (m - k) *
-        ((m.choose k : ℕ) : MvPolynomial (Fin 2) R))) =
+      AddMonoidAlgebra.coeff ((X 0 - X 1) * (X 0 ^ k * X 1 ^ (m - k) *
+        ((m.choose k : ℕ) : MvPolynomial (Fin 2) R))) (expo i j) =
       (if k + 1 = i then (m.choose k : R) else 0) - (if k = i then (m.choose k : R) else 0) := by
     intro k hk
     have hk' : k ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
@@ -97,7 +97,7 @@ theorem coeff_sub_mul_add_pow {R : Type*} [CommRing R] (m i j : ℕ) (hij : i + 
           (m.choose k) • (X 0 ^ k * X 1 ^ (m - k + 1)) := by
       simp only [nsmul_eq_mul]
       ring
-    rw [hexp, coeff_sub, coeff_smul, coeff_smul, coeff_X_pow_mul_X_pow, coeff_X_pow_mul_X_pow]
+    rw [hexp, MvPolynomial.coeff_sub, MvPolynomial.coeff_smul, MvPolynomial.coeff_smul, coeff_X_pow_mul_X_pow, coeff_X_pow_mul_X_pow]
     have c1 : (k + 1 = i ∧ m - k = j) ↔ k + 1 = i := by omega
     have c2 : (k = i ∧ m - k + 1 = j) ↔ k = i := by omega
     simp only [c1, c2]
@@ -173,10 +173,10 @@ theorem anr_core {p : ℕ} [hp : Fact p.Prime] (A B : Finset (ZMod p)) {i j : �
   let h : ℕ → MvPolynomial (Fin 2) (ZMod p) := fun k => (X 0 - X 1) * (X 0 + X 1) ^ k
   let f : MvPolynomial (Fin 2) (ZMod p) :=
     (X 0 - X 1) * Polynomial.aeval (X 0 + X 1 : MvPolynomial (Fin 2) (ZMod p)) Q
-  have hcoeff : ∀ d, coeff d f = ∑ k ∈ range (m + 1), Q.coeff k * coeff d (h k) := by
+  have hcoeff : ∀ d, AddMonoidAlgebra.coeff f d = ∑ k ∈ range (m + 1), Q.coeff k * AddMonoidAlgebra.coeff (h k) d := by
     intro d
     simp only [f, h, Polynomial.aeval_eq_sum_range, hQdeg, Finset.mul_sum, coeff_sum,
-      mul_smul_comm, coeff_smul, smul_eq_mul]
+      mul_smul_comm, MvPolynomial.coeff_smul, smul_eq_mul]
   have hdeg_le : f.totalDegree ≤ m + 1 := by
     rw [totalDegree]
     apply Finset.sup_le
@@ -194,7 +194,7 @@ theorem anr_core {p : ℕ} [hp : Fact p.Prime] (A B : Finset (ZMod p)) {i j : �
   set t := expo i j with ht
   have htdeg : t.degree = m + 1 := by
     simp [t, hij]
-  have hcoeff_t : coeff t f = coeff t (h m) := by
+  have hcoeff_t : AddMonoidAlgebra.coeff f t = AddMonoidAlgebra.coeff (h m) t := by
     rw [hcoeff, Finset.sum_eq_single m]
     · rw [← hQdeg, hQmonic.coeff_natDegree, one_mul]
     · intro k _ hkm
@@ -204,7 +204,7 @@ theorem anr_core {p : ℕ} [hp : Fact p.Prime] (A B : Finset (ZMod p)) {i j : �
       exact absurd (Finset.self_mem_range_succ m) hmem
   have hA : #A ≤ p := by simpa using Finset.card_le_univ A
   have hB : #B ≤ p := by simpa using Finset.card_le_univ B
-  have hft : coeff t f ≠ 0 := by
+  have hft : AddMonoidAlgebra.coeff f t ≠ 0 := by
     rw [hcoeff_t]
     simp only [h, t]
     rw [coeff_sub_mul_add_pow m i j hij]

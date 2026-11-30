@@ -119,8 +119,8 @@ theorem not_sq_add_sq_of_cert (r q k m : ℕ) (hq : q.Prime) (hq3 : q % 4 = 3)
     rw [hr]
     exact mul_ne_zero hpow0 hm0
   have hval : padicValNat q r = 2 * k + 1 := by
-    rw [hr, padicValNat.mul hpow0 hm0, padicValNat.prime_pow,
-      padicValNat.eq_zero_of_not_dvd hm, add_zero]
+    rw [Nat.padicValNat_def, hr, Nat.multiplicity_mul hpow0 hm0,
+      Nat.multiplicity_prime_pow, multiplicity_eq_zero_of_not_dvd hm, add_zero]
   have hmem : q ∈ r.primeFactors := by
     rw [Nat.mem_primeFactors]
     refine ⟨hq, ?_, hr0⟩
