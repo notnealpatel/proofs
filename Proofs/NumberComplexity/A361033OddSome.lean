@@ -28,8 +28,9 @@ example : a 5 = 162954792 := rfl
 /-- Legendre's formula at `p = 2`: `v₂(m!) = m - s₂(m)`. -/
 theorem padicValNat_two_factorial (m : ℕ) :
     padicValNat 2 m ! = m - (Nat.digits 2 m).sum := by
-  have h := sub_one_mul_padicValNat_factorial (p := 2) m
-  simpa using h
+  have h := Nat.Prime.sub_one_mul_multiplicity_factorial (n := m) (p := 2)
+    (by norm_num)
+  simpa [padicValNat_def] using h
 
 /-- The binary digit sum of `4n` equals that of `n`. -/
 theorem digits_two_sum_four_mul (n : ℕ) :
@@ -109,8 +110,11 @@ theorem padicValNat_denom_le_of_ne_two (n p : ℕ) [hp : Fact p.Prime] (hp2 : p 
       padicValNat p 3 + padicValNat p (4 * n)! := by
   have hb : ∀ m, m ≤ 4 * n + 1 → log p m < 4 * n + 2 := fun m hm =>
     lt_of_le_of_lt (Nat.log_le_self p m) (by omega)
-  rw [padicValNat_factorial (hb n (by omega)), padicValNat_factorial (hb (n + 1) (by omega)),
-    padicValNat_factorial (hb (4 * n) (by omega)), Finset.mul_sum, ← Finset.sum_add_distrib]
+  simp only [padicValNat_def]
+  rw [multiplicity_factorial (hb n (by omega)),
+    multiplicity_factorial (hb (n + 1) (by omega)),
+    multiplicity_factorial (hb (4 * n) (by omega)), Finset.mul_sum,
+    ← Finset.sum_add_distrib]
   have hp3 : 3 ≤ p := by
     have h2le := hp.out.two_le
     omega
@@ -118,7 +122,8 @@ theorem padicValNat_denom_le_of_ne_two (n p : ℕ) [hp : Fact p.Prime] (hp2 : p 
   · subst h3
     have h12 : 1 < 4 * n + 2 := by omega
     rw [Finset.sum_eq_sum_Ico_succ_bot h12 (fun i => n / 3 ^ i + 3 * ((n + 1) / 3 ^ i)),
-      Finset.sum_eq_sum_Ico_succ_bot h12 (fun i => 4 * n / 3 ^ i), padicValNat_self]
+      Finset.sum_eq_sum_Ico_succ_bot h12 (fun i => 4 * n / 3 ^ i),
+      Nat.multiplicity_self (by norm_num)]
     have hrest : ∑ i ∈ Finset.Ico (1 + 1) (4 * n + 2), (n / 3 ^ i + 3 * ((n + 1) / 3 ^ i)) ≤
         ∑ i ∈ Finset.Ico (1 + 1) (4 * n + 2), 4 * n / 3 ^ i := by
       apply Finset.sum_le_sum
@@ -143,16 +148,24 @@ theorem padicValNat_denom_le_of_ne_two (n p : ℕ) [hp : Fact p.Prime] (hp2 : p 
 /-- `v₂` of the numerator: `v₂(3 (4n)!) = 4n - s₂(n)`. -/
 theorem padicValNat_two_numer (n : ℕ) :
     padicValNat 2 (3 * (4 * n)!) = 4 * n - (Nat.digits 2 n).sum := by
-  rw [padicValNat.mul (by norm_num) (by positivity),
-    padicValNat.eq_zero_of_not_dvd (by norm_num : ¬ 2 ∣ 3), padicValNat_two_factorial,
-    digits_two_sum_four_mul, zero_add]
+  simp only [padicValNat_def]
+  rw [Nat.multiplicity_mul (by norm_num) (by positivity),
+    multiplicity_eq_zero_of_not_dvd (by norm_num : ¬ 2 ∣ 3)]
+  have hfac : multiplicity 2 (4 * n)! = 4 * n - (Nat.digits 2 (4 * n)).sum := by
+    simpa [padicValNat_def] using padicValNat_two_factorial (4 * n)
+  rw [hfac, digits_two_sum_four_mul, zero_add]
 
 /-- `v₂` of the denominator: `v₂(n! (n+1)!³) = (n - s₂(n)) + 3 (n + 1 - s₂(n+1))`. -/
 theorem padicValNat_two_denom (n : ℕ) :
     padicValNat 2 (n ! * (n + 1)! ^ 3) =
       (n - (Nat.digits 2 n).sum) + 3 * (n + 1 - (Nat.digits 2 (n + 1)).sum) := by
-  rw [padicValNat.mul (by positivity) (by positivity), padicValNat.pow,
-    padicValNat_two_factorial, padicValNat_two_factorial]
+  simp only [padicValNat_def]
+  rw [Nat.multiplicity_mul (by positivity) (by positivity), Nat.multiplicity_pow]
+  have hfac : multiplicity 2 n ! = n - (Nat.digits 2 n).sum := by
+    simpa [padicValNat_def] using padicValNat_two_factorial n
+  have hfac' : multiplicity 2 (n + 1)! = n + 1 - (Nat.digits 2 (n + 1)).sum := by
+    simpa [padicValNat_def] using padicValNat_two_factorial (n + 1)
+  rw [hfac, hfac']
 
 /-- Integrality: `n! (n+1)!³ ∣ 3 (4n)!`. -/
 theorem denom_dvd_numer (n : ℕ) : n ! * (n + 1)! ^ 3 ∣ 3 * (4 * n)! := by
@@ -162,14 +175,20 @@ theorem denom_dvd_numer (n : ℕ) : n ! * (n + 1)! ^ 3 ∣ 3 * (4 * n)! := by
   rw [Nat.factorization_def _ hp, Nat.factorization_def _ hp]
   by_cases hp2 : p = 2
   · subst hp2
-    rw [padicValNat_two_numer, padicValNat_two_denom]
+    have hnum : multiplicity 2 (3 * (4 * n)!) = 4 * n - (Nat.digits 2 n).sum := by
+      simpa [padicValNat_def] using padicValNat_two_numer n
+    have hden : multiplicity 2 (n ! * (n + 1)! ^ 3) =
+        (n - (Nat.digits 2 n).sum) + 3 * (n + 1 - (Nat.digits 2 (n + 1)).sum) := by
+      simpa [padicValNat_def] using padicValNat_two_denom n
+    rw [hnum, hden]
     have hs := Nat.digit_sum_le 2 n
     have hs' := Nat.digit_sum_le 2 (n + 1)
     have hs1 := one_le_digits_two_sum (m := n + 1) (by omega)
     omega
-  · rw [padicValNat.mul (by positivity) (by positivity), padicValNat.pow,
-      padicValNat.mul (by norm_num) (by positivity)]
-    exact padicValNat_denom_le_of_ne_two n p hp2
+  · rw [Nat.multiplicity_mul (by positivity) (by positivity), Nat.multiplicity_pow,
+      Nat.multiplicity_mul (by norm_num) (by positivity)]
+    have hden := padicValNat_denom_le_of_ne_two n p hp2
+    simpa only [padicValNat_def] using hden
 
 /-- `a(n)` is positive. -/
 theorem a_pos (n : ℕ) : 0 < a n :=
@@ -178,8 +197,14 @@ theorem a_pos (n : ℕ) : 0 < a n :=
 /-- The 2-adic valuation of `a(n)` is `3 (s₂(n+1) - 1)`. -/
 theorem padicValNat_two_a (n : ℕ) :
     padicValNat 2 (a n) = 3 * ((Nat.digits 2 (n + 1)).sum - 1) := by
-  rw [a, padicValNat.div_of_dvd (denom_dvd_numer n), padicValNat_two_numer,
-    padicValNat_two_denom]
+  simp only [a, padicValNat_def]
+  rw [Nat.multiplicity_div_of_dvd (denom_dvd_numer n)]
+  have hnum : multiplicity 2 (3 * (4 * n)!) = 4 * n - (Nat.digits 2 n).sum := by
+    simpa [padicValNat_def] using padicValNat_two_numer n
+  have hden : multiplicity 2 (n ! * (n + 1)! ^ 3) =
+      (n - (Nat.digits 2 n).sum) + 3 * (n + 1 - (Nat.digits 2 (n + 1)).sum) := by
+    simpa [padicValNat_def] using padicValNat_two_denom n
+  rw [hnum, hden]
   have hs := Nat.digit_sum_le 2 n
   have hs' := Nat.digit_sum_le 2 (n + 1)
   have hs1 := one_le_digits_two_sum (m := n + 1) (by omega)
@@ -189,11 +214,13 @@ theorem padicValNat_two_a (n : ℕ) :
 `a(n)` is odd iff `n + 1` is a power of two. -/
 theorem odd_a_iff (n : ℕ) : Odd (a n) ↔ ∃ k : ℕ, n + 1 = 2 ^ k := by
   have hne : a n ≠ 0 := (a_pos n).ne'
-  have hv : Odd (a n) ↔ padicValNat 2 (a n) = 0 := by
-    rw [padicValNat.eq_zero_iff, Nat.odd_iff, ← Nat.two_dvd_ne_zero]
+  have hv : Odd (a n) ↔ multiplicity 2 (a n) = 0 := by
+    rw [Nat.multiplicity_eq_zero_iff, Nat.odd_iff, ← Nat.two_dvd_ne_zero]
     simp [hne]
+  have htwo : multiplicity 2 (a n) = 3 * ((Nat.digits 2 (n + 1)).sum - 1) := by
+    simpa [padicValNat_def] using padicValNat_two_a n
   have hs1 := one_le_digits_two_sum (m := n + 1) (by omega)
-  rw [hv, padicValNat_two_a, ← digits_two_sum_eq_one_iff]
+  rw [hv, htwo, ← digits_two_sum_eq_one_iff]
   omega
 
 /-- OEIS A361033 conjecture: `a(n) = 3(4n)!/(n!(n+1)!³)` is odd
