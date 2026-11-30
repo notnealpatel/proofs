@@ -37,16 +37,6 @@
   block-diagonal cube exposed as
   `CHILO.cyclicBlock_mul_cyclicBlock_mul_cyclicBlock`.
 
-  Mathlib gaps encountered:
-  * `Matrix.trace_comp` (trace of a flattened block matrix equals the
-    trace of the matrix-valued trace) is missing — Composition.lean
-    has no trace API at all. Proved below; upstreamable.
-  * Everything else was available: `Matrix.comp`/`compRingEquiv`
-    (Data/Matrix/Composition.lean); the `!![...]`-literal simp normal
-    form (`Matrix.cons_mul`, `Matrix.vecMul_cons`, ...) computes the
-    block-level cube by itself; `Matrix.trace_fin_three_of` and
-    `Matrix.trace_mul_cycle` finish the trace computation.
-
   AI disclosure: formalized with AI assistance (see Proofs/README).
 -/
 import Mathlib.Data.Matrix.Composition
@@ -55,15 +45,6 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.Ring
 
 open Matrix
-
-/-- The trace of a flattened block matrix (`Matrix.comp`) is the trace
-of its matrix-valued trace. Missing from Mathlib's
-`Data/Matrix/Composition.lean` as of 2026-06. -/
-theorem Matrix.trace_comp {I K R : Type*} [Fintype I] [Fintype K] [AddCommMonoid R]
-    (M : Matrix I I (Matrix K K R)) :
-    (Matrix.comp I I K K R M).trace = M.trace.trace := by
-  simp [Matrix.trace, Matrix.diag, Matrix.sum_apply, Fintype.sum_prod_type,
-    Finset.sum_comm (γ := I)]
 
 namespace CHILO
 

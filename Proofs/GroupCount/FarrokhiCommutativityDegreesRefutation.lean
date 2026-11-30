@@ -46,7 +46,7 @@ noncomputable def relComm {G : Type*} [Group G] (L : Subgroup G) : ℚ :=
     ((Nat.card L : ℚ) * Nat.card G)
 
 /-- The set `D(G) = {d(L, G) : L ≤ G}` of relative commutativity degrees of `G`. -/
-def relCommSet (G : Type*) [Group G] : Set ℚ :=
+noncomputable def relCommSet (G : Type*) [Group G] : Set ℚ :=
   Set.range (fun L : Subgroup G => relComm L)
 
 /-! ## Counting bridge to computable filters -/
