@@ -353,13 +353,19 @@ theorem hasSharedPair_of_hasSimpleCycleOfLength_four (C : IncidenceConfig P B)
   have hinj := hc.getVert_injOn'
   have h02 : c.getVert 0 ≠ c.getVert 2 := by
     intro hh
-    have := hinj (by simp only [Set.mem_ofPred_eq]; omega)
-      (by simp only [Set.mem_ofPred_eq]; omega) hh
+    have := hinj (by
+      change (0 : ℕ) < c.length
+      omega) (by
+      change (2 : ℕ) < c.length
+      omega) hh
     omega
   have h13 : c.getVert 1 ≠ c.getVert 3 := by
     intro hh
-    have := hinj (by simp only [Set.mem_ofPred_eq]; omega)
-      (by simp only [Set.mem_ofPred_eq]; omega) hh
+    have := hinj (by
+      change (1 : ℕ) < c.length
+      omega) (by
+      change (3 : ℕ) < c.length
+      omega) hh
     omega
   have e01 := c.adj_getVert_succ (i := 0) (by omega)
   have e12 := c.adj_getVert_succ (i := 1) (by omega)

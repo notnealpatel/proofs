@@ -271,8 +271,11 @@ private theorem cycle_index_of_walk {W : Type u} (K : SimpleGraph W) {a : W}
   have hc : Function.Injective c := by
     intro i j hij
     apply Fin.ext
-    apply hp.getVert_injOn' (show i.val ≤ p.length - 1 by omega)
-      (show j.val ≤ p.length - 1 by omega)
+    apply hp.getVert_injOn'
+    · change i.val < p.length
+      omega
+    · change j.val < p.length
+      omega
     exact hij
   refine ⟨m, hm, hm ▸ hlen, c, hc, ?_⟩
   intro i
