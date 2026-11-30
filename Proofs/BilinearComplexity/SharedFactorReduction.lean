@@ -108,7 +108,9 @@ theorem exists_eq_sum_vecMulVec_rank (A : Matrix rows cols k) :
     ∃ v : Fin (Matrix.rank A) → rows → k,
       ∃ w : Fin (Matrix.rank A) → cols → k,
         A = ∑ s, Matrix.vecMulVec (v s) (w s) := by
-  let b := Module.finBasis k (LinearMap.range A.mulVecLin)
+  have hdim : Module.finrank k (LinearMap.range A.mulVecLin) = Matrix.rank A :=
+    Matrix.finrank_range_mulVecLin A
+  let b := Module.finBasisOfFinrankEq k (LinearMap.range A.mulVecLin) hdim
   let v : Fin (Matrix.rank A) → rows → k := fun s => (b s : rows → k)
   let w : Fin (Matrix.rank A) → cols → k :=
     fun s j => b.repr (matrixRangeColumn A j) s
@@ -123,6 +125,7 @@ theorem exists_eq_sum_vecMulVec_rank (A : Matrix rows cols k) :
   rw [Matrix.sum_apply]
   simp only [Matrix.vecMulVec_apply]
   rw [← hcolumn]
+  simp only [v, w]
   apply Finset.sum_congr rfl
   intro s _hs
   ring

@@ -141,7 +141,7 @@ private theorem simpleKoszulLeft_rank_le {k : Type*} [Field k] {a c : ℕ}
     have hrankNull := LinearMap.finrank_range_add_finrank_ker
       (simpleKoszulLeft u w).mulVecLin
     rw [Module.finrank_pi, Fintype.card_fin] at hrankNull
-    rw [Matrix.rank]
+    rw [← Matrix.finrank_range_mulVecLin]
     omega
 
 /-- Every simple tensor has Koszul-matrix rank at most `a.pred`, the total,

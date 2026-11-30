@@ -42,13 +42,13 @@ private theorem two_mode_cancellation_finrank_le
     rfl
   have hUrank : U.rank =
       Module.finrank (ZMod 2) (Submodule.span (ZMod 2) (Set.range u)) := by
-    rw [Matrix.rank_eq_finrank_span_cols, hUcol]
+    rw [← Matrix.finrank_span_range_col, hUcol]
   have hVcol : V.transpose.col = v := by
     funext i k
     rfl
   have hVrank : V.rank =
       Module.finrank (ZMod 2) (Submodule.span (ZMod 2) (Set.range v)) := by
-    rw [← Matrix.rank_transpose V, Matrix.rank_eq_finrank_span_cols, hVcol]
+    rw [← Matrix.rank_transpose V, ← Matrix.finrank_span_range_col, hVcol]
   rw [← hUrank, ← hVrank]
   exact Matrix.rank_add_rank_le_card_of_mul_eq_zero hUV
 

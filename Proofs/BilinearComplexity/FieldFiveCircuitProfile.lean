@@ -290,10 +290,10 @@ private theorem flatten_rank_le_five {A B : Type*} [Fintype A] [Fintype B]
       rw [← hi]
       exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
   have hXrank : X.rank = familyRank (k := k) x := by
-    rw [Matrix.rank_eq_finrank_span_cols, hXcol]
+    rw [← Matrix.finrank_span_range_col, hXcol]
     rfl
   have hWrank : W.rank = familyRank (k := k) w := by
-    rw [Matrix.rank_eq_finrank_span_row, hWrow, hspan]
+    rw [← Matrix.finrank_span_range_row, hWrow, hspan]
     rfl
   rw [← hXrank, ← hWrank]
   exact Matrix.rank_add_rank_le_card_of_mul_eq_zero hXW
