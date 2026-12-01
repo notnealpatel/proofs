@@ -283,16 +283,19 @@ theorem weight_injective_of_separated_of_isLocalAntimagic (hf : IsLocalAntimagic
   weight_injective_of_separated G f hleaf hlarge hsep fun u v h _ _ => hf u v h
 
 /-- If the induced weights are pairwise distinct, then `|C(f)| = |V(G)|`. -/
+omit [DecidableEq V] in
 theorem card_weightSet_of_injective (hinj : Function.Injective (weight G f)) :
     (weightSet G f).card = Fintype.card V := by
   rw [weightSet, Finset.card_image_of_injective _ hinj, Finset.card_univ]
 
 /-- An injective weight function makes `f` local antimagic. -/
+omit [DecidableEq V] in
 theorem isLocalAntimagic_of_injective (hinj : Function.Injective (weight G f)) :
     IsLocalAntimagic G f :=
   fun _ _ h heq => G.ne_of_adj h (hinj heq)
 
 /-- The induced weight as a sum over neighbours: `f⁺(v) = ∑_{w ∼ v} f(vw)`. -/
+omit [DecidableEq V] in
 theorem weight_eq_sum_neighborFinset (v : V) :
     weight G f v = ∑ w ∈ G.neighborFinset v, edgeLabel G f s(v, w) := by
   rw [weight]

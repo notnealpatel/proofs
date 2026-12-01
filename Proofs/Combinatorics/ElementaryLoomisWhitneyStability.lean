@@ -300,7 +300,7 @@ theorem energy_deficit_le (a b c N Q E E' ε : ℝ)
  energy deficit for its first graph. All overlap and Cauchy–Schwarz steps are internal. -/
 theorem binary_triangle_deficit {I J K : Type*} [Fintype I] [Fintype J] [Fintype K]
     (f : I → J → ℝ) (g : K → J → ℝ) (h : I → K → ℝ)
-    (hf : ∀ i j, f i j = 0 ∨ f i j = 1)
+    (_hf : ∀ i j, f i j = 0 ∨ f i j = 1)
     (hg : ∀ k j, g k j = 0 ∨ g k j = 1)
     (hh : ∀ i k, h i k = 0 ∨ h i k = 1)
     (N ε : ℝ) (he : 0 ≤ ε)
@@ -598,7 +598,7 @@ theorem card_le_add_symm {T : Type*} [DecidableEq T] (A B : Finset T) :
 
 /-- The exact three-step triangle estimate uses the rational bound sqrt(2) at most 10/7. -/
 theorem three_step_error_le (x y z δ P : ℝ)
-    (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z) (hδ : 0 ≤ δ) (hP : 0 ≤ P)
+    (_hx : 0 ≤ x) (_hy : 0 ≤ y) (_hz : 0 ≤ z) (hδ : 0 ≤ δ) (hP : 0 ≤ P)
     (hx2 : x^2 ≤ δ*P) (hy2 : y^2 ≤ 2*δ*P) (hz2 : z^2 ≤ 4*δ*P) :
     x+y+z ≤ (31/7 : ℝ)*Real.sqrt δ*Real.sqrt P := by
   let b := Real.sqrt δ * Real.sqrt P
@@ -606,10 +606,10 @@ theorem three_step_error_le (x y z δ P : ℝ)
   have hb2 : b^2 = δ*P := by
     dsimp only [b]
     rw [mul_pow, Real.sq_sqrt hδ, Real.sq_sqrt hP]
-  have hxb : x ≤ b := by nlinarith only [hx, hb, hx2, hb2]
+  have hxb : x ≤ b := by nlinarith only [_hx, hb, hx2, hb2]
   have hyb : y ≤ (10/7:ℝ)*b := by
-    nlinarith only [hy, hb, hy2, hb2, sq_nonneg (y-(10/7:ℝ)*b)]
-  have hzb : z ≤ 2*b := by nlinarith only [hz, hb, hz2, hb2]
+    nlinarith only [_hy, hb, hy2, hb2, sq_nonneg (y-(10/7:ℝ)*b)]
+  have hzb : z ≤ 2*b := by nlinarith only [_hz, hb, hz2, hb2]
   change x+y+z ≤ (31/7:ℝ)*Real.sqrt δ*Real.sqrt P
   dsimp only [b] at hxb hyb hzb
   linarith
@@ -700,7 +700,7 @@ theorem completion_error_le {T : Type*} [DecidableEq T] (A S : Finset T)
 
 /-- Exact small-epsilon arithmetic, retaining the constant 143/14 before the endpoint 12. -/
 theorem small_epsilon_constant (ε N P : ℝ) (he : 0 ≤ ε) (he4 : ε ≤ 1/4)
-    (hN : 0 ≤ N) (hP : 0 ≤ P) (hprod : P ≤ (1+ε)*N^2) :
+    (hN : 0 ≤ N) (_hP : 0 ≤ P) (hprod : P ≤ (1+ε)*N^2) :
     (ε/2)*N + (31/7:ℝ)*Real.sqrt (4*ε)*Real.sqrt P ≤
       (143/14:ℝ)*Real.sqrt ε*N := by
   have hs : 0 ≤ Real.sqrt ε := Real.sqrt_nonneg _
@@ -744,7 +744,7 @@ example : projectionProduct (∅ : Finset (ℤ × ℤ × ℤ)) = 0 := rfl
 theorem near_box_finite {I J K : Type*} [Fintype I] [Fintype J] [Fintype K]
     [DecidableEq I] [DecidableEq J] [DecidableEq K]
     (A : Finset (I × J × K)) (hA : A.Nonempty) (ε : ℝ)
-    (he : 0 < ε) (he1 : ε ≤ 1)
+    (he : 0 < ε) (_he1 : ε ≤ 1)
     (hprod : (projectionProduct A : ℝ) ≤ (1+ε)*(A.card : ℝ)^2) :
     ∃ X : Finset I, ∃ Y : Finset J, ∃ Z : Finset K,
       (((A \ (X ×ˢ (Y ×ˢ Z))) ∪ ((X ×ˢ (Y ×ˢ Z)) \ A)).card : ℝ) ≤

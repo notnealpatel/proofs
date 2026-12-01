@@ -395,7 +395,7 @@ theorem exists_minors_mem_minorIdeal {κ ρ ρ' : Type*} [Fintype κ] [Decidable
       MinorsIn Y fun t => minorIdeal Z (t - Fintype.card κ) := by
   classical
   have hunit : IsUnit Y.toBlocks₁₁.det := isUnit_det_of_sub_one_mem m hm _ hA
-  letI : Invertible Y.toBlocks₁₁ := Y.toBlocks₁₁.invertibleOfIsUnitDet hunit
+  let _ := Y.toBlocks₁₁.invertibleOfIsUnitDet hunit
   obtain ⟨Z, hZdef⟩ : ∃ Z : Matrix ρ ρ' R,
       Z = Y.toBlocks₂₂ - Y.toBlocks₂₁ * ⅟Y.toBlocks₁₁ * Y.toBlocks₁₂ := ⟨_, rfl⟩
   have hfac : Y = fromBlocks (1 : Matrix κ κ R) 0 (Y.toBlocks₂₁ * ⅟Y.toBlocks₁₁)

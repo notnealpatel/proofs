@@ -64,7 +64,7 @@ theorem card_shortBoundary {n K : ℕ} (hK : 3 ≤ K) (hn : 2 * K ≤ n) :
 /-- If every short boundary label exceeds both endpoints, no short overlap occurs.
 The witness comparison is the first versus last coordinate of the window. -/
 theorem not_overlap_of_boundary_large {n K : ℕ} [NeZero n]
-    (hK : 3 ≤ K) (hn : 2 * K ≤ n) (q m l : Fin n) (hq : q.val + 1 = n)
+    (hK : 3 ≤ K) (_hn : 2 * K ≤ n) (q m l : Fin n) (hq : q.val + 1 = n)
     (π : FixedTwo (0 : Fin n) q m l)
     (hlarge : ∀ p ∈ shortBoundary n K, max m.val l.val < (π.val p).val)
     (k : ℕ) (hk : 2 ≤ k) (hkK : k < K) (hkn : k < n) :
