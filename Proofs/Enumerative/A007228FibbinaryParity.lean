@@ -42,7 +42,7 @@ example : ¬ IsA263133 6 := by unfold IsA263133; decide
 `C(N, K) ≡ C(N mod 2, K mod 2) · C(N / 2, K / 2) (mod 2)`. -/
 theorem choose_mod_two (N K : ℕ) :
     N.choose K % 2 = ((N % 2).choose (K % 2) * (N / 2).choose (K / 2)) % 2 := by
-  haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   exact Choose.choose_modEq_choose_mod_mul_choose_div_nat
 
 /-- `a(n) + C(4n, n+1) = 3 C(4n, n)`; in particular the division defining `a`

@@ -297,7 +297,7 @@ theorem splice_mem {k m : ℕ} {p : DyckWord} (hp : p.semilength = k) {w : List 
     rcases fin_trichotomy i with rfl | rfl | ⟨i, rfl⟩ <;>
       rcases fin_trichotomy j with rfl | rfl | ⟨j, rfl⟩ <;>
       simp only [Fin.val_zero, Fin.val_succ] at hij
-    all_goals first | omega | skip
+    all_goals try omega
     · simp only [List.count_append, count_ss_one, count_ss_zero, add_zero]
       have h1 := count_dyck_dyckLetter (m := m) (p.toList.take t) .D
       have h0 := count_dyck_dyckLetter (m := m) (p.toList.take t) .U

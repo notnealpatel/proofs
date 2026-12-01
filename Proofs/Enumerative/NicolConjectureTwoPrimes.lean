@@ -170,7 +170,7 @@ theorem mirror_eq_of_mul_eq {F U V : ℤ[X]} (hF : F.Monic) (hF0 : F.coeff 0 = 2
 /-- Coefficients of `Φ_l` for a prime `l`: `1` below degree `l`, `0` from `l` on. -/
 theorem coeff_cyclotomic_prime {l : ℕ} (hl : l.Prime) (k : ℕ) :
     (cyclotomic l ℤ).coeff k = if k < l then 1 else 0 := by
-  haveI := Fact.mk hl
+  have := Fact.mk hl
   rw [cyclotomic_prime, finsetSum_coeff]
   simp [coeff_X_pow]
 
@@ -227,7 +227,7 @@ theorem cyclotomic_add_mul_eq_expand_add {l q p : ℕ} (hl : l.Prime) (hq : q.Pr
 `Φ_3(X^7) + Φ_3(X^5) = X^14 + X^10 + X^7 + X^5 + 2`. -/
 example : expand ℤ 7 (cyclotomic 3 ℤ) + expand ℤ 5 (cyclotomic 3 ℤ) =
     X ^ 14 + X ^ 10 + X ^ 7 + X ^ 5 + 2 := by
-  haveI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  have : Fact (Nat.Prime 3) := ⟨by norm_num⟩
   rw [cyclotomic_prime]
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, map_add, map_zero, map_pow,
     expand_X, pow_zero, map_one, pow_one]
@@ -250,7 +250,7 @@ theorem geom_sum_inv_mul_pow (l : ℕ) {y : ℂ} (hy : y ≠ 0) :
 theorem aeval_expand_add (l p q : ℕ) (hl : l.Prime) (z : ℂ) :
     aeval z (expand ℤ p (cyclotomic l ℤ) + expand ℤ q (cyclotomic l ℤ)) =
       (∑ i ∈ Finset.range l, (z ^ p) ^ i) + ∑ i ∈ Finset.range l, (z ^ q) ^ i := by
-  haveI := Fact.mk hl
+  have := Fact.mk hl
   rw [map_add, expand_aeval, expand_aeval, cyclotomic_prime]
   simp
 
@@ -271,7 +271,7 @@ theorem exists_pow_eq_one_of_mirror_eq {l q p : ℕ} (hl : l.Prime) (hqp : q < p
     have h := hmir
     rwa [mirror, hntd, pow_zero, mul_one] at h
   have hzinv : aeval z⁻¹ V = 0 := by
-    letI := invertibleOfNonzero hz0
+    let := invertibleOfNonzero hz0
     have h := (eval₂_reverse_eq_zero_iff (algebraMap ℤ ℂ) z V).mpr (by rwa [aeval_def] at hz)
     rwa [hrev, invOf_eq_inv, ← aeval_def] at h
   have hA := aeval_expand_add l p q hl z

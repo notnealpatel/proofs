@@ -213,7 +213,7 @@ theorem T_eq_zero_of_lt {n k : ℕ} (h : n < k) : T n k = 0 := by
 why the symmetry theorem excludes both endpoints. -/
 theorem T_two_pow_self_eq_zero (j : ℕ) (hj : 0 < j) : T (2 ^ j) (2 ^ j) = 0 := by
   have hn : 2 ^ j ≠ 0 := pow_ne_zero j (by norm_num)
-  letI : NeZero (2 ^ j) := ⟨hn⟩
+  let : NeZero (2 ^ j) := ⟨hn⟩
   unfold T rowSubsets
   rw [PalindromeBijection.shifted_row_card_eq_zeroSumSubsets _ _ hn]
   have hhalf : 2 ^ (j - 1) < 2 ^ j := by

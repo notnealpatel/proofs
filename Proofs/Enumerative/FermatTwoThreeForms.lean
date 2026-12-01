@@ -116,7 +116,7 @@ root of unity in `ZMod p` then `(2ω + 1)^2 = -3`. -/
 theorem isSquare_neg_three_of_mod_three_eq_one {p : ℕ} [Fact p.Prime] (h : p % 3 = 1) :
     IsSquare (-3 : ZMod p) := by
   have h3 : 3 ∣ Fintype.card (ZMod p)ˣ := by rw [ZMod.card_units]; omega
-  haveI : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+  have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
   obtain ⟨g, hg⟩ := exists_prime_orderOf_dvd_card 3 h3
   have hg3 : g ^ 3 = 1 := by rw [← hg]; exact pow_orderOf_eq_one g
   have hω3 : (g : ZMod p) ^ 3 = 1 := by rw [← Units.val_pow_eq_pow_val, hg3, Units.val_one]
@@ -138,7 +138,7 @@ theorem isSquare_neg_three_of_mod_three_eq_one {p : ℕ} [Fact p.Prime] (h : p %
 /-- A prime `p ≡ 1, 3 (mod 8)` is of the form `x ^ 2 + 2 * y ^ 2`. -/
 theorem exists_sq_add_two_mul_sq_of_mod_eight {p : ℕ} (hp : p.Prime)
     (h : p % 8 = 1 ∨ p % 8 = 3) : ∃ x y : ℕ, p = x ^ 2 + 2 * y ^ 2 := by
-  haveI := Fact.mk hp
+  have := Fact.mk hp
   have hp2 : p ≠ 2 := by rintro rfl; norm_num at h
   have hsq : IsSquare (-((2 : ℕ) : ZMod p)) := by
     push_cast
@@ -185,7 +185,7 @@ theorem exists_sq_add_two_mul_sq_iff {p : ℕ} (hp : p.Prime) :
 /-- A prime `p ≡ 1 (mod 3)` is of the form `x ^ 2 + 3 * y ^ 2`. -/
 theorem exists_sq_add_three_mul_sq_of_mod_three {p : ℕ} (hp : p.Prime)
     (h : p % 3 = 1) : ∃ x y : ℕ, p = x ^ 2 + 3 * y ^ 2 := by
-  haveI := Fact.mk hp
+  have := Fact.mk hp
   have hp2 : p ≠ 2 := by rintro rfl; norm_num at h
   have hodd : p % 2 = 1 := hp.eq_two_or_odd.resolve_left hp2
   have hsq : IsSquare (-((3 : ℕ) : ZMod p)) := by

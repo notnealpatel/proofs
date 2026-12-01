@@ -118,7 +118,7 @@ def insertElem {a : α} {s : Finset α} (ha : a ∉ s) (Q : Finpartition s) (t :
     (by
       intro h
       rcases mem_insert.1 h with h' | h'
-      · exact insert_ne_empty a t h'.symm
+      · exact (insert_nonempty a t).ne_empty h'.symm
       · exact Q.bot_notMem (mem_of_mem_erase h'))
 
 /-- The parts of `insertElem`. -/

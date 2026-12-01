@@ -114,7 +114,7 @@ when `n % 5 ≠ 4` (at `x = n % 5 + 4 * (n / 5)`) and never when `n % 5 = 4`. -/
 theorem fiber_card (n : ℕ) :
     Nat.card {x : ℕ // x % 4 + 5 * (x / 4) = n} = if n % 5 = 4 then 0 else 1 := by
   split_ifs with h
-  · haveI : IsEmpty {x : ℕ // x % 4 + 5 * (x / 4) = n} :=
+  · have : IsEmpty {x : ℕ // x % 4 + 5 * (x / 4) = n} :=
       ⟨fun ⟨x, hx⟩ => by omega⟩
     exact Nat.card_of_isEmpty
   · have e : {x : ℕ // x % 4 + 5 * (x / 4) = n} ≃ {x : ℕ // x = n % 5 + 4 * (n / 5)} :=

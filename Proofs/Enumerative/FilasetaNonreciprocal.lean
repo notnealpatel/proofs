@@ -75,7 +75,7 @@ example : ZeroOneShape 2 (X ^ 3 + X + C 2 : ℤ[X]) := by
 
 /-- Evaluation at `1` is invariant under `Polynomial.mirror`. -/
 theorem eval_one_mirror (q : ℤ[X]) : q.mirror.eval 1 = q.eval 1 := by
-  letI : Invertible (1 : ℤ) := invertibleOne
+  let : Invertible (1 : ℤ) := invertibleOne
   have h := eval₂_reverse_mul_pow (RingHom.id ℤ) (1 : ℤ) q
   simp only [invOf_one, one_pow, mul_one] at h
   rw [mirror, eval_mul, eval_pow, eval_X, one_pow, mul_one]
@@ -96,7 +96,7 @@ theorem sum_sq_sub_of_shape (p : ℤ) (G : ℤ[X]) (hG : ZeroOneShape p G) (N : 
 coefficient of absolute value `1`. -/
 theorem natAbs_trailingCoeff_eq_one (A : ℤ[X]) (hA : A ≠ 0)
     (hc : ∀ j, (A.coeff j).natAbs ≤ 1) : A.trailingCoeff.natAbs = 1 := by
-  have hne : A.trailingCoeff ≠ 0 := trailingCoeff_nonzero_iff_nonzero.mpr hA
+  have hne : A.trailingCoeff ≠ 0 := trailingCoeff_ne_zero.mpr hA
   have hle := hc A.natTrailingDegree
   have hpos : 0 < A.trailingCoeff.natAbs := Int.natAbs_pos.mpr hne
   unfold trailingCoeff at hpos ⊢
@@ -284,7 +284,7 @@ theorem reverse_eq_or_reverse_eq_of_eq_mul (p : ℕ) (hp : p.Prime) (D : Finset 
       have hab : (p : ℤ) * (p * (a * b)) = p * 1 := by
         linear_combination h0 - v.coeff 0 * ha - (p : ℤ) * a * hb
       have hab' := mul_left_cancel₀ hpZ.ne_zero hab
-      exact hpZ.not_unit (isUnit_iff_exists_inv.mpr ⟨_, hab'⟩)
+      exact hpZ.not_isUnit (isUnit_iff_exists_inv.mpr ⟨_, hab'⟩)
     exact .inr (reverse_eq_of_dvd p hp D hD0 v ⟨u, by rw [h, mul_comm]⟩ hpv)
   · exact .inl (reverse_eq_of_dvd p hp D hD0 u ⟨v, h⟩ hpu)
 
@@ -326,7 +326,7 @@ theorem exists_irreducible_dvd_coeff_zero (p : ℤ) (hp : Prime p) (G : ℤ[X])
     exfalso
     obtain ⟨r, hr, rfl⟩ := Polynomial.isUnit_iff.mp hx
     rw [coeff_C_zero] at hG
-    exact hp.not_unit (isUnit_of_dvd_unit hG hr)
+    exact hp.not_isUnit (isUnit_of_dvd_unit hG hr)
   | h₃ a q _ hq ih =>
     rw [mul_coeff_zero] at hG
     rcases hp.dvd_or_dvd hG with hq0 | ha0
@@ -383,7 +383,7 @@ theorem thm_1_1 (p : ℕ) (hp : p.Prime) (D : Finset ℕ) (hD0 : 0 ∉ D) (hD : 
     obtain ⟨c, hc⟩ := hwF
     have hlc : w.leadingCoeff * c.leadingCoeff = 1 := by
       rw [← leadingCoeff_mul, ← hc, leadingCoeff_filasetaPoly p D hD0 hD]
-    exact hpZ.not_unit (isUnit_of_dvd_unit hlead (isUnit_iff_exists_inv.mpr ⟨_, hlc⟩))
+    exact hpZ.not_isUnit (isUnit_of_dvd_unit hlead (isUnit_iff_exists_inv.mpr ⟨_, hlc⟩))
   · -- A splitting `N = a b` into non-units yields a self-reciprocal irreducible factor of `N`
     by_contra hnot
     push Not at hnot
@@ -398,7 +398,7 @@ theorem thm_1_1 (p : ℕ) (hp : p.Prime) (D : Finset ℕ) (hD0 : 0 ∉ D) (hD : 
         obtain ⟨t, ht⟩ := hpb
         have hst : (p : ℤ) * (p * (R.coeff 0 * s * t)) = p * 1 := by
           linear_combination h0 - R.coeff 0 * b.coeff 0 * hs - R.coeff 0 * (p : ℤ) * s * ht
-        exact hpZ.not_unit
+        exact hpZ.not_isUnit
           (isUnit_iff_exists_inv.mpr ⟨_, mul_left_cancel₀ hpZ.ne_zero hst⟩)
       · exact ⟨a, ⟨b, hab⟩, hau, hpa⟩
     obtain ⟨x, hxN, hxu, hpx⟩ := hex

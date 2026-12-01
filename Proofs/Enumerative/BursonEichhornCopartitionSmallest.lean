@@ -208,8 +208,7 @@ example : coeff 2 (D 2 2) = 0 := by
 
 example : coeff 4 (D 2 2) = 3 := by
   rw [D_two_two_eq]
-  simp [certP, coeff_mul, Finset.Nat.antidiagonal_succ, geom, coeff_X_pow, coeff_one, coeff_X,
-    map_ofNat]
+  simp [certP, coeff_mul, Finset.Nat.antidiagonal_succ, geom, coeff_X_pow, coeff_one, coeff_X]
 
 /-- **Smallest open case of the Burson–Eichhorn finite conjecture.**
 `D_{2,2}(x) = (1+x^3)(1+x^6)(1+x^9) / ((1+x^2)(1+x^5)(1-x)(1-x^4))` has

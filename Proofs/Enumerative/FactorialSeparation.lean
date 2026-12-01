@@ -233,7 +233,7 @@ theorem odd_pow_sub_eq_mul_odd {q ε : ℤ} (hq : Odd q) (hε : ε = 1 ∨ ε = 
 lemma `padicValNat.pow_two_sub_pow`): `2^j ∣ q^E - 1` implies `2^j ≤ (q + 1) * E`. -/
 theorem two_pow_le_of_dvd_pow_sub_one_even {q E j : ℕ} (hq : Odd q) (hq3 : 3 ≤ q) (hE : 0 < E)
     (hev : Even E) (h : 2 ^ j ∣ q ^ E - 1) : 2 ^ j ≤ (q + 1) * E := by
-  haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   have hqE : 3 ≤ q ^ E := le_trans hq3 (Nat.le_self_pow hE.ne' q)
   have hne : q ^ E - 1 ≠ 0 := by omega
   have hj : j ≤ multiplicity 2 (q ^ E - 1) := (multiplicity_dvd_iff_le hne).1 h
@@ -294,7 +294,7 @@ theorem two_pow_le_of_dvd_pow_sub {q E j : ℕ} {ε : ℤ} (hq : Odd q) (hq3 : 3
     · -- `ε = -1`: `q^E + 1 ≡ 2 (mod 4)` for even `E`
       obtain ⟨F, rfl⟩ := hev
       have hodd : Odd ((q : ℤ) ^ F) := (by exact_mod_cast hq : Odd (q : ℤ)).pow
-      have hsq := Int.sq_mod_four_eq_one_of_odd hodd
+      have hsq := Int.sq_emod_four_eq_one_of_odd hodd
       have hj : j ≤ 1 := by
         by_contra hj
         have h4 : (4 : ℤ) ∣ (q : ℤ) ^ (F + F) - -1 :=
@@ -404,14 +404,14 @@ theorem sq_add_ne_factorial {n m d : ℕ} (hn : 4 ≤ n) (hd0 : 0 < d) (hdn : d 
 /-- Wilson's theorem at `q = n + 1`: `n! ≡ -1 (mod q)`. -/
 theorem factorial_cast_eq_neg_one {n : ℕ} (hq : (n + 1).Prime) :
     ((n ! : ℕ) : ZMod (n + 1)) = -1 := by
-  haveI : Fact (n + 1).Prime := ⟨hq⟩
+  have : Fact (n + 1).Prime := ⟨hq⟩
   have := ZMod.wilsons_lemma (p := n + 1)
   simpa using this
 
 /-- Wilson's theorem at `q = n + 2`: `n! ≡ 1 (mod q)`. -/
 theorem factorial_cast_eq_one {n : ℕ} (hq : (n + 2).Prime) :
     ((n ! : ℕ) : ZMod (n + 2)) = 1 := by
-  haveI : Fact (n + 2).Prime := ⟨hq⟩
+  have : Fact (n + 2).Prime := ⟨hq⟩
   have hw := ZMod.wilsons_lemma (p := n + 2)
   have h1 : ((n + 1 : ℕ) : ZMod (n + 2)) = -1 := by
     have : ((n + 2 : ℕ) : ZMod (n + 2)) = 0 := ZMod.natCast_self _
@@ -835,7 +835,7 @@ theorem thm_2_8 {n m k : ℕ} (hn : 8 ≤ n) (hm : 2 ≤ m) (hk : 2 ≤ k)
 `J(x | p) = -1`. -/
 theorem exists_jacobiSym_eq_neg_one {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) :
     ∃ x : ℕ, 0 < x ∧ x < p ∧ jacobiSym (x : ℤ) p = -1 := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   obtain ⟨a, ha⟩ := FiniteField.exists_nonsquare (F := ZMod p) (by rwa [ZMod.ringChar_zmod_n])
   have ha0 : a ≠ 0 := by
     rintro rfl

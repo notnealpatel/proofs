@@ -78,7 +78,7 @@ theorem fibStep_pow_apply_zero (j : ℕ) (c : ZMod j) (n : ℕ) :
 the step permutation has finite order `P > 0` and fixes `(0, 1)` after `P`
 steps, so `d ∣ F_P`. -/
 theorem exists_pos_fib_dvd (d : ℕ) (hd : 0 < d) : ∃ k, 0 < k ∧ d ∣ Nat.fib k := by
-  haveI : NeZero d := ⟨hd.ne'⟩
+  have : NeZero d := ⟨hd.ne'⟩
   refine ⟨orderOf (fibStep d), orderOf_pos _, ?_⟩
   have hP := congrArg (fun σ : Equiv.Perm (ZMod d × ZMod d) => (σ (0, 1)).1)
     (pow_orderOf_eq_one (fibStep d))
@@ -276,7 +276,7 @@ residue pairs `(x, y) ∈ (ℤ/j)²` whose Fibonacci orbit contains a term
 theorem card_hitsZero (j : ℕ) (hj : 0 < j) :
     Nat.card {p : ZMod j × ZMod j // HitsZero j p} =
       ∑ d ∈ j.divisors, d.totient * fibEntry d := by
-  haveI : NeZero j := ⟨hj.ne'⟩
+  have : NeZero j := ⟨hj.ne'⟩
   rw [← Nat.card_congr (Equiv.ofBijective _ ⟨zeroParam_injective j, zeroParam_surjective j⟩),
     Nat.card_eq_fintype_card, Fintype.card_sigma]
   simp only [Fintype.card_fin]
@@ -293,7 +293,7 @@ hitting zero: positive representatives `x.val + j` realise every residue. -/
 theorem forall_exists_dvd_iff_forall_hitsZero (j : ℕ) (hj : 0 < j) :
     (∀ a b : ℕ, 0 < a → 0 < b → ∃ k, j ∣ fibType a b k) ↔
       ∀ p : ZMod j × ZMod j, HitsZero j p := by
-  haveI : NeZero j := ⟨hj.ne'⟩
+  have : NeZero j := ⟨hj.ne'⟩
   constructor
   · rintro h ⟨x, y⟩
     have hx : (((x.val + j : ℕ)) : ZMod j) = x := by
@@ -311,7 +311,7 @@ cardinality. -/
 theorem forall_iff_natCard_subtype_eq {α : Type*} [Finite α] (P : α → Prop) :
     (∀ x, P x) ↔ Nat.card {x // P x} = Nat.card α := by
   classical
-  haveI : Fintype α := Fintype.ofFinite α
+  have : Fintype α := Fintype.ofFinite α
   constructor
   · intro h
     exact Nat.card_congr (Equiv.subtypeUnivEquiv h)
@@ -331,7 +331,7 @@ entry point (A001177). -/
 theorem kleinwaks_A064414 (j : ℕ) (hj : 0 < j) :
     (∀ a b : ℕ, 0 < a → 0 < b → ∃ k, j ∣ fibType a b k) ↔
       j ^ 2 = ∑ d ∈ j.divisors, d.totient * fibEntry d := by
-  haveI : NeZero j := ⟨hj.ne'⟩
+  have : NeZero j := ⟨hj.ne'⟩
   have hcardAll : Nat.card (ZMod j × ZMod j) = j ^ 2 := by
     rw [Nat.card_prod, Nat.card_zmod, sq]
   rw [forall_exists_dvd_iff_forall_hitsZero j hj, forall_iff_natCard_subtype_eq,

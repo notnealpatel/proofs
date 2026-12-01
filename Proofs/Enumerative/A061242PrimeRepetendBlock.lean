@@ -117,7 +117,7 @@ theorem bell_conjecture (x p : ℕ) (hp : p.Prime) (hpx : p + 1 = 9 * x) :
       norm_num at hp
   have hxp : x < p := by omega
   have hp17 : 17 ≤ p := by omega
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have hcast_ne : ∀ m : ℕ, 0 < m → m < p → (m : ZMod p) ≠ 0 := by
     intro m hm hmp h
     rw [ZMod.natCast_eq_zero_iff] at h

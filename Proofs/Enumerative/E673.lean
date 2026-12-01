@@ -90,7 +90,7 @@ theorem G_le_tau_sub_one (n : ℕ) : G n ≤ ((n.divisors.card - 1 : ℕ) : ℚ)
   simpa [G, divisorList] using h
 
 /-- The sum of consecutive divisor ratios is at most the number of divisors. -/
-theorem G_le_tau (n : ℕ) (hn : 1 ≤ n) : G n ≤ n.divisors.card := by
+theorem G_le_tau (n : ℕ) (_ : 1 ≤ n) : G n ≤ n.divisors.card := by
   exact (G_le_tau_sub_one n).trans (by exact_mod_cast Nat.sub_le n.divisors.card 1)
 
 example : 1 ≤ (12 : ℕ) := by decide

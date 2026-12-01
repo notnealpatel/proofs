@@ -282,7 +282,7 @@ theorem a087726_eq_sq_iff_squarefree (n : ℕ) [NeZero n] :
     have hle := tripleCount_le n
     omega
   · intro hsq
-    haveI : IsReduced (ZMod n) := isReduced_zmod.mpr (Or.inl hsq)
+    have : IsReduced (ZMod n) := isReduced_zmod.mpr (Or.inl hsq)
     have hrad : ∀ a b : ZMod n, (∃ c, b * c = -a ^ 2) → ∃ t, b * t = a :=
       fun a b ⟨c, hc⟩ => exists_mul_eq_of_mul_eq_neg_sq a b c hc
     have hN := tripleCount_eq_sq hrad

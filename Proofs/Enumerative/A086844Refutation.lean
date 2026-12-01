@@ -225,7 +225,7 @@ theorem mem_S_iff {z : ℕ} (hz : 1 ≤ z) {m : ℕ} (hm : Odd m) :
     m ∈ S z ↔ ⌊r z * m⌋ % 2 = 1 := by
   have hr0 : 0 < r z := lt_of_le_of_lt (Nat.cast_nonneg z) (r_bounds hz).1
   rw [S_eq hz, Set.mem_ofPred_eq, ← Int.natCast_floor_eq_floor
-    (mul_nonneg hr0.le (Nat.cast_nonneg _)), ← Int.odd_iff, Int.odd_coe_nat]
+    (mul_nonneg hr0.le (Nat.cast_nonneg _)), ← Int.odd_iff, Int.odd_natCast]
   exact and_iff_right hm
 
 /-- **Key step.** For `1 ≤ z` and `0 < p`, the set `S z` is not eventually invariant

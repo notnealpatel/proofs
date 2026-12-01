@@ -36,7 +36,7 @@ def partition331 : Nat.Partition 7 :=
 /-- The decreasing listing of the multiset `{1,3,3}` is `(3,3,1)`. -/
 example : decreasingParts partition331 = [3, 3, 1] := by
   rw [decreasingParts, partition331, Multiset.coe_sort, List.mergeSort_eq_insertionSort]
-  decide
+  decide +kernel
 
 /-- Examples from the EXAMPLE: the weighted sum of `(3,3,1)` is
 `1*3 + 2*3 + 3*1 = 12`. -/
@@ -45,7 +45,7 @@ example : weightedSum [3, 3, 1] = 12 := by decide
 /-- `7 ∤ 12`, so `(3,3,1)` is counted under `a(7)`. -/
 example : ¬ 7 ∣ weightedSum (decreasingParts partition331) := by
   rw [decreasingParts, partition331, Multiset.coe_sort, List.mergeSort_eq_insertionSort]
-  decide
+  decide +kernel
 
 /-- Examples for the reverse: `weightedSum (1,3,3) = 1 + 6 + 9 = 16`, and
 `12 + 16 = (3 + 1) * 7`. -/

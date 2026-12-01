@@ -39,7 +39,7 @@ theorem exists_intCast_eq_iff_den_eq_one (q : ℚ) : (∃ z : ℤ, q = z) ↔ q.
   · rintro ⟨z, rfl⟩
     exact Rat.den_intCast z
   · intro h
-    exact ⟨q.num, (Rat.coe_int_num_of_den_eq_one h).symm⟩
+    exact ⟨q.num, (Rat.intCast_num_of_den_eq_one h).symm⟩
 
 /-! ### Examples -/
 

@@ -144,7 +144,7 @@ cyclic group has at most two such elements. -/
 theorem card_fiber_le_two {N : ℕ} [NeZero N] {v : ZMod N → Bool} (hv : IsPalindrome v) :
     (Finset.univ.filter (fun u => IsPalindrome u ∧ ∃ k, rotate k v = u)).card ≤ 2 := by
   set H := periods v with hH
-  haveI : IsAddCyclic (ZMod N ⧸ H) :=
+  have : IsAddCyclic (ZMod N ⧸ H) :=
     isAddCyclic_of_surjective (QuotientAddGroup.mk' H) (QuotientAddGroup.mk'_surjective H)
   let g : ZMod N ⧸ H → (ZMod N → Bool) := fun x =>
     Quotient.liftOn' x (fun k => rotate k v) (by
@@ -419,7 +419,7 @@ theorem card_hasPalindromicCut_two_pow_mul_odd (t m : ℕ) (hm : Odd m) :
   set n := 2 ^ t * m with hn
   have hm0 : 0 < m := hm.pos
   have hn0 : 0 < n := Nat.mul_pos (Nat.two_pow_pos t) hm0
-  haveI : NeZero (2 * n) := ⟨by omega⟩
+  have : NeZero (2 * n) := ⟨by omega⟩
   have hN : 2 * n = 2 ^ (t + 1) * m := by rw [hn, pow_succ]; ring
   have key := card_pal_add_card_palQ hN hm
   rw [card_hasPalindromicCut_eq_card_image]

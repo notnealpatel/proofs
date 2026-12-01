@@ -146,7 +146,7 @@ theorem exists_sq_of_odd_sigma_of_mod_three {k : ℕ} (hs : Odd (sigma 1 k))
 /-- The abundance `σ(k) - 2k` is odd iff `σ(k)` is odd. -/
 theorem odd_abundance_iff (k : ℕ) : Odd (abundance k) ↔ Odd (sigma 1 k) := by
   unfold abundance
-  rw [Int.odd_sub, Int.odd_coe_nat]
+  rw [Int.odd_sub, Int.odd_natCast]
   have h : Even (2 * (k : ℤ)) := even_two_mul _
   simp only [h, iff_true]
 

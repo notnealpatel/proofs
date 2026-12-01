@@ -130,7 +130,7 @@ period `T` with `a(n+T) ≡ a(n) (mod m)` thereafter.
 The positive-modulus guard excludes eventual equality over `ℤ`. -/
 theorem a_eventually_periodic_mod (m : ℕ) (hm : 0 < m) :
     ∃ N T, 0 < T ∧ ∀ n, N ≤ n → a (n + T) ≡ a n [ZMOD m] := by
-  haveI : NeZero m := ⟨by omega⟩
+  have : NeZero m := ⟨by omega⟩
   obtain ⟨J, hJ⟩ := stirlingFirst_eventually_dvd m hm 2
   -- state vector and step map
   let st : ℕ → (Fin J → ZMod m) := fun n i => ((u i n : ℤ) : ZMod m)

@@ -133,11 +133,12 @@ theorem geom_sum_mul_pred_le (p e : ℕ) :
 
 /-- `omega(k)` is the number of prime factors of `k`. -/
 theorem cardDistinctFactors_eq_card_primeFactors (k : ℕ) : ω k = k.primeFactors.card := by
-  rw [cardDistinctFactors_apply, ← List.card_toFinset, Nat.toFinset_factors]
+  rw [cardDistinctFactors_eq_length_dedup_primeFactorsList, ← List.card_toFinset,
+    Nat.toFinset_factors]
 
 /-- `omega(k) ≤ Omega(k)`. -/
 theorem cardDistinctFactors_le_cardFactors (k : ℕ) : ω k ≤ Ω k := by
-  rw [cardDistinctFactors_apply, cardFactors_apply]
+  rw [cardDistinctFactors_eq_length_dedup_primeFactorsList, cardFactors_apply]
   exact (List.dedup_sublist _).length_le
 
 /-- `sigma(p) = p + 1` for a prime `p`. -/

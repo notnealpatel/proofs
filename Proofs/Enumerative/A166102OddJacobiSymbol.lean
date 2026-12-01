@@ -272,7 +272,7 @@ theorem Ssum_cast (k : ℕ) [NeZero k] :
 x` permutes `ZMod k`. -/
 theorem dvd_Ssum_mul (k c : ℕ) (hk : k ≠ 0) (hc : Nat.Coprime c k) :
     (k : ℤ) ∣ Ssum k * (1 - jacobiSym (c : ℤ) k * (c : ℤ)) := by
-  haveI : NeZero k := ⟨hk⟩
+  have : NeZero k := ⟨hk⟩
   rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
   set u := ZMod.unitOfCoprime c hc
   have hu : (u : ZMod k) = (c : ZMod k) := ZMod.coe_unitOfCoprime c hc
@@ -326,8 +326,8 @@ theorem exists_crt_jac (d M a : ℕ) (hd : d ≠ 0) (hM : M ≠ 0) (hdM : Nat.Co
     (ha : Nat.Coprime a d) :
     ∃ c : ℕ, Nat.Coprime c (d * M) ∧ c ≡ a [MOD d] ∧ c ≡ 1 [MOD M] ∧
       jacobiSym (c : ℤ) (d * M) = jacobiSym (a : ℤ) d := by
-  haveI : NeZero d := ⟨hd⟩
-  haveI : NeZero M := ⟨hM⟩
+  have : NeZero d := ⟨hd⟩
+  have : NeZero M := ⟨hM⟩
   obtain ⟨c, hcd, hcM⟩ := Nat.chineseRemainder hdM a 1
   refine ⟨c, ?_, hcd, hcM, ?_⟩
   · apply Nat.Coprime.mul_right
@@ -403,7 +403,7 @@ theorem witness_two (k p : ℕ) (hk : Odd k) (hp : p.Prime) (hpk : p ∣ k)
 /-- Every odd prime `q` has a quadratic nonresidue `g`, i.e. `J(g, q) = -1`. -/
 theorem exists_nonresidue (q : ℕ) (hq : q.Prime) (hq2 : q ≠ 2) :
     ∃ g : ℕ, Nat.Coprime g q ∧ jacobiSym (g : ℤ) q = -1 := by
-  haveI := Fact.mk hq
+  have := Fact.mk hq
   obtain ⟨z, hz⟩ := FiniteField.exists_nonsquare (F := ZMod q)
     (by rw [ZMod.ringChar_zmod_n]; exact hq2)
   have hJ : jacobiSym ((z.val : ℕ) : ℤ) q = -1 := by
@@ -568,7 +568,7 @@ theorem dvd_Ssum_of_not_three_mul_sq (k : ℕ) (hk : Odd k) (hsq : ¬ ∃ m : �
 /-- `J(i, 3 m²) = J(i, 3) [gcd(i, m) = 1]` for `m ≠ 0`. -/
 theorem jac_three_mul_sq (i m : ℕ) (hm : m ≠ 0) :
     jacobiSym (i : ℤ) (3 * m ^ 2) = jacobiSym (i : ℤ) 3 * cop m i := by
-  haveI : NeZero m := ⟨hm⟩
+  have : NeZero m := ⟨hm⟩
   rw [jacobiSym.mul_right, jacobiSym.pow_right, cop]
   split_ifs with h
   · rw [jacobiSym.sq_one (by rw [Int.gcd_natCast_natCast]; exact h)]

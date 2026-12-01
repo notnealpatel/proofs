@@ -174,12 +174,12 @@ theorem four_mul_sq_ne_two_mul_sq {i j : ℕ} (hi : 0 < i) : 4 * i ^ 2 ≠ 2 * j
     omega
   have h2 : (2 * i) ^ 2 = 2 * j ^ 2 := by rw [← h]; ring
   have hv := congrArg (padicValNat 2) h2
-  haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   rw [Nat.padicValNat_def, Nat.padicValNat_def,
     Nat.multiplicity_pow, Nat.multiplicity_mul (by norm_num) (by omega),
     Nat.multiplicity_mul (by norm_num) (by positivity), Nat.multiplicity_pow,
     Nat.Prime.multiplicity_self] at hv
-  all_goals omega
+  omega
 
 /-! ## Counting function -/
 

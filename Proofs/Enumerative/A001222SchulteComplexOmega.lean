@@ -34,7 +34,7 @@ open scoped ArithmeticFunction.omega ArithmeticFunction.Omega
 /-- `ω n ≤ Ω n`: the number of distinct prime factors is at most the number
 counted with multiplicity, so `Ω n - ω n` (A046660) is never truncated. -/
 theorem cardDistinctFactors_le_cardFactors (n : ℕ) : ω n ≤ Ω n := by
-  rw [cardDistinctFactors_apply, cardFactors_apply]
+  rw [cardDistinctFactors_eq_length_dedup_primeFactorsList, cardFactors_apply]
   exact (List.dedup_sublist _).length_le
 
 /-- The prime-power case of Schulte's identity:
@@ -164,7 +164,7 @@ example : (List.range 24).map (fun n => Ω (n + 1)) =
 -- `ω` agrees with the A001221 DATA line for `n = 1, …, 12`.
 example : (List.range 12).map (fun n => ω (n + 1)) =
     [0, 1, 1, 1, 1, 2, 1, 1, 1, 2, 1, 2] := by
-  simp [List.range_succ, cardDistinctFactors_apply]
+  simp [List.range_succ, cardDistinctFactors_eq_length_dedup_primeFactorsList]
 
 -- The guard `n ≠ 0` is key: at `n = 0` the left side is `1` and the
 -- divisor sum is empty.

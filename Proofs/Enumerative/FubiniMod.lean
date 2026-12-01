@@ -509,7 +509,7 @@ hence `p ∤ 2^(p^m) - 1`, and coprimality to `p^m` follows.  (Note this is wher
 the prime-power restriction is essential: `gcd (2^k - 1) k = 7` at `k = 21`.) -/
 private lemma isUnit_two_pow_prime_pow_sub_one {p : ℕ} (hp : p.Prime) (m : ℕ) :
     IsUnit ((2 : ZMod (p ^ m)) ^ (p ^ m) - 1) := by
-  haveI := Fact.mk hp
+  have := Fact.mk hp
   -- iterated Fermat: `2 ^ (p ^ i) = 2` in `ZMod p`
   have hfermat : ∀ i : ℕ, (2 : ZMod p) ^ p ^ i = 2 := by
     intro i

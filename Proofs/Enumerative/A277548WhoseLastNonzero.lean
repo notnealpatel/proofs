@@ -39,7 +39,7 @@ theorem inSeq_iff_of_mod_ne {k : ℕ} (h : k % 5 ≠ 0) : InSeq k ↔ k % 5 = 4 
 theorem inSeq_five_mul (k : ℕ) : InSeq (5 * k) ↔ InSeq k := by
   rcases Nat.eq_zero_or_pos k with rfl | hk
   · simp [InSeq]
-  haveI : Fact (Nat.Prime 5) := ⟨by norm_num⟩
+  have : Fact (Nat.Prime 5) := ⟨by norm_num⟩
   have hv : padicValNat 5 (5 * k) = padicValNat 5 k + 1 := by
     simp only [Nat.padicValNat_def]
     rw [Nat.multiplicity_mul (by norm_num) hk.ne', Nat.Prime.multiplicity_self]

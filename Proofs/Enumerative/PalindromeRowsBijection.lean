@@ -132,7 +132,7 @@ lemma sum_univ_zmod (n : ℕ) [NeZero n] :
 /-- For a positive exponent, the sum of all residues modulo `2^j` is `2^(j-1)`. -/
 lemma sum_univ_zmod_two_pow (j : ℕ) (hj : 0 < j) :
     (∑ x : ZMod (2 ^ j), x) = ((2 ^ (j - 1) : ℕ) : ZMod (2 ^ j)) := by
-  letI : NeZero (2 ^ j) := ⟨Nat.ne_of_gt (Nat.two_pow_pos j)⟩
+  let : NeZero (2 ^ j) := ⟨Nat.ne_of_gt (Nat.two_pow_pos j)⟩
   rw [sum_univ_zmod]
   have hp : 2 ^ j = 2 * 2 ^ (j - 1) := by
     have hsum := Nat.two_pow_pred_add_two_pow_pred hj
@@ -238,7 +238,7 @@ example : (powZeroSumSubsets 2 2).card = 1 := by decide
 /-- Membership in the zero-sum family means precisely the given cardinality and zero sum. -/
 lemma mem_zeroSumSubsets {n k : ℕ} {hn : n ≠ 0} {S : Finset (ZMod n)} :
     S ∈ zeroSumSubsets n k hn ↔ S.card = k ∧ ∑ x ∈ S, x = 0 := by
-  letI : NeZero n := ⟨hn⟩
+  let : NeZero n := ⟨hn⟩
   simp [zeroSumSubsets]
 
 /-- Membership in the power-of-two zero-sum family, in cardinality-and-sum form. -/
@@ -252,7 +252,7 @@ lemma complementTranslate_mem {j k : ℕ} (hj : 0 < j)
     (ht : (k : ZMod (2 ^ j)) * t = ((2 ^ (j - 1) : ℕ) : ZMod (2 ^ j)))
     {S : Finset (ZMod (2 ^ j))} (hS : S ∈ powZeroSumSubsets j k) :
     complementTranslate t S ∈ powZeroSumSubsets j (2 ^ j - k) := by
-  letI : NeZero (2 ^ j) := ⟨Nat.ne_of_gt (Nat.two_pow_pos j)⟩
+  let : NeZero (2 ^ j) := ⟨Nat.ne_of_gt (Nat.two_pow_pos j)⟩
   obtain ⟨hcard, hsum⟩ := mem_powZeroSumSubsets.mp hS
   apply mem_powZeroSumSubsets.mpr
   constructor
@@ -428,7 +428,7 @@ residue subsets, for every nonzero modulus and every cardinality, including endp
 theorem shifted_row_card_eq_zeroSumSubsets (n k : ℕ) (hn : n ≠ 0) :
     (((Finset.range n).powersetCard k).filter (fun S => n ∣ S.sum (· + 1))).card =
       (zeroSumSubsets n k hn).card := by
-  letI : NeZero n := ⟨hn⟩
+  let : NeZero n := ⟨hn⟩
   have hmem {S : Finset ℕ} :
       S ∈ ((Finset.range n).powersetCard k).filter (fun S => n ∣ S.sum (· + 1)) ↔
         S ⊆ Finset.range n ∧ S.card = k ∧ n ∣ S.sum (· + 1) := by

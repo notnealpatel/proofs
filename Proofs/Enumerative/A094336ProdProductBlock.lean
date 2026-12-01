@@ -152,7 +152,7 @@ theorem digitSum_le_of_lt_two_pow {x k : ℕ} (hx : x < 2 ^ k) : (Nat.digits 2 x
   have hlen : (Nat.digits 2 x).length ≤ k := (Nat.digits_length_le_iff (by norm_num) x).mpr hx
   have hdig : ∀ d ∈ Nat.digits 2 x, d ≤ 1 := fun d hd =>
     Nat.le_of_lt_succ (Nat.digits_lt_base (by norm_num) hd)
-  calc (Nat.digits 2 x).sum ≤ (Nat.digits 2 x).length • 1 := List.sum_le_card_nsmul _ _ hdig
+  calc (Nat.digits 2 x).sum ≤ (Nat.digits 2 x).length • 1 := List.sum_le_length_nsmul _ _ hdig
     _ = (Nat.digits 2 x).length := by simp
     _ ≤ k := hlen
 

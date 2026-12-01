@@ -218,7 +218,7 @@ theorem sum_divisors_shift_moebius {n : ℕ} (hn : n ≠ 0) :
 /-- For `n ≥ 2`: `∑_{i=1}^{n} c(i) floor(n/i) = binomial(n+1, 2)`. -/
 theorem sum_Ioc_constTerm_mul_div {n : ℕ} (hn : 2 ≤ n) :
     ∑ i ∈ Finset.Ioc 0 n, constTerm i * ((n / i : ℕ) : ℤ) = ((n + 1).choose 2 : ℤ) := by
-  rw [← Finset.Ioo_insert_right (by omega), Finset.sum_insert (by simp), Nat.div_self (by omega)]
+  rw [← Finset.insert_right_Ioo (by omega), Finset.sum_insert (by simp), Nat.div_self (by omega)]
   have hrec := seq_of_two_le (0 : ℤ) hn
   simp only [constTerm] at hrec ⊢
   rw [hrec]

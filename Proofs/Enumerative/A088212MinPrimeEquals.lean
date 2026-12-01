@@ -102,7 +102,7 @@ theorem exists_n_minimal (k : ℕ) (hk : 2 ≤ k) :
     · have hle := Nat.le_of_dvd (by omega) h2; omega
   let Q : ℕ := ∏ j ∈ t, q j
   have hQpos : 0 < Q := Finset.prod_pos fun j _ => (hqprime j).pos
-  haveI : NeZero Q := ⟨hQpos.ne'⟩
+  have : NeZero Q := ⟨hQpos.ne'⟩
   have hunit : IsUnit ((n0 + k ^ 2 : ℕ) : ZMod Q) :=
     (ZMod.isUnit_iff_coprime _ _).2 (Nat.Coprime.prod_right hcop)
   obtain ⟨P, hPgt, hPprime, hPeq⟩ := Nat.forall_exists_prime_gt_and_eq_mod hunit (k ^ 2 + Q)

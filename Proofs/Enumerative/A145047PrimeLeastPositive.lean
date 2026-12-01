@@ -171,7 +171,7 @@ theorem exists_sq_add_sq_of_admissible {p s : ℕ} (hs : Admissible p s) :
 /-- A prime `q ≡ 3 (mod 4)` dividing `a² + b²` divides `b`. -/
 theorem dvd_right_of_dvd_sq_add_sq {q a b : ℕ} (hq : q.Prime) (hq4 : q % 4 = 3)
     (h : q ∣ a ^ 2 + b ^ 2) : q ∣ b := by
-  haveI := Fact.mk hq
+  have := Fact.mk hq
   by_contra hb
   have hy : (b : ZMod q) ≠ 0 := by
     rwa [Ne, ZMod.natCast_eq_zero_iff]

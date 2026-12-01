@@ -584,7 +584,7 @@ theorem a_mul_blocks {p : ℕ} (hp : p.Prime) (hp1 : p % 4 = 1) (n : ℕ) :
 `p ≡ 1 (mod 4)` and every `n`, `a (p n) ≡ a n (mod p ^ 2)`. -/
 theorem a_prime_mul_modEq {p : ℕ} (hp : p.Prime) (hp1 : p % 4 = 1) (n : ℕ) :
     a (p * n) ≡ a n [MOD p ^ 2] := by
-  haveI := Fact.mk hp
+  have := Fact.mk hp
   have hp2 : p ≠ 2 := by omega
   set X : ℕ := ∏ j ∈ range p, skip p (j + 1) with hXdef
   have key := congrArg (Nat.cast : ℕ → ZMod (p ^ 2)) (a_mul_blocks hp hp1 n)

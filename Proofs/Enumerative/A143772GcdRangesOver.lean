@@ -188,7 +188,7 @@ theorem exists_prime_first {e : ℕ} (he : Even e) (h2 : 2 ≤ e) :
   set N : ℕ := e * (e - 1) * (e + 1) with hN
   have hNz : ((N : ℕ) : ℤ) = (e : ℤ) * ((e : ℤ) - 1) * ((e : ℤ) + 1) := by
     rw [hN]; push_cast [Nat.cast_sub (by omega : 1 ≤ e)]; ring
-  haveI : NeZero N := ⟨by
+  have : NeZero N := ⟨by
     rw [hN]; exact Nat.mul_ne_zero (Nat.mul_ne_zero (by omega) (by omega)) (by omega)⟩
   set A : ℤ := 1 + 2 * (e : ℤ) - (e : ℤ) ^ 2 with hA
   have hcop : IsCoprime A (N : ℤ) := by rw [hNz]; exact isCoprime_residue he
@@ -220,7 +220,7 @@ theorem exists_isComposite_g_eq_of_even {e : ℕ} (he : Even e) (hpos : 0 < e) :
   set N : ℕ := p ^ 2 - 1 with hN
   have hNz : ((N : ℕ) : ℤ) = (p : ℤ) ^ 2 - 1 := by
     rw [hN]; push_cast [Nat.cast_sub (Nat.one_le_pow _ _ hp.pos)]; ring
-  haveI : NeZero N := ⟨by
+  have : NeZero N := ⟨by
     rw [hN]; have : 4 ≤ p ^ 2 := by nlinarith
     omega⟩
   rw [← hNz] at hcop

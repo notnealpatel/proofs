@@ -69,10 +69,16 @@ private lemma isMeanDiv_iff_bounded (n : ℕ) (S : Finset ℕ) :
         exact Nat.le_mul_of_pos_right m hc
       exact ⟨m, Finset.mem_range.mpr (by omega), hsum, hdvd⟩
 
-instance (n : ℕ) (S : Finset ℕ) : Decidable (IsMeanDiv n S) :=
-  decidable_of_iff
+instance (n : ℕ) (S : Finset ℕ) : Decidable (IsMeanDiv n S) := by
+  letI : Decidable (∃ m ∈ Finset.range (n + S.sum id + 1),
+      S.sum id = m * S.card ∧ m ∣ n) :=
+    Finset.decidableExistsAndFinset
+      (s := Finset.range (n + S.sum id + 1))
+      (p := fun m : ℕ => S.sum id = m * S.card ∧ m ∣ n)
+      (_hp := fun _ => inferInstance)
+  exact decidable_of_iff
     (∃ m ∈ Finset.range (n + S.sum id + 1), S.sum id = m * S.card ∧ m ∣ n)
-    (by exact isMeanDiv_iff_bounded n S)
+    (isMeanDiv_iff_bounded n S)
 
 /-- The nonempty subsets of `{1,…,n}` whose arithmetic mean is an integer
 dividing `n` — the objects counted by OEIS A114976. -/

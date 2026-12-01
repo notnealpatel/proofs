@@ -162,9 +162,7 @@ theorem not_mem_tauMultSet_seventeen_of_lt {k : ℕ} (hk : 2 ≤ k) (hlt : k < 9
     rw [hm0] at hdecomp
     omega
   interval_cases m
-  all_goals first
-    | exact absurd hcop2 (by decide)
-    | skip
+  all_goals try exact absurd hcop2 (by decide)
   · -- m = 1: 65535 = 3 * 21845
     have h4 := four_le_card_divisors (k := k - 1) (q := 3) (r := 21845) (by omega) (by norm_num)
       (by norm_num)

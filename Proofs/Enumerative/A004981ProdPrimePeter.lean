@@ -535,7 +535,7 @@ theorem a_mul_prod_D (p : ℕ) (hp : 0 < p) (h4 : p % 4 = 1) (n : ℕ) :
 `a(p n) ≡ a(n) (mod p²)`. -/
 theorem a_prime_mul_modEq (p n : ℕ) (hp : p.Prime) (h4 : p % 4 = 1) :
     a (p * n) ≡ a n [MOD p ^ 2] := by
-  haveI := Fact.mk hp
+  have := Fact.mk hp
   have hp2 : p ≠ 2 := by omega
   set Y : ℤ := (((p - 1).factorial : ℕ) : ℤ) with hY
   have hDprod : (∏ m ∈ range n, (D p m : ℤ)) ≡ ∏ _m ∈ range n, Y [ZMOD (p : ℤ) ^ 2] :=

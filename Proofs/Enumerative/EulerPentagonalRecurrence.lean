@@ -45,11 +45,12 @@ open scoped PowerSeries.WithPiTopology
 
 /-- Ground truth for the index window at `n = 5`: the surviving indices are `-1, 0, 1, 2`,
 with pentagonal numbers `2, 0, 1, 5` (`pentagonal (-2) = 7 > 5`). -/
-example : (Icc (-5 : ℤ) 5).filter (fun k ↦ pentagonal k ≤ 5) = {-1, 0, 1, 2} := by decide
+example : (Icc (-5 : ℤ) 5).filter (fun k ↦ pentagonal k ≤ 5) = {-1, 0, 1, 2} := by
+  decide +kernel
 
 /-- Ground truth for Mathlib's `pentagonal`: `1, 2, 5, 7` at `k = 1, -1, 2, -2`. -/
 example : pentagonal 1 = 1 ∧ pentagonal (-1) = 2 ∧ pentagonal 2 = 5 ∧ pentagonal (-2) = 7 := by
-  decide
+  norm_num [pentagonal_def]
 
 /-- Every integer is bounded in absolute value by its (generalized) pentagonal number:
 `|k| ≤ k(3k-1)/2`. -/
@@ -119,14 +120,14 @@ theorem card_partition_eq_sum_pentagonal (n : ℕ) (hn : 0 < n) :
         (-1 : ℤ) ^ (k.natAbs + 1) * (Fintype.card (n - pentagonal k).Partition : ℤ) := by
   have hrec := partition_pentagonal_recurrence n hn
   have h0 : (0 : ℤ) ∈ (Icc (-(n : ℤ)) n).filter (fun k ↦ pentagonal k ≤ n) := by
-    simp [pentagonal]
+    simp [pentagonal_def]
   have hset : (Icc (-(n : ℤ)) n).filter (fun k ↦ k ≠ 0 ∧ pentagonal k ≤ n) =
       ((Icc (-(n : ℤ)) n).filter (fun k ↦ pentagonal k ≤ n)).erase 0 := by
     ext k
     simp only [mem_filter, mem_erase]
     tauto
   rw [← Finset.add_sum_erase _ _ h0] at hrec
-  have hp0 : pentagonal 0 = 0 := by decide
+  have hp0 : pentagonal 0 = 0 := by simp [pentagonal_def]
   rw [hset]
   simp only [Int.natAbs_zero, pow_zero, hp0, Nat.sub_zero, one_mul] at hrec
   simp only [pow_succ, mul_neg_one, neg_mul, Finset.sum_neg_distrib]

@@ -233,7 +233,8 @@ theorem nth_eq_closedForm : Nat.nth InA145920 = closedForm := by
   have hinf : (Set.ofPred InA145920).Infinite := by
     rw [← range_closedForm]
     exact Set.infinite_range_of_injective closedForm_strictMono.injective
-  refine (StrictMono.range_inj (Nat.nth_strictMono hinf) closedForm_strictMono).mp ?_
+  refine (StrictMono.range_inj_of_wellFoundedLT
+    (Nat.nth_strictMono hinf) closedForm_strictMono).mp ?_
   rw [Nat.range_nth_of_infinite hinf, range_closedForm]
 
 /-- `a (k+1) = C(⌊(3k+5)/2⌋, 4)` (the entry's `a(n)` with offset 1). -/

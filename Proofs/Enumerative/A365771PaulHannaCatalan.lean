@@ -30,7 +30,7 @@ example : a 5 = 84084 := by decide
 /-- Lucas's theorem for `p = 5`, one digit at a time, in `ZMod 5`. -/
 theorem choose_five_mul_add (x y s r : ℕ) (hs : s < 5) (hr : r < 5) :
     ((5 * x + s).choose (5 * y + r) : ZMod 5) = (s.choose r : ZMod 5) * (x.choose y : ZMod 5) := by
-  haveI : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
+  have : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
   have h := Choose.choose_modEq_choose_mod_mul_choose_div_nat
     (n := 5 * x + s) (k := 5 * y + r) (p := 5)
   rw [← ZMod.natCast_eq_natCast_iff] at h
