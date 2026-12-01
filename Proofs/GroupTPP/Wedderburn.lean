@@ -116,7 +116,7 @@ theorem mem_isotypicComponents_iff_minimal {R M : Type*} [Ring R] [AddCommGroup 
   · rintro ⟨hfi, hne, hmin⟩
     obtain ⟨s, hs, rfl⟩ := isFullyInvariant_iff_sSup_isotypicComponents.mp hfi
     obtain ⟨c, hc⟩ : s.Nonempty :=
-      Set.nonempty_iff_ne_empty.mpr fun h => hne (by rw [h, sSup_empty])
+      Set.ne_empty_iff_nonempty.mp fun h => hne (by rw [h, sSup_empty])
     rcases hmin c (le_sSup hc) (.of_mem_isotypicComponents (hs hc)) with h | h
     · exact absurd h (bot_lt_isotypicComponents (hs hc)).ne'
     · exact h ▸ hs hc
@@ -209,7 +209,7 @@ lemma mapIdeal_isFullyInvariant_iff :
 equivalence `I → mapIdeal e I`. -/
 lemma length_mapIdeal (e : R ≃+* R') (I : Ideal R) :
     Module.length R' (mapIdeal e I) = Module.length R I := by
-  haveI : RingHomSurjective (e : R →+* R') := ⟨e.surjective⟩
+  have : RingHomSurjective (e : R →+* R') := ⟨e.surjective⟩
   refine (length_eq_of_semilinear (σ := (e : R →+* R'))
     { toFun := fun x => ⟨e x.1, ⟨x.1, x.2, rfl⟩⟩
       map_add' := fun x y => Subtype.ext (map_add e x.1 y.1)
@@ -224,7 +224,7 @@ lemma length_mapIdeal (e : R ≃+* R') (I : Ideal R) :
 /-- Ring equivalences map isotypic components to isotypic components. -/
 theorem mapIdeal_mem_isotypicComponents (e : R ≃+* R') [IsSemisimpleRing R] {c : Ideal R}
     (hc : c ∈ isotypicComponents R R) : mapIdeal e c ∈ isotypicComponents R' R' := by
-  haveI : IsSemisimpleRing R' := e.isSemisimpleRing
+  have : IsSemisimpleRing R' := e.isSemisimpleRing
   rw [mem_isotypicComponents_iff_minimal] at hc ⊢
   obtain ⟨h1, h2, h3⟩ := hc
   refine ⟨mapIdeal_isFullyInvariant_iff.mpr h1,
@@ -244,7 +244,7 @@ rings have equal isotypic length multisets. -/
 theorem isotypicLengthMultiset_eq_of_ringEquiv (e : R ≃+* R') [IsSemisimpleRing R]
     [Fintype ↥(isotypicComponents R R)] [Fintype ↥(isotypicComponents R' R')] :
     isotypicLengthMultiset R = isotypicLengthMultiset R' := by
-  haveI : IsSemisimpleRing R' := e.isSemisimpleRing
+  have : IsSemisimpleRing R' := e.isSemisimpleRing
   let φ : ↥(isotypicComponents R R) ≃ ↥(isotypicComponents R' R') :=
     { toFun := fun c => ⟨mapIdeal e c.1, mapIdeal_mem_isotypicComponents e c.2⟩
       invFun := fun c => ⟨mapIdeal e.symm c.1, mapIdeal_mem_isotypicComponents e.symm c.2⟩
@@ -520,7 +520,7 @@ the `i`-th factor over itself, via the (bijective, `Pi.evalRingHom`-semilinear)
 evaluation map. -/
 theorem length_factorIdeal (i : ι) :
     Module.length (Π j, A j) (factorIdeal A i) = Module.length (A i) (A i) := by
-  haveI : RingHomSurjective (Pi.evalRingHom A i) :=
+  have : RingHomSurjective (Pi.evalRingHom A i) :=
     ⟨fun y => ⟨Pi.single i y, Pi.single_eq_same i y⟩⟩
   refine length_eq_of_semilinear (σ := Pi.evalRingHom A i)
     { toFun := fun x => x.1 i
@@ -647,9 +647,9 @@ theorem isotypicLengthMultiset_eq_of_algEquiv {F : Type*} [Field F] {A : Type*} 
     [Fintype ↥(isotypicComponents A A)]
     (e : A ≃ₐ[F] Π i, Matrix (Fin (d i)) (Fin (d i)) F) :
     isotypicLengthMultiset A = Finset.univ.val.map d := by
-  haveI : ∀ i, Nonempty (Fin (d i)) := fun i => ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne (d i))⟩⟩
-  haveI : IsSemisimpleRing A := e.symm.toRingEquiv.isSemisimpleRing
-  haveI : Fintype ↥(isotypicComponents (Π i, Matrix (Fin (d i)) (Fin (d i)) F)
+  have : ∀ i, Nonempty (Fin (d i)) := fun i => ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne (d i))⟩⟩
+  have : IsSemisimpleRing A := e.symm.toRingEquiv.isSemisimpleRing
+  have : Fintype ↥(isotypicComponents (Π i, Matrix (Fin (d i)) (Fin (d i)) F)
       (Π i, Matrix (Fin (d i)) (Fin (d i)) F)) := Fintype.ofFinite _
   rw [isotypicLengthMultiset_eq_of_ringEquiv e.toRingEquiv, isotypicLengthMultiset_pi]
   exact Multiset.map_congr rfl fun i _ => by

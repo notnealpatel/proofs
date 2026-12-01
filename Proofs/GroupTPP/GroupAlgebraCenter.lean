@@ -151,7 +151,7 @@ lemma sum_smul_classSum_apply [Fintype (ConjClasses G)] (c : ConjClasses G → k
 /-- The class sums are linearly independent in the center. -/
 theorem linearIndependent_classSumCenter :
     LinearIndependent k (classSumCenter k (G := G)) := by
-  letI := Fintype.ofFinite (ConjClasses G)
+  let := Fintype.ofFinite (ConjClasses G)
   rw [Fintype.linearIndependent_iffₛ]
   intro c c' hcc x
   obtain ⟨g, rfl⟩ := ConjClasses.mk_surjective x
@@ -165,7 +165,7 @@ theorem linearIndependent_classSumCenter :
 /-- The class sums span the center. -/
 theorem span_classSumCenter :
     ⊤ ≤ Submodule.span k (Set.range (classSumCenter k (G := G))) := by
-  letI := Fintype.ofFinite (ConjClasses G)
+  let := Fintype.ofFinite (ConjClasses G)
   obtain ⟨rep, hrep⟩ := ConjClasses.mk_surjective.hasRightInverse (f := ConjClasses.mk (α := G))
   rintro ⟨f, hf⟩ -
   have key : (⟨f, hf⟩ : Subalgebra.center k (MonoidAlgebra k G)) =
@@ -206,7 +206,7 @@ theorem finrank_center (k G : Type*) [CommSemiring k] [StrongRankCondition k]
     [Group G] [Finite G] :
     Module.finrank k (Subalgebra.center k (MonoidAlgebra k G)) =
       Nat.card (ConjClasses G) := by
-  letI := Fintype.ofFinite (ConjClasses G)
+  let := Fintype.ofFinite (ConjClasses G)
   rw [Module.finrank_eq_card_basis (classSumBasis k), Nat.card_eq_fintype_card]
 
 end GroupTPP.GroupAlgebraCenter

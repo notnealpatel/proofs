@@ -51,7 +51,7 @@ theorem card_dvd_sum_card_stabilizer_mul {P X : Type*} [Group P] [Finite P] [Mul
     [Fintype X] (f : X → ℕ) (hf : ∀ (g : P) (x : X), f (g • x) = f x) :
     Nat.card P ∣ ∑ x : X, Nat.card (stabilizer P x) * f x := by
   let Y := Σ x : X, Fin (f x)
-  letI act : MulAction P Y :=
+  let act : MulAction P Y :=
     { smul := fun g y => ⟨g • y.1, Fin.cast (hf g y.1).symm y.2⟩
       one_smul := fun y => by
         refine Sigma.ext (one_smul P y.1) ?_
@@ -82,7 +82,7 @@ theorem card_dvd_card_of_dvd_card_fixedBy {P B : Type*} [Group P] [Finite P] [Mu
     (hdiv : ∀ p : P, p ≠ 1 → Nat.card (stabilizer (ConjAct P) p) ∣ Nat.card (fixedBy B p)) :
     Nat.card P ∣ Nat.card B := by
   classical
-  haveI := Fintype.ofFinite P
+  have := Fintype.ofFinite P
   let ν : P → ℕ := fun p => Nat.card (fixedBy B p)
   let c : P → ℕ := fun p => Nat.card (stabilizer (ConjAct P) p)
   have hburn : Nat.card P ∣ ∑ p : P, ν p := by
@@ -219,7 +219,7 @@ theorem conj_mem_solubilizer {x h g : G} (hh : h ∈ normalizer (zpowers x : Set
       · simp [f, mul_assoc]
     · exact ⟨g, subset_closure (by simp), by simp [f]⟩
   let e := Subgroup.equivMapOfInjective (closure ({x, g} : Set G)) f hinj
-  haveI : Group.IsSolvable ((closure ({x, g} : Set G)).map f) :=
+  have : Group.IsSolvable ((closure ({x, g} : Set G)).map f) :=
     Group.isSolvable_of_surjective (f := e.toMonoidHom) e.surjective
   exact isSolvable_of_le hle
 
@@ -247,7 +247,7 @@ theorem normalizer_subset_solubilizer (x : G) :
   intro g hg
   have hUW : zpowers x ≤ closure ({x, g} : Set G) :=
     zpowers_le.mpr (subset_closure (Set.mem_insert x _))
-  haveI : Group.IsSolvable ↥(zpowers x) := Group.isSolvable_of_comm fun a b => by
+  have : Group.IsSolvable ↥(zpowers x) := Group.isSolvable_of_comm fun a b => by
     obtain ⟨a, m, rfl⟩ := a
     obtain ⟨b, n, rfl⟩ := b
     exact Subtype.ext (Commute.zpow_zpow_self x m n).eq
@@ -355,7 +355,7 @@ theorem card_dvd_of_forall_card_lt (x : G) (K : Subgroup G)
   obtain ⟨hTH, hKT, hTsol⟩ := hT.1
   have hTK : T ≤ K := hTH.trans inf_le_right
   have hTN : T ≤ N := hTH.trans inf_le_left
-  haveI hnorm : (T.subgroupOf K).Normal := (normal_subgroupOf_iff_le_normalizer hTK).mpr hKT
+  have hnorm : (T.subgroupOf K).Normal := (normal_subgroupOf_iff_le_normalizer hTK).mpr hKT
   let mk : K →* K ⧸ T.subgroupOf K := QuotientGroup.mk' (T.subgroupOf K)
   have hmk1 : ∀ k : K, mk k = 1 ↔ (k : G) ∈ T := fun k =>
     (QuotientGroup.eq_one_iff k).trans mem_subgroupOf
@@ -403,7 +403,7 @@ theorem card_dvd_of_forall_card_lt (x : G) (K : Subgroup G)
           rw [hc]
           exact hdc q
       · intro a ha haK
-        haveI hU : Group.IsSolvable ↥(closure ({x, a} : Set G) ⊔ T) := hTsol a ha haK
+        have hU : Group.IsSolvable ↥(closure ({x, a} : Set G) ⊔ T) := hTsol a ha haK
         set U := closure ({x, a} : Set G) ⊔ T with hUdef
         have hUW : U ≤ closure ({x, a} : Set G) ⊔ D := sup_le_sup_left hTD _
         have hTU : T ≤ U := le_sup_right
@@ -457,7 +457,7 @@ theorem card_dvd_of_forall_card_lt (x : G) (K : Subgroup G)
       ∀ t ∈ T, s * t ∈ solubilizer x ∩ (M : Set G) := by
     rintro M hTM hMK s ⟨hs, hsM⟩ t ht
     refine ⟨?_, mul_mem hsM (hTM ht)⟩
-    haveI := hTsol s hs (hMK hsM)
+    have := hTsol s hs (hMK hsM)
     have hle : closure ({x, s * t} : Set G) ≤ closure ({x, s} : Set G) ⊔ T := by
       rw [closure_le]
       rintro y (rfl | rfl)
@@ -496,7 +496,7 @@ theorem card_dvd_of_forall_card_lt (x : G) (K : Subgroup G)
       refine ⟨h * k * h⁻¹, ?_, by simp only [map_mul, map_inv]⟩
       show ((h * k * h⁻¹ : K) : G) ∈ solubilizer x
       simpa using conj_mem_solubilizer (mem_subgroupOf.mp hh) hk
-    letI : MulAction P B :=
+    let : MulAction P B :=
       { smul := fun p b => ⟨(p : K ⧸ T.subgroupOf K) * b * (p : K ⧸ T.subgroupOf K)⁻¹,
           hPB p p.2 b b.2⟩
         one_smul := fun b => Subtype.ext (by
