@@ -787,17 +787,10 @@ theorem a_ground : (List.range 20).map a =
   rw [List.map_congr_left key]
   decide
 
-/- **Independent cross-check of the greedy definition.**  `a_ground` above is
-kernel-checked, but it is proved step by step from the concrete prefixes.  The `#eval` below
-instead *runs* the recursion — `Nat.find` over `IsCandList`, i.e. the literal OEIS rule —
-and prints
-
-  `[1, 2, 4, 3, 5, 6, 8, 7, 10, 9, 13, 12, 14, 11, 17, 16, 22, 15, 23, 18, 21, 20, 25, 24,
-    26, 19, 28, 27, 29, 36]`,
-
-the first 30 entries of the OEIS `terms` field.  This is a diagnostic, not a proof, and
-contributes no axioms. -/
-#eval (List.range 30).map a
+/- Independently run the greedy recursion against the first 30 OEIS terms. -/
+#guard (List.range 30).map a ==
+  [1, 2, 4, 3, 5, 6, 8, 7, 10, 9, 13, 12, 14, 11, 17, 16, 22, 15, 23, 18, 21, 20, 25, 24,
+   26, 19, 28, 27, 29, 36]
 
 /-! ## Satisfiability of the hypotheses
 

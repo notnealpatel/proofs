@@ -929,11 +929,6 @@ theorem scan_all_zero_eq_none :
       (fun _ : Fin 5 => fun _ : Fin 1 => (0 : F3)) = none := by
   decide
 
-#eval scan
-  (fun _ : Fin 5 => fun _ : Fin 1 => (0 : F3))
-  (fun _ : Fin 5 => fun _ : Fin 1 => (0 : F3))
-  (fun _ : Fin 5 => fun _ : Fin 1 => (0 : F3))
-
 /-- In zero coordinate dimensions every factor vector is zero, so the scan returns no
 projective certificate. -/
 theorem scan_zero_dimensional_eq_none :
@@ -942,12 +937,6 @@ theorem scan_zero_dimensional_eq_none :
       (fun _ : Fin 5 => fun i : Fin 0 => Fin.elim0 i)
       (fun _ : Fin 5 => fun i : Fin 0 => Fin.elim0 i) = none := by
   decide
-
-#eval scan
-  (fun _ : Fin 5 => fun i : Fin 0 => Fin.elim0 i)
-  (fun _ : Fin 5 => fun i : Fin 0 => Fin.elim0 i)
-  (fun _ : Fin 5 => fun i : Fin 0 => Fin.elim0 i)
-
 
 /-- The proof-bearing result of running the bounded scan on the genuine ternary fixture. -/
 def fixtureCertificate :
@@ -959,11 +948,6 @@ def fixtureCertificate :
 
 example : Candidate.Valid fixtureCertificate.val F3Fixture.first F3Fixture.second
     F3Fixture.third := fixtureCertificate.property
-
-
-#eval fixtureCertificate.val
-
-#eval scan F3Fixture.first F3Fixture.second F3Fixture.third
 
 /-- Kernel-checked execution of the bounded scan on the genuine ternary fixture. -/
 theorem fixture_scan_execution :

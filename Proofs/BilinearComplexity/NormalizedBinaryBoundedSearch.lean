@@ -65,10 +65,4 @@ example :
     (optimize D 0 0 (by decide)).finish = D := by
   rfl
 
-#eval
-  let p : Profile := ⟨0, 0, 0⟩
-  let D : State p := ∅
-  (optimize D 0 0 (by decide)).finish.card
-
-
 end BilinearComplexity.NormalizedBinaryBoundedSearch

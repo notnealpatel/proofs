@@ -432,8 +432,6 @@ example : S1 ∈ successors S0 := by
   apply successors_complete
   exact allModeMove_of_move (.generatedFirstSplit forwardSplit)
 
-#eval (successors S0).length
-
-
+#guard (successors S0).length == 20
 
 end BilinearComplexity.NormalizedBinaryNativeSuccessors

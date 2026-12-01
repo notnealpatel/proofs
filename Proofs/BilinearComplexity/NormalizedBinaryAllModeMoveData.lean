@@ -591,8 +591,7 @@ example : forwardMoveData221.length = 2 := rfl
 example : reverseMoveData221.length = 2 := rfl
 example : SourceMoveData.target (.split E11 E21 E31) S0 = S1 := by decide
 
-#eval (run? S0 forwardMoveData221).isSome
-#eval (run? S2 reverseMoveData221).isSome
-
+#guard (run? S0 forwardMoveData221).isSome
+#guard (run? S2 reverseMoveData221).isSome
 
 end BilinearComplexity.NormalizedBinaryAllModeMoveData

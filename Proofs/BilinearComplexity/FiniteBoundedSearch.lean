@@ -341,19 +341,4 @@ example :
     result.finish.card = 0 := by
   rfl
 
-#eval
-  let start : Finset (Fin 1) := {0}
-  let R := fun D E : Finset (Fin 1) => D = start ∧ E = ∅
-  let successors : (D : Finset (Fin 1)) → List (Successor R D) :=
-    fun D => if h : D = start then [⟨∅, h, rfl⟩] else []
-  let result := optimize successors
-    (by
-      intro X Y h
-      rcases h with ⟨rfl, rfl⟩
-      refine ⟨⟨∅, rfl, rfl⟩, ?_, rfl⟩
-      simp only [successors, ↓reduceDIte, List.mem_singleton])
-    start 1 1 (by decide)
-  result.finish.card
-
-
 end BilinearComplexity.FiniteBoundedSearch

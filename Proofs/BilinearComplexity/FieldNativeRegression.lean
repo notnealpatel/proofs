@@ -141,7 +141,7 @@ theorem flipQAReplacementLiteral : NativeReplacement ({atomQ, atomA} : State F3 
 /-- The actual three-atom intermediate state for the empty-context replay. -/
 def middle : State F3 2 2 1 := {atom2C, atomF, atomB}
 
-#eval middle.card
+#guard middle.card == 3
 
 /-- The first native move splits `A` into `2C` and `F`. -/
 theorem splitA : SplitFormula atomA atom2C atomF := by
@@ -361,9 +361,6 @@ theorem endpointAtoms_not_mem {C : State F3 2 2 1}
   have hJ : atomJ ∈ stateUnion A2 B3 := by simp [stateUnion, B3]
   exact ⟨fun hx => hC hx hA, fun hx => hC hx hB, fun hx => hC hx hC2,
     fun hx => hC hx hD, fun hx => hC hx hJ⟩
-
-#eval (absentMiddle ∅).card
-#eval (presentMiddle {atomQ}).card
 
 /-- In a q-absent context, the first edge splits `b` into `d+q`. -/
 def absentFirst {C : State F3 2 2 1}
@@ -629,20 +626,20 @@ def TwoStepExecution.actualProjection {D E : State F3 2 2 1}
     [(execution.first.step.source.card, execution.first.step.target.card),
       (execution.second.step.source.card, execution.second.step.target.card)])
 
-#eval (allContextForward (∅ : State F3 2 2 1) (by
+#guard (allContextForward (∅ : State F3 2 2 1) (by
   classical
-  simp [stateUnion])).actualProjection
+  simp [stateUnion])).actualProjection == ([2, 3, 3], [(1, 2), (2, 2)])
 
-#eval (allContextForward ({atomQ} : State F3 2 2 1) (by
+#guard (allContextForward ({atomQ} : State F3 2 2 1) (by
   classical
-  simp [stateUnion, A2, B3, atomQ_distinct])).actualProjection
-#eval (allContextReverse (∅ : State F3 2 2 1) (by
+  simp [stateUnion, A2, B3, atomQ_distinct])).actualProjection == ([3, 3, 4], [(2, 2), (1, 2)])
+#guard (allContextReverse (∅ : State F3 2 2 1) (by
   classical
-  simp [stateUnion])).actualProjection
+  simp [stateUnion])).actualProjection == ([3, 3, 2], [(2, 2), (2, 1)])
 
-#eval (allContextReverse ({atomQ} : State F3 2 2 1) (by
+#guard (allContextReverse ({atomQ} : State F3 2 2 1) (by
   classical
-  simp [stateUnion, A2, B3, atomQ_distinct])).actualProjection
+  simp [stateUnion, A2, B3, atomQ_distinct])).actualProjection == ([4, 3, 3], [(2, 1), (2, 2)])
 
 /-- The contextual source has exactly two atoms more than its disjoint context. -/
 theorem contextSource_card {C : State F3 2 2 1}
@@ -774,16 +771,6 @@ example : runtimeCardTrace ∅ false = [2, 3, 3] := by decide
 example : runtimeCardTrace {atomQ} false = [3, 3, 4] := by decide
 example : runtimeCardTrace ∅ true = [3, 3, 2] := by decide
 example : runtimeCardTrace {atomQ} true = [4, 3, 3] := by decide
-
-#eval runtimePlan ∅ false
-#eval runtimePlan {atomQ} false
-#eval runtimePlan ∅ true
-#eval runtimePlan {atomQ} true
-#eval runtimeCardTrace ∅ false
-#eval runtimeCardTrace {atomQ} false
-#eval runtimeCardTrace ∅ true
-#eval runtimeCardTrace {atomQ} true
-
 
 end FieldNativeRegression
 end BilinearComplexity

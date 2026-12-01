@@ -530,10 +530,10 @@ theorem primitiveOnly_card : primitiveOnly.finish.card = 0 := by
 example : primitiveOnly.finish.card = budgetTwo.finish.card := by
   rw [primitiveOnly_card, budgetTwo_card]
 
-#eval
+#guard
   (twoEdgeBlock.path.length, twoEdgeBlock.path.altitude,
     budgetOne.finish.card, budgetTwo.finish.card, budgetTwo.path.length,
-    tightAltitude.finish.card, primitiveOnly.finish.card)
+    tightAltitude.finish.card, primitiveOnly.finish.card) == (2, 3, 1, 0, 2, 1, 0)
 
 end BilinearComplexity.FiniteWeightedBoundedSearch.GroundModel
 

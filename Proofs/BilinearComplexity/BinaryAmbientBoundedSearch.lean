@@ -164,11 +164,10 @@ example :
   dsimp only
   exact ⟨Result.length_le _, Result.altitude_le _, Result.card_le_original _⟩
 
-#eval
+#guard
   let result := optimize (LinearEquiv.refl F2 (Coord 2))
     (LinearEquiv.refl F2 (Coord 2)) (LinearEquiv.refl F2 (Coord 1))
     S1 1 3 (by decide)
-  (result.finish.card, result.path.length, result.path.altitude)
-
+  (result.finish.card, result.path.length, result.path.altitude) == (2, 1, 3)
 
 end BilinearComplexity.BinaryAmbientBoundedSearch

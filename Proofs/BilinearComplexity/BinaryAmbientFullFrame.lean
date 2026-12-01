@@ -522,9 +522,7 @@ example :
       S0 := by
   rfl
 
-#eval (normalizeState (LinearEquiv.refl F2 (Coord 2))
-  (LinearEquiv.refl F2 (Coord 2)) (LinearEquiv.refl F2 (Coord 1)) S0).card
-
-
+#guard (normalizeState (LinearEquiv.refl F2 (Coord 2))
+  (LinearEquiv.refl F2 (Coord 2)) (LinearEquiv.refl F2 (Coord 1)) S0).card == 2
 
 end BilinearComplexity.BinaryAmbientFullFrame

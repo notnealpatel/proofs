@@ -442,7 +442,7 @@ theorem target_atom_values : atom2C.val = (2 : F3) • C ∧
 /-- A computed nonempty outside context consisting of the actual unscaled `C` atom. -/
 def fixtureContext : State F3 2 2 1 := {atomC}
 
-#eval (A2.card, B3.card, fixtureContext.card)
+#guard (A2.card, B3.card, fixtureContext.card) == (2, 3, 1)
 
 /-- The computed fixture context is genuinely nonempty. -/
 theorem fixtureContext_nonempty : fixtureContext.Nonempty := by
@@ -636,8 +636,6 @@ theorem fixture_is_circuit :
 /-- Flatten the five fixture tensors in row-major `(i,j)` order for executable auditing. -/
 def fixtureCoordinates : List (List F3) :=
   [A, B, C, D, J].map fun T => [T 0 0 0, T 0 1 0, T 1 0 0, T 1 1 0]
-
-#eval fixtureCoordinates
 
 example : fixtureCoordinates =
     [[1, 0, 0, 0], [0, 0, 0, 1], [0, 1, 0, 0], [0, 0, 1, 0], [1, 1, 1, 1]] := by
