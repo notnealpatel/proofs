@@ -111,7 +111,6 @@ private def repBCheck (n a b c : ℕ) : Bool :=
 private theorem repB_eq_check {n a b c : ℕ} (hb : n < b ^ 2) :
     repB n a c = repBCheck n a b c := by
   apply Bool.eq_iff_iff.mpr
-  change (repB n a c = true ↔ repBCheck n a b c = true)
   simp only [repB, repBCheck, nat_any_eq_true_iff, List.any_eq_true, List.mem_range,
     Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]
   constructor

@@ -347,7 +347,8 @@ lemma full_translate (a s : ℤ) (f y : ℤ → ℤ) (hy : Full a y)
       ring)
   intro t hit htj
   rw [row t hit htj]
-  convert hh (t-s) (by omega) (by omega) using 1 <;> (congr 1 <;> omega)
+  convert hh (t-s) (by omega) (by omega) using 1
+  congr 1 <;> omega
 
 lemma attached_right (a H s : ℤ) (f y : ℤ → ℤ) (hy : Attached a H y)
     (hs : f s = H) (heq : ∀ d, 0 < d → d < a → f (s+d) = y d)

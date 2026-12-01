@@ -72,7 +72,6 @@ theorem shortAvoid_three_swap : ShortAvoid 3 (Equiv.swap (2 : Fin 4) 3) := by
   subst k
   have hc := ho (0 : Fin 2) (1 : Fin 2)
   norm_num [Equiv.swap_apply_def, Fin.ext_iff] at hc
-  exact (by decide : ¬ ((3 : Fin 4) < 2)) hc
 
 example : Nonempty (Fin (2 * (1 + 1))) ∧ 3 ≤ 1 + 2 :=
   ⟨inferInstance, by decide⟩
