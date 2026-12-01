@@ -28,7 +28,11 @@ open scoped BigOperators symmDiff
 
 universe u v
 
-variable {α : Type u} {V : Type v} [DecidableEq α] [AddCommGroup V] [Module (ZMod 2) V]
+variable {α : Type u} {V : Type v}
+
+section
+
+variable [DecidableEq α] [AddCommGroup V] [Module (ZMod 2) V]
 
 /-- A scheme is a finite set of carrier elements, not a multiset. -/
 abbrev Scheme (α : Type*) := Finset α
@@ -59,6 +63,7 @@ lemma add_self_eq_zero (x : V) : x + x = 0 := by
     _ = ((1 : ZMod 2) + 1) • x := (add_smul 1 1 x).symm
     _ = 0 := by rw [h, zero_smul]
 
+omit [Module (ZMod 2) V] in
 lemma evaluation_union {value : α → V} {A B : Scheme α} (h : Disjoint A B) :
     evaluation value (A ∪ B) = evaluation value A + evaluation value B := by
   simp [evaluation, Finset.sum_union h]
@@ -131,6 +136,7 @@ inductive CircuitDecomposition (value : α → V) : Scheme α → Type u
       CircuitDecomposition value A → CircuitDecomposition value B →
       CircuitDecomposition value (A ∪ B)
 
+omit [Module (ZMod 2) V] in
 lemma CircuitDecomposition.isCycle {value : α → V} {Z : Scheme α}
     (h : CircuitDecomposition value Z) : BinaryCycle value Z := by
   induction h with
@@ -186,6 +192,8 @@ noncomputable def binaryCycle_decomposition (value : α → V) (Z : Scheme α)
         rw [← hUnion]
         exact CircuitDecomposition.disjointUnion hAB
           (ih A hAZ hCycleA) (ih B hBZ hCycleB)
+
+end
 
 /-- A concrete finite path indexed by its endpoints. `singleton D` contains the
 single vertex `D` and has zero edges; `snoc` appends one certified edge. -/
@@ -331,6 +339,8 @@ theorem altitude_le_of_forall_vertex {R : Scheme α → Scheme α → Prop}
 
 end MovePath
 
+variable [DecidableEq α] [AddCommGroup V] [Module (ZMod 2) V]
+
 /-- The named abstract move that toggles one binary circuit. -/
 def CircuitMove (value : α → V) (D E : Scheme α) : Prop :=
   ∃ C : Scheme α, Circuit value C ∧ E = toggle D C
@@ -387,6 +397,7 @@ lemma circuitPath_preserves_evaluation {value : α → V} {D E : Scheme α}
   | singleton => rfl
   | snoc _ h ih => exact (circuitMove_preserves_evaluation h).trans ih
 
+omit [DecidableEq α] in
 /-- The final endpoint of a bounded concrete path lies in its boundary. -/
 lemma MovePath.endpoint_subset {boundary D E : Scheme α}
     {R : Scheme α → Scheme α → Prop}
@@ -394,6 +405,7 @@ lemma MovePath.endpoint_subset {boundary D E : Scheme α}
     (hD : D ⊆ boundary) (p : MovePath R D E) : E ⊆ boundary := by
   exact MovePath.vertex_subset p hR hD E (MovePath.end_mem_vertices p)
 
+omit [Module (ZMod 2) V] in
 /-- Every actual vertex of a restricted path lies in its stated boundary. -/
 lemma restrictedCircuitPath_vertex_subset {value : α → V} {boundary D E X : Scheme α}
     (p : RestrictedCircuitPath value boundary D E)
@@ -401,12 +413,14 @@ lemma restrictedCircuitPath_vertex_subset {value : α → V} {boundary D E X : S
   exact MovePath.vertex_subset p.path
     (fun h => ⟨h.2.1, h.2.2⟩) p.start_subset X hX
 
+omit [Module (ZMod 2) V] in
 /-- Every actual vertex of a restricted path has cardinality at most that of its boundary. -/
 lemma restrictedCircuitPath_vertex_card_le {value : α → V} {boundary D E X : Scheme α}
     (p : RestrictedCircuitPath value boundary D E)
     (hX : PathVertex p.path X) : X.card ≤ boundary.card :=
   Finset.card_le_card (restrictedCircuitPath_vertex_subset p hX)
 
+omit [Module (ZMod 2) V] in
 /-- The altitude of a restricted path is at most the cardinality of its boundary. -/
 lemma restrictedCircuitPath_altitude_le {value : α → V} {boundary D E : Scheme α}
     (p : RestrictedCircuitPath value boundary D E) :

@@ -16,7 +16,7 @@ namespace BilinearComplexity
 
 section MatrixRank
 
-variable {k rows cols ι : Type*} [Field k] [Fintype rows] [Fintype cols]
+variable {k rows cols ι : Type*} [Field k] [Fintype cols]
 
 /-- Natural-valued matrix rank is subadditive over a field. -/
 theorem matrix_rank_add_le (A B : Matrix rows cols k) :
@@ -55,7 +55,7 @@ end MatrixRank
 section LinearBound
 
 variable {k : Type*} [Field k] {a b c r q : ℕ}
-variable {rows cols : Type*} [Fintype rows] [Fintype cols]
+variable {rows cols : Type*} [Fintype cols]
 
 /-- A linear matrix-valued flattening whose simple tensors have rank at most
 `q` sends every tensor with an `r`-term triad decomposition to a matrix of

@@ -128,12 +128,16 @@ def overlapPartner (d : Data (B := B) (C := C) (A := A) n) (i : Fin n) : Fin n :
     Fin.find (fun j => d.sourceTerm j = d.targetTerm i) h
   else i
 
+omit [DecidableEq B] in
 private lemma binary_add_self_eq_zero (x : B) : x + x = 0 :=
   BinaryCircuit.add_self_eq_zero x
 
+omit [DecidableEq C] in
 private lemma add_add_cancel_right_charTwo (x y : C) : (x + y) + y = x := by
   rw [add_assoc, BinaryCircuit.add_self_eq_zero, add_zero]
 
+omit [Module F2 B] [Module F2 C] [Module F2 A]
+    [DecidableEq B] [DecidableEq C] [DecidableEq A] in
 /-- Supplied source-pair injectivity implies injectivity of packaged source atoms. -/
 lemma sourceTerm_injective (d : Data (B := B) (C := C) (A := A) n) :
     Function.Injective d.sourceTerm := by
@@ -142,6 +146,8 @@ lemma sourceTerm_injective (d : Data (B := B) (C := C) (A := A) n) :
   exact Prod.ext (congrArg (fun t : Carrier B C A => t.1.1) h)
     (congrArg (fun t : Carrier B C A => t.2.1.1) h)
 
+omit [Module F2 B] [Module F2 C] [Module F2 A]
+    [DecidableEq B] [DecidableEq C] [DecidableEq A] in
 /-- Translation by `c₀` preserves injectivity, so target injectivity is derived. -/
 lemma targetTerm_injective (d : Data (B := B) (C := C) (A := A) n) :
     Function.Injective d.targetTerm := by
@@ -153,6 +159,7 @@ lemma targetTerm_injective (d : Data (B := B) (C := C) (A := A) n) :
     dsimp [targetTerm] at hc
     exact add_right_cancel hc
 
+omit [Module F2 B] [Module F2 A] [DecidableEq B] [DecidableEq C] [DecidableEq A] in
 /-- Every active source differs from the pivot, derived from target nonzeroness. -/
 lemma pivot_ne_sourceTerm (d : Data (B := B) (C := C) (A := A) n) (i : Fin n) :
     d.pivot ≠ d.sourceTerm i := by
@@ -161,6 +168,7 @@ lemma pivot_ne_sourceTerm (d : Data (B := B) (C := C) (A := A) n) (i : Fin n) :
   apply d.outputC_ne_zero i
   rw [← hc, BinaryCircuit.add_self_eq_zero]
 
+omit [Module F2 B] [Module F2 A] [DecidableEq B] [DecidableEq C] [DecidableEq A] in
 /-- Every active target differs from the pivot, derived from source nonzeroness. -/
 lemma pivot_ne_targetTerm (d : Data (B := B) (C := C) (A := A) n) (i : Fin n) :
     d.pivot ≠ d.targetTerm i := by
@@ -171,46 +179,54 @@ lemma pivot_ne_targetTerm (d : Data (B := B) (C := C) (A := A) n) (i : Fin n) :
   simpa only [BinaryCircuit.add_self_eq_zero, add_zero, add_add_cancel_right_charTwo]
     using hcancel.symm
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- The active source set has exactly `n` atoms. -/
 lemma sourceActive_card (d : Data (B := B) (C := C) (A := A) n) :
     d.sourceActive.card = n := by
   simpa only [sourceActive, Finset.card_univ, Fintype.card_fin] using
     Finset.card_image_of_injective (Finset.univ : Finset (Fin n)) d.sourceTerm_injective
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- The active target set has exactly `n` atoms. -/
 lemma targetActive_card (d : Data (B := B) (C := C) (A := A) n) :
     d.targetActive.card = n := by
   simpa only [targetActive, Finset.card_univ, Fintype.card_fin] using
     Finset.card_image_of_injective (Finset.univ : Finset (Fin n)) d.targetTerm_injective
 
+omit [Module F2 B] [Module F2 A] in
 /-- The pivot is absent from the active source set. -/
 lemma pivot_not_mem_sourceActive (d : Data (B := B) (C := C) (A := A) n) :
     d.pivot ∉ d.sourceActive := by
   simp only [sourceActive, Finset.mem_image, Finset.mem_univ, true_and, not_exists]
   exact fun i h => d.pivot_ne_sourceTerm i h.symm
 
+omit [Module F2 B] [Module F2 A] in
 /-- The local source has exactly `n + 1` atoms. -/
 lemma sourceState_card (d : Data (B := B) (C := C) (A := A) n) :
     d.sourceState.card = n + 1 := by
   rw [sourceState, Finset.card_insert_of_notMem d.pivot_not_mem_sourceActive,
     sourceActive_card]
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- The local target has exactly `n` atoms. -/
 lemma targetState_card (d : Data (B := B) (C := C) (A := A) n) :
     d.targetState.card = n := d.targetActive_card
 
+omit [Module F2 B] [Module F2 A] in
 /-- An admissible contextual source has exactly `|context| + n + 1` atoms. -/
 lemma context_sourceEndpoint_card (d : Data (B := B) (C := C) (A := A) n)
     (context : State B C A) (h : d.ContextAdmissible context) :
     (d.sourceEndpoint context).card = context.card + n + 1 := by
   rw [sourceEndpoint, Finset.card_union_of_disjoint h.1, sourceState_card, add_assoc]
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- An admissible contextual target has exactly `|context| + n` atoms. -/
 lemma context_targetEndpoint_card (d : Data (B := B) (C := C) (A := A) n)
     (context : State B C A) (h : d.ContextAdmissible context) :
     (d.targetEndpoint context).card = context.card + n := by
   rw [targetEndpoint, Finset.card_union_of_disjoint h.2, targetState_card]
 
+omit [DecidableEq B] [DecidableEq C] [DecidableEq A] in
 /-- Each target atom evaluates as its source atom plus its pivot contribution. -/
 lemma targetTerm_evaluation (d : Data (B := B) (C := C) (A := A) n) (i : Fin n) :
     tensorEvaluation (d.targetTerm i) =
@@ -241,6 +257,7 @@ lemma context_endpoint_evaluation
   rw [sourceEndpoint, targetEndpoint, stateEvaluation_union h.1,
     stateEvaluation_union h.2, d.sourceState_evaluation_eq_targetState]
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- On an unchanged index, the computed partner source is its target. -/
 lemma overlapPartner_spec (d : Data (B := B) (C := C) (A := A) n)
     {i : Fin n} (hi : i ∈ d.unchangedIndices) :
@@ -251,6 +268,7 @@ lemma overlapPartner_spec (d : Data (B := B) (C := C) (A := A) n)
   simp only [overlapPartner, dite_eq_left hex]
   exact Fin.find_spec hex
 
+omit [Module F2 B] [Module F2 A] in
 /-- Updating an unchanged index's partner returns the original source atom. -/
 lemma target_overlapPartner_eq_sourceTerm (d : Data (B := B) (C := C) (A := A) n)
     {i : Fin n} (hi : i ∈ d.unchangedIndices) :
@@ -267,6 +285,7 @@ lemma target_overlapPartner_eq_sourceTerm (d : Data (B := B) (C := C) (A := A) n
       rw [hc, add_add_cancel_right_charTwo]
     · rfl
 
+omit [Module F2 B] [Module F2 A] in
 /-- The computed overlap partner is itself unchanged. -/
 lemma overlapPartner_mem_unchanged (d : Data (B := B) (C := C) (A := A) n)
     {i : Fin n} (hi : i ∈ d.unchangedIndices) :
@@ -275,6 +294,7 @@ lemma overlapPartner_mem_unchanged (d : Data (B := B) (C := C) (A := A) n)
     sourceActive, Finset.mem_image, Finset.mem_univ, true_and]
   exact ⟨i, d.target_overlapPartner_eq_sourceTerm hi |>.symm⟩
 
+omit [Module F2 B] [Module F2 A] in
 /-- The computed partner map is involutive on unchanged indices. -/
 lemma overlapPartner_involutive (d : Data (B := B) (C := C) (A := A) n)
     {i : Fin n} (hi : i ∈ d.unchangedIndices) :
@@ -283,6 +303,7 @@ lemma overlapPartner_involutive (d : Data (B := B) (C := C) (A := A) n)
   rw [d.overlapPartner_spec (d.overlapPartner_mem_unchanged hi),
     d.target_overlapPartner_eq_sourceTerm hi]
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- Overlap cycles have no fixed indices. -/
 lemma overlapPartner_ne (d : Data (B := B) (C := C) (A := A) n)
     {i : Fin n} (hi : i ∈ d.unchangedIndices) :
@@ -296,6 +317,7 @@ lemma overlapPartner_ne (d : Data (B := B) (C := C) (A := A) n)
   have hcancel : d.c i + 0 = d.c i + d.c0 := by simpa only [add_zero] using hc
   exact (add_left_cancel hcancel).symm
 
+omit [Module F2 B] [Module F2 A] in
 /-- Every unchanged index belongs to an explicit fixed-point-free overlap two-cycle. -/
 lemma overlapPartner_twoCycle (d : Data (B := B) (C := C) (A := A) n)
     {i : Fin n} (hi : i ∈ d.unchangedIndices) :
@@ -306,12 +328,14 @@ lemma overlapPartner_twoCycle (d : Data (B := B) (C := C) (A := A) n)
   ⟨d.overlapPartner_mem_unchanged hi, d.overlapPartner_ne hi,
     d.overlapPartner_spec hi, d.target_overlapPartner_eq_sourceTerm hi⟩
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- Both indices in an overlap two-cycle have the same `b` factor. -/
 lemma b_overlapPartner_eq (d : Data (B := B) (C := C) (A := A) n)
     {i : Fin n} (hi : i ∈ d.unchangedIndices) :
     d.b (d.overlapPartner i) = d.b i := by
   exact congrArg (fun t : Carrier B C A => t.1.1) (d.overlapPartner_spec hi)
 
+omit [Module F2 A] in
 /-- The discarded overlap cycles contribute zero to the `b`-factor sum. -/
 lemma unchanged_b_sum_eq_zero (d : Data (B := B) (C := C) (A := A) n) :
     ∑ i ∈ d.unchangedIndices, d.b i = 0 := by
@@ -323,6 +347,7 @@ lemma unchanged_b_sum_eq_zero (d : Data (B := B) (C := C) (A := A) n) :
   · exact fun i hi => d.overlapPartner_mem_unchanged hi
   · exact fun i hi => d.overlapPartner_involutive hi
 
+omit [Module F2 A] in
 /-- Removing all overlap cycles preserves the KM identity `∑ bᵢ = b₀`. -/
 lemma changed_b_sum_eq_b0 (d : Data (B := B) (C := C) (A := A) n) :
     ∑ i ∈ d.changedIndices, d.b i = d.b0 := by
@@ -335,6 +360,7 @@ lemma changed_b_sum_eq_b0 (d : Data (B := B) (C := C) (A := A) n) :
     (fun i => d.targetTerm i ∉ d.sourceActive)) d.b = d.b0
   exact hpartition.trans d.b0_eq_sum.symm
 
+omit [Module F2 A] in
 /-- At least one index genuinely changes because `b₀` is nonzero. -/
 lemma changedIndices_nonempty (d : Data (B := B) (C := C) (A := A) n) :
     d.changedIndices.Nonempty := by
@@ -344,6 +370,7 @@ lemma changedIndices_nonempty (d : Data (B := B) (C := C) (A := A) n) :
   simp only [Finset.sum_empty] at hsum
   exact d.b0_ne_zero hsum.symm
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- Changed and unchanged indices are disjoint. -/
 lemma changedIndices_disjoint_unchangedIndices
     (d : Data (B := B) (C := C) (A := A) n) :
@@ -352,6 +379,7 @@ lemma changedIndices_disjoint_unchangedIndices
   intro i hc hu
   exact (Finset.mem_filter.mp hc).2 (Finset.mem_filter.mp hu).2
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- Changed and unchanged indices partition all `Fin n` indices. -/
 lemma changedIndices_union_unchangedIndices
     (d : Data (B := B) (C := C) (A := A) n) :
@@ -367,6 +395,7 @@ lemma changedIndices_union_unchangedIndices
     · exact Or.inr h
     · exact Or.inl h
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- The changed and unchanged cardinalities add to the supplied active arity. -/
 lemma changedIndices_card_add_unchangedIndices_card
     (d : Data (B := B) (C := C) (A := A) n) :
@@ -374,6 +403,7 @@ lemma changedIndices_card_add_unchangedIndices_card
   rw [← Finset.card_union_of_disjoint d.changedIndices_disjoint_unchangedIndices,
     d.changedIndices_union_unchangedIndices, Finset.card_univ, Fintype.card_fin]
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- Changed source and target states are disjoint. -/
 lemma changedSource_disjoint_changedTarget (d : Data (B := B) (C := C) (A := A) n) :
     Disjoint d.changedSource d.changedTarget := by
@@ -385,6 +415,7 @@ lemma changedSource_disjoint_changedTarget (d : Data (B := B) (C := C) (A := A) 
     exact Finset.mem_image.mpr ⟨i, Finset.mem_univ i, heq.symm⟩
   exact (Finset.mem_filter.mp hj).2 htarget_mem
 
+omit [Module F2 B] [Module F2 A] in
 /-- Updating all unchanged indices merely permutes their finite state. -/
 lemma unchanged_target_eq_unchangedState (d : Data (B := B) (C := C) (A := A) n) :
     d.unchangedIndices.image d.targetTerm = d.unchangedState := by
@@ -399,6 +430,7 @@ lemma unchanged_target_eq_unchangedState (d : Data (B := B) (C := C) (A := A) n)
     exact Finset.mem_image.mpr ⟨d.overlapPartner i, d.overlapPartner_mem_unchanged hi,
       d.target_overlapPartner_eq_sourceTerm hi⟩
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- The active source is exactly its changed and unchanged pieces. -/
 lemma sourceActive_eq_changed_union_unchanged (d : Data (B := B) (C := C) (A := A) n) :
     d.sourceActive = d.changedSource ∪ d.unchangedState := by
@@ -414,6 +446,7 @@ lemma sourceActive_eq_changed_union_unchanged (d : Data (B := B) (C := C) (A := 
       exact ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ i, h⟩, rfl⟩
   · rintro (⟨i, _, rfl⟩ | ⟨i, _, rfl⟩) <;> exact ⟨i, Finset.mem_univ i, rfl⟩
 
+omit [Module F2 B] [Module F2 A] in
 /-- The active target is exactly its changed and unchanged pieces. -/
 lemma targetActive_eq_changed_union_unchanged (d : Data (B := B) (C := C) (A := A) n) :
     d.targetActive = d.changedTarget ∪ d.unchangedState := by
@@ -429,22 +462,26 @@ lemma targetActive_eq_changed_union_unchanged (d : Data (B := B) (C := C) (A := 
       exact ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ i, h⟩, rfl⟩
   · rintro (⟨i, _, rfl⟩ | ⟨i, _, rfl⟩) <;> exact ⟨i, Finset.mem_univ i, rfl⟩
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- The source endpoint decomposes into pivot, changed source, and unchanged state. -/
 lemma sourceState_eq_pivot_changed_unchanged (d : Data (B := B) (C := C) (A := A) n) :
     d.sourceState = insert d.pivot (d.changedSource ∪ d.unchangedState) := by
   rw [sourceState, d.sourceActive_eq_changed_union_unchanged]
 
+omit [Module F2 B] [Module F2 A] in
 /-- The target endpoint decomposes into changed target and unchanged state. -/
 lemma targetState_eq_changed_union_unchanged (d : Data (B := B) (C := C) (A := A) n) :
     d.targetState = d.changedTarget ∪ d.unchangedState := by
   exact d.targetActive_eq_changed_union_unchanged
 
+omit [Module F2 B] [Module F2 A] in
 /-- The pivot is absent from the active target set. -/
 lemma pivot_not_mem_targetActive (d : Data (B := B) (C := C) (A := A) n) :
     d.pivot ∉ d.targetActive := by
   simp only [targetActive, Finset.mem_image, Finset.mem_univ, true_and, not_exists]
   exact fun i h => d.pivot_ne_targetTerm i h.symm
 
+omit [Module F2 B] [Module F2 A] in
 /-- Source-target overlap is exactly the unchanged two-cycle state. -/
 lemma sourceState_inter_targetState_eq_unchangedState
     (d : Data (B := B) (C := C) (A := A) n) :
@@ -467,21 +504,25 @@ lemma sourceState_inter_targetState_eq_unchangedState
     · rw [← d.target_overlapPartner_eq_sourceTerm hi]
       exact Finset.mem_image.mpr ⟨d.overlapPartner i, Finset.mem_univ _, rfl⟩
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- Changed source atoms are counted exactly by changed indices. -/
 lemma changedSource_card (d : Data (B := B) (C := C) (A := A) n) :
     d.changedSource.card = d.changedIndices.card := by
   exact Finset.card_image_of_injective d.changedIndices d.sourceTerm_injective
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- Changed target atoms are counted exactly by changed indices. -/
 lemma changedTarget_card (d : Data (B := B) (C := C) (A := A) n) :
     d.changedTarget.card = d.changedIndices.card := by
   exact Finset.card_image_of_injective d.changedIndices d.targetTerm_injective
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- Unchanged atoms are counted exactly by unchanged indices. -/
 lemma unchangedState_card (d : Data (B := B) (C := C) (A := A) n) :
     d.unchangedState.card = d.unchangedIndices.card := by
   exact Finset.card_image_of_injective d.unchangedIndices d.sourceTerm_injective
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- Changed source atoms are disjoint from the unchanged state. -/
 lemma changedSource_disjoint_unchangedState
     (d : Data (B := B) (C := C) (A := A) n) :
@@ -494,6 +535,7 @@ lemma changedSource_disjoint_unchangedState
   subst j
   exact (Finset.mem_filter.mp hi).2 (Finset.mem_filter.mp hj).2
 
+omit [Module F2 B] [Module F2 A] in
 /-- Changed target atoms are disjoint from the unchanged state. -/
 lemma changedTarget_disjoint_unchangedState
     (d : Data (B := B) (C := C) (A := A) n) :
@@ -506,6 +548,7 @@ lemma changedTarget_disjoint_unchangedState
   subst j
   exact (Finset.mem_filter.mp hi).2 (Finset.mem_filter.mp hj).2
 
+omit [Module F2 B] [Module F2 A] in
 /-- The pivot is absent from the changed source state. -/
 lemma pivot_not_mem_changedSource (d : Data (B := B) (C := C) (A := A) n) :
     d.pivot ∉ d.changedSource := by
@@ -514,17 +557,20 @@ lemma pivot_not_mem_changedSource (d : Data (B := B) (C := C) (A := A) n) :
   rcases Finset.mem_image.mp hp with ⟨i, _, heq⟩
   exact Finset.mem_image.mpr ⟨i, Finset.mem_univ i, heq⟩
 
+omit [Module F2 B] [Module F2 A] in
 /-- The strict work source has one more atom than the changed index count. -/
 lemma workSource_card (d : Data (B := B) (C := C) (A := A) n) :
     d.workSource.card = d.changedIndices.card + 1 := by
   rw [workSource, Finset.card_insert_of_notMem d.pivot_not_mem_changedSource,
     d.changedSource_card]
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- The strict work target has exactly the changed index count. -/
 lemma workTarget_card (d : Data (B := B) (C := C) (A := A) n) :
     d.workTarget.card = d.changedIndices.card := by
   exact d.changedTarget_card
 
+omit [Module F2 B] [Module F2 A] in
 /-- The unchanged state is disjoint from the strict work source. -/
 lemma unchangedState_disjoint_workSource
     (d : Data (B := B) (C := C) (A := A) n) :
@@ -539,12 +585,14 @@ lemma unchangedState_disjoint_workSource
     exact Finset.mem_image.mpr ⟨i, Finset.mem_univ i, heq⟩
   · exact Finset.disjoint_left.mp d.changedSource_disjoint_unchangedState hc hu
 
+omit [Module F2 B] [Module F2 A] in
 /-- The unchanged state is disjoint from the strict work target. -/
 lemma unchangedState_disjoint_workTarget
     (d : Data (B := B) (C := C) (A := A) n) :
     Disjoint d.unchangedState d.workTarget := by
   exact d.changedTarget_disjoint_unchangedState.symm
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- The complete source is the fixed state union the strict work source. -/
 lemma sourceEndpoint_eq_fixedState_union_workSource
     (d : Data (B := B) (C := C) (A := A) n) (context : State B C A) :
@@ -554,6 +602,7 @@ lemma sourceEndpoint_eq_fixedState_union_workSource
   simp only [Finset.mem_union, Finset.mem_insert]
   tauto
 
+omit [Module F2 B] [Module F2 A] in
 /-- The complete target is the fixed state union the strict work target. -/
 lemma targetEndpoint_eq_fixedState_union_workTarget
     (d : Data (B := B) (C := C) (A := A) n) (context : State B C A) :
@@ -563,6 +612,7 @@ lemma targetEndpoint_eq_fixedState_union_workTarget
   simp only [Finset.mem_union]
   tauto
 
+omit [Module F2 B] [Module F2 A] in
 /-- Endpoint admissibility makes the fixed state disjoint from the strict work source. -/
 lemma fixedState_disjoint_workSource
     (d : Data (B := B) (C := C) (A := A) n) (context : State B C A)
@@ -579,6 +629,7 @@ lemma fixedState_disjoint_workSource
     · exact Finset.mem_insert.mpr (Or.inr (Finset.mem_union_left _ hc'))
   · exact Finset.disjoint_left.mp d.unchangedState_disjoint_workSource hu hw
 
+omit [Module F2 B] [Module F2 A] in
 /-- Endpoint admissibility makes the fixed state disjoint from the strict work target. -/
 lemma fixedState_disjoint_workTarget
     (d : Data (B := B) (C := C) (A := A) n) (context : State B C A)
