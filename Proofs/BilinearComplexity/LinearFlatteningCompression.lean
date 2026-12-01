@@ -18,7 +18,7 @@ namespace BilinearComplexity
 section CompressionCertificates
 
 variable {k : Type*} [Field k] {a b c r q : ℕ}
-variable {rows cols : Type*} [Fintype rows] [Fintype cols]
+variable {rows cols : Type*} [Fintype cols]
 
 /-- A minor certificate lifts through mode-1 contraction: apply the core
 certificate after transporting the decomposition with `RankLE.contract₁`. -/

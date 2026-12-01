@@ -215,13 +215,8 @@ noncomputable def stepA_middle : NativeStep A2 middle := by
       hCA, hCB, hFA, hFB]
   · classical
     have hAB : atomA ≠ atomB := Atom.ne_of_val_ne (by decide)
-    have hCA : atom2C ≠ atomA := Atom.ne_of_val_ne (by decide)
-    have hCB : atom2C ≠ atomB := Atom.ne_of_val_ne (by decide)
-    have hFA : atomF ≠ atomA := atomF_distinct.1
-    have hFB : atomF ≠ atomB := atomF_distinct.2.1
     ext x
-    simp [middle, A2, stateUnion, stateDifference, singletonState, pairState,
-      hCA, hCB, hFA, hFB]
+    simp [middle, A2, stateUnion, stateDifference, singletonState, pairState]
     constructor
     · rintro (rfl | rfl | rfl)
       · exact Or.inl rfl
@@ -251,25 +246,15 @@ noncomputable def stepMiddle_B : NativeStep middle B3 := by
     have hJB : atomJ ≠ atomB := Atom.ne_of_val_ne (by decide)
     have hDF : atom2D ≠ atomF := atomF_distinct.2.2.2.1.symm
     have hDB : atom2D ≠ atomB := Atom.ne_of_val_ne (by decide)
-    have hCF : atom2C ≠ atomF := atomF_distinct.2.2.1.symm
-    have hCB : atom2C ≠ atomB := Atom.ne_of_val_ne (by decide)
     have hJC : atomJ ≠ atom2C := Atom.ne_of_val_ne (by decide)
     have hDC : atom2D ≠ atom2C := Atom.ne_of_val_ne (by decide)
     simp [Finset.disjoint_left, stateDifference, pairState, middle,
-      hJF, hJB, hDF, hDB, hCF, hCB, hJC, hDC]
+      hJF, hJB, hDF, hDB, hJC, hDC]
   · classical
-    have hFB : atomF ≠ atomB := atomF_distinct.2.1
-    have hJF : atomJ ≠ atomF := atomF_distinct.2.2.2.2.symm
-    have hJB : atomJ ≠ atomB := Atom.ne_of_val_ne (by decide)
-    have hDF : atom2D ≠ atomF := atomF_distinct.2.2.2.1.symm
-    have hDB : atom2D ≠ atomB := Atom.ne_of_val_ne (by decide)
     have hCF : atom2C ≠ atomF := atomF_distinct.2.2.1.symm
     have hCB : atom2C ≠ atomB := Atom.ne_of_val_ne (by decide)
-    have hJC : atomJ ≠ atom2C := Atom.ne_of_val_ne (by decide)
-    have hDC : atom2D ≠ atom2C := Atom.ne_of_val_ne (by decide)
     ext x
-    simp [middle, B3, stateUnion, stateDifference, pairState,
-      hJF, hJB, hDF, hDB, hJC, hDC]
+    simp [middle, B3, stateUnion, stateDifference, pairState]
     constructor
     · rintro (rfl | rfl | rfl)
       · exact Or.inr (Or.inr ⟨Or.inl rfl, hCF, hCB⟩)
@@ -293,12 +278,12 @@ noncomputable def strictStepA_middle : StrictNativeStep A2 middle := by
   · classical
     have hAC : atomA ≠ atom2C := Atom.ne_of_val_ne (by decide)
     have hAF : atomA ≠ atomF := atomF_distinct.1.symm
-    simp [stepA_middle, Finset.disjoint_left, singletonState, pairState, hAC, hAF]
+    simp [stepA_middle, singletonState, pairState, hAC, hAF]
   · intro h
     have hx : atom2C ∈ A2 := h ▸ (by simp [middle])
     have hCA : atom2C ≠ atomA := Atom.ne_of_val_ne (by decide)
     have hCB : atom2C ≠ atomB := Atom.ne_of_val_ne (by decide)
-    simpa [A2, hCA, hCB] using hx
+    simp [A2, hCA, hCB] at hx
 
 /-- The second regression edge is strict: its Flip removes and inserts disjoint atoms. -/
 noncomputable def strictStepMiddle_B : StrictNativeStep middle B3 := by
@@ -317,7 +302,7 @@ noncomputable def strictStepMiddle_B : StrictNativeStep middle B3 := by
     have hFC : atomF ≠ atom2C := atomF_distinct.2.2.1
     have hFD : atomF ≠ atom2D := atomF_distinct.2.2.2.1
     have hFJ : atomF ≠ atomJ := atomF_distinct.2.2.2.2
-    simpa [B3, hFC, hFD, hFJ] using hx
+    simp [B3, hFC, hFD, hFJ] at hx
 
 /-- The empty-context forward replay is an actual two-edge strict native path. -/
 noncomputable def emptyForward : StrictNativePath A2 B3 :=
@@ -405,26 +390,27 @@ def absentFirst {C : State F3 2 2 1}
     endpoints_disjoint := ?_
     ne := ?_ }
   · intro x hx
-    simp only [singletonState, Finset.mem_singleton] at hx
+    simp only [Finset.mem_singleton] at hx
     subst x
-    simp [contextSource, stateUnion, A2]
+    simp [contextSource, A2]
   · classical
-    simp [Finset.disjoint_left, contextSource, stateDifference, stateUnion, A2,
-      singletonState, pairState, hCD, hDA, hDB, hq, hQA, hQB]
+    simp [Finset.disjoint_left, contextSource, stateDifference, A2,
+      hCD, hDA, hDB, hq, hQA, hQB]
   · classical
     ext x
-    simp [absentMiddle, contextSource, stateDifference, stateUnion, A2, *] <;> aesop
+    simp [absentMiddle, contextSource, stateDifference, stateUnion, A2, *]
+    aesop
   · classical
     rw [Finset.disjoint_left]
     intro x hxSource hxTarget
-    simp only [singletonState, Finset.mem_singleton] at hxSource
+    simp only [Finset.mem_singleton] at hxSource
     subst x
-    simp [pairState, hDB.symm, hQB.symm] at hxTarget
+    simp [hDB.symm, hQB.symm] at hxTarget
   · intro heq
-    have hx : atomB ∈ absentMiddle C := heq ▸ (by simp [contextSource, stateUnion, A2])
+    have hx : atomB ∈ absentMiddle C := heq ▸ (by simp [contextSource, A2])
     have hBD : atomB ≠ atom2D := hDB.symm
     have hBQ : atomB ≠ atomQ := hQB.symm
-    simpa [absentMiddle, hCB, hBA, hBD, hBQ] using hx
+    simp [absentMiddle, hCB, hBA, hBD, hBQ] at hx
 
 
 /-- In a q-absent context, the second edge flips `(q,a)` into `(j,c)`. -/
@@ -456,18 +442,19 @@ def absentSecond {C : State F3 2 2 1}
     endpoints_disjoint := ?_
     ne := ?_ }
   · intro x hx
-    simp only [pairState, Finset.mem_insert, Finset.mem_singleton] at hx
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hx
     rcases hx with rfl | rfl <;> simp [absentMiddle]
   · classical
-    simp [Finset.disjoint_left, absentMiddle, stateDifference, pairState,
+    simp [Finset.disjoint_left, absentMiddle, stateDifference,
       hCJ, hCC, hJA, hJD, hCA, hCD']
   · classical
     ext x
-    simp [contextTarget, absentMiddle, stateDifference, stateUnion, B3, *] <;> aesop
+    simp [contextTarget, absentMiddle, stateDifference, stateUnion, B3, *]
+    aesop
   · classical
     rw [Finset.disjoint_left]
     intro x hxSource hxTarget
-    simp only [pairState, Finset.mem_insert, Finset.mem_singleton] at hxSource hxTarget
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hxSource hxTarget
     rcases hxSource with rfl | rfl
     · rcases hxTarget with h | h
       · exact hQJ h
@@ -478,7 +465,7 @@ def absentSecond {C : State F3 2 2 1}
   · intro heq
     have hx : atomQ ∈ contextTarget C := heq ▸ (by simp [absentMiddle])
     have hQD : atomQ ≠ atom2D := atomQ_distinct.2.2.2.1
-    simpa [contextTarget, stateUnion, B3, hq, hQC, hQD, hQJ] using hx
+    simp [contextTarget, stateUnion, B3, hq, hQC, hQD, hQJ] at hx
 
 /-- Every q-absent endpoint-disjoint context has the direct Split-then-Flip execution. -/
 def absentExecution {C : State F3 2 2 1}
@@ -517,21 +504,22 @@ def presentFirst {C : State F3 2 2 1}
     endpoints_disjoint := ?_
     ne := ?_ }
   · intro x hx
-    simp only [pairState, Finset.mem_insert, Finset.mem_singleton] at hx
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hx
     rcases hx with rfl | rfl
-    · simp [contextSource, stateUnion, hq]
-    · simp [contextSource, stateUnion, A2]
+    · simp [contextSource, hq]
+    · simp [contextSource, A2]
   · classical
-    simp [Finset.disjoint_left, contextSource, stateDifference, stateUnion, A2,
-      pairState, hCJ, hCC, hJB, hCB'] <;> aesop
+    simp [Finset.disjoint_left, contextSource, stateDifference, A2,
+      hCJ, hCC, hJB, hCB']
+    aesop
   · classical
     ext x
-    simp [presentMiddle, contextSource, stateDifference, stateUnion, A2, pairState,
-      hCA, hAB] <;> aesop (config := { maxRuleApplications := 1000 })
+    simp [presentMiddle, contextSource, stateDifference, stateUnion, A2]
+    aesop (config := { maxRuleApplications := 1000 })
   · classical
     rw [Finset.disjoint_left]
     intro x hxSource hxTarget
-    simp only [pairState, Finset.mem_insert, Finset.mem_singleton] at hxSource hxTarget
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hxSource hxTarget
     rcases hxSource with rfl | rfl
     · rcases hxTarget with h | h
       · exact hQJ h
@@ -540,8 +528,8 @@ def presentFirst {C : State F3 2 2 1}
       · exact hAJ h
       · exact hAC h
   · intro heq
-    have hx : atomA ∈ presentMiddle C := heq ▸ (by simp [contextSource, stateUnion, A2])
-    simpa [presentMiddle, hCA, hAB, hAJ, hAC] using hx
+    have hx : atomA ∈ presentMiddle C := heq ▸ (by simp [contextSource, A2])
+    simp [presentMiddle, hCA, hAB, hAJ, hAC] at hx
 
 
 /-- In a q-present context, the second edge restores `q` by splitting `b` into `d+q`. -/
@@ -570,12 +558,12 @@ def presentSecond {C : State F3 2 2 1}
     endpoints_disjoint := ?_
     ne := ?_ }
   · intro x hx
-    simp only [singletonState, Finset.mem_singleton] at hx
+    simp only [Finset.mem_singleton] at hx
     subst x
     simp [presentMiddle]
   · classical
-    simp [Finset.disjoint_left, presentMiddle, stateDifference, singletonState,
-      pairState, hCD, hDJ, hDC, hQJ, hQC]
+    simp [Finset.disjoint_left, presentMiddle, stateDifference,
+      hCD, hDJ, hDC, hQJ, hQC]
   · classical
     ext x
     simp [contextTarget, presentMiddle, stateDifference, stateUnion, B3, *]
@@ -599,14 +587,14 @@ def presentSecond {C : State F3 2 2 1}
   · classical
     rw [Finset.disjoint_left]
     intro x hxSource hxTarget
-    simp only [singletonState, Finset.mem_singleton] at hxSource
+    simp only [Finset.mem_singleton] at hxSource
     subst x
-    simp [pairState, hBD, hBQ] at hxTarget
+    simp [hBD, hBQ] at hxTarget
   · intro heq
     have hx : atomB ∈ contextTarget C := heq ▸ (by simp [presentMiddle])
     have hBC : atomB ≠ atom2C := Atom.ne_of_val_ne (by decide)
     have hBJ : atomB ≠ atomJ := Atom.ne_of_val_ne (by decide)
-    simpa [contextTarget, stateUnion, B3, hCB, hBD, hBC, hBJ] using hx
+    simp [contextTarget, stateUnion, B3, hCB, hBD, hBC, hBJ] at hx
 
 /-- Every q-present endpoint-disjoint context has the direct Flip-then-Split execution. -/
 def presentExecution {C : State F3 2 2 1}
@@ -665,7 +653,7 @@ theorem contextSource_card {C : State F3 2 2 1}
   have hCB := hEnds.2.1
   have hAB : atomA ≠ atomB := Atom.ne_of_val_ne (by decide)
   classical
-  simp [contextSource, stateUnion, A2, hCA, hCB, hAB, Nat.add_comm]
+  simp [contextSource, A2, hCA, hCB, hAB, Nat.add_comm]
   omega
 
 /-- The contextual target has exactly three atoms more than its disjoint context. -/
@@ -680,8 +668,7 @@ theorem contextTarget_card {C : State F3 2 2 1}
   have hCJ' : atom2C ≠ atomJ := Atom.ne_of_val_ne (by decide)
   have hDJ : atom2D ≠ atomJ := Atom.ne_of_val_ne (by decide)
   classical
-  simp [contextTarget, stateUnion, B3, hCC, hCD, hCJ, hCD', hCJ', hDJ,
-    Nat.add_comm, Nat.add_left_comm, Nat.add_assoc]
+  simp [contextTarget, B3, hCC, hCD, hCJ, hCD', hCJ', hDJ, Nat.add_comm]
   omega
 
 /-- The q-absent intermediate has exactly three atoms more than its context. -/

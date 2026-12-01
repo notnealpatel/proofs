@@ -916,15 +916,23 @@ def sandwichData : Sandwich (ZMod 3) 2 1 1 where
   QInv_mul_Q := by
     ext i j
     fin_cases i
+    fin_cases j
+    decide
   Q_mul_QInv := by
     ext i j
     fin_cases i
+    fin_cases j
+    decide
   RInv_mul_R := by
     ext i j
     fin_cases i
+    fin_cases j
+    decide
   R_mul_RInv := by
     ext i j
     fin_cases i
+    fin_cases j
+    decide
 
 /-- The fixture sandwich is genuinely nonidentity in its two-dimensional vertex space. -/
 theorem sandwichData_P_ne_one : sandwichData.P ≠ 1 := by

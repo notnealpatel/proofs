@@ -21,6 +21,8 @@ module
 
 public import BilinearComplexity.Peeling
 public import Mathlib.Data.ZMod.Basic
+public meta import BilinearComplexity.Peeling
+public meta import Mathlib.Data.ZMod.Defs
 
 @[expose] public section
 

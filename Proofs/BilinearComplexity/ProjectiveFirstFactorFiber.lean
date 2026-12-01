@@ -15,13 +15,8 @@ variable {a b c r : ℕ}
 
 /-- Multiplication of a matrix by a nonzero field scalar does not change its rank. -/
 theorem matrix_rank_smul_of_ne_zero (A : Matrix (Fin b) (Fin c) k)
-    {beta : k} (hbeta : beta ≠ 0) : (beta • A).rank = A.rank := by
-  unfold Matrix.rank
-  have hlin : (beta • A).mulVecLin = beta • A.mulVecLin := by
-    apply LinearMap.ext
-    intro x
-    exact Matrix.smul_mulVec beta A x
-  rw [hlin, LinearMap.range_smul A.mulVecLin beta hbeta]
+    {beta : k} (hbeta : beta ≠ 0) : (beta • A).rank = A.rank :=
+  Matrix.rank_smul_of_mem_nonZeroDivisors A (mem_nonZeroDivisors_of_ne_zero hbeta)
 
 /-- A nonzero common first factor contracts any tensor-rank upper bound to a matrix-rank bound. -/
 theorem matrix_rank_le_of_rankLE_common_first_factor

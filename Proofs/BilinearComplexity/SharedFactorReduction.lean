@@ -17,6 +17,7 @@ section MatrixRankDefectNat
 
 variable {k rows cols ι : Type*} [Field k] [Fintype rows] [Fintype cols]
 
+omit [Fintype rows] in
 /-- A finite sum of matrices of rank at most one has rank at most its number of summands. -/
 theorem matrix_rank_sum_le_card_of_rank_le_one (A : ι → Matrix rows cols k)
     (hA : ∀ i, Matrix.rank (A i) ≤ 1) (s : Finset ι) :

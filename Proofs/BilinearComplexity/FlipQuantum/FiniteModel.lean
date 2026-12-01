@@ -105,7 +105,7 @@ private theorem irreducibleScheme_valid : irreducibleScheme.Valid tensor := by
       norm_num [irreducibleScheme, tensor, reducibleScheme, Scheme.sumTensor,
         vectorA, vectorB, vectorC, BilinearComplexity.TriadData.eval,
         BilinearComplexity.triad, Fin.sum_univ_succ]
-    all_goals decide
+    decide
   · intro s hzero
     fin_cases s
     · have hentry := congrFun (congrFun (congrFun hzero 1) 1) 1

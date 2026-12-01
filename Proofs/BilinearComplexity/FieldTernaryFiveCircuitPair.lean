@@ -232,8 +232,8 @@ private theorem sameRay_of_two_vector_relation {n : ℕ} {A B : F3}
 
 private theorem two_outer_relation {b c : ℕ} {A B : F3}
     {y₁ y₂ : Fin b → F3} {z₁ z₂ : Fin c → F3}
-    (hA : A ≠ 0) (hB : B ≠ 0) (hy₁ : y₁ ≠ 0) (hy₂ : y₂ ≠ 0)
-    (hz₁ : z₁ ≠ 0) (hz₂ : z₂ ≠ 0)
+    (hA : A ≠ 0) (hB : B ≠ 0) (hy₁ : y₁ ≠ 0) (_hy₂ : y₂ ≠ 0)
+    (hz₁ : z₁ ≠ 0) (_hz₂ : z₂ ≠ 0)
     (h : ∀ p q, A * y₁ p * z₁ q + B * y₂ p * z₂ q = 0) :
     SameRay y₁ y₂ ∧ SameRay z₁ z₂ := by
   obtain ⟨p, hyp⟩ := Function.ne_iff.mp hy₁
@@ -264,8 +264,8 @@ private theorem two_outer_relation {b c : ℕ} {A B : F3}
 private theorem three_outer_common_right_of_not_same_left {b c : ℕ}
     {A B C : F3} {y₀ y₁ y₂ : Fin b → F3} {z₀ z₁ z₂ : Fin c → F3}
     (hA : A ≠ 0) (hB : B ≠ 0) (hC : C ≠ 0)
-    (hy₀ : y₀ ≠ 0) (hy₁ : y₁ ≠ 0) (hy₂ : y₂ ≠ 0)
-    (hz₀ : z₀ ≠ 0) (hz₁ : z₁ ≠ 0) (hz₂ : z₂ ≠ 0)
+    (hy₀ : y₀ ≠ 0) (hy₁ : y₁ ≠ 0) (_hy₂ : y₂ ≠ 0)
+    (hz₀ : z₀ ≠ 0) (hz₁ : z₁ ≠ 0) (_hz₂ : z₂ ≠ 0)
     (hnray : ¬SameRay y₁ y₀)
     (h : ∀ p q, A * y₀ p * z₀ q + B * y₁ p * z₁ q + C * y₂ p * z₂ q = 0) :
     SameRay z₁ z₀ ∧ SameRay z₂ z₀ := by
@@ -455,7 +455,7 @@ private theorem secondary_support_conclusion {a b c : ℕ}
     (hrel : ∀ p j l, ∑ i, q i * u i p * v i j * w i l = 0)
     (hvrank : familyRank (k := F3) v = 2)
     (S : Finset (Fin 5)) (hScard : S.card = 3) (r : Fin 5)
-    (hrS : r ∈ S) (hcommon : ∀ k ∈ S, SameRay (v k) (v r))
+    (_hrS : r ∈ S) (hcommon : ∀ k ∈ S, SameRay (v k) (v r))
     (i j : Fin 5) (hij : i ≠ j) (huij : SameRay (u i) (u j)) :
     ∃ m n, m ≠ n ∧
       ((SameRay (u m) (u n) ∧ SameRay (v m) (v n)) ∨
@@ -504,11 +504,11 @@ private theorem secondary_support_conclusion {a b c : ℕ}
       have hi0 : d i = 0 := by
         by_contra hi
         have : i ∈ T := (hTmem i).mpr hi
-        simpa [hTempty] using this
+        simp [hTempty] at this
       have hj0 : d j = 0 := by
         by_contra hj
         have : j ∈ T := (hTmem j).mpr hj
-        simpa [hTempty] using this
+        simp [hTempty] at this
       exact sameRay_trans (hdtest i |>.mp hi0) (sameRay_symm (hdtest j |>.mp hj0))
     exact ⟨i, j, hij, Or.inl ⟨huij, hvij⟩⟩
   · obtain ⟨s, hTs⟩ := Finset.card_eq_one.mp hT1
@@ -688,7 +688,7 @@ private theorem profile_oriented_cases {rx ry rz : ℕ}
     simp only [List.count_cons, List.count_nil, beq_iff_eq] at h1 h2
     by_cases hx1 : rx = 1 <;> by_cases hy1 : ry = 1 <;> by_cases hz1 : rz = 1 <;>
       by_cases hx2 : rx = 2 <;> by_cases hy2 : ry = 2 <;> by_cases hz2 : rz = 2 <;>
-      simp_all <;> omega
+      simp_all
 
 
 /-- A five-term factor family has two distinct indices sharing unit-proportional factors in
