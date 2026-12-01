@@ -79,7 +79,7 @@ theorem contracted_auxiliary_hasPowerOfTwoCycle {V : Type u} [Fintype V] [Nonemp
     [DecidableRel (contracted (auxiliary G u v) (.inl ⟨false⟩) (.inl ⟨true⟩)).Adj] :
     HasPowerOfTwoCycle (contracted (auxiliary G u v) (.inl ⟨false⟩) (.inl ⟨true⟩)) := by
   classical
-  letI : Nonempty {a : Node G // a ≠ .inl ⟨true⟩} := ⟨⟨.inl ⟨false⟩, roots_ne G⟩⟩
+  let : Nonempty {a : Node G // a ≠ .inl ⟨true⟩} := ⟨⟨.inl ⟨false⟩, roots_ne G⟩⟩
   have horder : Fintype.card {a : Node G // a ≠ .inl ⟨true⟩} < Fintype.card V :=
     lt_trans (Fintype.card_subtype_lt (p := fun a : Node G => a ≠ .inl ⟨true⟩)
       (x := .inl ⟨true⟩) (by intro hn; exact hn rfl))

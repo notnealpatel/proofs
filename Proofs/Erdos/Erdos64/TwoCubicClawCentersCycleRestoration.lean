@@ -46,7 +46,7 @@ theorem restore_at_root {A : Type u} (K : SimpleGraph A) (U V : A)
       ((t = m ∧ (Finset.univ.filter (fun i => F (d i))).card = m) ∨
        (t = m + 1 ∧ (Finset.univ.filter (fun i => F (d i))).card = m)) := by
   classical
-  letI : NeZero m := ⟨by omega⟩
+  let : NeZero m := ⟨by omega⟩
   have htailU (i : Fin (m + 1)) (hi : i ≠ 0) : (c i).val ≠ U := by
     intro he
     exact hi (hc (Subtype.ext (he.trans h0.symm)))

@@ -29,7 +29,7 @@ theorem two_cubic_claw_centers_hasPowerOfTwoCycle {V : Type u} [Fintype V] [None
   classical
   have hUV := roots_adjacent_of_minimal G hG hminimal huv hCenters hcu hcv hdu hdv hHIGH
   let J := contracted (auxiliary G u v) (.inl ⟨false⟩) (.inl ⟨true⟩)
-  letI : DecidableRel J.Adj := Classical.decRel J.Adj
+  let : DecidableRel J.Adj := Classical.decRel J.Adj
   have hJ : HasPowerOfTwoCycle J := contracted_auxiliary_hasPowerOfTwoCycle G hG hminimal
     huv hCenters hcu hcv hdu hdv hHIGH hUV
   obtain ⟨k, hk, x, p, hp, hplen⟩ := hJ

@@ -181,7 +181,7 @@ example :
     (0 : Fin 8) ≠ 1 ∧ K.Adj 0 1 ∧ (∀ a, K.degree a = 3) ∧
       (∀ a, K.Adj 0 a → K.Adj 1 a → False) := by
   intro r K
-  letI : DecidableRel K.Adj := fun a b =>
+  let : DecidableRel K.Adj := fun a b =>
     show Decidable (a ≠ b ∧ (r a b ∨ r b a)) from inferInstance
   decide
 
