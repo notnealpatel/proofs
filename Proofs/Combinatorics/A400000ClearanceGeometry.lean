@@ -363,8 +363,7 @@ lemma attached_right (a H s : ℤ) (f y : ℤ → ℤ) (hy : Attached a H y)
   have hh := hy (j-s) (by omega) (by omega) (fun t ht htj => by
     have h := hv (s+t) (by omega) (by omega)
     rw [row (s+t) (by omega) (by omega)] at h
-    convert h using 1
-    congr 1 <;> ring)
+    simpa only [add_sub_cancel_left] using h)
   intro t ht htj
   rw [row t ht htj]
   convert hh (t-s) (by omega) (by omega) using 1
@@ -384,8 +383,7 @@ lemma attached_left (a H s : ℤ) (f y : ℤ → ℤ) (hy : Attached a H y)
   have hh := hy (s-i) (by omega) (by omega) (fun t ht hti => by
     have h := hv (s-t) (by omega) (by omega)
     rw [row (s-t) (by omega) (by omega)] at h
-    convert h using 1
-    congr 1 <;> ring)
+    simpa only [sub_sub_cancel] using h)
   intro t ht hts
   rw [row t ht hts]
   have h := hh (s-t) (by omega) (by omega)
