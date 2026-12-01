@@ -1179,6 +1179,7 @@ theorem changed_count_bounds {n : Nat}
   have hpartition := d.changedIndices_card_add_unchangedIndices_card
   exact ⟨hpos, by omega, by omega⟩
 
+omit [Module F2 A] in
 /-- The compiler's local costs are obtained from its actual recursively
 compiled paths, not supplied as an external cost schedule. -/
 theorem compileSuffix_localCosts_cons {n : Nat}
@@ -1189,6 +1190,7 @@ theorem compileSuffix_localCosts_cons {n : Nat}
       (compileStep d context i indices h hcontext).path.length ::
         (compileSuffix d context hcontext indices h.tail).localCosts := rfl
 
+omit [Module F2 A] in
 /-- The public path is the exact recursive path with only its endpoint indices
 transported through the proved endpoint equations. -/
 theorem compile_path_eq {n : Nat}
@@ -1205,6 +1207,7 @@ theorem compile_endpoint_evaluation {n : Nat}
     stateEvaluation (d.sourceEndpoint context) = stateEvaluation (d.targetEndpoint context) :=
   d.context_endpoint_evaluation context hcontext
 
+omit [Module F2 A] in
 /-- The computed native path has the full promised changed-index length and
 source-card altitude bounds. -/
 theorem compile_bounds {n : Nat}
@@ -1237,6 +1240,7 @@ theorem fixedState_restored {n : Nat}
   rw [d.targetEndpoint_eq_fixedState_union_workTarget]
   exact Finset.inter_eq_right.mpr (Finset.subset_union_left)
 
+omit [Module F2 A] in
 /-- Membership outside the computed finite carrier is unchanged at every
 recorded native vertex. -/
 theorem compile_outside_carrier {n : Nat}
@@ -1344,6 +1348,7 @@ def compilePair {n₁ n₂ : Nat}
   (compile d₁ context₁ h₁).path.trans
     (reindexPath hjoin.symm rfl (compile d₂ context₂ h₂).path)
 
+omit [Module F2 A] in
 /-- Compiling two composable operations adds their actual primitive lengths
 and takes the maximum of their actual altitudes. -/
 theorem compilePair_observations {n₁ n₂ : Nat}
@@ -1361,6 +1366,7 @@ theorem compilePair_observations {n₁ n₂ : Nat}
   · exact (trans_length _ _).trans (congrArg _ hobs.1)
   · exact (trans_altitude _ _).trans (congrArg _ hobs.2.1)
 
+omit [Module F2 A] in
 /-- Successive compiled KM reductions retain the initial source-card altitude
 bound, with one-or-two native edges for every changed index of either family. -/
 theorem compilePair_bounds {n₁ n₂ : Nat}
@@ -1393,6 +1399,7 @@ theorem compilePair_bounds {n₁ n₂ : Nat}
       d₁.context_sourceEndpoint_card context₁ h₁]
     omega
 
+omit [Module F2 A] in
 /-- Every vertex of a composite compilation agrees with its initial source
 outside the union of the two effective carriers. -/
 theorem compilePair_outside_fixed {n₁ n₂ : Nat}
