@@ -74,6 +74,7 @@ example {n : Nat} (d : KMData (B := B) (C := C) (A := A) n) (i : Fin n) :
 example {n : Nat} (d : KMData (B := B) (C := C) (A := A) n) :
     residualPivot d 0 = ∅ := by simp [residualPivot]
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- The deterministic changed list has exactly as many entries as there are
 changed indices. -/
 theorem changedList_length {n : Nat}
@@ -81,12 +82,14 @@ theorem changedList_length {n : Nat}
     (changedList d).length = d.changedIndices.card := by
   exact Finset.length_sort (s := d.changedIndices) (· ≤ ·)
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- The deterministic changed list contains no repeated index. -/
 theorem changedList_nodup {n : Nat}
     (d : KMData (B := B) (C := C) (A := A) n) :
     (changedList d).Nodup := by
   exact Finset.sort_nodup d.changedIndices (· ≤ ·)
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] [DecidableEq C] [DecidableEq A] in
 /-- The initial nonzero residual pivot is exactly the indexed KM pivot. -/
 theorem residualPivot_b0 {n : Nat}
     (d : KMData (B := B) (C := C) (A := A) n) :
@@ -128,6 +131,7 @@ theorem residual_eq_zero_of_eq_sum
   rw [residual_eq_initial_add_sum, hsum]
   exact BinaryCircuit.add_self_eq_zero _
 
+omit [Module F2 A] in
 /-- The effective changed-index order consumes the initial residual exactly,
 including inputs whose intermediate residuals are zero or repeated. -/
 theorem residual_changedList_eq_zero {n : Nat}
@@ -182,6 +186,7 @@ example {n : Nat} (d : KMData (B := B) (C := C) (A := A) n)
     BinaryKMIndexedData.Data.changedTarget]
   exact symmDiff_bot _
 
+omit [Module F2 B] [Module F2 A] [DecidableEq B] [DecidableEq C] [DecidableEq A] in
 /-- A changed source atom cannot collide with any residual atom because its
 second factor differs from `c0`. -/
 theorem sourceTerm_ne_residualAtom {n : Nat}
@@ -195,6 +200,7 @@ theorem sourceTerm_ne_residualAtom {n : Nat}
   rw [hc]
   exact BinaryCircuit.add_self_eq_zero _
 
+omit [Module F2 B] [Module F2 A] [DecidableEq B] [DecidableEq C] [DecidableEq A] in
 /-- A changed target atom cannot collide with any residual atom because its
 nonzero source second factor would otherwise vanish. -/
 theorem targetTerm_ne_residualAtom {n : Nat}
@@ -208,6 +214,7 @@ theorem targetTerm_ne_residualAtom {n : Nat}
   have hcancel := congrArg (fun z : C => z + d.c0) hc
   simpa only [add_assoc, BinaryCircuit.add_self_eq_zero, add_zero] using hcancel
 
+omit [Module F2 B] [Module F2 A] [DecidableEq B] [DecidableEq C] [DecidableEq A] in
 /-- The bridge differs from its source atom. -/
 theorem bridgeAtom_ne_sourceTerm {n : Nat}
     (d : KMData (B := B) (C := C) (A := A) n) (i : Fin n) :
@@ -219,6 +226,7 @@ theorem bridgeAtom_ne_sourceTerm {n : Nat}
   rw [← hc]
   exact BinaryCircuit.add_self_eq_zero _
 
+omit [Module F2 B] [Module F2 A] [DecidableEq B] [DecidableEq C] [DecidableEq A] in
 /-- The bridge differs from its target atom. -/
 theorem bridgeAtom_ne_targetTerm {n : Nat}
     (d : KMData (B := B) (C := C) (A := A) n) (i : Fin n) :
@@ -230,6 +238,7 @@ theorem bridgeAtom_ne_targetTerm {n : Nat}
   have hcancel := congrArg (fun z : C => z + d.c0) hc
   simpa only [add_assoc, BinaryCircuit.add_self_eq_zero, zero_add, add_zero] using hcancel.symm
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] [DecidableEq B] [DecidableEq C] [DecidableEq A] in
 /-- A changed source differs from its target. -/
 theorem sourceTerm_ne_targetTerm {n : Nat}
     (d : KMData (B := B) (C := C) (A := A) n) (i : Fin n) :
@@ -242,6 +251,7 @@ theorem sourceTerm_ne_targetTerm {n : Nat}
   apply add_left_cancel (a := d.c i)
   simpa only [add_zero] using hc.symm
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] [DecidableEq B] [DecidableEq C] [DecidableEq A] in
 /-- Distinct nonzero coefficients give distinct residual atoms. -/
 theorem residualAtom_ne_residualAtom {n : Nat}
     (d : KMData (B := B) (C := C) (A := A) n)
@@ -250,6 +260,7 @@ theorem residualAtom_ne_residualAtom {n : Nat}
   intro heq
   exact hxy (congrArg (fun z : Carrier B C A => z.1.1) heq)
 
+omit [Module F2 B] [Module F2 A] [DecidableEq B] [DecidableEq C] [DecidableEq A] in
 /-- The three-support local law used whenever either adjacent residual is zero. -/
 theorem threeSupportLaws {n : Nat}
     (d : KMData (B := B) (C := C) (A := A) n) (i : Fin n) :
@@ -265,6 +276,7 @@ theorem threeSupportLaws {n : Nat}
     p_ne_u := bridgeAtom_ne_targetTerm d i
     t_ne_u := sourceTerm_ne_targetTerm d i }
 
+omit [Module F2 A] [DecidableEq B] [DecidableEq C] [DecidableEq A] in
 /-- The four-support local law for two adjacent nonzero residuals. -/
 theorem fourSupportLaws {n : Nat}
     (d : KMData (B := B) (C := C) (A := A) n) (i : Fin n)
@@ -328,6 +340,7 @@ theorem fourSupportLaws {n : Nat}
       _ = (x + x) + d.b i := by rw [BinaryCircuit.add_self_eq_zero]
       _ = x + (x + d.b i) := add_assoc _ _ _
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- The deterministic full suffix has exactly the changed index finset. -/
 theorem changedList_toFinset {n : Nat}
     (d : KMData (B := B) (C := C) (A := A) n) :
@@ -335,6 +348,7 @@ theorem changedList_toFinset {n : Nat}
   ext i
   simp only [List.mem_toFinset, changedList, Finset.mem_sort]
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- The deterministic full suffix is a valid compiler cursor. -/
 theorem changedList_valid {n : Nat}
     (d : KMData (B := B) (C := C) (A := A) n) :
@@ -347,6 +361,7 @@ def stepCore {n : Nat} (d : KMData (B := B) (C := C) (A := A) n)
     (context : State B C A) (i : Fin n) (indices : List (Fin n)) : State B C A :=
   d.fixedState context ∪ remainingSource d indices ∪ processedTarget d (i :: indices)
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- A valid nonempty cursor has a valid tail. -/
 theorem SuffixValid.tail {n : Nat}
     {d : KMData (B := B) (C := C) (A := A) n} {i : Fin n} {indices : List (Fin n)}
@@ -356,6 +371,7 @@ theorem SuffixValid.tail {n : Nat}
   apply h.subset_changed
   simpa only [List.toFinset_cons, Finset.mem_insert] using Or.inr hj
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- The head of a valid cursor is a changed index. -/
 theorem SuffixValid.head_mem_changed {n : Nat}
     {d : KMData (B := B) (C := C) (A := A) n} {i : Fin n} {indices : List (Fin n)}
@@ -363,12 +379,14 @@ theorem SuffixValid.head_mem_changed {n : Nat}
   apply h.subset_changed
   simp only [List.toFinset_cons, Finset.mem_insert, true_or]
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- The head of a valid cursor does not recur in its tail. -/
 theorem SuffixValid.head_not_mem_tail {n : Nat}
     {d : KMData (B := B) (C := C) (A := A) n} {i : Fin n} {indices : List (Fin n)}
     (h : SuffixValid d (i :: indices)) : i ∉ indices.toFinset := by
   simpa only [List.mem_toFinset] using (List.nodup_cons.mp h.nodup).1
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- Processing the head inserts exactly its target into the processed-target
 state. -/
 theorem processedTarget_tail_eq_insert {n : Nat}
@@ -388,6 +406,7 @@ theorem processedTarget_tail_eq_insert {n : Nat}
     · exact ⟨i, ⟨h.head_mem_changed, h.head_not_mem_tail⟩, rfl⟩
     · exact ⟨j, ⟨hjChanged, fun hjTail => hjCons (Or.inr hjTail)⟩, rfl⟩
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- Before one exchange the base state is the common core with its source
 inserted. -/
 theorem baseState_cons_eq_insert {n : Nat}
@@ -400,6 +419,7 @@ theorem baseState_cons_eq_insert {n : Nat}
     Finset.image_insert, Finset.mem_union, Finset.mem_insert]
   tauto
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- After one exchange the base state is the same common core with its target
 inserted. -/
 theorem baseState_tail_eq_insert {n : Nat}
@@ -412,6 +432,7 @@ theorem baseState_tail_eq_insert {n : Nat}
   simp only [stepCore, Finset.mem_union, Finset.mem_insert]
   tauto
 
+omit [Module F2 B] [Module F2 A] in
 /-- The source of a valid step is absent from its common core. -/
 theorem sourceTerm_not_mem_stepCore {n : Nat}
     (d : KMData (B := B) (C := C) (A := A) n) (context : State B C A)
@@ -436,6 +457,7 @@ theorem sourceTerm_not_mem_stepCore {n : Nat}
     rcases Finset.mem_image.mp hprocessed with ⟨j, hj, heq⟩
     exact Finset.mem_image.mpr ⟨j, (Finset.mem_sdiff.mp hj).1, heq⟩
 
+omit [Module F2 B] [Module F2 A] in
 /-- The target of a valid step is absent from its common core. -/
 theorem targetTerm_not_mem_stepCore {n : Nat}
     (d : KMData (B := B) (C := C) (A := A) n) (context : State B C A)
@@ -460,6 +482,7 @@ theorem targetTerm_not_mem_stepCore {n : Nat}
     exact (Finset.mem_sdiff.mp hj).2 (by
       simp only [List.toFinset_cons, Finset.mem_insert, true_or])
 
+omit [Module F2 B] [Module F2 A] in
 /-- Toggling the source and target exchanges the two base states. -/
 theorem baseState_step_toggle {n : Nat}
     (d : KMData (B := B) (C := C) (A := A) n) (context : State B C A)
@@ -481,6 +504,7 @@ theorem baseState_step_toggle {n : Nat}
       simp [htarget, hne.symm]
     · simp [hxs, hxt]
 
+omit [Module F2 B] [Module F2 A] in
 /-- One indexed exchange carries the exact residual boundary to the next
 suffix boundary. -/
 theorem boundaryState_step_toggle {n : Nat}
@@ -571,6 +595,7 @@ theorem foldToggleState_eq_of_terminal_empty
   have hempty : D ∆ pivot ∆ ∅ = D ∆ pivot := symmDiff_bot (D ∆ pivot)
   rw [hempty]
 
+omit [DecidableEq α] in
 /-- The terminal endpoint cardinality of a concrete path is at most its
 altitude. -/
 theorem end_card_le_altitude
@@ -584,6 +609,7 @@ theorem end_card_le_altitude
       simp only [MovePath.altitude]
       exact Nat.le_max_right _ _
 
+omit [DecidableEq α] in
 /-- Concatenation adds the lengths of concrete paths. -/
 theorem trans_length
     {R : Finset α → Finset α → Prop} {D E F : Finset α}
@@ -594,6 +620,7 @@ theorem trans_length
   | snoc tail edge ih =>
       simp only [MovePath.trans, MovePath.length, ih, Nat.add_assoc]
 
+omit [DecidableEq α] in
 /-- Concatenation takes the maximum of the altitudes of concrete paths. -/
 theorem trans_altitude
     {R : Finset α → Finset α → Prop} {D E F : Finset α}
@@ -606,6 +633,7 @@ theorem trans_altitude
   | snoc tail edge ih =>
       simp only [MovePath.trans, MovePath.altitude, ih, Nat.max_assoc]
 
+omit [DecidableEq α] in
 /-- Paths whose altitudes share a common bound retain that bound after
 concatenation. -/
 theorem trans_altitude_le
@@ -644,6 +672,7 @@ theorem card_le_fixed_union_lists
   have hright := List.toFinset_card_le right
   omega
 
+omit [DecidableEq α] in
 /-- Concatenating a path of length at most `2m` with one local path of length at
 most two gives the next doubled fold bound. -/
 theorem trans_length_le_two_mul_succ
@@ -654,6 +683,7 @@ theorem trans_length_le_two_mul_succ
   rw [trans_length]
   omega
 
+omit [DecidableEq α] in
 /-- Concatenating a path with at least `m` edges and a nonempty local path gives
 at least `m+1` edges. -/
 theorem succ_le_trans_length
@@ -671,6 +701,7 @@ def stepCarrier {n : Nat} (d : KMData (B := B) (C := C) (A := A) n)
   residualPivot d x ∪ residualPivot d (x + d.b i) ∪
     {d.sourceTerm i, d.targetTerm i, bridgeAtom d i}
 
+omit [Module F2 B] [Module F2 A] [DecidableEq C] [DecidableEq A] in
 /-- An active source is never a residual pivot, including the zero residual. -/
 theorem sourceTerm_not_mem_residualPivot {n : Nat}
     (d : KMData (B := B) (C := C) (A := A) n) (i : Fin n) (x : B) :
@@ -680,6 +711,7 @@ theorem sourceTerm_not_mem_residualPivot {n : Nat}
   · exact Finset.notMem_empty _
   · simpa only [Finset.mem_singleton] using sourceTerm_ne_residualAtom d i x _
 
+omit [Module F2 B] [Module F2 A] [DecidableEq C] [DecidableEq A] in
 /-- An active target is never a residual pivot, including the zero residual. -/
 theorem targetTerm_not_mem_residualPivot {n : Nat}
     (d : KMData (B := B) (C := C) (A := A) n) (i : Fin n) (x : B) :
@@ -689,6 +721,7 @@ theorem targetTerm_not_mem_residualPivot {n : Nat}
   · exact Finset.notMem_empty _
   · simpa only [Finset.mem_singleton] using targetTerm_ne_residualAtom d i x _
 
+omit [Module F2 C] [Module F2 A] [DecidableEq B] [DecidableEq C] [DecidableEq A] in
 /-- The residual recursion expressed in suffix coordinates is the specified
 binary update, with no intermediate nonzero condition. -/
 theorem suffixResidual_cons_add {n : Nat}
@@ -700,6 +733,7 @@ theorem suffixResidual_cons_add {n : Nat}
         (d.b i + d.b i) + (indices.map d.b).sum := by ac_rfl
     _ = (indices.map d.b).sum := by rw [BinaryCircuit.add_self_eq_zero, zero_add]
 
+omit [Module F2 B] [Module F2 A] in
 /-- The moving source is present at every valid recursion boundary. -/
 theorem sourceTerm_mem_boundaryState {n : Nat}
     (d : KMData (B := B) (C := C) (A := A) n) (context : State B C A)
@@ -710,6 +744,7 @@ theorem sourceTerm_mem_boundaryState {n : Nat}
   rw [baseState_cons_eq_insert]
   exact Finset.mem_insert_self _ _
 
+omit [Module F2 B] [Module F2 A] in
 /-- The moving target is absent at every valid recursion boundary. -/
 theorem targetTerm_not_mem_boundaryState {n : Nat}
     (d : KMData (B := B) (C := C) (A := A) n) (context : State B C A)
@@ -721,7 +756,9 @@ theorem targetTerm_not_mem_boundaryState {n : Nat}
   simp [boundaryState, Finset.mem_symmDiff, baseState_cons_eq_insert,
     hcore, hpivot, (sourceTerm_ne_targetTerm d i).symm]
 
-private theorem residual_support_three {n : Nat}
+omit [Module F2 A] in
+/-- If either residual vanishes, the endpoint toggle uses the bridge, source, and target. -/
+theorem residual_support_three {n : Nat}
     (d : KMData (B := B) (C := C) (A := A) n) (i : Fin n) (x : B)
     (hzero : x = 0 ∨ x + d.b i = 0) :
     residualPivot d x ∆ residualPivot d (x + d.b i) ∆
@@ -738,21 +775,22 @@ private theorem residual_support_three {n : Nat}
     simp [Finset.disjoint_singleton_left, bridgeAtom_ne_sourceTerm,
       bridgeAtom_ne_targetTerm]
   rcases hxb with rfl | rfl
-  · simp only [residualPivot, dite_eq_left rfl, zero_add, d.b_ne_zero i, ↓reduceDIte]
+  · simp only [residualPivot, zero_add, d.b_ne_zero i, ↓reduceDIte]
     change (∅ : State B C A) ∆ {bridgeAtom d i} ∆ {d.sourceTerm i, d.targetTerm i} = _
     have hz : (∅ : State B C A) ∆ {bridgeAtom d i} = {bridgeAtom d i} := bot_symmDiff _
     rw [hz, Finset.symmDiff_eq_union hdisjoint]
     ext z
     simp only [threeSupport, Finset.mem_union, Finset.mem_insert, Finset.mem_singleton]
-  · simp only [residualPivot, d.b_ne_zero i, ↓reduceDIte,
-      BinaryCircuit.add_self_eq_zero, dite_eq_left rfl]
+  · simp only [residualPivot, d.b_ne_zero i, ↓reduceDIte, BinaryCircuit.add_self_eq_zero]
     change ({bridgeAtom d i} : State B C A) ∆ ∅ ∆ {d.sourceTerm i, d.targetTerm i} = _
     have hz : ({bridgeAtom d i} : State B C A) ∆ ∅ = {bridgeAtom d i} := symmDiff_bot _
     rw [hz, Finset.symmDiff_eq_union hdisjoint]
     ext z
     simp only [threeSupport, Finset.mem_union, Finset.mem_insert, Finset.mem_singleton]
 
-private theorem residual_support_four {n : Nat}
+omit [Module F2 A] in
+/-- If both residuals are nonzero, the endpoint toggle uses both pivots, the source, and the target. -/
+theorem residual_support_four {n : Nat}
     (d : KMData (B := B) (C := C) (A := A) n) (i : Fin n) (x : B)
     (hx : x ≠ 0) (hnext : x + d.b i ≠ 0) :
     residualPivot d x ∆ residualPivot d (x + d.b i) ∆
@@ -765,9 +803,9 @@ private theorem residual_support_four {n : Nat}
     simpa only [Finset.disjoint_singleton_left, Finset.mem_singleton] using laws.p_ne_q
   have h₂ : Disjoint ({residualAtom d x hx, residualAtom d (x + d.b i) hnext} : State B C A)
       {d.sourceTerm i, d.targetTerm i} := by
-    simp [Finset.disjoint_insert_left, Finset.disjoint_singleton_left,
-      laws.p_ne_t, laws.p_ne_u, laws.q_ne_t, laws.q_ne_u,
-      laws.p_ne_t.symm, laws.p_ne_u.symm, laws.q_ne_t.symm, laws.q_ne_u.symm]
+    simp only [Finset.disjoint_insert_right, Finset.disjoint_singleton_right,
+      Finset.mem_insert, Finset.mem_singleton, not_or]
+    exact ⟨⟨laws.p_ne_t.symm, laws.q_ne_t.symm⟩, ⟨laws.p_ne_u.symm, laws.q_ne_u.symm⟩⟩
   simp only [residualPivot, hx, hnext, ↓reduceDIte]
   rw [Finset.symmDiff_eq_union h₁]
   change ({residualAtom d x hx, residualAtom d (x + d.b i) hnext} : State B C A) ∆
@@ -853,6 +891,7 @@ def foldCarrier {n : Nat} (d : KMData (B := B) (C := C) (A := A) n) :
 example {n : Nat} (d : KMData (B := B) (C := C) (A := A) n) :
     foldCarrier d [] = ∅ := rfl
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] [DecidableEq C] [DecidableEq A] in
 /-- Residual pivot states contain at most one atom, including at zero. -/
 theorem residualPivot_card_le_one {n : Nat}
     (d : KMData (B := B) (C := C) (A := A) n) (x : B) :
@@ -860,6 +899,7 @@ theorem residualPivot_card_le_one {n : Nat}
   unfold residualPivot
   split <;> simp
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- Valid suffixes retain at most one indexed atom for each changed index. -/
 theorem baseState_card_le {n : Nat}
     (d : KMData (B := B) (C := C) (A := A) n) (context : State B C A)
@@ -877,6 +917,7 @@ theorem baseState_card_le {n : Nat}
   change ((d.fixedState context ∪ remainingSource d indices) ∪ processedTarget d indices).card ≤ _
   omega
 
+omit [Module F2 B] [Module F2 A] in
 /-- The source endpoint cardinality is the fixed-state cardinality plus the
 changed index count and its nonzero pivot. -/
 theorem sourceEndpoint_card_eq_fixed_add {n : Nat}
@@ -887,6 +928,7 @@ theorem sourceEndpoint_card_eq_fixed_add {n : Nat}
     Finset.card_union_of_disjoint (d.fixedState_disjoint_workSource context hcontext),
     d.workSource_card, Nat.add_assoc]
 
+omit [Module F2 B] [Module F2 A] in
 /-- Every macro boundary has cardinality no greater than the original source
 endpoint, even when residual pivots meet the fixed context. -/
 theorem boundaryState_card_le_source {n : Nat}
@@ -902,7 +944,9 @@ theorem boundaryState_card_le_source {n : Nat}
   change (baseState d context indices ∆ residualPivot d (suffixResidual d indices)).card ≤ _
   omega
 
-private theorem mem_vertices_trans {R : Finset α → Finset α → Prop}
+omit [DecidableEq α] in
+/-- Every vertex of a concatenated path occurs in one of its two constituent paths. -/
+theorem mem_vertices_trans {R : Finset α → Finset α → Prop}
     {D E F X : Finset α} (p : MovePath R D E) (q : MovePath R E F)
     (hX : X ∈ (p.trans q).vertices) : X ∈ p.vertices ∨ X ∈ q.vertices := by
   induction q with
@@ -999,6 +1043,7 @@ def compileSuffix {n : Nat}
         · exact (rest.outside_fixed X hrest z hz₂).trans
             (lc.outside_fixed _ lc.path.end_mem_vertices z hz₁)
 
+omit [Module F2 B] [Module F2 A] in
 /-- The empty suffix is exactly the complete target endpoint. -/
 theorem boundaryState_nil {n : Nat}
     (d : KMData (B := B) (C := C) (A := A) n) (context : State B C A) :
@@ -1011,6 +1056,7 @@ theorem boundaryState_nil {n : Nat}
     BinaryKMIndexedData.Data.changedTarget]
   exact symmDiff_bot _
 
+omit [Module F2 A] in
 /-- The initial suffix sum equals the supplied nonzero pivot coefficient. -/
 theorem suffixResidual_changedList {n : Nat}
     (d : KMData (B := B) (C := C) (A := A) n) :
@@ -1020,6 +1066,7 @@ theorem suffixResidual_changedList {n : Nat}
     (Finset.sort_eq d.changedIndices (· ≤ ·))
   exact congrArg Multiset.sum hmultiset
 
+omit [Module F2 A] in
 /-- The full deterministic suffix is exactly the complete source endpoint. -/
 theorem boundaryState_changedList {n : Nat}
     (d : KMData (B := B) (C := C) (A := A) n) (context : State B C A)
@@ -1066,6 +1113,7 @@ def reindexPath {R : Finset α → Finset α → Prop} {D E D' E' : Finset α}
     (hs : D = D') (ht : E = E') (p : MovePath R D E) : MovePath R D' E' :=
   hs ▸ ht ▸ p
 
+omit [DecidableEq α] in
 /-- Reindexing retains every executable path observation. -/
 theorem reindexPath_observations {R : Finset α → Finset α → Prop}
     {D E D' E' : Finset α} (hs : D = D') (ht : E = E') (p : MovePath R D E) :
@@ -1112,6 +1160,7 @@ def compile {n : Nat}
     rw [← hstart]
     exact result.outside_fixed X hX z (fun hmem => hz (Finset.mem_union_right _ hmem))
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- Every genuinely changed index occurs exactly once in the compiler's
 computed order, and every unchanged index occurs zero times. -/
 theorem changedList_count {n : Nat}
@@ -1120,6 +1169,7 @@ theorem changedList_count {n : Nat}
   rw [(changedList_nodup d).count]
   simp only [changedList, Finset.mem_sort]
 
+omit [Module F2 A] in
 /-- The selected KM family has a nonempty changed index domain and the doubled
 changed-index bound is at most twice the original active arity. -/
 theorem changed_count_bounds {n : Nat}
@@ -1170,6 +1220,7 @@ theorem compile_bounds {n : Nat}
   rw [← d.context_sourceEndpoint_card context hcontext]
   exact (compile d context hcontext).altitude_le
 
+omit [Module F2 B] [Module F2 C] [Module F2 A] in
 /-- Every context atom is restored at the final endpoint, with no promise that
 an auxiliary context atom remains occupied at all intermediate vertices. -/
 theorem context_restored {n : Nat}
@@ -1177,6 +1228,7 @@ theorem context_restored {n : Nat}
     d.targetEndpoint context ∩ context = context := by
   exact Finset.inter_eq_right.mpr (Finset.subset_union_left)
 
+omit [Module F2 B] [Module F2 A] in
 /-- The fixed endpoint-overlap cycles, as well as the supplied context, are
 present unchanged again at the final endpoint. -/
 theorem fixedState_restored {n : Nat}
@@ -1438,8 +1490,7 @@ example : ∃ (d₁ d₂ : KMData (B := F2) (C := Fin 2 → F2) (A := Fin 2 → 
       BinaryKMIndexedData.Data.sourceState, BinaryKMIndexedData.Data.sourceActive,
       BinaryKMIndexedData.Data.targetState, BinaryKMIndexedData.Data.targetActive,
       Finset.univ_unique, Finset.image_singleton,
-      Finset.disjoint_insert_right, Finset.disjoint_singleton_right,
-      Finset.mem_insert, Finset.mem_singleton]
+      Finset.disjoint_insert_right, Finset.disjoint_singleton_right, Finset.mem_singleton]
     decide
 
 
