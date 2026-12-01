@@ -80,7 +80,7 @@ theorem two_mul_sum_add_le_of_subset_range (s : Finset ℕ) :
 
 /-! ## Labelings, induced weights and the local antimagic chromatic number -/
 
-variable {V : Type*} [Fintype V] [DecidableEq V]
+variable {V : Type*} [Fintype V]
 
 /-- The lower end `L_m(d) = d (d + 1) / 2` of the weight interval of a vertex of degree `d`
 (it does not depend on `m`). -/
@@ -135,12 +135,11 @@ variable (G : SimpleGraph V) [DecidableRel G.Adj] {m : ℕ} (f : G.edgeSet ≃ F
 private def edgeIndex (e : Sym2 V) : ℕ :=
   if h : e ∈ G.edgeSet then (f ⟨e, h⟩ : ℕ) else 0
 
-omit [Fintype V] [DecidableEq V] in
+omit [Fintype V] in
 private theorem edgeLabel_eq_edgeIndex_add_one {e : Sym2 V} (he : e ∈ G.edgeSet) :
     edgeLabel G f e = edgeIndex G f e + 1 := by
   simp [edgeLabel, edgeIndex, he]
 
-omit [DecidableEq V] in
 private theorem edgeIndex_injOn (v : V) :
     Set.InjOn (edgeIndex G f) (G.incidenceFinset v : Set (Sym2 V)) := by
   intro e₁ he₁ e₂ he₂ h
@@ -160,7 +159,6 @@ private theorem weight_eq_sum_image_add_degree (v : V) :
   rw [SimpleGraph.mem_incidenceFinset] at he
   exact edgeLabel_eq_edgeIndex_add_one G f he.1
 
-omit [DecidableEq V] in
 private theorem image_edgeIndex_subset_range (v : V) :
     (G.incidenceFinset v).image (edgeIndex G f) ⊆ Finset.range m := by
   intro x hx
@@ -216,7 +214,6 @@ theorem weight_mem_Icc (v : V) :
       rw [hk, Nat.add_sub_cancel_left]; ring
     omega
 
-omit [DecidableEq V] in
 /-- A leaf has induced weight equal to the label of its unique edge. -/
 private theorem exists_weight_eq_of_degree_eq_one {v : V} (hv : G.degree v = 1) :
     ∃ e ∈ G.incidenceFinset v, weight G f v = edgeLabel G f e := by
@@ -283,19 +280,16 @@ theorem weight_injective_of_separated_of_isLocalAntimagic (hf : IsLocalAntimagic
   weight_injective_of_separated G f hleaf hlarge hsep fun u v h _ _ => hf u v h
 
 /-- If the induced weights are pairwise distinct, then `|C(f)| = |V(G)|`. -/
-omit [DecidableEq V] in
 theorem card_weightSet_of_injective (hinj : Function.Injective (weight G f)) :
     (weightSet G f).card = Fintype.card V := by
   rw [weightSet, Finset.card_image_of_injective _ hinj, Finset.card_univ]
 
 /-- An injective weight function makes `f` local antimagic. -/
-omit [DecidableEq V] in
 theorem isLocalAntimagic_of_injective (hinj : Function.Injective (weight G f)) :
     IsLocalAntimagic G f :=
   fun _ _ h heq => G.ne_of_adj h (hinj heq)
 
 /-- The induced weight as a sum over neighbours: `f⁺(v) = ∑_{w ∼ v} f(vw)`. -/
-omit [DecidableEq V] in
 theorem weight_eq_sum_neighborFinset (v : V) :
     weight G f v = ∑ w ∈ G.neighborFinset v, edgeLabel G f s(v, w) := by
   rw [weight]

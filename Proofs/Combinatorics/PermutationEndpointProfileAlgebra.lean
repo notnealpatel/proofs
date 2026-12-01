@@ -149,12 +149,13 @@ theorem denominator_scaled_bounds (s n : ℕ) (hn : 2 ≤ n) (hs : s ≤ n - 2) 
     norm_num
   norm_num only [Nat.cast_ofNat] at he
   rw [hnsub, div_self (by positivity : (n : ℝ) ≠ 0), one_pow] at he
-  refine ⟨by positivity, ?_, ?_⟩
+  have hd : 0 < (n - 2).descFactorial s := Nat.descFactorial_pos.mpr hs
+  refine ⟨le_of_lt (div_pos (by exact_mod_cast hd) (by positivity)), ?_, ?_⟩
   · rw [descFactorial_div_pow_eq_prod]
     exact Finset.prod_le_one₀
       (fun i _ => (scaled_nat_sub_mem_unit (n - 2) i n hn0 (by omega)).1)
       (fun i _ => (scaled_nat_sub_mem_unit (n - 2) i n hn0 (by omega)).2)
-  · convert he using 1 <;> ring
+  · convert he using 1; ring
 
 /-- Above the explicit quadratic threshold the normalized denominator is at least
 one half, uniformly in the prescribed endpoint labels. -/

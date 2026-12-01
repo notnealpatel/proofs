@@ -113,7 +113,7 @@ theorem sum_mem_of_pair_edges (A : Finset (ℤ × ℤ × ℤ))
       NoncommutingFiber.L2 c = (y+z, -x+w, -u-v) := by
     simp only [Prod.mk.injEq] at hea heb hec
     ext <;> (simp [NoncommutingFiber.L0, NoncommutingFiber.L1,
-      NoncommutingFiber.L2, hea.1, hea.2, heb.1, heb.2, hec.1, hec.2]; ring)
+      NoncommutingFiber.L2, hea.1, hea.2, heb.1, heb.2, hec.1, hec.2] <;> ring)
   rwa [he] at hs
 
 /-- Ordered truncations force the first coordinate of every common output. -/

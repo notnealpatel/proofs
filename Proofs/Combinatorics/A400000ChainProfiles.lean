@@ -80,7 +80,7 @@ private theorem reward_false_eq [DecidableEq Resource]
       (∑ e ∈ Q, (B.demand e : ℤ)) -
         ∑ r ∈ neighborhood B Q, (B.capacity r : ℤ) := by
   classical
-  simpa [reward, neighborhood, Finset.union_empty]
+  simp [reward, neighborhood, Finset.union_empty]
 
 omit [Fintype Event] in
 private theorem reward_true_eq [DecidableEq Resource]

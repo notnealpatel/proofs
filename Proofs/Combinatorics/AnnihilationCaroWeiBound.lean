@@ -347,9 +347,9 @@ private theorem exists_of_card (n : ℕ) :
     intro V _ G _ hcard
     classical
     by_cases hV : IsEmpty V
-    · letI := hV
+    · let := hV
       exact ⟨∅, by simp [SimpleGraph.IsIndepSet], by simp⟩
-    · haveI : Nonempty V := not_isEmpty_iff.mp hV
+    · have : Nonempty V := not_isEmpty_iff.mp hV
       obtain ⟨v, _, hv⟩ := Finset.exists_min_image Finset.univ (fun x => G.degree x) Finset.univ_nonempty
       have hmin (x : V) : G.degree v ≤ G.degree x := hv x (Finset.mem_univ x)
       let C : Finset V := insert v (G.neighborFinset v)

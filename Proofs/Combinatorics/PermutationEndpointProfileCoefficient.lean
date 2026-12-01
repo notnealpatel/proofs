@@ -25,7 +25,7 @@ theorem descFactorial_div_pow_mem_unit (m k n : ℕ) (hn : 0 < n) (hm : m ≤ n)
       (m.descFactorial k : ℝ) / (n : ℝ)^k ≤ 1 := by
   rw [descFactorial_div_pow_eq_prod]
   exact ⟨Finset.prod_nonneg (fun i _ => (scaled_nat_sub_mem_unit m i n hn hm).1),
-    Finset.prod_le_one (fun i _ => (scaled_nat_sub_mem_unit m i n hn hm).1)
+    Finset.prod_le_one₀ (fun i _ => (scaled_nat_sub_mem_unit m i n hn hm).1)
       (fun i _ => (scaled_nat_sub_mem_unit m i n hn hm).2)⟩
 
 /-- The three numerator blocks have the uniform sharp quadratic approximation;
@@ -135,6 +135,6 @@ theorem three_block_normalized_error (m₀ m₁ m₂ r q h s n : ℕ)
     ⟨by positivity, hp⟩
     (three_block_scaled_error m₀ m₁ m₂ r q h s n hn0 hm₀ hm₁ hm₂ hrs)
     (denominator_scaled_bounds s n hn hs).2.2
-  convert he using 1 <;> ring
+  convert he using 1; ring
 
 end PermutationEndpointProfile

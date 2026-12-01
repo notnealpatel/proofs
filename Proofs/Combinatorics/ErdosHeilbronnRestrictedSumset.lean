@@ -32,7 +32,7 @@
   |A| ≤ 1 the informal bound is nonpositive; the hypothesis only keeps the
   natural-number subtraction off truncation).
 * Proof: Alon's Combinatorial Nullstellensatz
-  (`MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero`) applied to
+  (`MvPolynomial.combinatorial_nullstellensatz_exists_eval_ne_zero`) applied to
   `(x − y) · ∏_{c ∈ A ∔ B} (x + y − c)`, whose coefficient at `x^i y^j`
   (`i + j = |A ∔ B| + 1`) is `C(m, i−1) − C(m, i)`, nonzero mod `p` when
   `i ≠ j` and `m = |A ∔ B| < p` (`anr_core`).
@@ -80,7 +80,7 @@ theorem expo_eq_iff {i j k l : ℕ} : expo k l = expo i j ↔ k = i ∧ l = j :=
 theorem coeff_X_pow_mul_X_pow {R : Type*} [CommRing R] (i j k l : ℕ) :
     AddMonoidAlgebra.coeff (X 0 ^ k * X 1 ^ l : MvPolynomial (Fin 2) R) (expo i j) =
       if k = i ∧ l = j then 1 else 0 := by
-  rw [X_pow_eq_monomial, X_pow_eq_monomial, monomial_mul, coeff_monomial, one_mul]
+  rw [X_pow_eq_monomial, X_pow_eq_monomial, monomial_mul_monomial, coeff_monomial, one_mul]
   exact if_congr expo_eq_iff rfl rfl
 
 /-- Coefficient of `x^i y^j` (with `i + j = m + 1`) in `(x - y) (x + y)^m`:
@@ -218,7 +218,7 @@ theorem anr_core {p : ℕ} [hp : Fact p.Prime] (A B : Finset (ZMod p)) {i j : �
     have hle := le_totalDegree (MvPolynomial.mem_support_iff.mpr hft)
     rw [Finsupp.degree_apply]
     exact hle
-  obtain ⟨s, hs, hev⟩ := combinatorial_nullstellensatz_exists_eval_nonzero f t hft htot ![A, B]
+  obtain ⟨s, hs, hev⟩ := combinatorial_nullstellensatz_exists_eval_ne_zero f t hft htot ![A, B]
     (by
       intro k
       fin_cases k

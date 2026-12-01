@@ -1715,7 +1715,6 @@ theorem tendsto_low_density (a b : ℕ → ℕ)
   have hden : (n : ℝ) - 3 ≠ 0 := by linarith
   rw [Nat.cast_sub (by omega : 3 ≤ n), Nat.cast_ofNat]
   field_simp
-  <;> ring
 
 /-- All validity and positivity conditions for the actual moving experiment follow eventually from the requested hypotheses. -/
 theorem eventually_valid_moving_experiment (a b : ℕ → ℕ)

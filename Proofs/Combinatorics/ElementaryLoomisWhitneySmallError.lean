@@ -20,10 +20,13 @@ theorem three_step_error_le (x y z δ P : ℝ)
   have hb2 : b^2 = δ*P := by
     dsimp only [b]
     rw [mul_pow, Real.sq_sqrt hδ, Real.sq_sqrt hP]
-  have hxb : x ≤ b := by nlinarith only [hx, hb, hx2, hb2]
+  have hxb : x ≤ b := (sq_le_sq₀ hx hb).mp (by simpa only [hb2] using hx2)
   have hyb : y ≤ (9/8:ℝ)*b := by
-    nlinarith only [hy, hb, hy2, hb2, sq_nonneg (y-(9/8:ℝ)*b)]
-  have hzb : z ≤ (5/4)*b := by nlinarith only [hz, hb, hz2, hb2]
+    apply (sq_le_sq₀ hy (mul_nonneg (by norm_num : (0 : ℝ) ≤ (9/8:ℝ)) hb)).mp
+    nlinarith only [hy2, hb2, sq_nonneg b]
+  have hzb : z ≤ (5/4)*b := by
+    apply (sq_le_sq₀ hz (mul_nonneg (by norm_num : (0 : ℝ) ≤ (5/4)) hb)).mp
+    nlinarith only [hz2, hb2]
   change x+y+z ≤ (27/8:ℝ)*Real.sqrt δ*Real.sqrt P
   dsimp only [b] at hxb hyb hzb
   linarith

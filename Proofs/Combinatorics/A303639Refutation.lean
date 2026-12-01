@@ -24,6 +24,7 @@ by Michael De Vlieger (August 19, 2026) in the entry.
 module
 
 public import Mathlib.NumberTheory.SumTwoSquares
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 public import Mathlib.Tactic.NormNum.Prime
 
 @[expose] public section

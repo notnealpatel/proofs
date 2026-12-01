@@ -158,44 +158,44 @@ noncomputable def fiberSubsetEquiv {s : ℕ} (α β : Equiv.Perm (Fin (s + 1)))
     ⟨⟨Finset.univ.image (fun i => π.val (leftBlock s i)), by exact image_card _ _⟩,
       (by exact (recover_left π.val α π.property.1 0).trans π.property.2.2.1),
       (by exact (recover_right π.val β π.property.2.1 (Fin.last s)).trans π.property.2.2.2)⟩
-  apply Equiv.ofBijective f
-  constructor
-  · intro π τ h
-    have hA := congrArg (fun A => A.val.val) h
-    change Finset.univ.image (fun i => π.val (leftBlock s i)) =
-      Finset.univ.image (fun i => τ.val (leftBlock s i)) at hA
-    apply Subtype.ext
-    apply Equiv.ext
-    intro x
-    obtain ⟨y, rfl⟩ := (blockEquiv s).surjective x
-    cases y with
-    | inl i =>
-      rw [blockEquiv_left]
-      exact (recover_left π.val α π.property.1 i).symm.trans
-        (by simpa only [hA] using recover_left τ.val α τ.property.1 i)
-    | inr i =>
-      rw [blockEquiv_right]
-      exact (recover_right π.val β π.property.2.1 i).symm.trans
-        (by simpa only [hA] using recover_right τ.val β τ.property.2.1 i)
-  · intro A
-    let π := assemble A.val.val A.val.property α β
-    have hstd := assemble_standardize A.val.val A.val.property α β
-    refine ⟨⟨π, hstd.1, hstd.2, ?_, ?_⟩, ?_⟩
-    · exact (assemble_left A.val.val A.val.property α β 0).trans A.property.1
-    · exact (assemble_right A.val.val A.val.property α β (Fin.last s)).trans A.property.2
-    · apply Subtype.ext
+  exact Equiv.ofBijective f <| by
+    constructor
+    · intro π τ h
+      have hA := congrArg (fun A => A.val.val) h
+      change Finset.univ.image (fun i => π.val (leftBlock s i)) =
+        Finset.univ.image (fun i => τ.val (leftBlock s i)) at hA
       apply Subtype.ext
-      change Finset.univ.image (fun i => assemble A.val.val A.val.property α β
-        (leftBlock s i)) = A.val.val
-      simp only [assemble_left]
-      ext x
-      simp only [Finset.mem_image, Finset.mem_univ, true_and]
-      constructor
-      · rintro ⟨i, rfl⟩
-        exact A.val.val.orderEmbOfFin_mem A.val.property (α i)
-      · intro hx
-        obtain ⟨i, hi⟩ := (A.val.val.orderIsoOfFin A.val.property).surjective ⟨x, hx⟩
-        exact ⟨α.symm i, by simpa using congrArg Subtype.val hi⟩
+      apply Equiv.ext
+      intro x
+      obtain ⟨y, rfl⟩ := (blockEquiv s).surjective x
+      cases y with
+      | inl i =>
+        rw [blockEquiv_left]
+        exact (recover_left π.val α π.property.1 i).symm.trans
+          (by simpa only [hA] using recover_left τ.val α τ.property.1 i)
+      | inr i =>
+        rw [blockEquiv_right]
+        exact (recover_right π.val β π.property.2.1 i).symm.trans
+          (by simpa only [hA] using recover_right τ.val β τ.property.2.1 i)
+    · intro A
+      let π := assemble A.val.val A.val.property α β
+      have hstd := assemble_standardize A.val.val A.val.property α β
+      refine ⟨⟨π, hstd.1, hstd.2, ?_, ?_⟩, ?_⟩
+      · exact (assemble_left A.val.val A.val.property α β 0).trans A.property.1
+      · exact (assemble_right A.val.val A.val.property α β (Fin.last s)).trans A.property.2
+      · apply Subtype.ext
+        apply Subtype.ext
+        change Finset.univ.image (fun i => assemble A.val.val A.val.property α β
+          (leftBlock s i)) = A.val.val
+        simp only [assemble_left]
+        ext x
+        simp only [Finset.mem_image, Finset.mem_univ, true_and]
+        constructor
+        · rintro ⟨i, rfl⟩
+          exact A.val.val.orderEmbOfFin_mem A.val.property (α i)
+        · intro hx
+          obtain ⟨i, hi⟩ := (A.val.val.orderIsoOfFin A.val.property).surjective ⟨x, hx⟩
+          exact ⟨α.symm i, by simpa using congrArg Subtype.val hi⟩
 
 private theorem filter_compl_count {n : ℕ} (A : Finset (Fin n)) (q : Fin n) :
     (A.filter (fun x => x < q)).card + (Aᶜ.filter (fun x => x < q)).card = q.val := by
@@ -329,7 +329,9 @@ theorem card_fiber (s : ℕ) (α β : Equiv.Perm (Fin (s + 1)))
 example {s : ℕ} (α β : Equiv.Perm (Fin (s + 1)))
     (p q : Fin (2 * (s + 1))) :
     ∀ π, ((fiberSubsetEquiv α β p q) π).val.val =
-      Finset.univ.image (fun i => π.val (leftBlock s i)) := fun _ => rfl
+      Finset.univ.image (fun i => π.val (leftBlock s i)) := by
+  intro π
+  simp only [fiberSubsetEquiv, Equiv.ofBijective_apply]
 
 example {s : ℕ} (r t : Fin (s + 1)) (p q : Fin (2 * (s + 1)))
     (hpq : p < q) (k : Fin (s + 2)) (hrk : r.val < k.val)

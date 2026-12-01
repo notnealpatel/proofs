@@ -22,6 +22,9 @@ module
 
 public import Mathlib
 
+-- The count examples need the implementation of insertion sort for kernel reduction.
+import all Mathlib.Data.List.Sort
+
 @[expose] public section
 
 set_option autoImplicit false

@@ -100,7 +100,7 @@ private theorem first_states :
       interval_cases n <;>
         norm_num [IsCand, Nat.squarefree_iff_nodup_primeFactorsList])
   have hs1 : state 1 = (3, insert 3 {1}) := by
-    simp only [state, stepState, Prod.fst, Prod.snd, h1]
+    simp only [state, stepState, h1]
   have h2 : next (insert 3 {1}) 3 = 7 := next_eq_of_min
     (by norm_num [IsCand, Nat.squarefree_iff_nodup_primeFactorsList])
     (by

@@ -91,8 +91,14 @@ def Conjecture4 : Prop :=
       Subgroup.closure ({prefixRev n n, prefixRev n m, prefixRev n k} : Set (Perm (Fin n))) < ⊤)
 
 /-- The certificate permutation `σ = r_7 r_4 r_2` is a cycle. -/
-theorem certificate_isCycle : (prefixRev 7 7 * prefixRev 7 4 * prefixRev 7 2).IsCycle :=
-  Perm.card_cycleType_eq_one.mp (by decide)
+theorem certificate_isCycle : (prefixRev 7 7 * prefixRev 7 4 * prefixRev 7 2).IsCycle := by
+  have horbit : ∀ y : Fin 7, ∃ k : Fin 7,
+      ((prefixRev 7 7 * prefixRev 7 4 * prefixRev 7 2) ^ (k : ℕ)) 0 = y := by
+    decide
+  refine ⟨0, by decide, ?_⟩
+  intro y _
+  obtain ⟨k, hk⟩ := horbit y
+  exact ⟨((k : ℕ) : ℤ), by simpa only [zpow_natCast] using hk⟩
 
 /-- The certificate permutation `σ = r_7 r_4 r_2` moves every point, so it is a
 `7`-cycle. -/

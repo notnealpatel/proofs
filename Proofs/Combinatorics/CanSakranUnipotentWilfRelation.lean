@@ -142,7 +142,7 @@ theorem generatingNumber_spec (S : AddSubmonoid (Fin d → ℕ))
     0 < generatingNumber S ∧ fundamentalSet d (generatingNumber S) ⊆ S := by
   unfold generatingNumber
   apply Nat.sInf_mem (s := {k | 0 < k ∧ fundamentalSet d k ⊆ S})
-  simpa only [Set.Nonempty, Set.mem_setOf_eq] using
+  simpa only [Set.Nonempty, Set.mem_ofPred_eq] using
     exists_fundamentalSet_subset S hfin
 
 /-- Every hole lies in the box `[0, r_M(S) - 1]^d`. -/

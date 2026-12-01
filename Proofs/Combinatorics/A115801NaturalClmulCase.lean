@@ -220,7 +220,7 @@ theorem clEq_25_9_iff_clEq_19_15 :
       rcases hp with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
       all_goals
         interval_cases b <;>
-          simp_all [bisimS, dead₁, dead₂, OkBit, nextState] <;> aesop)
+          simp_all [bisimS, dead₁, dead₂, OkBit, nextState])
 
 /-! ## The conjecture -/
 
