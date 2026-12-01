@@ -78,7 +78,7 @@ instance (n : ℕ) (S : Finset ℕ) : Decidable (IsMeanDiv n S) := by
       (_hp := fun _ => inferInstance)
   exact decidable_of_iff
     (∃ m ∈ Finset.range (n + S.sum id + 1), S.sum id = m * S.card ∧ m ∣ n)
-    (isMeanDiv_iff_bounded n S)
+    (by exact isMeanDiv_iff_bounded n S)
 
 /-- The nonempty subsets of `{1,…,n}` whose arithmetic mean is an integer
 dividing `n` — the objects counted by OEIS A114976. -/

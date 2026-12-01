@@ -46,7 +46,8 @@ open scoped PowerSeries.WithPiTopology
 /-- Ground truth for the index window at `n = 5`: the surviving indices are `-1, 0, 1, 2`,
 with pentagonal numbers `2, 0, 1, 5` (`pentagonal (-2) = 7 > 5`). -/
 example : (Icc (-5 : ℤ) 5).filter (fun k ↦ pentagonal k ≤ 5) = {-1, 0, 1, 2} := by
-  decide +kernel
+  simp only [pentagonal_def]
+  decide
 
 /-- Ground truth for Mathlib's `pentagonal`: `1, 2, 5, 7` at `k = 1, -1, 2, -2`. -/
 example : pentagonal 1 = 1 ∧ pentagonal (-1) = 2 ∧ pentagonal 2 = 5 ∧ pentagonal (-2) = 7 := by
