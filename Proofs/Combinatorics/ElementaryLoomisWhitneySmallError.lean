@@ -12,7 +12,7 @@ open ElementaryLoomisWhitneyStability
 
 /-- The three-step estimate uses square-root five-fourths at most nine-eighths. -/
 theorem three_step_error_le (x y z δ P : ℝ)
-    (_hx : 0 ≤ x) (_hy : 0 ≤ y) (_hz : 0 ≤ z) (hδ : 0 ≤ δ) (hP : 0 ≤ P)
+    (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z) (hδ : 0 ≤ δ) (hP : 0 ≤ P)
     (hx2 : x^2 ≤ δ*P) (hy2 : y^2 ≤ (5/4)*δ*P) (hz2 : z^2 ≤ (25/16)*δ*P) :
     x+y+z ≤ (27/8 : ℝ)*Real.sqrt δ*Real.sqrt P := by
   let b := Real.sqrt δ * Real.sqrt P
@@ -20,10 +20,10 @@ theorem three_step_error_le (x y z δ P : ℝ)
   have hb2 : b^2 = δ*P := by
     dsimp only [b]
     rw [mul_pow, Real.sq_sqrt hδ, Real.sq_sqrt hP]
-  have hxb : x ≤ b := by nlinarith only [_hx, hb, hx2, hb2]
+  have hxb : x ≤ b := by nlinarith only [hx, hb, hx2, hb2]
   have hyb : y ≤ (9/8:ℝ)*b := by
-    nlinarith only [_hy, hb, hy2, hb2, sq_nonneg (y-(9/8:ℝ)*b)]
-  have hzb : z ≤ (5/4)*b := by nlinarith only [_hz, hb, hz2, hb2]
+    nlinarith only [hy, hb, hy2, hb2, sq_nonneg (y-(9/8:ℝ)*b)]
+  have hzb : z ≤ (5/4)*b := by nlinarith only [hz, hb, hz2, hb2]
   change x+y+z ≤ (27/8:ℝ)*Real.sqrt δ*Real.sqrt P
   dsimp only [b] at hxb hyb hzb
   linarith
