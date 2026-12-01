@@ -102,7 +102,7 @@ theorem sigma_one_mul_of_prime {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : 
 (via Dirichlet's theorem on primes in arithmetic progressions). -/
 theorem units_sq_eq_one_of_sigmaDivProperty {k : ℕ} (hk : 0 < k)
     (hP : SigmaDivProperty k) (u : (ZMod k)ˣ) : u ^ 2 = 1 := by
-  haveI : NeZero k := ⟨hk.ne'⟩
+  have : NeZero k := ⟨hk.ne'⟩
   obtain ⟨p, -, hp, hpu⟩ := Nat.forall_exists_prime_gt_and_eq_mod u.isUnit 0
   obtain ⟨q, hqp, hq, hqu⟩ := Nat.forall_exists_prime_gt_and_eq_mod (-u⁻¹).isUnit p
   have hinv : (u : ZMod k) * ((u⁻¹ : (ZMod k)ˣ) : ZMod k) = 1 := Units.mul_inv u
@@ -157,7 +157,7 @@ theorem not_units_sq_prime {p : ℕ} (hp : p.Prime) (h5 : 5 ≤ p) :
 /-- If every unit of `ZMod k` squares to `1`, then `k ∣ 24`. -/
 theorem dvd_twentyFour_of_units_sq {k : ℕ} (hk : 0 < k)
     (H : ∀ u : (ZMod k)ˣ, u ^ 2 = 1) : k ∣ 24 := by
-  haveI : NeZero k := ⟨hk.ne'⟩
+  have : NeZero k := ⟨hk.ne'⟩
   have h16 : ¬ 16 ∣ k := fun h => not_units_sq_sixteen (units_sq_eq_one_of_dvd h H)
   have h9 : ¬ 9 ∣ k := fun h => not_units_sq_nine (units_sq_eq_one_of_dvd h H)
   have hsmall : ∀ p, p.Prime → p ∣ k → p ≤ 3 := by

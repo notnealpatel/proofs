@@ -94,7 +94,7 @@ theorem defect_sum_le (p : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) (b : ℕ) (hb : 3
   have hhead : ∑ i ∈ Finset.Ico 1 3, defect (p ^ i) = defect p + defect (p ^ 2) := by
     simp [Finset.sum_Ico_succ_top]
   rw [hhead]
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   by_cases hbig : 13 ≤ p
   · have h2 : 169 ≤ p ^ 2 := by nlinarith
     have hd1 : defect p = 0 := by unfold defect; split_ifs <;> omega
@@ -154,7 +154,7 @@ theorem digits_two_sum_eq_one_iff (m : ℕ) :
 theorem padicValNat_two_const : padicValNat 2 9979200 = 6 := by
   simp only [Nat.padicValNat_def]
   have h : (9979200 : ℕ) = 2 ^ 6 * 155925 := by norm_num
-  haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   rw [h, Nat.multiplicity_mul (by norm_num) (by norm_num), Nat.multiplicity_prime_pow,
     multiplicity_eq_zero_of_not_dvd (by norm_num)]
 
@@ -162,7 +162,7 @@ theorem padicValNat_two_const : padicValNat 2 9979200 = 6 := by
 theorem padicValNat_two_num (n : ℕ) :
     padicValNat 2 (9979200 * (4 * n)!) = 6 + padicValNat 2 n ! + 3 * n := by
   simp only [Nat.padicValNat_def]
-  haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   have hconst : multiplicity 2 9979200 = 6 := by
     simpa [Nat.padicValNat_def] using padicValNat_two_const
   rw [Nat.multiplicity_mul (by norm_num) (Nat.factorial_ne_zero _), hconst,
@@ -173,7 +173,7 @@ theorem padicValNat_two_num (n : ℕ) :
 theorem padicValNat_two_factorial (m : ℕ) :
     padicValNat 2 m ! + (Nat.digits 2 m).sum = m := by
   simp only [Nat.padicValNat_def]
-  haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   have h := Nat.Prime.sub_one_mul_multiplicity_factorial (p := 2) (n := m)
     Nat.prime_two
   have hle : (Nat.digits 2 m).sum ≤ m := Nat.digit_sum_le 2 m
@@ -201,7 +201,7 @@ theorem den_dvd_num (n : ℕ) : n ! * (n + 3)! ^ 3 ∣ 9979200 * (4 * n)! := by
   by_cases hp : p.Prime
   swap
   · simp [Nat.factorization_eq_zero_of_not_prime _ hp]
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have hden : multiplicity p (n ! * (n + 3)! ^ 3) =
       multiplicity p n ! + 3 * multiplicity p (n + 3)! := by
     simpa [Nat.padicValNat_def] using padicValNat_den p n
@@ -252,7 +252,7 @@ theorem a_pos (n : ℕ) : 0 < a n := by
 theorem padicValNat_two_a (n : ℕ) :
     padicValNat 2 (a n) + 3 = 3 * (Nat.digits 2 (n + 3)).sum := by
   simp only [Nat.padicValNat_def]
-  haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   have hdiv := Nat.multiplicity_div_of_dvd (p := 2) (den_dvd_num n)
   have hnum : multiplicity 2 (9979200 * (4 * n)!) =
       6 + multiplicity 2 n ! + 3 * n := by

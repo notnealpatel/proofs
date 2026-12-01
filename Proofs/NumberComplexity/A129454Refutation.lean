@@ -60,7 +60,7 @@ theorem conjecture_false : ¬ Conjecture := by
   have hsum : ∑ t ∈ Icc 1 4, (4 / 2 ^ t) ^ 3 = 9 := by decide
   rw [ha, hsum] at h4
   have hdvd : 2 ^ padicValNat 2 6 ∣ 6 := by
-    simpa [Nat.padicValNat_def] using (pow_multiplicity_dvd 2 6)
+    simp [Nat.padicValNat_def]
   rw [h4] at hdvd
   exact absurd hdvd (by decide)
 

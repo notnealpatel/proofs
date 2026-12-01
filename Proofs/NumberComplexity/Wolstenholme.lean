@@ -47,7 +47,7 @@ open Finset
 `ZMod p` and `∑_x x² = 0` because `p - 1 ∤ 2`. -/
 theorem sum_inv_sq_zmod {p : ℕ} (hp : p.Prime) (h5 : 5 ≤ p) :
     ∑ k ∈ Ico 1 p, ((k : ZMod p)⁻¹) ^ 2 = 0 := by
-  haveI := Fact.mk hp
+  have := Fact.mk hp
   have hall : ∑ x : ZMod p, (x⁻¹) ^ 2 = 0 := by
     have hinv : ∑ x : ZMod p, (x⁻¹) ^ 2 = ∑ x : ZMod p, x ^ 2 :=
       Fintype.sum_equiv (Equiv.inv (ZMod p)) _ _ (fun x => by simp)
@@ -71,7 +71,7 @@ theorem sum_inv_sq_zmod {p : ℕ} (hp : p.Prime) (h5 : 5 ≤ p) :
 theorem dvd_sum_of_sq_mul_eq {p : ℕ} (hp : p.Prime) (h5 : 5 ≤ p) (x : ℕ → ℕ) (M : ZMod p)
     (hx : ∀ k ∈ Ico 1 p, (k : ZMod p) ^ 2 * (x k : ZMod p) = M) :
     p ∣ ∑ k ∈ Ico 1 p, x k := by
-  haveI := Fact.mk hp
+  have := Fact.mk hp
   rw [← ZMod.natCast_eq_zero_iff, Nat.cast_sum]
   have hterm : ∀ k ∈ Ico 1 p, (x k : ZMod p) = M * ((k : ZMod p)⁻¹) ^ 2 := by
     intro k hk
@@ -224,7 +224,7 @@ theorem central_choose_eq {p : ℕ} (hp1 : 1 ≤ p) :
 `C(p,k)² ≡ p² k⁻² (mod p³)` and `∑ k⁻² ≡ 0 (mod p)`. -/
 theorem cube_dvd_sum_choose_sq {p : ℕ} (hp : p.Prime) (h5 : 5 ≤ p) :
     (p : ℤ) ^ 3 ∣ ∑ k ∈ Ico 1 p, ((p.choose k : ℕ) : ℤ) ^ 2 := by
-  haveI := Fact.mk hp
+  have := Fact.mk hp
   set N := (p - 1).factorial with hN
   have hdvd : ∀ k ∈ Ico 1 p, k ∣ N := fun k hk =>
     Nat.dvd_factorial (mem_Ico.mp hk).1 (by have := (mem_Ico.mp hk).2; omega)

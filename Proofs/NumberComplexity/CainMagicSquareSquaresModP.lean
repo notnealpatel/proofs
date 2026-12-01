@@ -104,7 +104,8 @@ theorem gridOffset_sub_mem :
     ∀ a b : Fin 3 × Fin 3, a ≠ b →
       gridOffset a.1 a.2 - gridOffset b.1 b.2 ∈ gridDiffs ∨
       gridOffset b.1 b.2 - gridOffset a.1 a.2 ∈ gridDiffs := by
-  decide
+  rintro ⟨i, j⟩ ⟨k, l⟩
+  fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;> decide
 
 /-- Each grid entry is `e + a x + b y` with `(a, b)` its offset. -/
 theorem grid_eq_offset {R : Type*} [CommRing R] (e x y : R) (i j : Fin 3) :

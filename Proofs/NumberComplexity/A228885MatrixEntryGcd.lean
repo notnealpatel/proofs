@@ -189,7 +189,7 @@ theorem det_unitHankel_prime {p : ℕ} (hp : p.Prime) :
   have hsub : (unitHankel p).submatrix id σ = Matrix.of (fun _ _ => (1 : ℤ)) - 1 := by
     ext x y
     simp only [unitHankel, submatrix_apply, id_eq, hσ, Equiv.neg_apply, of_apply,
-      Matrix.sub_apply, isUnit_iff_ne_zero, ← sub_eq_add_neg, sub_ne_zero]
+      Matrix.sub_apply, Matrix.one_apply, isUnit_iff_ne_zero, ← sub_eq_add_neg, sub_ne_zero]
     by_cases hxy : x = y <;> simp [hxy]
   have hdet := det_permute' σ (unitHankel p)
   rw [hsub, det_allOnes_sub_one, ZMod.card, Int.cast_id] at hdet

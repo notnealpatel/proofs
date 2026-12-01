@@ -474,7 +474,7 @@ theorem carousel21_no_cyclic : ¬ ∃ D, IsCyclicHamDecomp 21 D := by
 every nontrivial subgroup of `ℤ_{p^a}` contains `p ^ (a - 1)`. -/
 theorem exists_mul_eq_prime_pow_pred {p a : ℕ} (hp : p.Prime) (u : ZMod (p ^ a))
     (hu : u ≠ 0) : ∃ k : ZMod (p ^ a), k * u = ((p ^ (a - 1) : ℕ) : ZMod (p ^ a)) := by
-  haveI : NeZero (p ^ a) := ⟨pow_ne_zero _ hp.ne_zero⟩
+  have : NeZero (p ^ a) := ⟨pow_ne_zero _ hp.ne_zero⟩
   have hv0 : u.val ≠ 0 := fun h => hu ((ZMod.val_eq_zero u).1 h)
   have hvlt : u.val < p ^ a := ZMod.val_lt u
   obtain ⟨b, hb, hg⟩ := (Nat.dvd_prime_pow hp).1 (Nat.gcd_dvd_right u.val (p ^ a))
@@ -503,7 +503,7 @@ arXiv:2610.07102 (left open there). -/
 theorem carousel_primePow_no_cyclic (p a : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) (ha : 2 ≤ a) :
     ¬ ∃ D, IsCyclicHamDecomp (p ^ a) D := by
   rintro ⟨D, hD⟩
-  haveI : NeZero (p ^ a) := ⟨pow_ne_zero _ hp.ne_zero⟩
+  have : NeZero (p ^ a) := ⟨pow_ne_zero _ hp.ne_zero⟩
   have hp3 : 3 ≤ p := by have := hp.two_le; omega
   have hpa : p ^ a = p * p ^ (a - 1) := by
     rw [← pow_succ']; congr 1; omega

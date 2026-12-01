@@ -69,7 +69,7 @@ theorem pow_modEq_self_of_korselt {n : ℕ} (hn : 1 < n) (hsq : Squarefree n)
   have key : (∏ p ∈ n.primeFactors, p) ∣ (a - a ^ n).natAbs := by
     refine Finset.prod_primes_dvd _ (fun p hp => (Nat.prime_of_mem_primeFactors hp).prime) ?_
     intro p hp
-    haveI : Fact p.Prime := ⟨Nat.prime_of_mem_primeFactors hp⟩
+    have : Fact p.Prime := ⟨Nat.prime_of_mem_primeFactors hp⟩
     rw [← Int.natCast_dvd, ← ZMod.intCast_zmod_eq_zero_iff_dvd]
     push_cast
     rw [zmod_pow_eq_self_of_sub_one_dvd (by omega) (hdvd p hp), sub_self]
@@ -104,7 +104,7 @@ theorem squarefree_of_forall_pow_modEq {n : ℕ} (hn : 1 < n)
 theorem sub_one_dvd_of_forall_pow_modEq {n : ℕ} (hn : 1 < n)
     (h : ∀ a : ℤ, a ^ n ≡ a [ZMOD n]) : ∀ p ∈ n.primeFactors, p - 1 ∣ n - 1 := by
   intro p hp
-  haveI : Fact p.Prime := ⟨Nat.prime_of_mem_primeFactors hp⟩
+  have : Fact p.Prime := ⟨Nat.prime_of_mem_primeFactors hp⟩
   have hpn : (p : ℤ) ∣ n := Int.natCast_dvd_natCast.mpr (Nat.dvd_of_mem_primeFactors hp)
   have hfix : ∀ x : ZMod p, x ^ n = x := by
     intro x

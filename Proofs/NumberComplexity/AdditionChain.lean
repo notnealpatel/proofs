@@ -374,7 +374,7 @@ theorem l_le_of_isAddChain {n k : ℕ} (c : List ℕ) (hc : IsAddChain c)
 `n` has exactly `l n` additions.  This is the master lower-bound tool. -/
 theorem exists_chainSteps_eq_l {n : ℕ} (hn : n ≠ 0) :
     ∃ c : AdditionChain n, chainSteps c.val = l n := by
-  haveI hne : Nonempty (AdditionChain n) := nonempty_additionChain_of_ne_zero hn
+  have hne : Nonempty (AdditionChain n) := nonempty_additionChain_of_ne_zero hn
   have h : l n ∈ Set.range fun c : AdditionChain n => chainSteps c.val :=
     Nat.sInf_mem (Set.range_nonempty _)
   rwa [Set.mem_range] at h
@@ -1021,7 +1021,7 @@ theorem nonempty_ascAdditionChain_of_ne_zero {n : ℕ} (hn : n ≠ 0) :
 /-- For `n ≠ 0` the infimum defining `lAsc n` is attained. -/
 theorem exists_chainSteps_eq_lAsc {n : ℕ} (hn : n ≠ 0) :
     ∃ s : AscAdditionChain n, chainSteps s.val = lAsc n := by
-  haveI hne : Nonempty (AscAdditionChain n) := nonempty_ascAdditionChain_of_ne_zero hn
+  have hne : Nonempty (AscAdditionChain n) := nonempty_ascAdditionChain_of_ne_zero hn
   have hmem : lAsc n ∈ Set.range fun s : AscAdditionChain n => chainSteps s.val :=
     Nat.sInf_mem (Set.range_nonempty _)
   rwa [Set.mem_range] at hmem

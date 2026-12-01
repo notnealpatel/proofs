@@ -112,7 +112,7 @@ theorem zmod_cast_sum {p n : ℕ} :
 `∑_{k<n} k^(n-1) ≡ -1 (mod p)` iff `p - 1 ∣ n - 1` and `m ≡ 1 (mod p)`. -/
 theorem prime_dvd_sum_add_one_iff {p m : ℕ} (hp : p.Prime) (hm : 0 < m) (hn : 1 < p * m) :
     p ∣ (∑ k ∈ range (p * m), k ^ (p * m - 1)) + 1 ↔ p - 1 ∣ p * m - 1 ∧ p ∣ m - 1 := by
-  haveI := Fact.mk hp
+  have := Fact.mk hp
   have he : p * m - 1 ≠ 0 := by omega
   rw [← ZMod.natCast_eq_zero_iff, ← ZMod.natCast_eq_zero_iff (m - 1) p,
     Nat.cast_sub (Nat.one_le_iff_ne_zero.2 hm.ne'), Nat.cast_add, zmod_cast_sum,

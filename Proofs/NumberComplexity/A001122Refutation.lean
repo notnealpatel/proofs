@@ -150,7 +150,7 @@ theorem exists_pow_eq_of_orderOf_eq {p : ℕ} [Fact p.Prime] {x y : ZMod p}
 `0 < c < p`), some `2^k + c` with `k < p - 1` is divisible by `p`. -/
 theorem exists_dvd_two_pow_add {p : ℕ} (hp : p.Prime) (h2 : orderOf (2 : ZMod p) = p - 1)
     (c : ℕ) (hc0 : 0 < c) (hcp : c < p) : ∃ k < p - 1, p ∣ 2 ^ k + c := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have hcne : (c : ZMod p) ≠ 0 := by
     rw [Ne, ZMod.natCast_eq_zero_iff]
     exact Nat.not_dvd_of_pos_of_lt hc0 hcp
@@ -164,7 +164,7 @@ theorem exists_dvd_two_pow_add {p : ℕ} (hp : p.Prime) (h2 : orderOf (2 : ZMod 
 square modulo `p`, so `p ≡ ±3 (mod 8)`. -/
 theorem mod_eight_of_orderOf_two {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
     (h2 : orderOf (2 : ZMod p) = p - 1) : p % 8 = 3 ∨ p % 8 = 5 := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have hodd : p % 2 = 1 := Nat.odd_iff.mp (hp.odd_of_ne_two hp2)
   by_contra hmod
   have hsq : IsSquare (2 : ZMod p) := (ZMod.exists_sq_eq_two_iff hp2).mpr (by omega)

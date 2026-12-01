@@ -151,8 +151,8 @@ theorem not_isSquare_two_zmod_three : ¬ IsSquare (2 : ZMod 3) := by decide
 (quadratic reciprocity). -/
 theorem not_isSquare_three {q : ℕ} (hq : q.Prime) (hq12 : q % 12 = 5 ∨ q % 12 = 7) :
     ¬ IsSquare (3 : ZMod q) := by
-  haveI : Fact q.Prime := ⟨hq⟩
-  haveI : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+  have : Fact q.Prime := ⟨hq⟩
+  have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
   have hcast : ((3 : ℕ) : ZMod q) = 3 := by norm_num
   rw [← hcast]
   rcases hq12 with h5 | h7
@@ -178,7 +178,7 @@ So Lu's claim holds for all such primes not dividing `n - 8`; the counterexample
 theorem dvd_sub_eight_of_dvd_centeredPolygonal {n q k : ℕ} (hn : InA102091 n)
     (hq : q.Prime) (hq12 : q % 12 = 5 ∨ q % 12 = 7) (hdvd : q ∣ centeredPolygonal n k) :
     (q : ℤ) ∣ (n : ℤ) - 8 := by
-  haveI : Fact q.Prime := ⟨hq⟩
+  have : Fact q.Prime := ⟨hq⟩
   obtain ⟨i, -, hi⟩ := hn
   set T := k * (k + 1) / 2 with hT
   have hTtwo : 2 * T = k * (k + 1) := by

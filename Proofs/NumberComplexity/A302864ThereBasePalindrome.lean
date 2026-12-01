@@ -48,7 +48,7 @@ iff `2 ^ n ∣ P` and `¬ 2 ^ (n + 1) ∣ P`. -/
 theorem padicValNat_two_eq_iff {P n : ℕ} (hP : P ≠ 0) :
     padicValNat 2 P = n ↔ 2 ^ n ∣ P ∧ ¬ 2 ^ (n + 1) ∣ P := by
   rw [Nat.padicValNat_def]
-  haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   rw [multiplicity_dvd_iff_le hP, multiplicity_dvd_iff_le hP]
   omega
 

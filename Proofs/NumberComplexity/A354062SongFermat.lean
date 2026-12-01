@@ -405,7 +405,7 @@ lemma sum_641_ne_zero (r : ℕ) (hr : r = 128 ∨ r = 256 ∨ r = 512 ∨ r = 38
 /-- For every `n ≥ 7`, no integer equal to `a n` is divisible by `641`. -/
 theorem not_641_dvd_of_seven_le (n : ℕ) (hn : 7 ≤ n) (z : ℤ) (hz : a n = z) :
     ¬ (641 : ℤ) ∣ z := by
-  haveI : Fact (Nat.Prime 641) := ⟨by norm_num⟩
+  have : Fact (Nat.Prime 641) := ⟨by norm_num⟩
   have hiff := dvd_iff_sum_eq_zero 641 n (by norm_num) (by norm_num) z hz
   push_cast at hiff
   rw [hiff]
@@ -471,7 +471,7 @@ then for every `n ≥ 2^k`, `F_k` divides every integer equal to `a n`.  This co
 `F_1, …, F_4 = 5, 17, 257, 65537`. -/
 theorem fermatNumber_dvd_of_prime (k n : ℕ) (hk : 1 ≤ k) (hprime : (Nat.fermatNumber k).Prime)
     (hn : 2 ^ k ≤ n) (z : ℤ) (hz : a n = z) : (Nat.fermatNumber k : ℤ) ∣ z := by
-  haveI : Fact (Nat.fermatNumber k).Prime := ⟨hprime⟩
+  have : Fact (Nat.fermatNumber k).Prime := ⟨hprime⟩
   have h4 : 4 ≤ 2 ^ 2 ^ k := by
     calc 4 = 2 ^ 2 ^ 1 := by norm_num
       _ ≤ 2 ^ 2 ^ k := Nat.pow_le_pow_right (by norm_num) (Nat.pow_le_pow_right (by norm_num) hk)

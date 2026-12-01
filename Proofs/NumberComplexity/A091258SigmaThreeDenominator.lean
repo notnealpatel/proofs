@@ -74,8 +74,8 @@ example : ¬ IsA004611 14 := fun h => by simpa using h.2 2 (by simp [Nat.primeFa
 /-- A prime `ℓ ≠ 3` dividing `p² + p + 1` is `≡ 1 (mod 3)`: `p` has order `3` modulo `ℓ`. -/
 theorem prime_mod_three_of_dvd {ℓ p : ℕ} (hℓ : ℓ.Prime) (hℓ3 : ℓ ≠ 3)
     (hdvd : ℓ ∣ p ^ 2 + p + 1) : ℓ % 3 = 1 := by
-  haveI := Fact.mk hℓ
-  haveI : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+  have := Fact.mk hℓ
+  have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
   have hu : (p : ZMod ℓ) ^ 2 + p + 1 = 0 := by
     have := (ZMod.natCast_eq_zero_iff (p ^ 2 + p + 1) ℓ).2 hdvd
     push_cast at this
@@ -212,8 +212,8 @@ theorem den_prime_mod_three {n : ℕ} (hn : n ≠ 0) {ℓ : ℕ} (hℓ : ℓ.Pri
 /-- For a prime `q ≡ 1 (mod 3)`, `X² + X + 1` has a root modulo `q` (Cauchy's theorem in `(ZMod q)ˣ`). -/
 theorem exists_root_mod_prime {q : ℕ} (hq : q.Prime) (hq3 : q % 3 = 1) :
     ∃ w : ℕ, q ∣ w ^ 2 + w + 1 := by
-  haveI := Fact.mk hq
-  haveI : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+  have := Fact.mk hq
+  have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
   have hcard : 3 ∣ Fintype.card (ZMod q)ˣ := by
     rw [ZMod.card_units]
     omega
@@ -271,7 +271,7 @@ theorem exists_prime_modEq (M₁ M₂ a₁ a₂ B : ℕ) (hM : Nat.Coprime M₁ 
     refine Nat.Coprime.mul_right ?_ ?_
     · rw [Nat.Coprime, hc₁.gcd_eq]; exact h₁
     · rw [Nat.Coprime, hc₂.gcd_eq]; exact h₂
-  haveI : NeZero (M₁ * M₂) := ⟨hM0⟩
+  have : NeZero (M₁ * M₂) := ⟨hM0⟩
   have hu : IsUnit (c : ZMod (M₁ * M₂)) := (ZMod.isUnit_iff_coprime c _).2 hc
   obtain ⟨p, hpB, hp, hpc⟩ := Nat.forall_exists_prime_gt_and_eq_mod hu B
   have hpc' : p ≡ c [MOD M₁ * M₂] := (ZMod.natCast_eq_natCast_iff p c _).1 hpc

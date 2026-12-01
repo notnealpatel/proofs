@@ -144,7 +144,7 @@ theorem complexity_def (n : ℕ) :
 /-- JUNK-VALUE PIN: `0` is not expressible, the witness subtype is empty,
 and `Nat.sInf ∅ = 0`; so `complexity 0 = 0` by convention, not content. -/
 theorem complexity_zero : complexity 0 = 0 := by
-  haveI : IsEmpty {e : Expr // e.eval = 0} :=
+  have : IsEmpty {e : Expr // e.eval = 0} :=
     ⟨fun e => by have h1 := e.1.one_le_eval; have h2 := e.2; omega⟩
   rw [complexity_def, Set.range_eq_empty, Nat.sInf_empty]
 

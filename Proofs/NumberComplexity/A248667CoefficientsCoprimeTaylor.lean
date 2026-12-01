@@ -192,7 +192,7 @@ theorem map_p_ne_zero_of_not_dvd (q k : ℕ) [hq : Fact q.Prime] (hk : 1 ≤ k) 
 coefficients. -/
 theorem map_eq_zero_iff_C_dvd (f : ℤ[X]) (q : ℕ) :
     f.map (Int.castRingHom (ZMod q)) = 0 ↔ C (q : ℤ) ∣ f := by
-  have coeff_ext (p q : (ZMod q)[X]) : p = q ↔ ∀ n, coeff p n = coeff q n := by
+  have coeff_ext (p g : (ZMod q)[X]) : p = g ↔ ∀ n, p.coeff n = g.coeff n := by
     simp [AddMonoidAlgebra.ext_iff, DFunLike.ext_iff]
   rw [C_dvd_iff_dvd_coeff, coeff_ext]
   simp only [coeff_map, eq_intCast, coeff_zero, ZMod.intCast_zmod_eq_zero_iff_dvd]
