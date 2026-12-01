@@ -182,7 +182,7 @@ theorem eight_mul_le_three_mul_card_add_nine {α : Type*}
     have hcS : n ≤ S.card := by simpa using hcover (S ∪ ∅) htrans
     have hcJ : J.card = 0 := by simp [hJ]
     omega
-  · obtain ⟨A, hA⟩ := Finset.nonempty_iff_ne_empty.mpr hJ
+  · obtain ⟨A, hA⟩ := Finset.ne_empty_iff_nonempty.mp hJ
     have hsizeJ : ∀ B ∈ J, B.card = n := fun B hB => hsize B (hsub hB)
     have hintJ : ∀ B ∈ J, ∀ C ∈ J, ¬ Disjoint B C :=
       fun B hB C hC => hint B (hsub hB) C (hsub hC)

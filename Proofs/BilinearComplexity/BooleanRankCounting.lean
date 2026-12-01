@@ -24,7 +24,7 @@ theorem rowsSum_substitute {m n : ℕ} (A : BoolMatrix m n) (i : Fin m)
     rowsSum A S = rowsSum A (if i ∈ S then S.erase i ∪ T else S) := by
   classical
   by_cases his : i ∈ S
-  · simp only [his, if_true]
+  · simp only [his, ite_true]
     funext c
     apply bool_eq_of_one_iff
     simp only [rowsSum, BoolSemiring.sum_eq_one_iff]
@@ -180,14 +180,14 @@ theorem card_filter_rowsLE_le {m n : ℕ} (i : Fin m)
             have hbi := (htarget c).mp hai
             have hcol := congrFun hc c
             dsimp [encode] at hcol
-            simp only [hai, hbi, if_true, Option.some.injEq] at hcol
+            simp only [hai, hbi, ite_true, Option.some.injEq] at hcol
             exact (congrFun hcol ⟨j, hju⟩).symm.trans h1
           · intro h1
             have hbi := hb j hju c h1
             have hai := (htarget c).mpr hbi
             have hcol := congrFun hc c
             dsimp [encode] at hcol
-            simp only [hai, hbi, if_true, Option.some.injEq] at hcol
+            simp only [hai, hbi, ite_true, Option.some.injEq] at hcol
             exact (congrFun hcol ⟨j, hju⟩).trans h1
         · exact congrFun (congrFun hf ⟨j, hji, hju⟩) c
   have hU : Fintype.card {j : Fin m // j ∈ U} = U.card := by simp

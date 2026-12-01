@@ -205,7 +205,7 @@ theorem equal_intervals_of_slot_count (a : ℕ → ℕ) (s K M : ℕ)
       (∑ t ∈ Finset.range (p.1 + 1), a (g p + t)) <
         X + (p.2 + 1) * (K * (p.1 + 1)) := by
     intro p hp
-    simpa only [g, dif_pos hp] using (hbins p hp).choose_spec
+    simpa only [g, dite_eq_left hp] using (hbins p hp).choose_spec
   let f : (Sigma fun _ : ℕ => ℕ) → ℕ :=
     fun p => ∑ t ∈ Finset.range (p.1 + 1), a (g p + t)
   have hmaps : Set.MapsTo f (↑S) (↑(Finset.Ico X (X + K * (M * M)))) := by

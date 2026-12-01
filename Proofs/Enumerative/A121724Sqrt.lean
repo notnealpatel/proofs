@@ -156,8 +156,8 @@ theorem gf_quadratic : gf = 1 + 2 * X * gf - X * gf ^ 2 + 5 * X ^ 2 * gf ^ 2 := 
   · rw [coeff_succ_X_mul, coeff_succ_X_mul, sq, coeff_mul]
     norm_num [gf, a_one, a]
   · rw [coeff_succ_X_mul, coeff_succ_X_mul, sq, coeff_mul, coeff_mul]
-    simp only [gf, coeff_mk, a_succ_succ, if_pos (show 2 ≤ m + 1 + 1 by omega),
-      show m + 1 + 1 - 2 = m by omega, if_neg (show m + 1 + 1 ≠ 0 by omega)]
+    simp only [gf, coeff_mk, a_succ_succ, ite_eq_left (show 2 ≤ m + 1 + 1 by omega),
+      show m + 1 + 1 - 2 = m by omega, ite_eq_right (show m + 1 + 1 ≠ 0 by omega)]
     push_cast
     ring
 

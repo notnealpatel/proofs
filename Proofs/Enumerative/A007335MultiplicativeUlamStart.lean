@@ -506,7 +506,7 @@ noncomputable def recipMU (n : ℕ) : ℝ := if IsMU n then 1 / (n : ℝ) else 0
 /-- The reciprocal sum over the three families: `1/4 + 9/16 + 4/9 = 181/144`. -/
 lemma hasSum_param : HasSum (recipMU ∘ param) (181 / 144) := by
   have hval : ∀ z, (recipMU ∘ param) z = 1 / (param z : ℝ) := fun z => by
-    simp only [Function.comp, recipMU, if_pos (isMU_param z)]
+    simp only [Function.comp, recipMU, ite_eq_left (isMU_param z)]
   have h4 := hasSum_geometric_of_lt_one (r := (1 / 4 : ℝ)) (by norm_num) (by norm_num)
   have h9 := hasSum_geometric_of_lt_one (r := (1 / 9 : ℝ)) (by norm_num) (by norm_num)
   have hO : HasSum ((recipMU ∘ param) ∘ Sum.inl) (1 / 4) := by
@@ -557,7 +557,7 @@ lemma hasSum_param : HasSum (recipMU ∘ param) (181 / 144) := by
 /-- The reciprocals of all MU-numbers sum to `181/144`. -/
 lemma hasSum_recipMU : HasSum recipMU (181 / 144) := by
   refine (param_injective.hasSum_iff (fun x hx => ?_)).mp hasSum_param
-  rw [recipMU, if_neg (fun h => hx (mem_range_param h))]
+  rw [recipMU, ite_eq_right (fun h => hx (mem_range_param h))]
 
 /-- `mu` is strictly increasing. -/
 lemma mu_strictMono : StrictMono mu := Nat.nth_strictMono isMU_infinite
@@ -626,11 +626,11 @@ theorem mu_greedy (k : ℕ) :
 theorem hasSum_one_div_mu : HasSum (fun k => 1 / (mu k : ℝ)) (181 / 144) := by
   have hcomp : (fun k => 1 / (mu k : ℝ)) = recipMU ∘ Nat.nth IsMU := by
     funext k
-    rw [Function.comp_apply, recipMU, if_pos (Nat.nth_mem_of_infinite isMU_infinite k), mu]
+    rw [Function.comp_apply, recipMU, ite_eq_left (Nat.nth_mem_of_infinite isMU_infinite k), mu]
   rw [hcomp]
   refine ((Nat.nth_injective isMU_infinite).hasSum_iff (fun x hx => ?_)).mpr hasSum_recipMU
   rw [Nat.range_nth_of_infinite isMU_infinite] at hx
-  exact if_neg hx
+  exact ite_eq_right hx
 
 
 

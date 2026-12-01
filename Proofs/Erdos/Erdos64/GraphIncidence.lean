@@ -146,20 +146,20 @@ def graphIncidenceVertexEquiv (G : SimpleGraph V) [DecidableRel G.Adj] (X Y : Fi
   invFun s := Sum.elim Subtype.val Subtype.val s
   left_inv v := by
     by_cases hv : v ∈ X
-    · simp [dif_pos hv]
-    · simp [dif_neg hv]
+    · simp [dite_eq_left hv]
+    · simp [dite_eq_right hv]
   right_inv s := by
     rcases s with p | b
     · simp
     · have hbX : b.1 ∉ X := notMem_X_of_mem_Y_of_isBipartiteWith hXY b.2
-      simp [dif_neg hbX]
+      simp [dite_eq_right hbX]
 
 /-- The vertex equivalence sends a vertex of `X` to the corresponding point. -/
 theorem graphIncidenceVertexEquiv_of_mem (G : SimpleGraph V) [DecidableRel G.Adj] (X Y : Finset V)
     (hXY : G.IsBipartiteWith (X : Set V) (Y : Set V)) (hcover : X ∪ Y = Finset.univ) {v : V}
     (hv : v ∈ X) :
     graphIncidenceVertexEquiv G X Y hXY hcover v = Sum.inl ⟨v, hv⟩ :=
-  dif_pos hv
+  dite_eq_left hv
 
 /-- The vertex equivalence sends a vertex outside `X` to the corresponding block index. -/
 theorem graphIncidenceVertexEquiv_of_notMem (G : SimpleGraph V) [DecidableRel G.Adj]
@@ -167,7 +167,7 @@ theorem graphIncidenceVertexEquiv_of_notMem (G : SimpleGraph V) [DecidableRel G.
     (hcover : X ∪ Y = Finset.univ) {v : V} (hv : v ∉ X) :
     graphIncidenceVertexEquiv G X Y hXY hcover v =
       Sum.inr ⟨v, mem_of_notMem_of_union_eq_univ hcover hv⟩ :=
-  dif_neg hv
+  dite_eq_right hv
 
 /-- **The graph isomorphism.**  The partition-induced vertex equivalence is an isomorphism from
 `G` onto the Levi graph of the extracted incidence configuration: two vertices on the same side

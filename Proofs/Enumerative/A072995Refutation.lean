@@ -147,7 +147,7 @@ theorem two_dvd_card_rootsOfUnity_zmod {n j : ℕ} (hn : 2 < n) (hj : Even j) :
     exact hj.neg_one_pow
   have hord : orderOf (-1 : (ZMod n)ˣ) = 2 := by
     rw [← orderOf_units, Units.val_neg, Units.val_one, orderOf_neg_one, ZMod.ringChar_zmod_n,
-      if_neg (by omega)]
+      ite_eq_right (by omega)]
   rw [← hord]
   exact Subgroup.orderOf_dvd_natCard _ hmem
 

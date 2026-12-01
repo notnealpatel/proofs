@@ -92,7 +92,7 @@ theorem f_eq_ite_even {n k : ℕ} (hk : 0 < k) (hkn : k ≤ n) :
       rw [show 2 * k * (2 * Q) = 2 * (2 * k * Q) by ring]
       omega
     have h4 : n / k = 2 * Q := div_eq_of_eq_mul_add (by rw [hn]; ring) hrk
-    rw [h1, h2, h3, h4, if_pos (by omega), if_pos (even_two_mul Q)]
+    rw [h1, h2, h3, h4, ite_eq_left (by omega), ite_eq_left (even_two_mul Q)]
   · -- `n mod 2k ≥ k`: both residues are `r - k`, and their sum does not overflow.
     have h1 : (n + k) % (2 * k) = r - k := by
       apply mod_eq_of_eq_mul_add (q := Q + 1) _ (by omega)
@@ -106,7 +106,7 @@ theorem f_eq_ite_even {n k : ℕ} (hk : 0 < k) (hkn : k ≤ n) :
       div_eq_of_eq_mul_add (r := r - k) (by rw [hn]; ring_nf; omega) (by omega)
     have hodd : ¬ Even (2 * Q + 1) := by
       rw [Nat.not_even_iff_odd]; exact odd_two_mul_add_one Q
-    rw [h1, h2, h3, h4, if_neg (by omega), if_neg hodd]
+    rw [h1, h2, h3, h4, ite_eq_right (by omega), ite_eq_right hodd]
 
 /-! ## Step 2: Quet's comment, `#{k ≤ n : ⌊n/k⌋ even} = a(n)` -/
 
@@ -119,9 +119,9 @@ theorem even_indicator (q : ℕ) :
     rw [Finset.sum_Icc_succ_top (by omega), ← add_assoc, ← ih]
     rcases Nat.even_or_odd q with hq | hq
     · have hq1 : ¬ Even (q + 1) := by rw [Nat.not_even_iff_odd]; exact hq.add_one
-      rw [if_pos hq, if_neg hq1, pow_succ, hq.neg_one_pow]; norm_num
+      rw [ite_eq_left hq, ite_eq_right hq1, pow_succ, hq.neg_one_pow]; norm_num
     · have hq1 : Even (q + 1) := hq.add_one
-      rw [if_neg (Nat.not_even_iff_odd.mpr hq), if_pos hq1, hq1.neg_one_pow]; norm_num
+      rw [ite_eq_right (Nat.not_even_iff_odd.mpr hq), ite_eq_left hq1, hq1.neg_one_pow]; norm_num
 
 /-- For `0 < j`, the `k ∈ [1, n]` with `j k ≤ n` are exactly `k ∈ [1, ⌊n/j⌋]`. -/
 theorem filter_mul_le_eq_Icc (n j : ℕ) (hj : 0 < j) :
@@ -179,7 +179,7 @@ theorem irwin_conjecture (n : ℕ) : (irwinSum n : ℤ) = a n := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · simp
   · have hlast : ((if Even (n / n) then 1 else 0 : ℕ) : ℤ) = 0 := by
-      rw [Nat.div_self hn, if_neg Nat.not_even_one, Nat.cast_zero]
+      rw [Nat.div_self hn, ite_eq_right Nat.not_even_one, Nat.cast_zero]
     rw [← Finset.Ico_add_one_right_eq_Icc, Finset.sum_Ico_succ_top (by omega), hlast, add_zero]
     refine Finset.sum_congr rfl fun k hk => ?_
     rw [Finset.mem_Ico] at hk

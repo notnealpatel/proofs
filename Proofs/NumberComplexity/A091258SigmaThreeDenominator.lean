@@ -134,7 +134,7 @@ theorem den_natCast_div (a b : ℕ) (hb : b ≠ 0) : ((a : ℚ) / b).den = b / N
   have h := Rat.den_divInt (a : ℤ) (b : ℤ)
   rw [Rat.divInt_eq_div] at h
   push_cast at h
-  rw [h, if_neg (by exact_mod_cast hb)]
+  rw [h, ite_eq_right (by exact_mod_cast hb)]
   simp [Int.gcd_natCast_natCast]
 
 /-- If `3 ∣ p² + p + 1` then `3 ∣ X² + X + 1` for every power `X = p^(k+1)`. -/

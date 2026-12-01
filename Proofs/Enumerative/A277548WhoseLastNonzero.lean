@@ -71,12 +71,12 @@ theorem inSeq_iff_lnzFuel (f k : ℕ) (hf : k ≤ f) :
     · obtain ⟨q, rfl⟩ : ∃ q, k = 5 * q := ⟨k / 5, by omega⟩
       have hq : 5 * q / 5 = q := by omega
       rw [inSeq_five_mul, ih q (by omega)]
-      simp only [lnzFuel, h, if_true, hq]
+      simp only [lnzFuel, h, ite_true, hq]
       constructor
       · rintro ⟨hpos, h4⟩; exact ⟨by omega, h4⟩
       · rintro ⟨hpos, h4⟩; exact ⟨by omega, h4⟩
     · rw [inSeq_iff_of_mod_ne h]
-      simp only [lnzFuel, h, if_false]
+      simp only [lnzFuel, h, ite_false]
       constructor
       · intro h4; exact ⟨by omega, h4⟩
       · rintro ⟨-, h4⟩; exact h4
@@ -142,7 +142,7 @@ theorem count_five_mul (m : ℕ) : Nat.count InSeq (5 * m) = m + Nat.count InSeq
   | succ m ih =>
     have hsplit : 5 * (m + 1) = 5 * m + (4 + 1) := by ring
     rw [hsplit, Nat.count_add, count_block m 4 (by norm_num), ih, Nat.count_succ]
-    simp only [if_true]
+    simp only [ite_true]
     ring
 
 /-- With `F(N) = #{k ≤ N : k ∈ A277548}`: `F(5q + r) = q + F(q) + [r = 4]`
@@ -243,12 +243,12 @@ theorem a_eq_four_mul_iff (n : ℕ) (hn : 0 < n) :
     have hmem : InSeq (4 * n) := h ▸ Nat.nth_mem_of_infinite inSeq_infinite (n - 1)
     have hcount : Nat.count InSeq (4 * n) = n - 1 := by
       rw [← h]; exact Nat.count_nth_of_infinite inSeq_infinite (n - 1)
-    rw [Nat.count_succ, if_pos hmem, hcount] at key
+    rw [Nat.count_succ, ite_eq_left hmem, hcount] at key
     omega
   · intro h
     have hmem : InSeq (4 * n) :=
       inSeq_of_digits (4 * n) (by omega) ((sum_pen_eq_zero_iff _).1 h)
-    rw [Nat.count_succ, if_pos hmem, h] at key
+    rw [Nat.count_succ, ite_eq_left hmem, h] at key
     have hcount : Nat.count InSeq (4 * n) = n - 1 := by omega
     rw [← hcount]
     exact Nat.nth_count hmem

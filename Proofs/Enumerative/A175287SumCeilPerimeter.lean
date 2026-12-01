@@ -153,7 +153,7 @@ theorem sum_orbit (t : Fin 6 → ℕ) :
       rw [rot_rot_rot] at h'
       exact h'.symm
     rw [Finset.sum_congr rfl (g := fun _ => 1)
-      (fun u hu => by rw [if_neg ((rot_eq_self_iff_of_mem_orbit hu).not.mpr ht)])]
+      (fun u hu => by rw [ite_eq_right ((rot_eq_self_iff_of_mem_orbit hu).not.mpr ht)])]
     have hne : t ≠ rot t := fun h => ht h.symm
     simp [orbit, hne, h1.symm, h2.symm]
 

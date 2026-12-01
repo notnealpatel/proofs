@@ -55,7 +55,7 @@ theorem a_eq_of_witness (n w : ℕ) (hw : 0 < w ∧ 2 * n + 1 ∣ w ∧ IsOddCyc
   classical
   have hex : ∃ N, 0 < N ∧ 2 * n + 1 ∣ N ∧ IsOddCyclic N := ⟨w, hw⟩
   unfold a
-  rw [dif_pos hex, Nat.find_eq_iff]
+  rw [dite_eq_left hex, Nat.find_eq_iff]
   exact ⟨hw, hmin⟩
 
 example : a 0 = 1 := a_eq_of_witness 0 1 (by decide) (by decide)

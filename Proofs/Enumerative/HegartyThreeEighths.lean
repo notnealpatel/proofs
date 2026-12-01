@@ -485,13 +485,13 @@ theorem hegarty_three_eighths (n : ℕ) : 3 * (n + 1) ≤ 8 * a n := by
     else (Finset.range (T / 2)).image (fun k => 2 * k + 2)
   have hoff_card (T : ℕ) : (off T).card = T / 2 := by
     by_cases hev : Even v
-    · simp only [off, if_pos hev]
+    · simp only [off, ite_eq_left hev]
       rw [Finset.card_image_of_injective]
       · exact Finset.card_range _
       · intro x y hxy
         apply Nat.mul_left_cancel (n := 2) (by omega)
         exact Nat.add_right_cancel hxy
-    · simp only [off, if_neg hev]
+    · simp only [off, ite_eq_right hev]
       rw [Finset.card_image_of_injective]
       · exact Finset.card_range _
       · intro x y hxy
@@ -500,12 +500,12 @@ theorem hegarty_three_eighths (n : ℕ) : 3 * (n + 1) ≤ 8 * a n := by
   have hoff_spec {T w : ℕ} (hw : w ∈ off T) : 1 ≤ w ∧ w ≤ T ∧ w % 2 ≠ v % 2 := by
     by_cases hev : Even v
     · have hvmod : v % 2 = 0 := Nat.even_iff.mp hev
-      simp only [off, if_pos hev, Finset.mem_image] at hw
+      simp only [off, ite_eq_left hev, Finset.mem_image] at hw
       obtain ⟨k, hk, rfl⟩ := hw
       have hkT := Finset.mem_range.mp hk
       omega
     · have hvodd : v % 2 = 1 := Nat.not_even_iff.mp hev
-      simp only [off, if_neg hev, Finset.mem_image] at hw
+      simp only [off, ite_eq_right hev, Finset.mem_image] at hw
       obtain ⟨k, hk, rfl⟩ := hw
       have hkT := Finset.mem_range.mp hk
       omega
@@ -721,7 +721,7 @@ theorem hegarty_three_eighths (n : ℕ) : 3 * (n + 1) ≤ 8 * a n := by
             exact Nat.le_of_not_gt (Finset.mem_filter.mp hw).2) (by
             intro w hw
             simpa only [hvrem] using hZparity w (Finset.mem_filter.mp hw).1)
-        simpa only [if_pos hev] using hc
+        simpa only [ite_eq_left hev] using hc
       · have hvrem : v % 2 = 1 := Nat.not_even_iff.mp hev
         have hc := card_pos_odd_le (Z.filter (fun w => ¬ 7 * v / 3 < w))
           (7 * v / 3) (by
@@ -729,14 +729,14 @@ theorem hegarty_three_eighths (n : ℕ) : 3 * (n + 1) ≤ 8 * a n := by
             exact Nat.le_of_not_gt (Finset.mem_filter.mp hw).2) (by
             intro w hw
             simpa only [hvrem] using hZparity w (Finset.mem_filter.mp hw).1)
-        simpa only [if_neg hev] using hc
+        simpa only [ite_eq_right hev] using hc
     have hparts := Finset.card_filter_add_card_filter_not
       (s := Z) (fun w => 7 * v / 3 < w)
     rw [← hPhiCard, hZcard] at hparts
     by_cases hev : Even v
-    · simp only [if_pos hev] at hsmall
+    · simp only [ite_eq_left hev] at hsmall
       omega
-    · simp only [if_neg hev] at hsmall
+    · simp only [ite_eq_right hev] at hsmall
       have hvrem : v % 2 = 1 := Nat.not_even_iff.mp hev
       have harith : v + 2 * ((7 * v / 3 + 1) / 2) < 2 * (K - v + 1) := by
         dsimp [K]

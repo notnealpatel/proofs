@@ -72,18 +72,18 @@ theorem gcdMatrix_eq (n : ℕ) :
   · by_cases ha : k.val + 1 ∣ i.val + 1 <;> by_cases hb : k.val + 1 ∣ j.val + 1 <;>
       simp [Nat.dvd_gcd_iff, ha, hb]
   · intro b _ hb
-    rw [if_neg hb]
+    rw [ite_eq_right hb]
     ring
   · simp
 
 /-- `A` is unitriangular, so `det A = 1`. -/
 theorem det_divMatrix (n : ℕ) : (divMatrix n).det = 1 := by
-  rw [det_of_lowerTriangular]
+  rw [det_of_isLowerTriangular]
   · simp [divMatrix]
   · intro i j hij
     have hij' : i < j := hij
     simp only [divMatrix, of_apply]
-    rw [if_neg]
+    rw [ite_eq_right]
     intro hd
     have := Nat.le_of_dvd (Nat.succ_pos _) hd
     have : i.val < j.val := hij'

@@ -116,7 +116,7 @@ theorem secantEGF_mul_cos : secantEGF * PowerSeries.cos ℚ = 1 := by
   rcases Nat.even_or_odd m with ⟨N, rfl⟩ | ⟨N, rfl⟩
   · rcases N with _ | n
     · simp [secant, secantTable]
-    · rw [if_neg (by omega), show (n + 1 + (n + 1)).succ = 2 * (n + 1) + 1 by omega,
+    · rw [ite_eq_right (by omega), show (n + 1 + (n + 1)).succ = 2 * (n + 1) + 1 by omega,
         sum_range_two_mul_add_one]
       have hodd : ∑ j ∈ Finset.range (n + 1),
           (if Even (2 * j + 1) then (secant ((2 * j + 1) / 2) : ℚ) / (2 * j + 1).factorial
@@ -144,11 +144,11 @@ theorem secantEGF_mul_cos : secantEGF * PowerSeries.cos ℚ = 1 := by
         rw [h1]
         push_cast
         rw [Nat.cast_choose ℚ (by omega : 2 * j ≤ 2 * n + 2), h2]
-        simp only [even_two_mul, if_true, Nat.mul_div_cancel_left _ two_pos, hsign]
+        simp only [even_two_mul, ite_true, Nat.mul_div_cancel_left _ two_pos, hsign]
         field_simp
       rw [Finset.sum_congr rfl hterm, ← Finset.sum_div, ← Int.cast_sum, secant_cos_sum]
       simp
-  · rw [if_neg (by omega)]
+  · rw [ite_eq_right (by omega)]
     refine Finset.sum_eq_zero fun k hk => ?_
     have hk' : k ≤ 2 * N + 1 := by simpa [Nat.lt_succ_iff] using hk
     rcases Nat.even_or_odd k with hke | hko

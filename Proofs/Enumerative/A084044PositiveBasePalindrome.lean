@@ -82,7 +82,7 @@ theorem a_eleven : a 11 = 11 := by
   have hw : IsWitness 11 11 :=
     ⟨by norm_num, dvd_rfl, by norm_num [IsPalindromic, decimalString], List.infix_refl _⟩
   have hex : ∃ P, IsWitness 11 P := ⟨11, hw⟩
-  rw [a, dif_pos hex, Nat.find_eq_iff]
+  rw [a, dite_eq_left hex, Nat.find_eq_iff]
   refine ⟨hw, fun P hP hwP => ?_⟩
   exact absurd (Nat.le_of_dvd hwP.1 hwP.2.1) (by omega)
 
@@ -279,9 +279,9 @@ theorem a_eq_zero_iff (n : ℕ) : a n = 0 ↔ 10 ∣ n := by
   constructor
   · intro ha
     by_contra hne
-    exact ha (by rw [a, dif_neg hne])
+    exact ha (by rw [a, dite_eq_right hne])
   · intro hex ha
-    rw [a, dif_pos hex] at ha
+    rw [a, dite_eq_left hex] at ha
     exact (Nat.find_spec hex).1.ne' ha
 
 end Candidates.A084044PositiveBasePalindrome

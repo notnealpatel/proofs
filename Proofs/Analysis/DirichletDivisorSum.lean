@@ -167,7 +167,7 @@ theorem harmonic_sub_log_sub_gamma_bounds (s : ℕ) (hs : 1 ≤ s) :
   have hspos : (0 : ℝ) < s := by exact_mod_cast Nat.pos_of_ne_zero hs0
   have hup := eulerMascheroniConstant_lt_eulerMascheroniSeq' s
   have hlo := eulerMascheroniSeq_lt_eulerMascheroniConstant s
-  simp only [eulerMascheroniSeq', hs0, if_false] at hup
+  simp only [eulerMascheroniSeq', hs0, ite_false] at hup
   simp only [eulerMascheroniSeq] at hlo
   refine ⟨by linarith, ?_⟩
   have hlog : log ((s : ℝ) + 1) - log s ≤ 1 / s := by

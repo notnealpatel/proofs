@@ -61,7 +61,7 @@ private lemma local_eventual_period_iff {p e T : ℕ} (hp : p.Prime) (he : 1 ≤
   by_cases htwo : p = 2
   · subst p
     simpa [localPeriod] using fubini_two_adic_eventual_period_iff e T
-  · simpa only [localPeriod, if_neg htwo] using
+  · simpa only [localPeriod, ite_eq_right htwo] using
       fubini_prime_power_eventual_period_iff hp htwo he
 
 private lemma finite_common_onset (s : Finset ℕ) (R : ℕ → ℕ → Prop)

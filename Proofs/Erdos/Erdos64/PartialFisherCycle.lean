@@ -193,10 +193,10 @@ theorem exists_exact_cycle_avoiding_pole {V : Type*} [Fintype V]
       (q K z M (some ⟨(c (i+1),c ((i+1)-1)), havoid (i+1),
         by simpa using (hcycle i).symm⟩))
     by_cases h : M.Adj (c i) (c (i + 1))
-    · simpa only [t, if_pos h, add_sub_cancel_right] using
+    · simpa only [t, ite_eq_left h, add_sub_cancel_right] using
         contracted_tail_boundary K M z (c i) (c (i + 1)) (s i)
           (havoid i) (havoid (i + 1)) (hcycle i) (hs i).1 (hs i).2.2 h
-    · simpa only [t, if_neg h, add_sub_cancel_right] using
+    · simpa only [t, ite_eq_right h, add_sub_cancel_right] using
         noncontracted_connector_edge K z M (c i) (c (i + 1))
           (havoid i) (havoid (i + 1)) (hcycle i) h
   have hne : ∀ i, blocks i ≠ [] := by intro i; simp [blocks]
@@ -305,10 +305,10 @@ theorem exists_exact_cycle_meeting_pole {V : Type*} [Fintype V]
   let b := fun i => if hi : c i = z then pole else q K z M (some (pout i hi))
   have ha : ∀ i (hi : c i ≠ z), a i = q K z M (some (pin i hi)) := by
     intro i hi
-    simp only [a, dif_neg hi]
+    simp only [a, dite_eq_right hi]
   have hb : ∀ i (hi : c i ≠ z), b i = q K z M (some (pout i hi)) := by
     intro i hi
-    simp only [b, dif_neg hi]
+    simp only [b, dite_eq_right hi]
   have hapole : ∀ i, c i = z → a i = pole := by intro i hi; simp [a, hi]
   have hbpole : ∀ i, c i = z → b i = pole := by intro i hi; simp [b, hi]
   have hab : ∀ i, c i ≠ z → a i ≠ b i := by
@@ -346,15 +346,15 @@ theorem exists_exact_cycle_meeting_pole {V : Type*} [Fintype V]
     intro i l x hx hy
     by_cases hi : c i = z <;> by_cases hl : c l = z
     · exact ((hpole_iff i).mp hi).trans ((hpole_iff l).mp hl).symm
-    · simp only [base, if_pos hi, List.mem_singleton] at hx
+    · simp only [base, ite_eq_left hi, List.mem_singleton] at hx
       subst x
-      simp only [base, if_neg hl, List.mem_cons, List.not_mem_nil, or_false] at hy
+      simp only [base, ite_eq_right hl, List.mem_cons, List.not_mem_nil, or_false] at hy
       exact False.elim (hy.elim (hnotpole l hl).1 (hnotpole l hl).2)
-    · simp only [base, if_pos hl, List.mem_singleton] at hy
+    · simp only [base, ite_eq_left hl, List.mem_singleton] at hy
       subst x
-      simp only [base, if_neg hi, List.mem_cons, List.not_mem_nil, or_false] at hx
+      simp only [base, ite_eq_right hi, List.mem_cons, List.not_mem_nil, or_false] at hx
       exact False.elim (hx.elim (hnotpole i hi).1 (hnotpole i hi).2)
-    · simp only [base, if_neg hi, if_neg hl] at hx hy
+    · simp only [base, ite_eq_right hi, ite_eq_right hl] at hx hy
       exact hroots i l hi hl x hx hy
   have hbaseNodup : ∀ i, (base i).Nodup := by
     intro i
@@ -364,9 +364,9 @@ theorem exists_exact_cycle_meeting_pole {V : Type*} [Fintype V]
   have hfresh : ∀ i, extra ∉ base i := by
     intro i he
     by_cases hi : c i = z
-    · simp only [base, if_pos hi, List.mem_singleton] at he
+    · simp only [base, ite_eq_left hi, List.mem_singleton] at he
       exact q_none_ne_some K z M spare he.symm
-    · simp only [base, if_neg hi, List.mem_cons, List.not_mem_nil, or_false] at he
+    · simp only [base, ite_eq_right hi, List.mem_cons, List.not_mem_nil, or_false] at he
       rcases he with he | he
       · apply incoming_ne_spare K M z c hc hcycle i j hi hj (s j)
           (hs j hj).1 (hs j hj).2.1 (hs j hj).2.2
@@ -376,7 +376,7 @@ theorem exists_exact_cycle_meeting_pole {V : Type*} [Fintype V]
         · have hports := Option.some.inj hport
           have hji : j = i := hc (congrArg (fun p : OrdinaryPort K z => p.val.1) hports)
           have hseconds : s j = t i := congrArg (fun p : OrdinaryPort K z => p.val.2) hports
-          exact (hs j hj).2.2 (by simpa only [← hji, t, if_neg hjM] using hseconds)
+          exact (hs j hj).2.2 (by simpa only [← hji, t, ite_eq_right hjM] using hseconds)
         · have hM : M.Adj (pout i hi).val.1 (pout i hi).val.2 := by
             simpa only [← hrev.1, ← hrev.2.1] using hrev.2.2.symm
           exact htM i hi hM
@@ -392,12 +392,12 @@ theorem exists_exact_cycle_meeting_pole {V : Type*} [Fintype V]
     intro i x hx
     by_cases hij : i = j
     · subst i
-      simp only [blocks, if_pos rfl, List.mem_cons, List.not_mem_nil, or_false] at hx
+      simp only [blocks, ite_eq_left rfl, List.mem_cons, List.not_mem_nil, or_false] at hx
       rcases hx with hx | hx | hx
       · exact Or.inl (by simp [base, hj, hx])
       · exact Or.inr ⟨rfl, hx⟩
       · exact Or.inl (by simp [base, hj, hx])
-    · exact Or.inl (by simpa only [blocks, if_neg hij] using hx)
+    · exact Or.inl (by simpa only [blocks, ite_eq_right hij] using hx)
   have hnodup : (List.ofFn blocks).flatten.Nodup := by
     apply List.nodup_flatten.mpr
     constructor
@@ -406,7 +406,7 @@ theorem exists_exact_cycle_meeting_pole {V : Type*} [Fintype V]
       by_cases hij : i = j
       · subst i
         simp [blocks, hax, hxb, hab j hj]
-      · simpa only [blocks, if_neg hij] using hbaseNodup i
+      · simpa only [blocks, ite_eq_right hij] using hbaseNodup i
     · apply List.pairwise_ofFn.mpr
       intro i l hil
       apply List.disjoint_left.mpr
@@ -431,7 +431,7 @@ theorem exists_exact_cycle_meeting_pole {V : Type*} [Fintype V]
         apply quotienttriangleedge K z M (c j) spare (pout j hj) rfl rfl
         intro he
         have hseconds : s j = t j := congrArg (fun p : OrdinaryPort K z => p.val.2) he
-        exact (hs j hj).2.2 (by simpa only [t, if_neg hjM] using hseconds)
+        exact (hs j hj).2.2 (by simpa only [t, ite_eq_right hjM] using hseconds)
       simpa [blocks] using (show (G K z M).Adj (a j) extra ∧
         (G K z M).Adj extra (b j) from ⟨hin, hout⟩)
     · by_cases hi : c i = z
@@ -457,16 +457,16 @@ theorem exists_exact_cycle_meeting_pole {V : Type*} [Fintype V]
           exact hpole (c i) (by simpa only [hn] using he.symm)
         have ht : t i = z := by
           dsimp only [t]
-          rw [if_neg hnotM, hn]
+          rw [ite_eq_right hnotM, hn]
         rw [hb i hi, hapole (i + 1) hn]
         simpa only [pole, pout, ht] using
           (pole_spoke K z M (c i) (by simpa only [hn] using (hcycle i).symm)).symm
       · rw [hb i hi, ha (i + 1) hn]
         by_cases h : M.Adj (c i) (c (i + 1))
-        · simpa only [pout, pin, t, if_pos h, add_sub_cancel_right] using
+        · simpa only [pout, pin, t, ite_eq_left h, add_sub_cancel_right] using
             contracted_tail_boundary K M z (c i) (c (i + 1)) (s i)
               hi hn (hcycle i) (hs i hi).1 (hs i hi).2.2 h
-        · simpa only [pout, pin, t, if_neg h, add_sub_cancel_right] using
+        · simpa only [pout, pin, t, ite_eq_right h, add_sub_cancel_right] using
             noncontracted_connector_edge K z M (c i) (c (i + 1)) hi hn (hcycle i) h
   have hhead : ∀ i, (blocks i).head? = some (a i) := by
     intro i

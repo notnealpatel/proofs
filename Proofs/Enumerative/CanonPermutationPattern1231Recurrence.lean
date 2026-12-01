@@ -188,7 +188,7 @@ theorem prepend_mem {k m : ℕ} {w : List (Fin m)} (hw : w ∈ latticeWords1231 
       | zero =>
         simp only [List.count_append, count_map_succ_succ, count_map_succ_zero,
           List.count_replicate_self, List.count_replicate, beq_iff_eq,
-          (Fin.succ_ne_zero j).symm, if_false, zero_add, add_zero]
+          (Fin.succ_ne_zero j).symm, ite_false, zero_add, add_zero]
         rcases le_or_gt t k with htk | htk
         · simp [Nat.sub_eq_zero_of_le htk]
         · have hle : (w.take (t - k)).count j ≤ w.count j := (List.take_sublist _ _).count_le j
@@ -196,7 +196,7 @@ theorem prepend_mem {k m : ℕ} {w : List (Fin m)} (hw : w ∈ latticeWords1231 
           omega
       | succ i =>
         simp only [List.count_append, count_map_succ_succ, List.count_replicate, beq_iff_eq,
-          (Fin.succ_ne_zero j).symm, (Fin.succ_ne_zero i).symm, if_false, zero_add]
+          (Fin.succ_ne_zero j).symm, (Fin.succ_ne_zero i).symm, ite_false, zero_add]
         exact hlat (t - k) i j (by simpa using hij)
   · intro hc
     rcases contains_append hc (by
@@ -494,7 +494,7 @@ theorem lattice_prefix_contra {m : ℕ} {w : List (Fin m)} (hl : IsLattice w)
     rfl
   have hic' : i ≠ c := fun h' => by rw [h'] at hic; omega
   rw [htake, List.count_append, List.count_append, List.count_eq_zero.mpr hi,
-    List.count_singleton_self, List.count_singleton, if_neg (by simpa using hic'.symm)] at h
+    List.count_singleton_self, List.count_singleton, ite_eq_right (by simpa using hic'.symm)] at h
   omega
 
 /-- If `x y` is a subsequence of `A ++ B` and `y ∉ B`, then `x y` is a subsequence of `A`. -/

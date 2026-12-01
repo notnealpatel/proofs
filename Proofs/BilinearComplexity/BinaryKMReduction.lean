@@ -738,14 +738,14 @@ private theorem residual_support_three {n : Nat}
     simp [Finset.disjoint_singleton_left, bridgeAtom_ne_sourceTerm,
       bridgeAtom_ne_targetTerm]
   rcases hxb with rfl | rfl
-  · simp only [residualPivot, dif_pos rfl, zero_add, d.b_ne_zero i, ↓reduceDIte]
+  · simp only [residualPivot, dite_eq_left rfl, zero_add, d.b_ne_zero i, ↓reduceDIte]
     change (∅ : State B C A) ∆ {bridgeAtom d i} ∆ {d.sourceTerm i, d.targetTerm i} = _
     have hz : (∅ : State B C A) ∆ {bridgeAtom d i} = {bridgeAtom d i} := bot_symmDiff _
     rw [hz, Finset.symmDiff_eq_union hdisjoint]
     ext z
     simp only [threeSupport, Finset.mem_union, Finset.mem_insert, Finset.mem_singleton]
   · simp only [residualPivot, d.b_ne_zero i, ↓reduceDIte,
-      BinaryCircuit.add_self_eq_zero, dif_pos rfl]
+      BinaryCircuit.add_self_eq_zero, dite_eq_left rfl]
     change ({bridgeAtom d i} : State B C A) ∆ ∅ ∆ {d.sourceTerm i, d.targetTerm i} = _
     have hz : ({bridgeAtom d i} : State B C A) ∆ ∅ = {bridgeAtom d i} := symmDiff_bot _
     rw [hz, Finset.symmDiff_eq_union hdisjoint]

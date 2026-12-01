@@ -187,11 +187,11 @@ theorem exists_int_f_eq_sub_special (m : ℕ) : ∃ z : ℤ, f m = z - special m
       have hiff := mem_vscPrimes_two_mul_add_one_iff hkm
       rw [Finset.sum_ite_eq']
       by_cases h : k = m ∧ (2 * m + 1).Prime
-      · rw [if_pos (hiff.mpr h), if_pos h, h.1]
-      · rw [if_neg (mt hiff.mp h), if_neg h]
+      · rw [ite_eq_left (hiff.mpr h), ite_eq_left h, h.1]
+      · rw [ite_eq_right (mt hiff.mp h), ite_eq_right h]
     rw [Finset.sum_congr rfl hinner, special]
     by_cases hq : (2 * m + 1).Prime
-    · simp only [hq, and_true, if_true]
+    · simp only [hq, and_true, ite_true]
       rw [Finset.sum_ite_eq']
       simp [hg, hL]
     · simp [hq]

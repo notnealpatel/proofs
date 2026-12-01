@@ -86,7 +86,7 @@ private lemma square_projector_term {p n : ℕ} (hp : p.Prime) (hodd : p ≠ 2)
     simp
   by_cases hr1 : r = 1
   · subst r
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     let x : ZMod (p ^ 2) := (p : ZMod (p ^ 2)) * k
     have hx : x ^ 2 = 0 := by dsimp [x]; rw [mul_pow, hpz, zero_mul]
     have ha : ((p * k + 1 : ℕ) : ZMod (p ^ 2)) = 1 + x := by dsimp [x]; push_cast; ring
@@ -108,7 +108,7 @@ private lemma square_projector_term {p n : ℕ} (hp : p.Prime) (hodd : p ≠ 2)
       one_add_pow_sq_zero x hx (p - 1), add_sub_cancel_left,
       hqx, add_sub_cancel_left, hxq]
     ring
-  · rw [if_neg hr1]
+  · rw [ite_eq_right hr1]
     have hred : π (((p * k + r : ℕ) : ZMod (p ^ 2))) = (r : ZMod p) := by
       simp [π, Nat.cast_add, Nat.cast_mul]
     have hrz : (r : ZMod p) ≠ 0 := by

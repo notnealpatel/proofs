@@ -140,15 +140,15 @@ theorem weight_symm {n i j : ℕ} (hi : i < n) (hj : j < n) (k : ℕ) :
     weight n i j k = weight n j i k := by
   unfold weight
   by_cases hki : k ≤ i <;> by_cases hkj : k ≤ j
-  · rw [if_pos hkj, if_pos hki]
+  · rw [ite_eq_left hkj, ite_eq_left hki]
     have hNi : 0 < (n - 1).choose i := Nat.choose_pos (by omega)
     have hNj : 0 < (n - 1).choose j := Nat.choose_pos (by omega)
     have hc := weight_cross (n - 1) i j k hki hkj
     rw [div_eq_div_iff (by positivity) (by positivity)]
     exact_mod_cast hc
-  · rw [if_neg hkj, if_pos hki, Nat.choose_eq_zero_of_lt (show j < k by omega)]; simp
-  · rw [if_pos hkj, if_neg hki, Nat.choose_eq_zero_of_lt (show i < k by omega)]; simp
-  · rw [if_neg hkj, if_neg hki]
+  · rw [ite_eq_right hkj, ite_eq_left hki, Nat.choose_eq_zero_of_lt (show j < k by omega)]; simp
+  · rw [ite_eq_left hkj, ite_eq_right hki, Nat.choose_eq_zero_of_lt (show i < k by omega)]; simp
+  · rw [ite_eq_right hkj, ite_eq_right hki]
 
 /-- Lemma 1 (iv): `∑_k a_k(i,j) = 1` (Vandermonde). -/
 theorem sum_weight_k {n i j : ℕ} (hi : i < n) (hj : j < n) :

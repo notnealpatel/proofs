@@ -73,13 +73,13 @@ theorem M3HyperplaneRankLE.exists_fittingPencil_factorization
         if il.2 = jl.2 then A.1 il.1 jl.1 else 0 := by
     rw [Matrix.mul_apply]
     by_cases hcolumn : il.2 = jl.2
-    · rw [if_pos hcolumn]
+    · rw [ite_eq_left hcolumn]
       rw [Finset.sum_eq_single jl.1]
       · simp [squareMatrixUnit, hcolumn]
       · intro q _ hq
         simp [squareMatrixUnit, hq]
       · simp
-    · rw [if_neg hcolumn]
+    · rw [ite_eq_right hcolumn]
       apply Finset.sum_eq_zero
       intro q _
       simp [squareMatrixUnit, hcolumn]
@@ -111,9 +111,9 @@ theorem m3_repeatedBlock_det {k : Type*} [CommRing k]
     change (if il.2 = jl.2 then A il.1 jl.1 else 0) =
       A il.1 jl.1 * (1 : Matrix (Fin 3) (Fin 3) k) il.2 jl.2
     by_cases hblock : il.2 = jl.2
-    · rw [if_pos hblock, hblock]
+    · rw [ite_eq_left hblock, hblock]
       simp
-    · rw [if_neg hblock]
+    · rw [ite_eq_right hblock]
       simp [hblock]
   rw [hkronecker]
   change

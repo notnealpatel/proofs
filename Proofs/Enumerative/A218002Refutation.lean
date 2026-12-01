@@ -55,8 +55,8 @@ theorem primeSeries_eq : primeSeries = X ^ 2 * tailSeries := by
   rw [coeff_X_pow_mul']
   unfold primeSeries tailSeries
   by_cases h : 2 ≤ n
-  · rw [if_pos h, coeff_mk, coeff_mk, Nat.sub_add_cancel h]
-  · rw [if_neg h, coeff_mk]
+  · rw [ite_eq_left h, coeff_mk, coeff_mk, Nat.sub_add_cancel h]
+  · rw [ite_eq_right h, coeff_mk]
     have hn : n < 2 := by omega
     interval_cases n <;> norm_num
 
@@ -68,13 +68,13 @@ theorem constantCoeff_primeSeries : constantCoeff primeSeries = 0 := by
 /-- `primeSeries ^ d` has no coefficient below degree `2 d`. -/
 theorem coeff_primeSeries_pow_of_lt {n d : ℕ} (h : n < 2 * d) :
     coeff n (primeSeries ^ d) = 0 := by
-  rw [primeSeries_eq, mul_pow, ← pow_mul, coeff_X_pow_mul', if_neg (by omega)]
+  rw [primeSeries_eq, mul_pow, ← pow_mul, coeff_X_pow_mul', ite_eq_right (by omega)]
 
 /-- From degree `2 d` on, the coefficients of `primeSeries ^ d` are those of
 `tailSeries ^ d`, shifted by `2 d`. -/
 theorem coeff_primeSeries_pow {n d : ℕ} (h : 2 * d ≤ n) :
     coeff n (primeSeries ^ d) = coeff (n - 2 * d) (tailSeries ^ d) := by
-  rw [primeSeries_eq, mul_pow, ← pow_mul, coeff_X_pow_mul', if_pos h]
+  rw [primeSeries_eq, mul_pow, ← pow_mul, coeff_X_pow_mul', ite_eq_left h]
 
 /-- The `n`-th coefficient of the e.g.f. is the finite sum
 `∑_{d ≤ n} [x^n] primeSeries^d / d!`. -/

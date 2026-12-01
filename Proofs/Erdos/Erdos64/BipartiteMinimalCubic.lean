@@ -37,7 +37,7 @@ private theorem deletion_degree {V : Type u} [Fintype V]
     simp [and_comm]
   rw [hcard, Finset.card_erase_eq_ite]
   by_cases h : G.Adj x.val d
-  · simp only [mem_neighborFinset, h, if_true, card_neighborFinset_eq_degree]
+  · simp only [mem_neighborFinset, h, ite_true, card_neighborFinset_eq_degree]
     omega
   · simp [h]
 
@@ -80,9 +80,9 @@ theorem degree_eq_three {V : Type u} [Fintype V]
         convert deletion_degree G w x (hCE.degree_ge_three x.val) using 1
       have hxmin := hCE.degree_ge_three x.val
       by_cases h : G.Adj x.val w
-      · simp only [if_pos h] at hxdegree
+      · simp only [ite_eq_left h] at hxdegree
         exact ⟨h, by omega⟩
-      · simp only [if_neg h, Nat.add_zero] at hxdegree
+      · simp only [ite_eq_right h, Nat.add_zero] at hxdegree
         omega
     have hlow : L.card ≤ 2 := by
       have hinj : L.card ≤ ((G.neighborFinset w).erase v).card := by
@@ -108,7 +108,7 @@ theorem degree_eq_three {V : Type u} [Fintype V]
       have hv' : 4 ≤ G.degree x.val := by
         convert hv using 1
       have hxw : G.Adj x.val w := hwv.symm
-      simp only [if_pos hxw] at hxdegree
+      simp only [ite_eq_left hxw] at hxdegree
       omega
     exact deletion_excluded G hCE hminimal c hc w hlow ⟨x, hxhigh⟩
   intro v
@@ -127,9 +127,9 @@ theorem degree_eq_three {V : Type u} [Fintype V]
         by_contra hnot
         have hxthree : G.degree x.val = 3 := by omega
         exact hnoMixed x.val v hxthree h hvhigh
-      simp only [if_pos h] at hxdegree
+      simp only [ite_eq_left h] at hxdegree
       omega
-    · simp only [if_neg h, Nat.add_zero] at hxdegree
+    · simp only [ite_eq_right h, Nat.add_zero] at hxdegree
       omega
   have hlow : (Finset.univ.filter (fun x : ↥(s : Set V) => B.degree x ≤ 2)).card ≤ 2 := by
     have hempty : Finset.univ.filter (fun x : ↥(s : Set V) => B.degree x ≤ 2) = ∅ := by

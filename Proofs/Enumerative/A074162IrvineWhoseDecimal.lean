@@ -71,7 +71,7 @@ theorem a_eq_of_admissible {n v : ℕ} (hn : n ≠ 1) (hv : Admissible n v)
     (hmin : ∀ m < v, ¬ Admissible n m) : a n = v := by
   classical
   have hex : ∃ m, Admissible n m := ⟨v, hv⟩
-  simp only [a, hn, if_false, dif_pos hex]
+  simp only [a, hn, ite_false, dite_eq_left hex]
   exact (Nat.find_eq_iff hex).2 ⟨hv, hmin⟩
 
 /-- If `n ≠ 1` has no admissible multiple, then `a n = 0`. -/
@@ -79,7 +79,7 @@ theorem a_eq_zero_of_forall_not_admissible {n : ℕ} (hn : n ≠ 1)
     (h : ∀ m, ¬ Admissible n m) : a n = 0 := by
   classical
   have hex : ¬ ∃ m, Admissible n m := fun ⟨m, hm⟩ => h m hm
-  simp only [a, hn, if_false, dif_neg hex]
+  simp only [a, hn, ite_false, dite_eq_right hex]
 
 /-! ## Ground truth against the DATA line -/
 

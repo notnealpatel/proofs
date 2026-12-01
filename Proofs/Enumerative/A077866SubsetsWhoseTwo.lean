@@ -343,7 +343,7 @@ theorem mk_succ_mul_one_sub_X_sq :
   rcases n with _ | _ | n
   · simp
   · norm_num
-  · rw [if_pos (by omega), if_pos (by omega), coeff_mk, coeff_one, if_neg (by omega),
+  · rw [ite_eq_left (by omega), ite_eq_left (by omega), coeff_mk, coeff_one, ite_eq_right (by omega),
       show n + 2 - 1 = n + 1 by omega, show n + 2 - 2 = n by omega]
     simp only [coeff_mk]
     push_cast
@@ -361,7 +361,7 @@ theorem mk_a_mul_one_sub_two_X_sq :
   rcases n with _ | _ | n
   · simp [a]
   · norm_num [a]
-  · rw [if_pos (by omega), show n + 2 - 2 = n by omega, a]
+  · rw [ite_eq_left (by omega), show n + 2 - 2 = n by omega, a]
     simp only [coeff_mk]
     push_cast
     ring

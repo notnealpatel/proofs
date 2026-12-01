@@ -119,7 +119,7 @@ theorem lcd₂_eq {k m : ℕ} (hm : m ≠ 0) (hk : Nat.gcd k m ≠ 1) :
     exact ⟨Nat.minFac_dvd g, hp.one_lt⟩
   have hne : ((commonDivisors k m).filter (1 < ·)).Nonempty := ⟨_, hmem⟩
   unfold lcd₂
-  simp only [dif_pos hne]
+  simp only [dite_eq_left hne]
   apply le_antisymm
   · exact Finset.min'_le _ _ hmem
   · apply Finset.le_min'

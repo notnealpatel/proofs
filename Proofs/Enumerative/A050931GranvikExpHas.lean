@@ -161,7 +161,7 @@ theorem zero_lt_ω_im : 0 < ω.im := by
 /-- The principal value `(-1)^(2k/3)` equals `ω^k`. -/
 theorem neg_one_cpow_eq_ω_pow (k : ℕ) : (-1 : ℂ) ^ (2 * (k : ℂ) / 3) = ω ^ k := by
   rw [Complex.cpow_def_of_ne_zero (by norm_num), Complex.log_neg_one, ω,
-    ← Complex.exp_nat_mul]
+    ← Complex.exp_natCast_mul]
   congr 1
   ring
 

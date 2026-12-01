@@ -145,10 +145,10 @@ theorem conv_eq_sum_range (a b : ℕ → ℝ) (m N : ℕ) (hN : m < N) :
   rw [← Finset.sum_subset (Finset.range_subset_range.mpr (show m + 1 ≤ N by omega))]
   · refine Finset.sum_congr rfl fun k hk => ?_
     rw [Finset.mem_range] at hk
-    rw [revCol, if_pos (by omega)]
+    rw [revCol, ite_eq_left (by omega)]
   · intro k _ hk
     rw [Finset.mem_range] at hk
-    rw [revCol, if_neg (by omega), mul_zero]
+    rw [revCol, ite_eq_right (by omega), mul_zero]
 
 /-- Convolving the shifted sequence raises the index by one. -/
 theorem conv_shift_succ (a b : ℕ → ℝ) (m : ℕ) : conv (shift a) b (m + 1) = conv a b m := by
@@ -198,11 +198,11 @@ theorem logConcave_conv {a b : ℕ → ℝ} (ha0 : ∀ n, 0 ≤ a n) (hb0 : ∀ 
     intro k l hkl
     simp only [D, revCol]
     by_cases hl : l ≤ n + 1
-    · rw [if_pos (by omega), if_pos (by omega), if_pos (by omega), if_pos hl, sub_nonneg]
+    · rw [ite_eq_left (by omega), ite_eq_left (by omega), ite_eq_left (by omega), ite_eq_left hl, sub_nonneg]
       have := pf2 hb0 hb hbz (n + 1 - l) (n + 1 - k) (n + 2 - l) (n + 2 - k) (by omega)
         (by omega) (by omega) (by omega) (by omega)
       linarith [mul_comm (b (n + 2 - k)) (b (n + 1 - l))]
-    · rw [if_neg hl, mul_zero, sub_zero]
+    · rw [ite_eq_right hl, mul_zero, sub_zero]
       split_ifs <;> first
         | exact mul_nonneg (hb0 _) (hb0 _)
         | simp

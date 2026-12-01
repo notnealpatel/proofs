@@ -122,16 +122,16 @@ theorem fin_sum_sq_eq_antidiagonal {R : Type*} [CommRing R] (f : ℕ → R) (hf 
     dsimp only [h]
     rw [Fin.sum_univ_eq_sum_range (fun k => if j + k = N then f j * f k else 0)]
     rcases Nat.eq_zero_or_pos j with rfl | hpos
-    · rw [hf, if_pos (Nat.zero_le N)]
+    · rw [hf, ite_eq_left (Nat.zero_le N)]
       simp only [zero_mul, ite_self, Finset.sum_const_zero]
     · by_cases hjN : j ≤ N
-      · rw [if_pos hjN, Finset.sum_eq_single_of_mem (N - j) (by rw [mem_range]; omega)]
-        · rw [if_pos (by omega)]
+      · rw [ite_eq_left hjN, Finset.sum_eq_single_of_mem (N - j) (by rw [mem_range]; omega)]
+        · rw [ite_eq_left (by omega)]
         · intro k _ hne
-          rw [if_neg (by omega)]
-      · rw [if_neg hjN]
+          rw [ite_eq_right (by omega)]
+      · rw [ite_eq_right hjN]
         refine Finset.sum_eq_zero fun k _ => ?_
-        rw [if_neg (by omega)]
+        rw [ite_eq_right (by omega)]
   have hlast : h (m + 1) = 0 := by
     dsimp only [h]
     split_ifs with hle
@@ -147,12 +147,12 @@ theorem fin_sum_sq_eq_antidiagonal {R : Type*} [CommRing R] (f : ℕ → R) (hf 
     intro j hj hjN
     rw [mem_range] at hj hjN
     dsimp only [h]
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
   rw [← hsub]
   refine Finset.sum_congr rfl fun j hj => ?_
   rw [mem_range] at hj
   dsimp only [h]
-  rw [if_pos (by omega)]
+  rw [ite_eq_left (by omega)]
 
 /-- The triple sum in the definition of `c` is the coefficient of the cube. -/
 theorem fin_sum_cube_eq_antidiagonal {R : Type*} [CommRing R] (f : ℕ → R) (hf : f 0 = 0)
@@ -175,8 +175,8 @@ theorem fin_sum_cube_eq_antidiagonal {R : Type*} [CommRing R] (f : ℕ → R) (h
     rcases Nat.eq_zero_or_pos i with rfl | hpos
     · simp only [hf, zero_mul, ite_self]
     · by_cases hjk : j.1 + k.1 = m + 1 - i
-      · rw [if_pos (by omega), if_pos hjk, mul_assoc]
-      · rw [if_neg (by omega), if_neg hjk, mul_zero]
+      · rw [ite_eq_left (by omega), ite_eq_left hjk, mul_assoc]
+      · rw [ite_eq_right (by omega), ite_eq_right hjk, mul_zero]
   rw [Finset.sum_congr rfl fun i _ => hpt i, Fin.sum_univ_eq_sum_range
     (fun i => f i * T (m + 1 - i)), Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk,
     Finset.sum_range_succ _ (m + 1)]
@@ -235,7 +235,7 @@ theorem equation_iff_recursion {R : Type*} [CommRing R] (f : ℕ → R) (hf : f 
   · intro hrec
     ext n
     rcases n with _ | n
-    · rw [coeff_zero_lhs f hf, coeff_X_pow, if_neg (by norm_num)]
+    · rw [coeff_zero_lhs f hf, coeff_X_pow, ite_eq_right (by norm_num)]
     · rw [coeff_succ_lhs, coeff_X_pow, ← fin_sum_sq_eq_antidiagonal f hf n (n + 1) le_rfl,
         ← fin_sum_cube_eq_antidiagonal f hf n, hrec n]
       ring
@@ -389,7 +389,7 @@ theorem c_cast_zmod_two (n : ℕ) :
   induction n using Nat.strong_induction_on with
   | _ n ih =>
   rcases n with _ | n
-  · rw [c_zero, Int.cast_zero, if_neg]
+  · rw [c_zero, Int.cast_zero, ite_eq_right]
     rintro ⟨k, _, hk⟩
     exact (pow_pos two_pos k).ne' hk.symm
   · have hsq := sum_antidiagonal_mul_zmod_two (fun k => ((c k : ℤ) : ZMod 2)) (n + 1)
@@ -397,7 +397,7 @@ theorem c_cast_zmod_two (n : ℕ) :
     rw [c_succ_zmod_two, hsq]
     by_cases hev : Even (n + 1)
     · obtain ⟨h, hh⟩ := hev
-      rw [if_pos (show Even (n + 1) from ⟨h, hh⟩), show (n + 1) / 2 = h by omega, ih h (by omega), hh,
+      rw [ite_eq_left (show Even (n + 1) from ⟨h, hh⟩), show (n + 1) / 2 = h by omega, ih h (by omega), hh,
         exists_pow_double_iff]
       by_cases h1 : h = 1
       · have hnot : ¬ ∃ k : ℕ, 1 ≤ k ∧ h = 2 ^ k := by
@@ -407,12 +407,12 @@ theorem c_cast_zmod_two (n : ℕ) :
             calc 2 = 2 ^ 1 := (pow_one 2).symm
               _ ≤ 2 ^ k := Nat.pow_le_pow_right two_pos hk
           omega
-        rw [if_pos (show h + h = 2 by omega), if_neg hnot, if_pos (Or.inl h1), add_zero]
-      · rw [if_neg (show ¬ h + h = 2 by omega), zero_add]
+        rw [ite_eq_left (show h + h = 2 by omega), ite_eq_right hnot, ite_eq_left (Or.inl h1), add_zero]
+      · rw [ite_eq_right (show ¬ h + h = 2 by omega), zero_add]
         by_cases hP : ∃ k : ℕ, 1 ≤ k ∧ h = 2 ^ k
-        · rw [if_pos hP, if_pos (Or.inr hP)]
-        · rw [if_neg hP, if_neg (show ¬ (h = 1 ∨ ∃ k : ℕ, 1 ≤ k ∧ h = 2 ^ k) from fun hor => hor.elim h1 hP)]
-    · rw [if_neg hev, add_zero, if_neg (show ¬ n + 1 = 2 from fun h2 => hev (h2 ▸ even_two)), if_neg]
+        · rw [ite_eq_left hP, ite_eq_left (Or.inr hP)]
+        · rw [ite_eq_right hP, ite_eq_right (show ¬ (h = 1 ∨ ∃ k : ℕ, 1 ≤ k ∧ h = 2 ^ k) from fun hor => hor.elim h1 hP)]
+    · rw [ite_eq_right hev, add_zero, ite_eq_right (show ¬ n + 1 = 2 from fun h2 => hev (h2 ▸ even_two)), ite_eq_right]
       rintro ⟨k, hk, hkeq⟩
       apply hev
       rw [hkeq]

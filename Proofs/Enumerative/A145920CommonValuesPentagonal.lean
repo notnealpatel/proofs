@@ -322,9 +322,9 @@ theorem closedForm_series_mul :
     simp only [show 0 ≤ k + 9 by omega, show 1 ≤ k + 9 by omega, show 2 ≤ k + 9 by omega,
       show 3 ≤ k + 9 by omega, show 4 ≤ k + 9 by omega, show 5 ≤ k + 9 by omega,
       show 6 ≤ k + 9 by omega, show 7 ≤ k + 9 by omega, show 8 ≤ k + 9 by omega,
-      show 9 ≤ k + 9 by omega, if_true, show k + 9 ≠ 1 by omega, show k + 9 ≠ 2 by omega,
+      show 9 ≤ k + 9 by omega, ite_true, show k + 9 ≠ 1 by omega, show k + 9 ≠ 2 by omega,
       show k + 9 ≠ 3 by omega, show k + 9 ≠ 4 by omega, show k + 9 ≠ 5 by omega,
-      show k + 9 ≠ 6 by omega, show k + 9 ≠ 7 by omega, if_false]
+      show k + 9 ≠ 6 by omega, show k + 9 ≠ 7 by omega, ite_false]
     rw [show k + 9 - 0 = k + 9 by omega, show k + 9 - 1 = k + 8 by omega,
       show k + 9 - 2 = k + 7 by omega, show k + 9 - 3 = k + 6 by omega,
       show k + 9 - 4 = k + 5 by omega, show k + 9 - 5 = k + 4 by omega,

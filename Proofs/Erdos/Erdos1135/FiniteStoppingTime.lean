@@ -49,11 +49,11 @@ example : ¬ finiteStoppingTime 0 := by simp [finiteStoppingTime]
 theorem two_mul_T (n : ℕ) : 2 * T n = 3 ^ (n % 2) * n + n % 2 := by
   have hp : n % 2 < 2 := Nat.mod_lt n (by decide)
   by_cases he : n % 2 = 0
-  · simp only [T, he, if_pos, pow_zero, one_mul, add_zero]
+  · simp only [T, he, ite_eq_left, pow_zero, one_mul, add_zero]
     omega
   · have ho : n % 2 = 1 := by omega
     unfold T
-    rw [if_neg he, ho, pow_one]
+    rw [ite_eq_right he, ho, pow_one]
     omega
 
 /-- Adding an even increment preserves parity and has the expected branchwise effect. -/

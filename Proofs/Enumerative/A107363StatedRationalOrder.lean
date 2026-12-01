@@ -247,7 +247,7 @@ theorem gf_mul_eq : denom * PowerSeries.mk a = numer := by
   · interval_cases n <;> decide
   · obtain ⟨m, rfl⟩ : ∃ m, n = m + 12 := ⟨n - 12, by omega⟩
     rw [a_add_twelve]
-    simp only [show 6 ≤ m + 12 by omega, show 12 ≤ m + 12 by omega, if_true,
+    simp only [show 6 ≤ m + 12 by omega, show 12 ≤ m + 12 by omega, ite_true,
       show m + 12 - 6 = m + 6 by omega, show m + 12 - 12 = m by omega]
     simp
 

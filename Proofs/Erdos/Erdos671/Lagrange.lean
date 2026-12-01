@@ -1046,9 +1046,9 @@ lemma Data.backgroundProduct_ne_zero
 lemma Data.continuousAt_backgroundNode (b : B) :
     ContinuousAt (fun t : ℝ => d.backgroundNode t b) 0 := by
   by_cases hb : b = d.target
-  · simp only [Data.backgroundNode, hb, if_pos]
+  · simp only [Data.backgroundNode, hb, ite_eq_left]
     fun_prop
-  · simp only [Data.backgroundNode, if_neg hb]
+  · simp only [Data.backgroundNode, ite_eq_right hb]
     exact continuousAt_const
 
 omit [Fintype B] [DecidableEq B] in
@@ -1324,7 +1324,7 @@ lemma Data.cardinalCoefficient_background_zero (b : B)
     Data.backgroundNode_zero]
   by_cases hb : b = d.target
   · subst b
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     have htc : d.background d.target - d.center ≠ 0 :=
       sub_ne_zero.mpr (hc d.target)
     have hp :
@@ -1339,7 +1339,7 @@ lemma Data.cardinalCoefficient_background_zero (b : B)
     simp only [Data.targetValue] at hp ⊢
     rw [hp]
     simp [div_self htc]
-  · rw [if_neg hb]
+  · rw [ite_eq_right hb]
     have hmem : d.target ∈ Finset.univ.erase b :=
       Finset.mem_erase.mpr ⟨Ne.symm hb, Finset.mem_univ _⟩
     have hp :
@@ -1730,7 +1730,7 @@ private theorem pairRow_other_target {k : ℕ} (L : Level k)
   have htarget : (Sum.inl v : PairBackground k u) ≠ (pairData L u).target := by
     simpa [pairData] using hsum
   change (pairData L u).backgroundNode (pairParameter k L) (Sum.inl v) = childCenter L v
-  rw [Collision.Data.backgroundNode, if_neg htarget]
+  rw [Collision.Data.backgroundNode, ite_eq_right htarget]
   rfl
 
 private def stageSampleEmbedding (k : ℕ) (L : Level k) :
@@ -1819,7 +1819,7 @@ private theorem pairTarget_displacement {k : ℕ} (L : Level k)
   change |(pairData L u).backgroundNode (pairParameter k L) (Sum.inl u) -
     childCenter L u| < _
   rw [Collision.Data.backgroundNode,
-    if_pos (show Sum.inl u = (pairData L u).target by rfl)]
+    ite_eq_left (show Sum.inl u = (pairData L u).target by rfl)]
   change |childCenter L u + pairParameter k L * (pairData L u).shift -
     childCenter L u| < _
   simpa only [add_sub_cancel_left] using (pairParameter_good k L u).2.2.2
@@ -2399,7 +2399,7 @@ private theorem arrayRow_eq_stage {k n : ℕ} (hlower : stageBoundary k < n)
     arrayRow n = stageRow k n hlower hupper := by
   have hn : ¬n ≤ stageBoundary 0 :=
     not_le.2 ((two_le_stageBoundary k).trans_lt hlower)
-  rw [arrayRow, dif_neg hn]
+  rw [arrayRow, dite_eq_right hn]
   have hindex := stageIndex_eq_of_bounds hlower hupper
   cases hindex
   rfl
@@ -2411,7 +2411,7 @@ private theorem arrayRow_filler {k : ℕ} (r : FillerIndex k) :
   rw [arrayRow_eq_stage hlower
     ((Nat.le_of_lt hupper).trans (stageStart_le_boundary_succ k))]
   rw [stageRow]
-  rw [dif_pos hupper]
+  rw [dite_eq_left hupper]
 
 private theorem pairRow_cast_eq {k : ℕ} (L : Level k)
     {u v : Fin (branchCount (k + 1))} (huv : u = v)
@@ -2428,7 +2428,7 @@ private theorem arrayRow_pair (k : ℕ) (u : Fin (branchCount (k + 1))) :
     dsimp [pairRowSize]
     omega
   rw [arrayRow_eq_stage hlower hupper, stageRow]
-  rw [dif_neg hnotfill, dif_pos (pairRowSize_lt_boundary k u)]
+  rw [dite_eq_right hnotfill, dite_eq_left (pairRowSize_lt_boundary k u)]
   have hu : (⟨pairRowSize k u - stageStart k, by
       dsimp [pairRowSize]
       omega⟩ : Fin (branchCount (k + 1))) = u := by
@@ -2443,7 +2443,7 @@ private theorem arrayRow_exterior (k : ℕ) :
   have hnotfill : ¬stageBoundary (k + 1) < stageStart k :=
     not_lt.2 (stageStart_le_boundary_succ k)
   rw [arrayRow_eq_stage hlower le_rfl, stageRow]
-  rw [dif_neg hnotfill, dif_neg (lt_irrefl _)]
+  rw [dite_eq_right hnotfill, dite_eq_right (lt_irrefl _)]
 
 private theorem exists_high_row_in_stage (k : ℕ) (x : Interval) :
     ∃ n, stageBoundary k < n ∧ n ≤ stageBoundary (k + 1) ∧

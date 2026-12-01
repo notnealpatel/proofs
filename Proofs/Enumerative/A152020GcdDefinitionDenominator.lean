@@ -93,7 +93,7 @@ theorem gcd_sq_sub_two_cube (n : ℕ) :
 `|q| / gcd(q, p)`. -/
 theorem den_intCast_div_intCast (p q : ℤ) (hq : q ≠ 0) :
     ((p : ℚ) / (q : ℚ)).den = q.natAbs / Int.gcd q p := by
-  rw [← Rat.divInt_eq_div, Rat.den_divInt, if_neg hq]
+  rw [← Rat.divInt_eq_div, Rat.den_divInt, ite_eq_right hq]
 
 /-- Cicuttin's denominator in closed form: for `n ≥ 1`,
 `denominator((n-2)^3/n^2) = n^2 / gcd(n^2, 8)`. -/

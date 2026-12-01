@@ -75,7 +75,7 @@ theorem stirlingSecond_prime (p : ℕ) [hp : Fact p.Prime] (k : ℕ) :
         ((1 : ℕ).stirlingSecond k : ZMod p) := by
   have h2 := hp.out.two_le
   rcases Nat.lt_or_ge k p with hkp | hkp
-  · rw [if_neg (by omega), zero_add]
+  · rw [ite_eq_right (by omega), zero_add]
     rcases Nat.lt_or_ge k 2 with hk2 | hk2
     · interval_cases k
       · obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by omega⟩
@@ -85,7 +85,7 @@ theorem stirlingSecond_prime (p : ℕ) [hp : Fact p.Prime] (k : ℕ) :
         rfl
     · rw [stirlingSecond_prime_eq_zero p k hk2 hkp, Nat.stirlingSecond_eq_zero_of_lt (by omega)]
       simp
-  · rw [if_pos hkp, Nat.stirlingSecond_eq_zero_of_lt (n := 1) (by omega)]
+  · rw [ite_eq_left hkp, Nat.stirlingSecond_eq_zero_of_lt (n := 1) (by omega)]
     rcases Nat.eq_or_lt_of_le hkp with hk | hk
     · subst hk
       simp [Nat.stirlingSecond_self]
@@ -113,11 +113,11 @@ theorem touchard_coeff (p : ℕ) [hp : Fact p.Prime] (n k : ℕ) :
       push_cast
       rw [ih (j + 1), ih j]
       rcases Nat.lt_or_ge (j + 1) p with hjp | hjp
-      · simp only [if_neg (show ¬ p ≤ j + 1 by omega), if_neg (show ¬ p ≤ j by omega)]
+      · simp only [ite_eq_right (show ¬ p ≤ j + 1 by omega), ite_eq_right (show ¬ p ≤ j by omega)]
         ring
       rcases Nat.eq_or_lt_of_le hjp with hj | hj
       · have hsub : j + 1 - p = 0 := by omega
-        simp only [if_pos hjp, if_neg (show ¬ p ≤ j by omega), hsub,
+        simp only [ite_eq_left hjp, ite_eq_right (show ¬ p ≤ j by omega), hsub,
           Nat.stirlingSecond_succ_zero]
         have hpz : ((j : ZMod p) + 1) = 0 := by
           have hc : ((j + 1 : ℕ) : ZMod p) = 0 := by
@@ -131,7 +131,7 @@ theorem touchard_coeff (p : ℕ) [hp : Fact p.Prime] (n k : ℕ) :
         subst hm
         have e1 : m + p + 1 - p = m + 1 := by omega
         have e2 : m + p - p = m := by omega
-        simp only [if_pos hjp, if_pos (show p ≤ m + p by omega), e1, e2]
+        simp only [ite_eq_left hjp, ite_eq_left (show p ≤ m + p by omega), e1, e2]
         rw [Nat.stirlingSecond_succ_succ n m]
         push_cast
         rw [ZMod.natCast_self]
@@ -178,11 +178,11 @@ theorem bellEval_add_prime {R : Type*} [CommRing R] (p : ℕ) [Fact p.Prime] [Ch
       (if p ≤ k then (n.stirlingSecond (k - p) : R) else 0) * x ^ k = 0 := by
     apply Finset.sum_eq_zero
     intro k hk
-    rw [if_neg (by simpa using hk)]
+    rw [ite_eq_right (by simpa using hk)]
     simp
   rw [hlow, zero_add]
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [if_pos (by omega), Nat.add_sub_cancel_left, pow_add]
+  rw [ite_eq_left (by omega), Nat.add_sub_cancel_left, pow_add]
   ring
 
 

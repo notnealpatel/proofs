@@ -221,7 +221,7 @@ theorem window_succ (q B : ℕ) (hW : Window q B)
     (hstep : B.Prime → B ≠ q → B + 25 ≤ ∑ p ∈ allowed q B, p) : Window q (B + 1) := by
   by_cases hB : B.Prime ∧ B ≠ q
   · have hins : allowed q (B + 1) = insert B (allowed q B) := by
-      rw [allowed, range_add_one, filter_insert, if_pos hB]; rfl
+      rw [allowed, range_add_one, filter_insert, ite_eq_left hB]; rfl
     have hnot : B ∉ allowed q B := by
       simp [allowed]
     have hS := hstep hB.1 hB.2
@@ -237,7 +237,7 @@ theorem window_succ (q B : ℕ) (hW : Window q B)
       rw [sum_insert hBT, hTs]
       omega
   · have heq : allowed q (B + 1) = allowed q B := by
-      rw [allowed, range_add_one, filter_insert, if_neg hB]; rfl
+      rw [allowed, range_add_one, filter_insert, ite_eq_right hB]; rfl
     intro x hx hxS
     rw [heq] at hxS ⊢
     exact hW x hx hxS

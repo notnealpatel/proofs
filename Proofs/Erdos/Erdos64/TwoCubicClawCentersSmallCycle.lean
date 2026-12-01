@@ -112,10 +112,10 @@ theorem alternating_four_cycle_false {V : Type u} [Fintype V]
       s i ≠ chosenPort G u v (c i) (c (i - 1)) ∧
       s i ≠ chosenPort G u v (c i) (c (i + 1)) := by
     rcases Finset.mem_insert.mp hi with rfl | hi
-    · simpa only [s, if_pos rfl] using (show a ∈ triangle G (c 1) ∧ _ from ⟨ha, hap, han⟩)
+    · simpa only [s, ite_eq_left rfl] using (show a ∈ triangle G (c 1) ∧ _ from ⟨ha, hap, han⟩)
     · have hi3 := Finset.mem_singleton.mp hi
       subst i
-      simpa only [s, if_neg (by decide : (3 : Fin 4) ≠ 1)] using
+      simpa only [s, ite_eq_right (by decide : (3 : Fin 4) ≠ 1)] using
         (show b ∈ triangle G (c 3) ∧ _ from ⟨hb, hbp, hbn⟩)
   have hfresh (i : Fin 4) (hi : i ∈ T) (j : Fin 4) :=
     cycle_spare_ne_ports G hG huv hCenters hcu hcv hdu hdv c hc hadj
@@ -126,8 +126,8 @@ theorem alternating_four_cycle_false {V : Type u} [Fintype V]
     have hj' : j = 1 ∨ j = 3 := by simpa only [Finset.mem_coe, T, Finset.mem_insert, Finset.mem_singleton] using hj
     rcases hi' with rfl | rfl <;> rcases hj' with rfl | rfl
     · rfl
-    · exact (hab (by simpa only [s, if_pos rfl, if_neg (by decide : (3 : Fin 4) ≠ 1)] using he)).elim
-    · exact (hab (by simpa only [s, if_pos rfl, if_neg (by decide : (3 : Fin 4) ≠ 1)] using he.symm)).elim
+    · exact (hab (by simpa only [s, ite_eq_left rfl, ite_eq_right (by decide : (3 : Fin 4) ≠ 1)] using he)).elim
+    · exact (hab (by simpa only [s, ite_eq_left rfl, ite_eq_right (by decide : (3 : Fin 4) ≠ 1)] using he.symm)).elim
     · rfl
   have hzero (i : Fin 4) : chosenPort G u v (c i) (c (i + 1)) ≠
       chosenPort G u v (c (i + 1)) (c i) := by

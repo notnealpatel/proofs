@@ -116,7 +116,7 @@ theorem nextDivisor_spec {n d : ℕ} (hn : 0 < n) (hd : d ∈ n.divisors.erase n
   have hnonempty : (n.divisors.filter (d < ·)).Nonempty := by
     refine ⟨n, Finset.mem_filter.mpr ⟨?_, hdlt⟩⟩
     exact Nat.mem_divisors_self n hn.ne'
-  rw [nextDivisor, dif_pos hnonempty]
+  rw [nextDivisor, dite_eq_left hnonempty]
   have hmem := Finset.min'_mem (n.divisors.filter (d < ·)) hnonempty
   exact ⟨(Finset.mem_filter.mp hmem).2, (Finset.mem_filter.mp hmem).1⟩
 
@@ -126,7 +126,7 @@ theorem nextDivisor_le {n d e : ℕ} (hediv : e ∈ n.divisors) (hde : d < e) :
     nextDivisor n d ≤ e := by
   have hnonempty : (n.divisors.filter (d < ·)).Nonempty := by
     exact ⟨e, Finset.mem_filter.mpr ⟨hediv, hde⟩⟩
-  rw [nextDivisor, dif_pos hnonempty]
+  rw [nextDivisor, dite_eq_left hnonempty]
   exact Finset.min'_le _ e (Finset.mem_filter.mpr ⟨hediv, hde⟩)
 
 example : 0 < (12 : ℕ) := by norm_num

@@ -189,27 +189,27 @@ theorem boundedCountCore_eq_P (fuel n k : ℕ) (hfuel : n + k ≤ fuel) :
   | zero =>
     have hn : n = 0 := by omega
     subst n
-    rw [boundedCountCore, if_pos rfl]
+    rw [boundedCountCore, ite_eq_left rfl]
     exact (bounded_partition_zero k).symm
   | succ fuel ih =>
     by_cases hn : n = 0
     · subst n
-      rw [boundedCountCore, if_pos rfl]
+      rw [boundedCountCore, ite_eq_left rfl]
       exact (bounded_partition_zero k).symm
     · have hnpos : 0 < n := Nat.pos_of_ne_zero hn
       by_cases hk : k = 0
       · subst k
-        rw [boundedCountCore, if_neg hn, if_pos rfl]
+        rw [boundedCountCore, ite_eq_right hn, ite_eq_left rfl]
         exact (bounded_partition_bound_zero hnpos).symm
       · have hkpos : 1 ≤ k := by omega
         have hlow : n + (k - 1) ≤ fuel := by omega
         by_cases hkn : k ≤ n
         · have hdel : (n - k) + k ≤ fuel := by omega
-          rw [boundedCountCore, if_neg hn, if_neg hk, if_pos hkn,
+          rw [boundedCountCore, ite_eq_right hn, ite_eq_right hk, ite_eq_left hkn,
             ih n (k - 1) hlow, ih (n - k) k hdel]
           exact (bounded_partition_recurrence hkpos hkn).symm
         · have hnk : n < k := Nat.lt_of_not_ge hkn
-          rw [boundedCountCore, if_neg hn, if_neg hk, if_neg hkn,
+          rw [boundedCountCore, ite_eq_right hn, ite_eq_right hk, ite_eq_right hkn,
             ih n (k - 1) hlow]
           exact (bounded_partition_skip hnk).symm
 

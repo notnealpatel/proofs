@@ -163,7 +163,7 @@ theorem two_pow_dvd_two_mul_row (k m : ℕ) : (2 : ℤ) ^ ((k + 2) / 2) ∣ 2 * 
 
 /-- `b(k+2) = 2^(k/2)`. -/
 theorem b_add_two (k : ℕ) : b (k + 2) = 2 ^ (k / 2) := by
-  rw [b, a011782, if_neg (by omega), show (k + 2) / 2 - 1 = k / 2 by omega]
+  rw [b, a011782, ite_eq_right (by omega), show (k + 2) / 2 - 1 = k / 2 by omega]
 
 /-- The closed form `b(i) = 2^((i-2)/2)` (truncated subtraction gives `b(0) = b(1) = 1`). -/
 theorem b_eq_two_pow (i : ℕ) : b i = 2 ^ ((i - 2) / 2) := by

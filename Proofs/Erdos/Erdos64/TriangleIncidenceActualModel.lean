@@ -29,7 +29,7 @@ theorem chosenPort_eq {V : Type u} [Fintype V]
     chosenPort G v x y = a := by
   classical
   have hadj : (auxiliary G v).Adj x y := ⟨a, b, h⟩
-  rw [chosenPort, dif_pos hadj]
+  rw [chosenPort, dite_eq_left hadj]
   exact (connector_ports_unique G hG (Classical.choose_spec (Classical.choose_spec hadj)) h).1
 
 /-- Both directions of an auxiliary incidence choose its actual original connector ports. -/

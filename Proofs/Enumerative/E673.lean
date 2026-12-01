@@ -114,7 +114,7 @@ private theorem next_of_adjacent (n a b : ℕ) (p t : List ℕ)
     simp
   have hnonempty : (n.divisors.filter (a < ·)).Nonempty :=
     ⟨b, Finset.mem_filter.mpr ⟨hbmem, hab⟩⟩
-  rw [Erdos673.nextDivisor, dif_pos hnonempty]
+  rw [Erdos673.nextDivisor, dite_eq_left hnonempty]
   apply le_antisymm
   · exact Finset.min'_le _ b (Finset.mem_filter.mpr ⟨hbmem, hab⟩)
   · apply Finset.le_min'

@@ -52,7 +52,7 @@ theorem exists_isTransversal_two_mul_card_le {α : Type*} {F : Finset (Finset α
       have hpos : 0 < G.card := Finset.card_pos.mpr hGne
       omega
     obtain ⟨A, rfl⟩ := Finset.card_eq_one.mp hcard
-    have hAne : A.Nonempty := Finset.nonempty_iff_ne_empty.mpr (by
+    have hAne : A.Nonempty := Finset.ne_empty_iff_nonempty.mp (by
       intro hA
       exact h (by simp [hA]))
     obtain ⟨x, hx⟩ := hAne

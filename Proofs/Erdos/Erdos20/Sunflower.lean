@@ -269,7 +269,7 @@ theorem sunflowerNumber_franklShift_le (i j : Fin n) (family : Finset (Finset (F
         intro hfTm; simp [hfTm] at heq; subst heq; exact hSnf hT
       simp [hfT] at heq
       have hfT_eq : f T = S := by
-        show ite _ _ _ = _; rw [if_neg hfT]; exact heq
+        show ite _ _ _ = _; rw [ite_eq_right hfT]; exact heq
       have hij : i ∉ T ∧ j ∈ T := by
         unfold franklShiftSet at heq
         split_ifs at heq with h
@@ -288,7 +288,7 @@ theorem sunflowerNumber_franklShift_le (i j : Fin n) (family : Finset (Finset (F
       -- So T' = insert j (S.erase i) = insert j ((insert i (T'.erase j)).erase i)
       have hS_eq : S = insert i (T'.erase j) := by
         unfold franklShiftSet at hfs_eq
-        rw [if_pos ⟨hiT', hjT'⟩] at hfs_eq
+        rw [ite_eq_left ⟨hiT', hjT'⟩] at hfs_eq
         exact hfs_eq.symm
       rw [hS_eq]
       -- insert j ((insert i (T'.erase j)).erase i)
@@ -326,7 +326,7 @@ theorem sunflowerNumber_franklShift_le (i j : Fin n) (family : Finset (Finset (F
         -- j = i (contradicts i ≠ j) or j ∈ T.erase j (impossible)
         rw [hfs_eq.symm] at hj
         unfold franklShiftSet at hj
-        rw [if_pos ⟨hiT, hjT⟩] at hj
+        rw [ite_eq_left ⟨hiT, hjT⟩] at hj
         rcases Finset.mem_insert.mp hj with rfl | h
         · exact hij rfl
         · exact (Finset.mem_erase.mp h).1 rfl
@@ -677,7 +677,7 @@ theorem matchingNumber_shift_le (i j : Fin n) (family : Finset (Finset (Fin n)))
         simp [franklShiftSet, hiA, hjA]
       have hfA_val : f A = insert i (A.erase j) := by
         show (if franklShiftSet i j A ∈ family then A else franklShiftSet i j A) = _
-        rw [if_neg hfs, heq]
+        rw [ite_eq_right hfs, heq]
       rw [hfA_val] at hjfA
       have : j ∉ insert i (A.erase j) := by
         simp only [Finset.mem_insert, Finset.mem_erase]
@@ -688,7 +688,7 @@ theorem matchingNumber_shift_le (i j : Fin n) (family : Finset (Finset (Fin n)))
     -- f(A) = A (since franklShiftSet i j A ∈ family)
     have hfA_eq : f A = A := by
       show (if franklShiftSet i j A ∈ family then A else franklShiftSet i j A) = A
-      rw [if_pos hfsA]
+      rw [ite_eq_left hfsA]
     -- A' = insert i (A.erase j)
     set A' := insert i (A.erase j) with hA'_def
     -- franklShiftSet i j A = A'
@@ -718,11 +718,11 @@ theorem matchingNumber_shift_le (i j : Fin n) (family : Finset (Finset (Fin n)))
       intro hfs
       have hfB_eq : f B = B := by
         show (if franklShiftSet i j B ∈ family then B else franklShiftSet i j B) = B
-        rw [if_pos hfs]
+        rw [ite_eq_left hfs]
       rw [hfB_eq] at hjfB; exact hjfB hjB
     have hfB_eq : f B = insert i (B.erase j) := by
       show (if franklShiftSet i j B ∈ family then B else franklShiftSet i j B) = _
-      rw [if_neg hfsB_not_fam, hfsB_eq]
+      rw [ite_eq_right hfsB_not_fam, hfsB_eq]
     -- f(A') = A' (since i ∈ A', franklShiftSet condition fails)
     have hfA'_eq : f A' = A' := by
       show (if franklShiftSet i j A' ∈ family then A' else franklShiftSet i j A') = A'

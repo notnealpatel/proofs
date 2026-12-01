@@ -95,14 +95,14 @@ theorem primeCount_le_nonprimeCount_of_odd (n : ℕ) (hn : Odd n) :
     obtain ⟨h2k, hkn, hcop, hpar⟩ := facts_of_mem_prime n k hk
     simp only [Finset.mem_coe, reducedResidues, Finset.mem_filter, Finset.mem_Icc]
     by_cases hk2 : k = 2
-    · simp only [f, if_pos hk2]
+    · simp only [f, ite_eq_left hk2]
       exact ⟨⟨⟨le_refl 1, by omega⟩, Nat.coprime_one_left n⟩, Nat.not_prime_one⟩
     · by_cases hkn2 : k + 2 = n
-      · simp only [f, if_neg hk2, if_pos hkn2]
+      · simp only [f, ite_eq_right hk2, ite_eq_left hkn2]
         refine ⟨⟨⟨by omega, by omega⟩, ?_⟩,
           not_prime_of_mod_two_eq_zero _ (by omega) (by omega)⟩
         exact (Nat.coprime_self_sub_left (by omega)).mpr (Nat.coprime_one_left n)
-      · simp only [f, if_neg hk2, if_neg hkn2]
+      · simp only [f, ite_eq_right hk2, ite_eq_right hkn2]
         refine ⟨⟨⟨by omega, by omega⟩, ?_⟩,
           not_prime_of_mod_two_eq_zero _ (by omega) (by omega)⟩
         exact (Nat.coprime_self_sub_left hkn.le).mpr hcop

@@ -100,7 +100,7 @@ theorem le_of_isWitness_one {P : ℕ} (h : IsWitness 1 P) : 111 ≤ P := by
 theorem a_one : a 1 = 111 := by
   classical
   have hex : ∃ P, IsWitness 1 P := ⟨111, isWitness_one_111⟩
-  rw [a, dif_pos hex, Nat.find_eq_iff]
+  rw [a, dite_eq_left hex, Nat.find_eq_iff]
   exact ⟨isWitness_one_111, fun P hP hw => absurd (le_of_isWitness_one hw) (by omega)⟩
 
 /-! ## Helper lemmas -/
@@ -289,9 +289,9 @@ theorem a_eq_zero_iff (n : ℕ) : a n = 0 ↔ 10 ∣ n := by
   constructor
   · intro ha
     by_contra hne
-    exact ha (by rw [a, dif_neg hne])
+    exact ha (by rw [a, dite_eq_right hne])
   · intro hex ha
-    rw [a, dif_pos hex] at ha
+    rw [a, dite_eq_left hex] at ha
     exact (pos_of_isWitness (Nat.find_spec hex)).ne' ha
 
 end Candidates.A084043PositivePalindromicBase

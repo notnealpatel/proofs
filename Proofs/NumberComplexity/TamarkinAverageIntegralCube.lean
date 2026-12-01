@@ -304,7 +304,7 @@ theorem three_dvd_cube_sub (x : ℤ) : (3 : ℤ) ∣ x ^ 3 - x := by
 when `K ≠ i` (Fermat, `C(t,i)³ ≡ C(t,i)`). -/
 theorem three_dvd_cubeCoeff_diag {K i : ℕ} (h : K ≠ i) : (3 : ℤ) ∣ cubeCoeff K i i i := by
   have h1 := (fwdDiff_iter_choose_zero (R := ℤ) i K)
-  rw [fwdDiff_iter_eq_sum_shift, if_neg h] at h1
+  rw [fwdDiff_iter_eq_sum_shift, ite_eq_right h] at h1
   simp only [zero_add, smul_eq_mul, mul_one] at h1
   have h2 : cubeCoeff K i i i = cubeCoeff K i i i - ∑ k ∈ range (K + 1),
       (-1 : ℤ) ^ (K - k) * (K.choose k) * ((k.choose i : ℕ) : ℤ) := by

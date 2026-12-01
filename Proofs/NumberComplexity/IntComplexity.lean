@@ -294,7 +294,7 @@ theorem minSplit_le_mul (g : ℕ → ℕ) {n d : ℕ} (hd : 2 ≤ d) (hdvd : d �
       · exact le_trans (min_le_right _ _) (ih (by omega))
       · have hde : d = k + 1 := by omega
         subst hde
-        rw [if_pos ⟨hd, hdvd⟩]
+        rw [ite_eq_left ⟨hd, hdvd⟩]
         exact le_trans (min_le_left _ _) (min_le_right _ _)
 
 /-- The search value is attained: it is the trivial candidate `n`, an
@@ -320,9 +320,9 @@ theorem minSplit_cases (g : ℕ → ℕ) (n k : ℕ) :
           exact Or.inr (Or.inl ⟨k + 1, by omega, le_refl (k + 1), rfl⟩)
         · rw [h2]
           by_cases hg : 2 ≤ k + 1 ∧ (k + 1) ∣ n
-          · rw [if_pos hg]
+          · rw [ite_eq_left hg]
             exact Or.inr (Or.inr ⟨k + 1, hg.1, le_refl (k + 1), hg.2, rfl⟩)
-          · rw [if_neg hg]
+          · rw [ite_eq_right hg]
             exact Or.inl rfl
       · rw [h]
         rcases ih with h1 | ⟨a, ha1, hak, he⟩ | ⟨d, hd2, hdk, hdvd, he⟩
@@ -350,8 +350,8 @@ theorem minSplit_congr {g₁ g₂ : ℕ → ℕ} {n : ℕ}
         by_cases hg : 2 ≤ k + 1 ∧ (k + 1) ∣ n
         · have h4 : g₁ (n / (k + 1)) = g₂ (n / (k + 1)) :=
             h (n / (k + 1)) (Nat.div_lt_self (by omega) (by omega))
-          rw [if_pos hg, if_pos hg, h1, h4]
-        · rw [if_neg hg, if_neg hg]
+          rw [ite_eq_left hg, ite_eq_left hg, h1, h4]
+        · rw [ite_eq_right hg, ite_eq_right hg]
       simp only [minSplit]
       rw [h3, h1, h2, ih (by omega)]
 

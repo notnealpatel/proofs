@@ -284,7 +284,7 @@ theorem isSimpleModule_colIdeal (k : m) :
   rw [isSimpleModule_iff_toSpanSingleton_surjective]
   constructor
   · refine (Submodule.nontrivial_iff_ne_bot).mpr ((Submodule.ne_bot_iff _).mpr
-      ⟨Matrix.of fun p q => if q = k then 1 else 0, fun p q hq => if_neg hq, fun h => ?_⟩)
+      ⟨Matrix.of fun p q => if q = k then 1 else 0, fun p q hq => ite_eq_right hq, fun h => ?_⟩)
     have := congrFun (congrFun h k) k
     simp at this
   · rintro ⟨x, hx⟩ hx0
@@ -303,8 +303,8 @@ theorem isSimpleModule_colIdeal (k : m) :
     ext p q
     rw [Matrix.mul_apply]
     simp only [Matrix.of_apply]
-    rw [Finset.sum_eq_single i₀ (fun r _ hr => by rw [if_neg hr, zero_mul])
-      (fun h => absurd (Finset.mem_univ i₀) h), if_pos rfl]
+    rw [Finset.sum_eq_single i₀ (fun r _ hr => by rw [ite_eq_right hr, zero_mul])
+      (fun h => absurd (Finset.mem_univ i₀) h), ite_eq_left rfl]
     rcases eq_or_ne q k with rfl | hq
     · rw [mul_assoc, inv_mul_cancel₀ hi₀, mul_one]
     · rw [hx i₀ q hq, mul_zero, hw p q hq]
@@ -313,7 +313,7 @@ theorem isSimpleModule_colIdeal (k : m) :
 column ideals. -/
 def matrixColEquiv :
     Matrix m m K ≃ₗ[Matrix m m K] Π k : m, colIdeal K k where
-  toFun x k := ⟨Matrix.of fun p q => if q = k then x p q else 0, fun p q hq => if_neg hq⟩
+  toFun x k := ⟨Matrix.of fun p q => if q = k then x p q else 0, fun p q hq => ite_eq_right hq⟩
   map_add' x y := by
     funext k
     apply Subtype.ext
@@ -323,8 +323,8 @@ def matrixColEquiv :
     ext p q
     simp only [Matrix.of_apply, Matrix.add_apply]
     rcases eq_or_ne q k with rfl | hq
-    · rw [if_pos rfl, if_pos rfl, if_pos rfl]
-    · rw [if_neg hq, if_neg hq, if_neg hq, add_zero]
+    · rw [ite_eq_left rfl, ite_eq_left rfl, ite_eq_left rfl]
+    · rw [ite_eq_right hq, ite_eq_right hq, ite_eq_right hq, add_zero]
   map_smul' a x := by
     funext k
     apply Subtype.ext
@@ -333,10 +333,10 @@ def matrixColEquiv :
     ext p q
     simp only [Matrix.of_apply, Matrix.mul_apply]
     rcases eq_or_ne q k with rfl | hq
-    · rw [if_pos rfl]
-      exact Finset.sum_congr rfl fun r _ => by rw [if_pos rfl]
-    · rw [if_neg hq]
-      exact (Finset.sum_eq_zero fun r _ => by rw [if_neg hq, mul_zero]).symm
+    · rw [ite_eq_left rfl]
+      exact Finset.sum_congr rfl fun r _ => by rw [ite_eq_left rfl]
+    · rw [ite_eq_right hq]
+      exact (Finset.sum_eq_zero fun r _ => by rw [ite_eq_right hq, mul_zero]).symm
   invFun c := ∑ k, (c k : Matrix m m K)
   left_inv x := by
     dsimp only
@@ -344,7 +344,7 @@ def matrixColEquiv :
     rw [Matrix.sum_apply]
     simp only [Matrix.of_apply]
     rw [Finset.sum_ite_eq]
-    exact if_pos (Finset.mem_univ q)
+    exact ite_eq_left (Finset.mem_univ q)
   right_inv c := by
     dsimp only
     funext k
@@ -354,10 +354,10 @@ def matrixColEquiv :
     ext p q
     rw [Matrix.of_apply]
     rcases eq_or_ne q k with rfl | hq
-    · rw [if_pos rfl, Matrix.sum_apply]
+    · rw [ite_eq_left rfl, Matrix.sum_apply]
       exact Finset.sum_eq_single q (fun j _ hj => (c j).2 p q (Ne.symm hj))
         (fun h => absurd (Finset.mem_univ q) h)
-    · rw [if_neg hq, ((c k).2 p q hq)]
+    · rw [ite_eq_right hq, ((c k).2 p q hq)]
 
 /-- **The length of a matrix ring over itself** is the number of columns. -/
 theorem length_matrix_self :

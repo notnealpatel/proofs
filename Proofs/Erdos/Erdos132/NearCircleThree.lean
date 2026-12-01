@@ -376,9 +376,9 @@ theorem normalized_exact_circle_fixture : ∃ (x : Labels 6 → Plane) (O : Plan
   have hyset : points y = insert z (insert w (insert v H)) := by
     rw [points_sum]
     simp only [y, Sum.elim_inr, Sum.elim_inl, hH]
-    simp only [if_true,
+    simp only [ite_true,
       show (1 : Fin 3) ≠ 0 from by decide, show (2 : Fin 3) ≠ 0 from by decide,
-      show (2 : Fin 3) ≠ 1 from by decide, if_false]
+      show (2 : Fin 3) ≠ 1 from by decide, ite_false]
   have hycard : (points y).card = Fintype.card (Labels 6) := by
     rw [hyset, EvenThreeInteriorCircle.card_insert_three H (by norm_num) hcircle hz hw hv hzw hzv hwv, hcard]
     simp [Labels]

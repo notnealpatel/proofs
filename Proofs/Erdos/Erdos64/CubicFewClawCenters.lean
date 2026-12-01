@@ -152,7 +152,7 @@ theorem exists_selected_turns {V : Type u} [Fintype V] (G : SimpleGraph V)
   have hsp (i : Fin (m + 1)) (hi : i ∈ T) :
       spare i ∈ (c i).val ∧ spare i ≠ I i ∧ spare i ≠ O i := by
     dsimp only [spare]
-    rw [dif_pos hi]
+    rw [dite_eq_left hi]
     exact Classical.choose_spec (exists_third_mem (hT i hi).card_eq (I i) (O i))
   exact ⟨T, spare, hT, hsp, hcard⟩
 
@@ -209,7 +209,7 @@ theorem exists_doubled_indexed_cycle {V : Type u} [Fintype V] (G : SimpleGraph V
     have hshape : M i = I i ∨ (I i ≠ M i ∧ I i ≠ O i ∧ M i ≠ O i) := by
       by_cases hi : i ∈ T
       · right
-        simpa only [M, if_pos hi] using
+        simpa only [M, ite_eq_left hi] using
           And.intro (Ne.symm (hsp i hi).2.1)
             (And.intro ((hturn i).mpr (hT i hi)) (hsp i hi).2.2)
       · left

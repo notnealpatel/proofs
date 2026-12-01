@@ -167,7 +167,7 @@ theorem sigma_le_cardDistinctFactors_succ_mul (k : ℕ) : σ 1 k ≤ (ω k + 1) 
             (∑ i ∈ Finset.range (k.factorization p + 1), p ^ i) * (p - 1) := by
           rw [hsig, ← Finset.prod_mul_distrib]
       _ ≤ ∏ p ∈ k.primeFactors, p ^ k.factorization p * p :=
-          Finset.prod_le_prod' fun p _ => geom_sum_mul_pred_le p _
+          Finset.prod_le_prod fun p _ => geom_sum_mul_pred_le p _
       _ = k * ∏ p ∈ k.primeFactors, p := by rw [Finset.prod_mul_distrib, hk_eq]
   have hprod := prod_le_card_succ_mul_prod_pred k.primeFactors h2
   rw [cardDistinctFactors_eq_card_primeFactors]

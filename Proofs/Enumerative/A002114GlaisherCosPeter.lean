@@ -87,7 +87,7 @@ theorem coeff_cosh_like (i : ℕ) :
   rw [map_add, map_sub, coeff_rescale, coeff_exp, coeff_one]
   rcases i with _ | i
   · simp [cWeight]
-  · simp only [cWeight, Nat.add_one_ne_zero, if_false, Algebra.algebraMap_self, RingHom.id_apply]
+  · simp only [cWeight, Nat.add_one_ne_zero, ite_false, Algebra.algebraMap_self, RingHom.id_apply]
     push_cast
     field_simp
     ring
@@ -156,7 +156,7 @@ theorem chiTransform_even_rec (n : ℕ) :
     chiTransform (2 * (n + 1)) = -2 * ∑ j ∈ range (n + 1),
       ((2 * (n + 1)).choose (2 * (j + 1)) : ℤ) * chiTransform (2 * (n - j)) := by
   have h := chiTransform_rec (2 * (n + 1))
-  rw [if_neg (by omega), show 2 * (n + 1) + 1 = 2 * (n + 1) + 1 from rfl,
+  rw [ite_eq_right (by omega), show 2 * (n + 1) + 1 = 2 * (n + 1) + 1 from rfl,
     sum_range_two_mul_add_one] at h
   have hodd : ∑ j ∈ range (n + 1), ((2 * (n + 1)).choose (2 * j + 1) : ℤ) *
       cWeight (2 * j + 1) * chiTransform (2 * (n + 1) - (2 * j + 1)) = 0 := by
@@ -291,13 +291,13 @@ theorem glaisherB_cos_rec (N : ℕ) :
       if N = 0 then 1 else 0 := by
   rcases N with _ | n
   · simp [glaisherB]
-  · rw [Finset.sum_range_succ', if_neg (Nat.succ_ne_zero n)]
+  · rw [Finset.sum_range_succ', ite_eq_right (Nat.succ_ne_zero n)]
     have hterm : ∀ j ∈ range (n + 1),
         ((2 * (n + 1)).choose (2 * (j + 1)) : ℤ) *
           (2 * (-1) ^ (j + 1) - if j + 1 = 0 then 1 else 0) * glaisherB (n + 1 - (j + 1)) =
         -2 * ((-1) ^ j * ((2 * (n + 1)).choose (2 * (j + 1)) : ℤ) * glaisherB (n - j)) := by
       intro j _
-      rw [if_neg (Nat.succ_ne_zero j), show n + 1 - (j + 1) = n - j by omega, pow_succ]
+      rw [ite_eq_right (Nat.succ_ne_zero j), show n + 1 - (j + 1) = n - j by omega, pow_succ]
       ring
     rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum, Nat.sub_zero, glaisherB]
     simp
@@ -317,15 +317,15 @@ theorem coeff_two_cos_sub_one (i : ℕ) :
   rw [two_mul, map_sub, map_add, coeff_one]
   simp only [cos, coeff_mk, Algebra.algebraMap_self, RingHom.id_apply]
   by_cases he : Even i
-  · rw [if_pos he, if_pos he]
+  · rw [ite_eq_left he, ite_eq_left he]
     rcases i with _ | i
     · simp [cosWeight]
-    · rw [if_neg (Nat.succ_ne_zero i), cosWeight, if_neg (by
+    · rw [ite_eq_right (Nat.succ_ne_zero i), cosWeight, ite_eq_right (by
         obtain ⟨r, hr⟩ := he
         omega)]
       push_cast
       ring
-  · rw [if_neg he, if_neg he, if_neg (by rintro rfl; exact he Even.zero)]
+  · rw [ite_eq_right he, ite_eq_right he, ite_eq_right (by rintro rfl; exact he Even.zero)]
     simp
 
 /-- `(2 cos x - 1) B(x) = 1`: the recurrence-defined `b` has the entry's e.g.f. -/
@@ -343,7 +343,7 @@ theorem cos_mul_glaisherBEGF : (2 * cos ℚ - 1) * glaisherBEGF = 1 := by
           ((2 * N - (2 * j + 1)).factorial : ℚ) else 0)) = 0 := by
       apply Finset.sum_eq_zero
       intro j _
-      rw [if_neg (by simp), zero_mul]
+      rw [ite_eq_right (by simp), zero_mul]
     rw [hoddz, add_zero]
     have hfac : ((2 * N).factorial : ℚ) ≠ 0 := by exact_mod_cast (2 * N).factorial_ne_zero
     have hterm : ∀ j ∈ range (N + 1),
@@ -355,7 +355,7 @@ theorem cos_mul_glaisherBEGF : (2 * cos ℚ - 1) * glaisherBEGF = 1 := by
       intro j hj
       have hjN : j ≤ N := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
       have hsub : 2 * N - 2 * j = 2 * (N - j) := by omega
-      rw [if_pos (even_two_mul j), hsub, if_pos (even_two_mul _),
+      rw [ite_eq_left (even_two_mul j), hsub, ite_eq_left (even_two_mul _),
         Nat.mul_div_cancel_left _ two_pos, Nat.mul_div_cancel_left _ two_pos]
       have hfacq : ((2 * N).choose (2 * j) : ℚ) * ((2 * j).factorial : ℚ) *
           ((2 * (N - j)).factorial : ℚ) = ((2 * N).factorial : ℚ) := by
@@ -377,7 +377,7 @@ theorem cos_mul_glaisherBEGF : (2 * cos ℚ - 1) * glaisherBEGF = 1 := by
     push_cast
     rw [hrec]
     rcases N with _ | N <;> simp
-  · rw [if_neg (by rintro rfl; exact (Nat.not_odd_iff_even.mpr Even.zero) hodd)]
+  · rw [ite_eq_right (by rintro rfl; exact (Nat.not_odd_iff_even.mpr Even.zero) hodd)]
     apply Finset.sum_eq_zero
     intro i hi
     have hle : i ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
@@ -385,8 +385,8 @@ theorem cos_mul_glaisherBEGF : (2 * cos ℚ - 1) * glaisherBEGF = 1 := by
     · have hno : ¬ Even (m - i) := by
         rw [Nat.not_even_iff_odd]
         exact Nat.Odd.sub_even hle hodd he
-      rw [if_neg hno, mul_zero]
-    · rw [if_neg he, zero_mul]
+      rw [ite_eq_right hno, mul_zero]
+    · rw [ite_eq_right he, zero_mul]
 
 /-- The literal e.g.f. `1 / (2 (2 cos x - 1))` is `B(x) / 2`. -/
 theorem inv_two_mul_two_cos_sub_one :
@@ -409,7 +409,7 @@ the defining e.g.f. of A002114. -/
 theorem a002114_eq_egf_coeff {n : ℕ} (hn : 1 ≤ n) :
     (a002114 n : ℚ) = ((2 * n).factorial : ℚ) * coeff (2 * n) ((2 * (2 * cos ℚ - 1))⁻¹) := by
   rw [inv_two_mul_two_cos_sub_one, coeff_C_mul, glaisherBEGF, coeff_mk,
-    if_pos (even_two_mul n), Nat.mul_div_cancel_left _ two_pos, ← two_mul_a002114 hn]
+    ite_eq_left (even_two_mul n), Nat.mul_div_cancel_left _ two_pos, ← two_mul_a002114 hn]
   have hf : ((2 * n).factorial : ℚ) ≠ 0 := by exact_mod_cast (2 * n).factorial_ne_zero
   push_cast
   field_simp

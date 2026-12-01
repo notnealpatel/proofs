@@ -55,9 +55,9 @@ theorem prime_pow_sum {R : Type*} [CommRing R] (x y : R) (i : ℕ) :
     refine Finset.sum_congr rfl fun j hj => ?_
     have hji : j < i := Finset.mem_range.mp hj
     have hne : i - j ≠ 0 := by omega
-    rw [if_neg hne, pow_one, show i - j - 1 = i - 1 - j by omega]
+    rw [ite_eq_right hne, pow_one, show i - j - 1 = i - 1 - j by omega]
   rw [hterms]
-  simp only [Nat.sub_self, if_true, pow_zero, mul_one]
+  simp only [Nat.sub_self, ite_true, pow_zero, mul_one]
   have hy : x - (x + y) = -y := by ring
   rw [hy] at hgeom
   linear_combination -hgeom
@@ -69,20 +69,20 @@ variable {R : Type*} [CommRing R]
 /-- The arithmetic function `n ↦ a ^ Ω(n)` for `n ≠ 0` (and `0` at `0`);
 Schulte's `g` (with `a = x`) and `f` (with `a = x + y`). -/
 def powCardFactors (a : R) : ArithmeticFunction R :=
-  ⟨fun n => if n = 0 then 0 else a ^ Ω n, if_pos rfl⟩
+  ⟨fun n => if n = 0 then 0 else a ^ Ω n, ite_eq_left rfl⟩
 
 /-- The arithmetic function `n ↦ (x+y)^(Ω(n) - ω(n)) * y^ω(n)` for `n ≠ 0`
 (and `0` at `0`); this is Schulte's `h(n) = (x+y)^A046660(n) * y^A001221(n)`. -/
 def schulteH (x y : R) : ArithmeticFunction R :=
-  ⟨fun n => if n = 0 then 0 else (x + y) ^ (Ω n - ω n) * y ^ ω n, if_pos rfl⟩
+  ⟨fun n => if n = 0 then 0 else (x + y) ^ (Ω n - ω n) * y ^ ω n, ite_eq_left rfl⟩
 
 /-- Evaluation of `powCardFactors` away from `0`. -/
 theorem powCardFactors_apply (a : R) {n : ℕ} (hn : n ≠ 0) :
-    powCardFactors a n = a ^ Ω n := if_neg hn
+    powCardFactors a n = a ^ Ω n := ite_eq_right hn
 
 /-- Evaluation of `schulteH` away from `0`. -/
 theorem schulteH_apply (x y : R) {n : ℕ} (hn : n ≠ 0) :
-    schulteH x y n = (x + y) ^ (Ω n - ω n) * y ^ ω n := if_neg hn
+    schulteH x y n = (x + y) ^ (Ω n - ω n) * y ^ ω n := ite_eq_right hn
 
 /-- `n ↦ a ^ Ω(n)` is multiplicative (indeed completely multiplicative). -/
 theorem isMultiplicative_powCardFactors (a : R) :
@@ -123,9 +123,9 @@ theorem powCardFactors_add_eq_mul (x y : R) :
     schulteH_apply _ _ (pow_ne_zero _ hp.ne_zero), cardFactors_apply_prime_pow hp,
     cardFactors_apply_prime_pow hp, mul_assoc]
   by_cases hk : i - j = 0
-  · rw [hk, if_pos rfl, pow_zero, pow_zero, pow_zero, cardDistinctFactors_one]
+  · rw [hk, ite_eq_left rfl, pow_zero, pow_zero, pow_zero, cardDistinctFactors_one]
     simp
-  · rw [if_neg hk, cardDistinctFactors_apply_prime_pow hp hk]
+  · rw [ite_eq_right hk, cardDistinctFactors_apply_prime_pow hp hk]
 
 end Convolution
 

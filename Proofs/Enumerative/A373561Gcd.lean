@@ -70,7 +70,7 @@ theorem gcdSum_eq_sum_f {n : ℕ} (hn : 1 ≤ n) :
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun x _ => ?_
   rw [Finset.sum_ite_eq]
-  rw [if_pos (gcd_mem_Icc (f x y z) hn)]
+  rw [ite_eq_left (gcd_mem_Icc (f x y z) hn)]
 
 /-- `6 · Σ_{x=1}^n x^2 = n (n+1) (2n+1)` in `ℤ`. -/
 theorem six_mul_sum_sq (n : ℕ) :

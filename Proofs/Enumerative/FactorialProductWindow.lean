@@ -63,14 +63,14 @@ theorem factorialSearch_eq_true_iff (m q : ℕ) (hq : 0 < q) :
       by_cases hq1 : q = 1
       · subst q
         rw [factorialSearch]
-        simp only [show ¬ (1 : ℕ) = 0 by decide, if_false, if_true]
+        simp only [show ¬ (1 : ℕ) = 0 by decide, ite_false, ite_true]
         exact ⟨fun _ => ⟨0, by simp, by simp⟩, fun _ => True.intro⟩
       by_cases hm : 2 ≤ m
       · have hmdec : m - 1 < m := by omega
         have hqdec : q / m ! < q :=
           Nat.div_lt_self hq (by have := two_le_factorial hm; omega)
         rw [factorialSearch]
-        simp only [show q ≠ 0 by omega, hq1, hm, if_false, dif_pos,
+        simp only [show q ≠ 0 by omega, hq1, hm, ite_false, dite_eq_left,
           Bool.or_eq_true]
         constructor
         · rintro (hskip | huse)
@@ -78,7 +78,7 @@ theorem factorialSearch_eq_true_iff (m q : ℕ) (hq : 0 < q) :
             exact ⟨L, fun x hx => ⟨(hL x hx).1, by have := (hL x hx).2; omega⟩,
               hprod⟩
           · by_cases hd : m ! ∣ q
-            · simp only [hd, if_true] at huse
+            · simp only [hd, ite_true] at huse
               have hqp : 0 < q / m ! :=
                 Nat.div_pos (Nat.le_of_dvd hq hd) (Nat.factorial_pos m)
               obtain ⟨L, hL, hprod⟩ := (ihq (q / m !) hqdec m hqp).mp huse
@@ -100,7 +100,7 @@ theorem factorialSearch_eq_true_iff (m q : ℕ) (hq : 0 < q) :
               rw [← hprod, ← Multiset.cons_erase hmem]
               simp only [Multiset.map_cons, Multiset.prod_cons, R]
             have hd : m ! ∣ q := ⟨(R.map Nat.factorial).prod, heq.symm⟩
-            simp only [hd, if_true]
+            simp only [hd, ite_true]
             have hdiv : q / m ! = (R.map Nat.factorial).prod := by
               rw [← heq, Nat.mul_div_cancel_left _ (Nat.factorial_pos m)]
             have hqp : 0 < q / m ! := by rw [hdiv]; exact factorial_prod_pos R
@@ -120,7 +120,7 @@ theorem factorialSearch_eq_true_iff (m q : ℕ) (hq : 0 < q) :
           have := hL x hx
           omega
         rw [factorialSearch]
-        simp only [show q ≠ 0 by omega, hq1, hm, if_false, dite_false,
+        simp only [show q ≠ 0 by omega, hq1, hm, ite_false, dite_false,
           Bool.false_eq_true, false_iff]
         rintro ⟨L, hL, hprod⟩
         have hzero := hempty L hL
@@ -176,7 +176,7 @@ private theorem factorialSearch_false_step {m q : ℕ}
     (hu : m ! ∣ q → factorialSearch m (q / m !) = false) :
     factorialSearch m q = false := by
   rw [factorialSearch]
-  simp only [show q ≠ 0 by omega, show q ≠ 1 by omega, hm, if_false, dif_pos, hs,
+  simp only [show q ≠ 0 by omega, show q ≠ 1 by omega, hm, ite_false, dite_eq_left, hs,
     Bool.false_or]
   split_ifs with hd
   · exact hu hd

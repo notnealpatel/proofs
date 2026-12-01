@@ -94,7 +94,7 @@ theorem negabin_two_mul (k : ℤ) : negabin (2 * k) = 2 * negabin (-k) := by
 /-- Negabinary digit recursion at an odd integer: `nb(2k+1) = 2 nb(-k) + 1`. -/
 theorem negabin_two_mul_add_one (k : ℤ) :
     negabin (2 * k + 1) = 2 * negabin (-k) + 1 := by
-  rw [negabin, if_neg (by omega)]
+  rw [negabin, ite_eq_right (by omega)]
   have h1 : (2 * k + 1) % 2 = 1 := by omega
   have h2 : (2 * k + 1) / 2 = k := by omega
   rw [h1, h2]

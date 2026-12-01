@@ -73,7 +73,7 @@ theorem oneZeroCount_mass (n : ℕ) (p : ℝ) (k : ℕ) (_hk : k ≤ n) :
         simp [Ne.symm hne]
       · intro hn
         exact (hn (Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _, h⟩)).elim
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       symm
       apply Finset.sum_eq_zero
       intro S hS
@@ -129,7 +129,7 @@ theorem oneZeroCount_event_mass (n : ℕ) (p : ℝ) (E : ℕ → Prop) :
   apply Finset.sum_congr rfl
   intro k hk
   by_cases hE : E k
-  · simp only [if_pos hE]
+  · simp only [ite_eq_left hE]
     exact oneZeroCount_mass n p k (by have := Finset.mem_range.mp hk; omega)
   · simp [hE]
 

@@ -199,7 +199,7 @@ theorem port_eq {V : Type u} [Fintype V]
     (v : V) {s t : Triangle G} {a b : V} (h : Connector G s t a b) :
     port G v s t = a := by
   have hadj : (kernel G).Adj s t := ⟨a, b, h⟩
-  rw [port, dif_pos hadj]
+  rw [port, dite_eq_left hadj]
   exact (connector_labels_unique G hG
     (Classical.choose_spec (Classical.choose_spec hadj)) h).1
 

@@ -238,18 +238,18 @@ theorem allen_modEq_one (n : ℕ) : allen n ≡ 1 [ZMOD 12] := by
     · simp
     · simp [Nat.stirlingSecond_one_right, allenU_one]
     · rw [allenU_two]
-      simp only [if_neg (by decide : (2 : ℕ) ≠ 1)]
+      simp only [ite_eq_right (by decide : (2 : ℕ) ≠ 1)]
       have h12 : ((Nat.factorial 2 : ℕ) : ZMod 12) * ((6 : ℤ) : ZMod 12) = 0 := by decide
       rw [mul_assoc, h12, mul_zero]
     · rw [allenU_three]
-      simp only [if_neg (by decide : (3 : ℕ) ≠ 1)]
+      simp only [ite_eq_right (by decide : (3 : ℕ) ≠ 1)]
       have h12 : ((Nat.factorial 3 : ℕ) : ZMod 12) * ((62 : ℤ) : ZMod 12) = 0 := by decide
       rw [mul_assoc, h12, mul_zero]
     · have hdvd : 12 ∣ (l + 4).factorial :=
         (by decide : 12 ∣ Nat.factorial 4).trans (Nat.factorial_dvd_factorial (by omega))
       have hfac : (((l + 4).factorial : ℕ) : ZMod 12) = 0 :=
         (ZMod.natCast_eq_zero_iff _ _).mpr hdvd
-      simp only [hfac, mul_zero, zero_mul, if_neg (by omega : l + 4 ≠ 1)]
+      simp only [hfac, mul_zero, zero_mul, ite_eq_right (by omega : l + 4 ≠ 1)]
   rw [sum_congr rfl hterm, sum_ite_eq']
   simp
 

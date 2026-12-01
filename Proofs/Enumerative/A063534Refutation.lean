@@ -87,7 +87,7 @@ theorem isA063534_368335 : IsA063534 368335 := by
     decide
   have hH : halfTotient 368335 = 129600 := by
     unfold halfTotient
-    rw [if_neg (by norm_num), totient_368335]
+    rw [ite_eq_right (by norm_num), totient_368335]
   have hd : (Nat.divisors 368335).card = 16 := by
     rw [divisors_368335]
     decide

@@ -161,12 +161,12 @@ theorem sum_antidiagonal_mul_zmod_two (g : ℕ → ZMod 2) (n : ℕ) :
       ext ⟨i, j⟩
       simp only [mem_filter, HasAntidiagonal.mem_antidiagonal, mem_singleton, Prod.mk.injEq]
       omega
-    rw [hset, sum_singleton, if_pos ⟨m, rfl⟩, show (m + m) / 2 = m by omega, sq]
+    rw [hset, sum_singleton, ite_eq_left ⟨m, rfl⟩, show (m + m) / 2 = m by omega, sq]
   · have hset : (antidiagonal (2 * m + 1)).filter (fun p => p.1 = p.2) = ∅ := by
       ext ⟨i, j⟩
       simp only [mem_filter, HasAntidiagonal.mem_antidiagonal, Finset.notMem_empty, iff_false, not_and]
       omega
-    rw [hset, sum_empty, if_neg (Nat.not_even_iff_odd.mpr ⟨m, rfl⟩)]
+    rw [hset, sum_empty, ite_eq_right (Nat.not_even_iff_odd.mpr ⟨m, rfl⟩)]
 
 /-- Every element of `ZMod 2` is idempotent. -/
 theorem zmod_two_sq (x : ZMod 2) : x ^ 2 = x := by
@@ -207,15 +207,15 @@ theorem b_cast_eq_one_iff (n : ℕ) (hn : 1 ≤ n) :
     rcases Nat.even_or_odd n with ⟨m, rfl⟩ | ⟨m, rfl⟩
     · have hm : 1 ≤ m := by omega
       have hne : m + m ≠ 1 := by omega
-      rw [if_pos ⟨m, rfl⟩, if_neg hne, show (m + m) / 2 = m by omega] at hrec
+      rw [ite_eq_left ⟨m, rfl⟩, ite_eq_right hne, show (m + m) / 2 = m by omega] at hrec
       have hbm : (b (m + m) : ZMod 2) = b m := by
         rw [← sub_eq_zero, sub_eq_add_neg, ZMod.neg_eq_self_mod_two]; exact hrec
       rw [hbm, ih m (by omega) hm, ← two_mul, exists_two_pow_double_iff]
-    · rw [if_neg (Nat.not_even_iff_odd.mpr ⟨m, rfl⟩), add_zero] at hrec
+    · rw [ite_eq_right (Nat.not_even_iff_odd.mpr ⟨m, rfl⟩), add_zero] at hrec
       rcases Nat.eq_zero_or_pos m with rfl | hm
-      · simp only [mul_zero, zero_add, if_true] at hrec
+      · simp only [mul_zero, zero_add, ite_true] at hrec
         exact ⟨fun _ => ⟨0, rfl⟩, fun _ => hrec⟩
-      · rw [if_neg (by omega)] at hrec
+      · rw [ite_eq_right (by omega)] at hrec
         rw [hrec]
         constructor
         · intro h; exact absurd h zero_ne_one

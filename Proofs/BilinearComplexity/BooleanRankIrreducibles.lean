@@ -78,14 +78,14 @@ theorem generated_by_irreducibles {α : Type*} [DecidableEq α]
       refine ⟨G.biUnion (fun T => if h : T ∈ G then K T h else ∅), ?_, ?_⟩
       · intro T hT
         obtain ⟨U, hUG, hTU⟩ := mem_biUnion.mp hT
-        simp only [dif_pos hUG] at hTU
+        simp only [dite_eq_left hUG] at hTU
         exact hKsub U hUG hTU
       · ext x
         constructor
         · intro hx
           obtain ⟨T, hTK, hxT⟩ := mem_biUnion.mp hx
           obtain ⟨U, hUG, hTU⟩ := mem_biUnion.mp hTK
-          simp only [dif_pos hUG] at hTU
+          simp only [dite_eq_left hUG] at hTU
           rw [← hGS]
           exact mem_biUnion.mpr ⟨U, hUG, by
             rw [← hKeq U hUG]
@@ -96,7 +96,7 @@ theorem generated_by_irreducibles {α : Type*} [DecidableEq α]
           rw [← hKeq U hUG] at hxU
           obtain ⟨T, hTU, hxT⟩ := mem_biUnion.mp hxU
           exact mem_biUnion.mpr ⟨T, mem_biUnion.mpr
-            ⟨U, hUG, by simpa only [dif_pos hUG] using hTU⟩, hxT⟩
+            ⟨U, hUG, by simpa only [dite_eq_left hUG] using hTU⟩, hxT⟩
 
 /-- Unions of unions from a family are again unions from that family. -/
 theorem union_of_generated {α β : Type*} [DecidableEq α] [DecidableEq β]
@@ -108,18 +108,18 @@ theorem union_of_generated {α β : Type*} [DecidableEq α] [DecidableEq β]
   refine ⟨I.biUnion (fun i => if hi : i ∈ I then G i hi else ∅), ?_, ?_⟩
   · intro S hS
     obtain ⟨i, hi, hSi⟩ := mem_biUnion.mp hS
-    simp only [dif_pos hi] at hSi
+    simp only [dite_eq_left hi] at hSi
     exact hsub i hi hSi
   · ext x
     simp only [mem_biUnion, id_eq]
     constructor
     · rintro ⟨S, ⟨i, hi, hSi⟩, hx⟩
-      simp only [dif_pos hi] at hSi
+      simp only [dite_eq_left hi] at hSi
       exact ⟨i, hi, by rw [← heq i hi]; exact mem_biUnion.mpr ⟨S, hSi, hx⟩⟩
     · rintro ⟨i, hi, hx⟩
       rw [← heq i hi] at hx
       obtain ⟨S, hSi, hxS⟩ := mem_biUnion.mp hx
-      exact ⟨S, ⟨i, hi, by simpa only [dif_pos hi] using hSi⟩, hxS⟩
+      exact ⟨S, ⟨i, hi, by simpa only [dite_eq_left hi] using hSi⟩, hxS⟩
 
 /-- A vector is in the actual row span exactly when its support is a union
 of supports of rows from the selected index family. -/
@@ -192,7 +192,7 @@ theorem irreducibles_subset_image_of_span_eq {m n : ℕ} (A : BoolMatrix m n)
       exact hnot (hTS ▸ hG hTG)
     · obtain ⟨k, hk, hkT⟩ := mem_image.mp (hG hTG)
       exact mem_filter.mpr ⟨mem_image.mpr ⟨k, mem_univ k, hkT⟩,
-        Finset.nonempty_iff_ne_empty.mpr hTne⟩
+        Finset.ne_empty_iff_nonempty.mp hTne⟩
   · rw [← hGS]
     ext j
     simp only [mem_biUnion, mem_erase, id_eq]
@@ -244,7 +244,7 @@ theorem boolRowRankLE_irreducibles_card {m n : ℕ} (A : BoolMatrix m n) :
     · apply generated_by_irreducibles (supportFamily A)
         (fun S hS => (mem_filter.mp hS).2)
       exact mem_filter.mpr ⟨mem_image.mpr ⟨i, mem_univ i, rfl⟩,
-        Finset.nonempty_iff_ne_empty.mpr hzero⟩
+        Finset.ne_empty_iff_nonempty.mp hzero⟩
 
 /-- For every rectangular Boolean matrix, including empty dimensions,
 the actual Boolean row rank equals the number of distinct nonempty

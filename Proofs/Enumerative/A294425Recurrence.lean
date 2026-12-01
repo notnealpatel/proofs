@@ -81,12 +81,12 @@ theorem mexFrom_spec (l : List ℕ) : ∀ (f m : ℕ),
     intro m
     by_cases hm : m ∈ l
     · obtain ⟨h1, h2, h3, h4⟩ := ih (m + 1)
-      rw [mexFrom, if_pos hm]
+      rw [mexFrom, ite_eq_left hm]
       refine ⟨by omega, by omega, fun k hk hk' => ?_, h4.imp id fun h => by omega⟩
       rcases Nat.eq_or_lt_of_le hk with rfl | hk
       · exact hm
       · exact h3 k hk hk'
-    · rw [mexFrom, if_neg hm]
+    · rw [mexFrom, ite_eq_right hm]
       exact ⟨le_rfl, by omega, fun k hk hk' => by omega, Or.inl hm⟩
 
 /-- `mex l` is positive. -/

@@ -38,7 +38,7 @@ theorem lt_two_pow_of_binLen_sq_eq {k n : ℕ} (h : binLen (k ^ 2) = n) : k < 2 
     exact Nat.two_pow_pos n
   · have hsq : k ^ 2 ≠ 0 := pow_ne_zero 2 hk.ne'
     have hlen : (Nat.digits 2 (k ^ 2)).length = n := by
-      rw [binLen, if_neg hsq] at h
+      rw [binLen, ite_eq_right hsq] at h
       exact h
     have hlt : k ^ 2 < 2 ^ n := hlen ▸ Nat.lt_base_pow_length_digits (by norm_num)
     have hle : k ≤ k ^ 2 := by nlinarith
@@ -102,10 +102,10 @@ theorem binLen_eq_iff {m n : ℕ} (hn : 2 ≤ n) :
     binLen m = n ↔ 2 ^ (n - 1) ≤ m ∧ m < 2 ^ n := by
   rcases Nat.eq_zero_or_pos m with hm | hm
   · subst hm
-    simp only [binLen, if_true, nonpos_iff_eq_zero, pow_eq_zero_iff', OfNat.ofNat_ne_zero,
+    simp only [binLen, ite_true, nonpos_iff_eq_zero, pow_eq_zero_iff', OfNat.ofNat_ne_zero,
       false_and, iff_false]
     omega
-  · rw [binLen, if_neg hm.ne', Nat.length_digits 2 m (by norm_num) hm.ne']
+  · rw [binLen, ite_eq_right hm.ne', Nat.length_digits 2 m (by norm_num) hm.ne']
     have hlog : Nat.log 2 m = n - 1 ↔ 2 ^ (n - 1) ≤ m ∧ m < 2 ^ (n - 1 + 1) :=
       Nat.log_eq_iff (Or.inl (by omega))
     have hn1 : n - 1 + 1 = n := by omega
@@ -134,7 +134,7 @@ theorem sqrt_two_pow_sub_one (n : ℕ) :
     Nat.sqrt (2 ^ n - 1) + 1 = Nat.sqrt (2 ^ n) + if Even n then 0 else 1 := by
   rcases Nat.even_or_odd' n with ⟨j, rfl | rfl⟩
   · have he : Even (2 * j) := even_two_mul j
-    rw [if_pos he]
+    rw [ite_eq_left he]
     have hp : 0 < 2 ^ j := Nat.two_pow_pos j
     have hsq : 2 ^ (2 * j) = (2 ^ j) ^ 2 := by ring
     rw [hsq, Nat.sqrt_eq']
@@ -151,7 +151,7 @@ theorem sqrt_two_pow_sub_one (n : ℕ) :
         omega
     omega
   · have ho : ¬ Even (2 * j + 1) := Nat.not_even_iff_odd.2 (odd_two_mul_add_one j)
-    rw [if_neg ho]
+    rw [ite_eq_right ho]
     congr 1
     apply le_antisymm
     · exact Nat.sqrt_le_sqrt (Nat.sub_le _ _)
@@ -188,12 +188,12 @@ theorem a126726_eq_a190568_pred (n : ℕ) (hn : 2 ≤ n) :
   · have he : Even (2 * j) := even_two_mul j
     have ho : ¬ Even (2 * j - 1) := by
       rw [Nat.not_even_iff_odd]; exact ⟨j - 1, by omega⟩
-    rw [if_pos he, if_neg ho, he.neg_one_pow]
+    rw [ite_eq_left he, ite_eq_right ho, he.neg_one_pow]
     push_cast
     ring
   · have ho : ¬ Even (2 * j + 1) := Nat.not_even_iff_odd.2 (odd_two_mul_add_one j)
     have he : Even (2 * j + 1 - 1) := ⟨j, by omega⟩
-    rw [if_neg ho, if_pos he, (odd_two_mul_add_one j).neg_one_pow]
+    rw [ite_eq_right ho, ite_eq_left he, (odd_two_mul_add_one j).neg_one_pow]
     push_cast
     ring
 

@@ -145,7 +145,7 @@ theorem ind_add_one_le_slack (n q : ℕ) (hn : 1 ≤ n) (h1 : 6 * n < q) (h2 : q
   have hnd : ∀ c, c ≤ 5 → ¬ q ∣ c * n + 1 := fun c hc hd =>
     absurd (Nat.le_of_dvd (by omega) hd) (by nlinarith)
   simp only [ind, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
-    if_neg (hnd 2 (by norm_num)), if_neg (hnd 3 (by norm_num)), if_neg (hnd 5 (by norm_num))]
+    ite_eq_right (hnd 2 (by norm_num)), ite_eq_right (hnd 3 (by norm_num)), ite_eq_right (hnd 5 (by norm_num))]
   generalize 30 * n / q = J at hJ1 hJ2
   unfold slack; omega
 

@@ -67,10 +67,10 @@ theorem conv_eq_sum_range_ite (a d : ℕ → ℝ) (n L : ℕ) (hnL : n < L) :
     ← Finset.sum_subset (Finset.range_subset_range.mpr (show n + 1 ≤ L by omega))]
   · refine Finset.sum_congr rfl fun k hk => ?_
     rw [Finset.mem_range] at hk
-    rw [if_pos (by omega)]
+    rw [ite_eq_left (by omega)]
   · intro k _ hk
     rw [Finset.mem_range] at hk
-    rw [if_neg (by omega), zero_mul]
+    rw [ite_eq_right (by omega), zero_mul]
 
 /-- **Variation-diminishing step (total positivity of order 2).** Let `a` be
 nonnegative, log-concave and without internal zeros, and let `d` change sign at
@@ -449,7 +449,7 @@ theorem type2Count_unimodalR_of_card_ne_le_two (a b : ι → ℕ)
       refine ⟨fun n => ?_, ⟨0, fun i hi => absurd hi (Nat.not_lt_zero i), fun i _ => ?_⟩⟩
       · rw [Polynomial.coeff_one]
         split_ifs <;> norm_num
-      · rw [Polynomial.coeff_one, Polynomial.coeff_one, if_neg (Nat.succ_ne_zero i)]
+      · rw [Polynomial.coeff_one, Polynomial.coeff_one, ite_eq_right (Nat.succ_ne_zero i)]
         split_ifs <;> norm_num
     · obtain ⟨i, hi⟩ := Finset.card_eq_one.mp h1
       have hne := (hmemD i).mp (by rw [hi]; exact Finset.mem_singleton_self i)
@@ -516,10 +516,10 @@ coefficients of `1 + q` and `b` those of `1 + q + q²`. -/
 example : UnimodalR (conv (geomPoly 1).coeff (geomPoly 2).coeff) :=
   unimodalR_conv (geomPoly_coeff_nonneg 1) (logConcave_geomPoly 1)
     (noInternalZeros_geomPoly 1)
-    ⟨2, fun n hn => by rw [coeff_geomPoly, if_neg (by omega)]⟩ (geomPoly_coeff_nonneg 2)
-    ⟨2, fun i hi => by rw [coeff_geomPoly, coeff_geomPoly, if_pos (by omega),
-        if_pos (by omega)],
-      fun i hi => by rw [coeff_geomPoly, if_neg (by omega)]; exact geomPoly_coeff_nonneg 2 i⟩
+    ⟨2, fun n hn => by rw [coeff_geomPoly, ite_eq_right (by omega)]⟩ (geomPoly_coeff_nonneg 2)
+    ⟨2, fun i hi => by rw [coeff_geomPoly, coeff_geomPoly, ite_eq_left (by omega),
+        ite_eq_left (by omega)],
+      fun i hi => by rw [coeff_geomPoly, ite_eq_right (by omega)]; exact geomPoly_coeff_nonneg 2 i⟩
 
 /-- Example for the main theorem: `x²y` and `yz²` have equal degree and differ in
 exactly two coordinates, so `(1, 3, 4, 2)` is unimodal. -/

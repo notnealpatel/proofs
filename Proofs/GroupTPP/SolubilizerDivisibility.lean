@@ -107,14 +107,14 @@ theorem card_dvd_card_of_dvd_card_fixedBy {P B : Type*} [Group P] [Finite P] [Mu
     intro p
     by_cases hp : p = 1
     · simp [f, hp]
-    · simp only [f, hp, if_false]
+    · simp only [f, hp, ite_false]
       exact Nat.mul_div_cancel' (hdiv p hp)
   have hsplit : ∑ p : P, ν p = Nat.card B + ∑ p : P, c p * f p := by
     have h1 : ∀ p : P, ν p = (if p = 1 then ν p else 0) + (if p = 1 then 0 else ν p) := by
       intro p
       by_cases hp : p = 1 <;> simp [hp]
     rw [Finset.sum_congr rfl (fun p _ => h1 p), Finset.sum_add_distrib, Finset.sum_ite_eq' Finset.univ (1 : P) ν]
-    simp only [Finset.mem_univ, if_true, hterm]
+    simp only [Finset.mem_univ, ite_true, hterm]
     congr 1
     simp only [ν, fixedBy_one_eq_univ, Set.univ]
     exact Nat.card_univ

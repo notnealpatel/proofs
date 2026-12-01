@@ -218,10 +218,10 @@ theorem fubini_two_power_onset_iff {m T N : ℕ} (hm : 1 ≤ m) (hpos : 0 < T) :
     · simp [twoAdicOnset, hm1]
     · have hm2 : 2 ≤ m := by omega
       have hT' : 2 ^ (max 1 (m - 4)) ∣ T := by
-        simpa only [if_neg (by omega : ¬ m ≤ 1)] using hT
+        simpa only [ite_eq_right (by omega : ¬ m ≤ 1)] using hT
       by_contra hN
       have hidx : N ≤ m - 2 := by
-        simp only [twoAdicOnset, if_neg hm1] at hN
+        simp only [twoAdicOnset, ite_eq_right hm1] at hN
         omega
       exact two_onset_boundary_not_modEq hm2 hpos hT' (h (m - 2) hidx)
   · rintro ⟨hT, hN⟩ n hn
@@ -230,9 +230,9 @@ theorem fubini_two_power_onset_iff {m T N : ℕ} (hm : 1 ≤ m) (hpos : 0 < T) :
       exact fubini_add_modEq_two n T
     · have hm2 : 2 ≤ m := by omega
       have hT' : 2 ^ (max 1 (m - 4)) ∣ T := by
-        simpa only [if_neg (by omega : ¬ m ≤ 1)] using hT
+        simpa only [ite_eq_right (by omega : ¬ m ≤ 1)] using hT
       have honset : m - 1 ≤ N := by
-        simpa only [twoAdicOnset, if_neg hm1] using hN
+        simpa only [twoAdicOnset, ite_eq_right hm1] using hN
       exact two_onset_tail hm2 hT' (honset.trans hn)
 
 example : 2 ≤ (2 : ℕ) ∧ 0 < (2 : ℕ) ∧

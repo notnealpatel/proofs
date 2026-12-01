@@ -131,10 +131,10 @@ theorem vanishing_relation_iff_everyDeletionIndependent4 (t : Fin 4 → V) :
         congr 1
         · apply Finset.sum_congr rfl
           intro i hi
-          simp only [f, dif_pos i.2]
+          simp only [f, dite_eq_left i.2]
         · apply Finset.sum_eq_zero
           intro i hi
-          simp only [f, dif_neg i.2, zero_smul]
+          simp only [f, dite_eq_right i.2, zero_smul]
       _ = ∑ i, coeff i • t i := add_zero _
   constructor
   · intro h d
@@ -149,7 +149,7 @@ theorem vanishing_relation_iff_everyDeletionIndependent4 (t : Fin 4 → V) :
       exact hcoeff
     have hzero : extended = 0 := h extended hextended ⟨d, by simp [extended]⟩
     have hi := congrFun hzero i.1
-    simpa only [extended, dif_pos i.2, Pi.zero_apply] using hi
+    simpa only [extended, dite_eq_left i.2, Pi.zero_apply] using hi
   · intro h c hc
     rintro ⟨d, hd⟩
     have hcoeffPoint : ∀ i : {i : Fin 4 // i ≠ d}, c i.1 = 0 := by
@@ -161,7 +161,7 @@ theorem vanishing_relation_iff_everyDeletionIndependent4 (t : Fin 4 → V) :
         by_cases hi : i = d
         · subst i
           simp only [ne_eq, not_true_eq_false, ↓reduceDIte, hd]
-        · exact dif_pos hi
+        · exact dite_eq_left hi
       change (∑ i, (if hi : i ≠ d then c i else 0) • t i) = 0
       calc
         _ = ∑ i, c i • t i := by

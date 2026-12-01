@@ -126,7 +126,7 @@ lemma W_succ_mul (k : ℕ) : (mon 0 0 0 - mon 0 1 1) * W (k + 1) = W k := by
     · by_cases hbc : b = c
       · subst hbc
         simp only [ha, zero_le, le_add_iff_nonneg_left, and_self, Nat.sub_zero,
-          add_tsub_cancel_right, if_true]
+          add_tsub_cancel_right, ite_true]
         have h := Nat.choose_succ_succ' (k + (b + 1)) k
         rw [show k + 1 + (b + 1) = k + (b + 1) + 1 by ring, show k + 1 + b = k + (b + 1) by ring, h]
         push_cast; ring
@@ -184,13 +184,13 @@ lemma denom_mul_G : denom * G = 1 := by
   · have h0 := congrArg (coeff (expo 0 b c)) V_zero_mul
     simp only [sub_mul, map_sub, coeff_mon_mul, coeff_expo_one] at h0
     simp only [Nat.zero_le, true_and, Nat.sub_zero, Nat.sub_self, nonpos_iff_eq_zero,
-      one_ne_zero, false_and, if_false, if_true, sub_zero, and_true] at h0 ⊢
+      one_ne_zero, false_and, ite_false, ite_true, sub_zero, and_true] at h0 ⊢
     exact h0
   · have h1 := congrArg (coeff (expo 0 b c)) (V_succ_mul a)
     simp only [sub_mul, add_mul, map_sub, map_add, coeff_mon_mul] at h1
     simp only [Nat.zero_le, true_and, Nat.sub_zero, Nat.sub_self, le_add_iff_nonneg_left,
-      Nat.add_sub_cancel, if_true, Nat.add_eq_zero_iff, one_ne_zero, and_false, false_and,
-      if_false] at h1 ⊢
+      Nat.add_sub_cancel, ite_true, Nat.add_eq_zero_iff, one_ne_zero, and_false, false_and,
+      ite_false] at h1 ⊢
     linear_combination h1
 
 
@@ -243,8 +243,8 @@ lemma coeff_V (a b c : ℕ) : coeff (expo 0 b c) (V a) =
     rw [map_mul, hm]; ring
   rw [hreorg, coeff_C_mul, coeff_mon_mul, coeff_W]
   by_cases h : i ≤ b ∧ l ≤ c ∧ b - i = c - l
-  · rw [if_pos ⟨Nat.zero_le 0, h.1, h.2.1⟩, if_pos ⟨Nat.sub_self 0, h.2.2⟩, if_pos h]
-  · rw [if_neg h]
+  · rw [ite_eq_left ⟨Nat.zero_le 0, h.1, h.2.1⟩, ite_eq_left ⟨Nat.sub_self 0, h.2.2⟩, ite_eq_left h]
+  · rw [ite_eq_right h]
     split_ifs with h1 h2
     · exact absurd ⟨h1.2.1, h1.2.2, h2.2⟩ h
     · rw [mul_zero]
@@ -291,8 +291,8 @@ lemma sum_reflect (a : ℕ) :
 /-- Collapsing a sum over `range (a+1)` whose summand vanishes at `i = a`. -/
 lemma sum_range_succ_ite (a : ℕ) (g : ℕ → ℚ) :
     ∑ i ∈ Finset.range (a + 1), (if i < a then g i else 0) = ∑ i ∈ Finset.range a, g i := by
-  rw [Finset.sum_range_succ, if_neg (lt_irrefl a), add_zero]
-  exact Finset.sum_congr rfl fun i hi => if_pos (Finset.mem_range.mp hi)
+  rw [Finset.sum_range_succ, ite_eq_right (lt_irrefl a), add_zero]
+  exact Finset.sum_congr rfl fun i hi => ite_eq_left (Finset.mem_range.mp hi)
 
 /-- The coefficient extraction for `x^a y^a z^(a+1)`. -/
 lemma coeff_V_diag_z (a : ℕ) : coeff (expo 0 a (a + 1)) (V a) =

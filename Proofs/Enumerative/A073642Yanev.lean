@@ -71,7 +71,7 @@ theorem bitSum_two_mul (f : ℕ → ℕ) (m : ℕ) :
   rw [bitSum_eq_of_lt f h2m, bitSum_eq_of_lt _ hm, Finset.sum_range_succ']
   have hdiv : 2 * m / 2 = m := by omega
   have h0 : (2 * m).testBit 0 = false := by simp [Nat.testBit_zero]
-  simp only [Nat.testBit_succ, hdiv, h0, Bool.false_eq_true, if_false, add_zero]
+  simp only [Nat.testBit_succ, hdiv, h0, Bool.false_eq_true, ite_false, add_zero]
 
 /-- `2m + 1` has the shifted bits of `m` plus bit `0`. -/
 theorem bitSum_two_mul_add_one (f : ℕ → ℕ) (m : ℕ) :
@@ -81,7 +81,7 @@ theorem bitSum_two_mul_add_one (f : ℕ → ℕ) (m : ℕ) :
   rw [bitSum_eq_of_lt f h2m, bitSum_eq_of_lt _ hm, Finset.sum_range_succ']
   have hdiv : (2 * m + 1) / 2 = m := by omega
   have h0 : (2 * m + 1).testBit 0 = true := by simp [Nat.testBit_zero]
-  simp only [Nat.testBit_succ, hdiv, h0, if_true]
+  simp only [Nat.testBit_succ, hdiv, h0, ite_true]
 
 /-- The bit sum is additive in the weight. -/
 theorem bitSum_add (f h : ℕ → ℕ) (n : ℕ) :

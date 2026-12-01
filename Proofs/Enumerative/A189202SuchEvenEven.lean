@@ -49,7 +49,7 @@ theorem a_eq_of_isLeast (n k : ℕ) (hk : 0 < k) (hgood : IsSolution n k)
   classical
   have hex : ∃ m, 0 < m ∧ IsSolution n m := ⟨k, hk, hgood⟩
   unfold a
-  rw [dif_pos hex, Nat.find_eq_iff]
+  rw [dite_eq_left hex, Nat.find_eq_iff]
   exact ⟨⟨hk, hgood⟩, fun m hm hms => hmin m hm hms.1 hms.2⟩
 
 /-! ## The first listed terms `a(2..7) = 3,5,5,3,13,4` and `a(15) = 47` -/
@@ -199,7 +199,7 @@ theorem a_pos (n : ℕ) (hn : 2 ≤ n) : 0 < a n := by
   classical
   have hex := exists_isSolution n hn
   unfold a
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact (Nat.find_spec hex).1
 
 end Candidates.A189202SuchEvenEven

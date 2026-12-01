@@ -112,7 +112,7 @@ theorem prod_shift_eq {p : ℕ} [Fact p.Prime] (S : Finset ℕ) (x : ℕ → ℕ
     by_cases hdvd : p ∣ x i
     · have h0 : ((x i : ZMod p)) = 0 := (ZMod.natCast_eq_zero_iff _ _).2 hdvd
       simp [hdvd, hy, h0]
-    · simp only [hdvd, if_false]
+    · simp only [hdvd, ite_false]
       have hne : ((x i : ZMod p)) ≠ 0 := fun h => hdvd ((ZMod.natCast_eq_zero_iff _ _).1 h)
       have hinv : ((x i * y i : ℕ) : ZMod p) = 1 := by
         rw [Nat.cast_mul, hy]
@@ -308,9 +308,9 @@ theorem prod_two_blocks {p : ℕ} (hp : p.Prime) (k : ℕ) :
     obtain ⟨q, hq⟩ : ∃ q, p = q + 1 := ⟨p - 1, (Nat.succ_pred_eq_of_pos hp.pos).symm⟩
     rw [hq, prod_range_succ]
     have hlast : (q + 1) ∣ (q + 1) * b + q + 1 := ⟨b + 1, by ring⟩
-    rw [if_pos hlast, mul_one, Nat.add_sub_cancel]
+    rw [ite_eq_left hlast, mul_one, Nat.add_sub_cancel]
     rw [prod_congr rfl fun j hj => ?_, prod_const, card_range]
-    rw [if_neg]
+    rw [ite_eq_right]
     intro hdvd
     have hj' : j < q := mem_range.1 hj
     rw [add_assoc, Nat.dvd_add_right (dvd_mul_right _ _)] at hdvd
@@ -377,8 +377,8 @@ theorem prod_skip_one_eq_three {p : ℕ} [Fact p.Prime] (hp1 : p % 4 = 1) :
       · intro h; rw [h, add_zero] at h0; exact h0
     rw [cast_skip_sq]
     by_cases h : p ∣ 4 * j + 3
-    · rw [if_pos (hiff.2 h), if_pos h, if_pos h, one_mul]
-    · rw [if_neg (fun h' => h (hiff.1 h')), if_neg h, if_neg h]
+    · rw [ite_eq_left (hiff.2 h), ite_eq_left h, ite_eq_left h, one_mul]
+    · rw [ite_eq_right (fun h' => h (hiff.1 h')), ite_eq_right h, ite_eq_right h]
       have hR : ((4 * (p - 1 - j) + 1 : ℕ) : ZMod (p ^ 2)) =
           4 * (p : ZMod (p ^ 2)) - ((4 * j + 3 : ℕ) : ZMod (p ^ 2)) := by
           rw [eq_sub_iff_add_eq, ← Nat.cast_add, hsum]; push_cast; ring
@@ -498,9 +498,9 @@ theorem factorial_mul_eq_blocks {p : ℕ} (hp : 0 < p) (n : ℕ) :
       rw [prod_eq_single (p - 1)]
       · have hv : p * n + (p - 1) + 1 = p * (n + 1) := by
           rw [add_assoc, Nat.sub_add_cancel hp]; ring
-        rw [hv, if_pos (dvd_mul_right _ _)]
+        rw [hv, ite_eq_left (dvd_mul_right _ _)]
       · intro j hj hne
-        rw [if_neg]
+        rw [ite_eq_right]
         intro hdvd
         rw [add_assoc, Nat.dvd_add_right (dvd_mul_right _ _)] at hdvd
         have := Nat.le_of_dvd (by omega) hdvd
@@ -533,9 +533,9 @@ theorem prod_four_mul_add_three_eq_blocks {p : ℕ} (hp1 : p % 4 = 1) (n : ℕ) 
         nth_rewrite 1 [this]
         ring
       rw [prod_eq_single (3 * (p / 4))]
-      · rw [hval, if_pos (dvd_mul_right _ _)]
+      · rw [hval, ite_eq_left (dvd_mul_right _ _)]
       · intro j hj hne
-        rw [if_neg]
+        rw [ite_eq_right]
         intro hdvd
         have hdvd' : p ∣ 4 * j + 3 := by
           rw [show 4 * (p * n + j) + 3 = 4 * j + 3 + p * (4 * n) by ring,

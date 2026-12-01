@@ -73,7 +73,7 @@ theorem a_genFun :
   | 4 => norm_num [a]
   | n + 5 =>
     simp only [show 1 ≤ n + 5 by omega, show 4 ≤ n + 5 by omega, show 5 ≤ n + 5 by omega,
-      if_true, show n + 5 - 1 = n + 4 by omega, show n + 5 - 4 = n + 1 by omega,
+      ite_true, show n + 5 - 1 = n + 4 by omega, show n + 5 - 4 = n + 1 by omega,
       show n + 5 - 5 = n by omega, a]
     push_cast
     ring

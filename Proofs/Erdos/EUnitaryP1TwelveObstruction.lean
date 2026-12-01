@@ -62,7 +62,7 @@ theorem sigmaEU_prime_pow (p a : ℕ) (hp : p.Prime) (ha : 0 < a) :
   have hn : p ^ a ≠ 0 := pow_ne_zero _ hp.ne_zero
   have hf : (p ^ a).factorization p = a := by
     simp [Nat.factorization_pow, hp.factorization]
-  rw [sigmaEU, if_neg hn, Nat.primeFactors_pow p (Nat.ne_of_gt ha), hp.primeFactors]
+  rw [sigmaEU, ite_eq_right hn, Nat.primeFactors_pow p (Nat.ne_of_gt ha), hp.primeFactors]
   simp only [Finset.prod_singleton, hf]
   exact local_sum_eq p a
 
@@ -556,8 +556,8 @@ theorem sigmaEU_mul_of_coprime (a b : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : Nat.C
     have hn : p ∉ a.primeFactors := fun hpa => Finset.disjoint_left.mp hdis hpa hp
     apply Finsupp.notMem_support_iff.mp
     simpa only [Nat.support_factorization] using hn
-  rw [sigmaEU, if_neg (Nat.ne_of_gt (Nat.mul_pos ha hb)), hc.primeFactors_mul,
-    Finset.prod_union hdis, sigmaEU, if_neg (Nat.ne_of_gt ha), sigmaEU, if_neg (Nat.ne_of_gt hb)]
+  rw [sigmaEU, ite_eq_right (Nat.ne_of_gt (Nat.mul_pos ha hb)), hc.primeFactors_mul,
+    Finset.prod_union hdis, sigmaEU, ite_eq_right (Nat.ne_of_gt ha), sigmaEU, ite_eq_right (Nat.ne_of_gt hb)]
   congr 1
   · apply Finset.prod_congr rfl
     intro p hp
@@ -573,7 +573,7 @@ theorem sigmaEU_eq_self_of_squarefree (n : ℕ) (hn : 0 < n) (hs : Squarefree n)
       (by simpa only [Nat.support_factorization] using hp)
     have hle := hs.natFactorization_le_one p
     omega
-  rw [sigmaEU, if_neg (Nat.ne_of_gt hn)]
+  rw [sigmaEU, ite_eq_right (Nat.ne_of_gt hn)]
   calc
     (∏ p ∈ n.primeFactors, ∑ d ∈ exponentDivisors (n.factorization p), p^d) =
         ∏ p ∈ n.primeFactors, p := by

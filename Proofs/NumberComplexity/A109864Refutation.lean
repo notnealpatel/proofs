@@ -65,18 +65,18 @@ theorem a_eq_of_isLeast {n v : ℕ} (hv : IsCandidate n v)
     (hmin : ∀ m < v, ¬ IsCandidate n m) : a n = v := by
   classical
   have hex : ∃ p, IsCandidate n p := ⟨v, hv⟩
-  rw [a, dif_pos hex, Nat.find_eq_iff]
+  rw [a, dite_eq_left hex, Nat.find_eq_iff]
   exact ⟨hv, hmin⟩
 
 /-- `a n = 0` exactly when no palindromic prime begins with `n`. -/
 theorem a_eq_zero_iff {n : ℕ} : a n = 0 ↔ ¬ ∃ p, IsCandidate n p := by
   classical
   by_cases hex : ∃ p, IsCandidate n p
-  · rw [a, dif_pos hex]
+  · rw [a, dite_eq_left hex]
     have hspec : IsCandidate n (Nat.find hex) := Nat.find_spec hex
     have hne : Nat.find hex ≠ 0 := hspec.2.2.ne_zero
     simp only [hne, false_iff, not_not, hex]
-  · rw [a, dif_neg hex]
+  · rw [a, dite_eq_right hex]
     simp only [hex, not_false_eq_true]
 
 /-! ## Examples -/

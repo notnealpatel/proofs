@@ -253,7 +253,7 @@ theorem count_add_of_forall_le (M j : ℕ) (h : ∀ m, M ≤ m → InS m) :
   induction j with
   | zero => rfl
   | succ j ih =>
-    rw [← add_assoc, Nat.count_succ, ih, if_pos (h _ (by omega))]
+    rw [← add_assoc, Nat.count_succ, ih, ite_eq_left (h _ (by omega))]
     omega
 
 /-- If every `m ≥ M` is a member, the `(count M + j)`-th member (0-indexed)

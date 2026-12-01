@@ -91,10 +91,10 @@ theorem SourceMoveData.step?_union_of_disjoint {p : Profile}
   have hlegal := SourceMoveData.legal_union_iff_of_disjoint m D R hR
   by_cases h : m.Legal D
   · have hunion : m.Legal (D ∪ R) := hlegal.mpr h
-    simp only [SourceMoveData.step?, h, hunion, if_true, Option.map_some,
+    simp only [SourceMoveData.step?, h, hunion, ite_true, Option.map_some,
       SourceMoveData.target_union_of_disjoint m D R hR]
   · have hunion : ¬m.Legal (D ∪ R) := fun h' => h (hlegal.mp h')
-    simp only [SourceMoveData.step?, h, hunion, if_false, Option.map_none]
+    simp only [SourceMoveData.step?, h, hunion, ite_false, Option.map_none]
 
 /-- The target-coordinate support of fixed-profile move data. -/
 def fixedMoveSupport {q : Profile} (w : FixedMoveData q) : State q :=
@@ -308,13 +308,13 @@ theorem ContextualDecisionTree.selectMoves_run? {q : Profile}
       simp only [ContextualDecisionTree.Valid] at hvalid
       simp only [ContextualDecisionTree.selectMoves]
       by_cases hterm : term ∈ C
-      · simp only [hterm, if_true]
+      · simp only [hterm, ite_true]
         apply ihPresent (insert term P) N hvalid.2
         · intro x hx
           simp only [Finset.mem_insert] at hx
           exact hx.elim (fun h => h ▸ hterm) (fun hxP => hP hxP)
         · exact hN
-      · simp only [hterm, if_false]
+      · simp only [hterm, ite_false]
         apply ihAbsent P (insert term N) hvalid.1 hP
         exact Finset.disjoint_insert_right.mpr ⟨hterm, hN⟩
 

@@ -101,7 +101,7 @@ theorem coeff_sub_mul_add_pow {R : Type*} [CommRing R] (m i j : ℕ) (hij : i + 
           (m.choose k) • (X 0 ^ k * X 1 ^ (m - k + 1)) := by
       simp only [nsmul_eq_mul]
       ring
-    rw [hexp, MvPolynomial.coeff_sub, MvPolynomial.coeff_smul, MvPolynomial.coeff_smul, coeff_X_pow_mul_X_pow, coeff_X_pow_mul_X_pow]
+    rw [hexp, AddMonoidAlgebra.coeff_sub_apply, AddMonoidAlgebra.coeff_smul_apply, AddMonoidAlgebra.coeff_smul_apply, coeff_X_pow_mul_X_pow, coeff_X_pow_mul_X_pow]
     have c1 : (k + 1 = i ∧ m - k = j) ↔ k + 1 = i := by omega
     have c2 : (k = i ∧ m - k + 1 = j) ↔ k = i := by omega
     simp only [c1, c2]
@@ -180,7 +180,7 @@ theorem anr_core {p : ℕ} [hp : Fact p.Prime] (A B : Finset (ZMod p)) {i j : �
   have hcoeff : ∀ d, AddMonoidAlgebra.coeff f d = ∑ k ∈ range (m + 1), Q.coeff k * AddMonoidAlgebra.coeff (h k) d := by
     intro d
     simp only [f, h, Polynomial.aeval_eq_sum_range, hQdeg, Finset.mul_sum, coeff_sum,
-      mul_smul_comm, MvPolynomial.coeff_smul, smul_eq_mul]
+      mul_smul_comm, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]
   have hdeg_le : f.totalDegree ≤ m + 1 := by
     rw [totalDegree]
     apply Finset.sup_le

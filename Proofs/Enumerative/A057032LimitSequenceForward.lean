@@ -84,7 +84,7 @@ theorem PS_stable (n k : ℕ) (hk : n ≤ k) : PS k n = A057032 n := by
     rw [PS_succ_apply]
     have hsrc : src (k + 1) n = n := by
       unfold src
-      rw [if_neg (by omega)]
+      rw [ite_eq_right (by omega)]
     rw [hsrc, ih]
 
 /-- The entry's limit: `PS(k)(n) → a(n)` as `k → ∞`. -/
@@ -114,13 +114,13 @@ theorem PS_add_eq_descend (k z : ℕ) : PS (k + 1) (z + (k + 1)) = descend (k + 
     rw [PS_succ_apply]
     show PS (k + 1) (src (k + 2) (z + (k + 2))) = descend (k + 1) (jump (k + 2) z) + 1
     unfold src jump
-    rw [if_pos (by omega)]
+    rw [ite_eq_left (by omega)]
     by_cases hd : (k + 2) ∣ z
     · have hd' : (k + 2) ∣ z + (k + 2) := (Nat.dvd_add_self_right).2 hd
-      rw [if_pos hd', if_pos hd, ← ih (z + (k + 2)),
+      rw [ite_eq_left hd', ite_eq_left hd, ← ih (z + (k + 2)),
         show z + (k + 2) + (k + 2) - 1 = z + (k + 2) + (k + 1) by omega]
     · have hd' : ¬ (k + 2) ∣ z + (k + 2) := fun h => hd ((Nat.dvd_add_self_right).1 h)
-      rw [if_neg hd', if_neg hd, ← ih z, show z + (k + 2) - 1 = z + (k + 1) by omega]
+      rw [ite_eq_right hd', ite_eq_right hd, ← ih z, show z + (k + 2) - 1 = z + (k + 1) by omega]
 
 /-- `a(1) = 1`. -/
 theorem A057032_one : A057032 1 = 1 := rfl
@@ -133,7 +133,7 @@ theorem A057032_add_two (m : ℕ) : A057032 (m + 2) = descend (m + 1) (m + 2) + 
   rw [h]
   show descend (m + 1) (jump (m + 2) 0) + 1 = _
   unfold jump
-  rw [if_pos (dvd_zero _), zero_add]
+  rw [ite_eq_left (dvd_zero _), zero_add]
 
 /-- `descend` never decreases its argument. -/
 theorem le_descend (k z : ℕ) : z ≤ descend k z := by
@@ -158,9 +158,9 @@ theorem lt_descend_of_dvd (k z j : ℕ) (hj : 2 ≤ j) (hjk : j ≤ k) (hd : j �
     · show z < descend (k + 1) (jump (k + 2) z)
       unfold jump
       by_cases hk : (k + 2) ∣ z
-      · rw [if_pos hk]
+      · rw [ite_eq_left hk]
         exact lt_of_lt_of_le (by omega) (le_descend _ _)
-      · rw [if_neg hk]
+      · rw [ite_eq_right hk]
         have hjk' : j ≠ k + 2 := by
           rintro rfl
           exact hk hd
@@ -178,7 +178,7 @@ theorem descend_eq_or_not_prime (k z : ℕ) (hz : 1 ≤ z) :
     · show descend (k + 1) (jump (k + 2) z) = z ∨ ¬ (descend (k + 1) (jump (k + 2) z)).Prime
       unfold jump
       by_cases hk : (k + 2) ∣ z
-      · rw [if_pos hk]
+      · rw [ite_eq_left hk]
         rcases ih (z + (k + 2)) (by omega) with h | h
         · right
           rw [h]
@@ -186,7 +186,7 @@ theorem descend_eq_or_not_prime (k z : ℕ) (hz : 1 ≤ z) :
           have hdvd : (k + 2) ∣ z + (k + 2) := (Nat.dvd_add_self_right).2 hk
           rcases hp.eq_one_or_self_of_dvd _ hdvd with h1 | h1 <;> omega
         · exact Or.inr h
-      · rw [if_neg hk]
+      · rw [ite_eq_right hk]
         exact ih z hz
 
 /-- For prime `n` and `k < n`, no jump fires on `n`. -/
@@ -201,7 +201,7 @@ theorem descend_eq_of_prime (n : ℕ) (hn : n.Prime) (k : ℕ) (hk : k < n) : de
       have hnd : ¬ (k + 2) ∣ n := by
         intro hd
         rcases hn.eq_one_or_self_of_dvd _ hd with h1 | h1 <;> omega
-      rw [if_neg hnd]
+      rw [ite_eq_right hnd]
       exact ih (by omega)
 
 /-- Guard for the truncated subtraction in the conjecture: `1 ≤ a(n)` for `n ≥ 1`. -/

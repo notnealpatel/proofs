@@ -157,7 +157,7 @@ theorem restore_at_root {A : Type u} (K : SimpleGraph A) (U V : A)
     let e : Fin (m + 2) → A := Fin.cons P d
     have hecard : (Finset.univ.filter (fun i => F (e i))).card = m := by
       rw [Fin.card_filter_univ_succ]
-      simpa only [e, Fin.cons_zero, hFP, if_false, Fin.cons_succ] using hdcard
+      simpa only [e, Fin.cons_zero, hFP, ite_false, Fin.cons_succ] using hdcard
     refine ⟨m + 1, e, cons_injective P d hdinj hfresh, ?_, Or.inr ⟨rfl, hecard⟩⟩
     exact cons_cyclic_adj K P d (by simpa only [hd0] using hKPQ) hmid
       (by simpa only [hdtail (Fin.last m) hlast0] using hPin)

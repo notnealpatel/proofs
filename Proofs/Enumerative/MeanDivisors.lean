@@ -159,10 +159,10 @@ lemma odd_card_meanSubsets {n m : ℕ} (hm : m ∈ Finset.Icc 1 n) :
       refine Finset.mem_filter.mpr
         ⟨mem_meanSubsets.mpr ⟨?_, ?_, ?_⟩, Finset.notMem_erase m S⟩
       · exact (Finset.erase_subset m S).trans hsub
-      · rw [Finset.nonempty_iff_ne_empty]
+      · rw [← Finset.ne_empty_iff_nonempty]
         intro hempty
         rcases (Finset.erase_eq_empty_iff S m).mp hempty with h0 | h1
-        · exact Finset.nonempty_iff_ne_empty.mp hne h0
+        · exact Finset.ne_empty_iff_nonempty.mpr hne h0
         · exact hSne h1
       · have hcard : S.card = (S.erase m).card + 1 := (Finset.card_erase_add_one hmS).symm
         have hkey : (S.erase m).sum id + m = S.sum id := by

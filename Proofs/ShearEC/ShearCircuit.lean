@@ -92,13 +92,13 @@ lemma totalDegree_polyApp_shear_le (i j t₀ : Fin n)
     (hp : ∀ r, (p r).totalDegree ≤ d) (t : Fin n) :
     ((shear i j t₀).polyApp p t).totalDegree ≤ 2 * d := by
   by_cases h : t = t₀
-  · simp only [polyApp, if_pos h]
+  · simp only [polyApp, ite_eq_left h]
     refine (totalDegree_add _ _).trans (max_le ((hp t₀).trans (by omega)) ?_)
     refine (totalDegree_mul _ _).trans ?_
     have hi := hp i
     have hj := hp j
     omega
-  · simp only [polyApp, if_neg h]
+  · simp only [polyApp, ite_eq_right h]
     exact (hp t).trans (by omega)
 
 end Gate

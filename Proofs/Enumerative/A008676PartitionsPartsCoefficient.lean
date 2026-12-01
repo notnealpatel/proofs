@@ -110,7 +110,7 @@ theorem one_sub_X_pow_mul_multiplesSeries (k : ℕ) (hk : 0 < k) :
   rw [sub_mul, one_mul, map_sub, PowerSeries.coeff_X_pow_mul', PowerSeries.coeff_one,
     multiplesSeries, PowerSeries.coeff_mk]
   by_cases hkn : k ≤ n
-  · rw [if_pos hkn, PowerSeries.coeff_mk, if_neg (show n ≠ 0 by omega)]
+  · rw [ite_eq_left hkn, PowerSeries.coeff_mk, ite_eq_right (show n ≠ 0 by omega)]
     have hdvd : k ∣ n ↔ k ∣ n - k := by
       constructor
       · intro h
@@ -119,15 +119,15 @@ theorem one_sub_X_pow_mul_multiplesSeries (k : ℕ) (hk : 0 < k) :
         have hadd : k ∣ n - k + k := Nat.dvd_add h dvd_rfl
         rwa [Nat.sub_add_cancel hkn] at hadd
     by_cases h : k ∣ n
-    · rw [if_pos h, if_pos (hdvd.mp h)]
+    · rw [ite_eq_left h, ite_eq_left (hdvd.mp h)]
       simp
-    · rw [if_neg h, if_neg (fun h' => h (hdvd.mpr h'))]
+    · rw [ite_eq_right h, ite_eq_right (fun h' => h (hdvd.mpr h'))]
       simp
-  · rw [if_neg hkn, sub_zero]
+  · rw [ite_eq_right hkn, sub_zero]
     by_cases hn : n = 0
     · subst hn
       simp
-    · rw [if_neg hn, if_neg]
+    · rw [ite_eq_right hn, ite_eq_right]
       intro h
       exact hkn (Nat.le_of_dvd (by omega) h)
 

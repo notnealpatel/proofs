@@ -62,7 +62,7 @@ theorem a12_no_seed_denominator_le (q d : ℕ) (hq : q.Prime) (ho : Odd q)
       (by norm_num : 289 ≤ (19 : ℕ) ^ 2).trans
         (Nat.pow_le_pow_right (by decide) (by omega)))
   · have hexc : ¬ (q = 17 ∨ q = 19) := by omega
-    simp only [if_neg hexc]
+    simp only [ite_eq_right hexc]
     calc
       529 = 23 ^ 2 := by norm_num
       _ ≤ q ^ 2 := Nat.pow_le_pow_left h23 2
@@ -76,13 +76,13 @@ theorem a12_no_seed_ratio_le (q d : ℕ) (hq : q.Prime) (ho : Odd q)
       if q = 17 ∨ q = 19 then (290 / 289 : ℚ) else (530 / 529 : ℚ) := by
   have hb := a12_no_seed_denominator_le q d hq ho h3 h5 h7 h13 hd hn
   split_ifs with h
-  · rw [if_pos h] at hb
+  · rw [ite_eq_left h] at hb
     have hbq : (289 : ℚ) ≤ q ^ (2 * d) := by exact_mod_cast hb
     have hi := one_div_le_one_div_of_le (by norm_num : (0 : ℚ) < 289) hbq
     have hh := add_le_add_left hi 1
     norm_num at hh ⊢
     simpa only [add_comm] using hh
-  · rw [if_neg h] at hb
+  · rw [ite_eq_right h] at hb
     have hbq : (529 : ℚ) ≤ q ^ (2 * d) := by exact_mod_cast hb
     have hi := one_div_le_one_div_of_le (by norm_num : (0 : ℚ) < 529) hbq
     have hh := add_le_add_left hi 1

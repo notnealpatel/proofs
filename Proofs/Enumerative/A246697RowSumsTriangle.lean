@@ -56,21 +56,21 @@ theorem t_add_two (n k : ℕ) : t (n + 2) (k + 2) = t (n + 2) k + 2 := by
 
 /-- Head `t(n,0)` of an odd row `n > 1` is `t(n-1,n-2) + 2`. -/
 theorem t_zero_of_odd (n : ℕ) (h : Odd (n + 2)) : t (n + 2) 0 = t (n + 1) n + 2 := by
-  rw [t, if_pos h]
+  rw [t, ite_eq_left h]
 
 /-- Second entry `t(n,1)` of an odd row `n > 1` is `t(n-1,n-1) + 2`. -/
 theorem t_one_of_odd (n : ℕ) (h : Odd (n + 2)) :
     t (n + 2) 1 = t (n + 1) (n + 1) + 2 := by
-  rw [t, if_pos h]
+  rw [t, ite_eq_left h]
 
 /-- Head `t(n,0)` of an even row `n > 1` is `t(n-1,n-1) + 2`. -/
 theorem t_zero_of_even (n : ℕ) (h : ¬Odd (n + 2)) :
     t (n + 2) 0 = t (n + 1) (n + 1) + 2 := by
-  rw [t, if_neg h]
+  rw [t, ite_eq_right h]
 
 /-- Second entry `t(n,1)` of an even row `n > 1` is `t(n-1,n-2) + 2`. -/
 theorem t_one_of_even (n : ℕ) (h : ¬Odd (n + 2)) : t (n + 2) 1 = t (n + 1) n + 2 := by
-  rw [t, if_neg h]
+  rw [t, ite_eq_right h]
 
 /-- A row `n + 2` consists of two interleaved arithmetic progressions with step `2`:
 `t(n+2,k) = t(n+2, k mod 2) + 2 * (k / 2)`. -/

@@ -111,7 +111,7 @@ theorem count_shift_add_one (k : ℕ) :
       rcases hp.eq_one_or_self_of_dvd 2 h2 with h | h <;> omega
     have e : 2 * (k + 1) + 3 = 2 * k + 3 + 1 + 1 := by ring
     rw [Nat.count_succ, e, Nat.count_succ, Nat.count_succ, ← ih]
-    simp only [h4, if_false]
+    simp only [h4, ite_false]
     ring
 
 
@@ -134,7 +134,7 @@ theorem count_oddPrime (k : ℕ) :
     have e : 2 * (k + 1) + 3 = 2 * k + 3 + 1 + 1 := by ring
     rw [e, Nat.count_succ _ (2 * k + 3 + 1), Nat.count_succ _ (2 * k + 3),
       Nat.count_succ _ k, ih]
-    simp only [hodd, hev, and_true, and_false, if_false, add_zero]
+    simp only [hodd, hev, and_true, and_false, ite_false, add_zero]
 
 /-- There are `k + 1` positive even numbers below `2k+3`. -/
 theorem count_posEven (k : ℕ) :
@@ -148,7 +148,7 @@ theorem count_posEven (k : ℕ) :
     have e : 2 * (k + 1) + 3 = 2 * k + 3 + 1 + 1 := by ring
     rw [e, Nat.count_succ _ (2 * k + 3 + 1), Nat.count_succ _ (2 * k + 3), ih]
     have hpos : 0 < 2 * k + 3 + 1 := by omega
-    simp only [hodd, hev, hpos, and_true, and_false, if_false, if_true]
+    simp only [hodd, hev, hpos, and_true, and_false, ite_false, ite_true]
 
 /-- Below `2k+3` the `k` odd numbers `3, 5, …, 2k+1` split into odd composites
 and odd primes `2j+3` (`j < k`). -/
@@ -165,9 +165,9 @@ theorem count_oddComposite_add (k : ℕ) :
     have e : 2 * (k + 1) + 3 = 2 * k + 3 + 1 + 1 := by ring
     rw [e, Nat.count_succ _ (2 * k + 3 + 1), Nat.count_succ _ (2 * k + 3),
       Nat.count_succ _ k]
-    simp only [hodd, hev, hgt, true_and, false_and, if_false, add_zero]
+    simp only [hodd, hev, hgt, true_and, false_and, ite_false, add_zero]
     by_cases hp : (2 * k + 3).Prime <;> simp only [hp, not_true, not_false_eq_true,
-      if_true, if_false] <;> omega
+      ite_true, ite_false] <;> omega
 
 
 /-! ## The `n`-th prime for `n ≥ 2` is `2k + 3` -/

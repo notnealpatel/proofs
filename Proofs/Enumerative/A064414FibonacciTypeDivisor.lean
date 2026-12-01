@@ -94,7 +94,7 @@ theorem fibEntry_spec (d : ℕ) (hd : 0 < d) :
   have h := exists_pos_fib_dvd d hd
   have hdef : fibEntry d = Nat.find h := by
     unfold fibEntry
-    rw [dif_pos h]
+    rw [dite_eq_left h]
   rw [hdef]
   refine ⟨(Nat.find_spec h).1, (Nat.find_spec h).2, fun k hk hlt hdvd => ?_⟩
   exact Nat.find_min h hlt ⟨hk, hdvd⟩

@@ -88,17 +88,17 @@ theorem grK_eq_grNext (p q r n : ℕ) : grK p q r n = grNext p q r (grTable p q 
 
 /-- Initial values: `k_n = 0` for `n < m` (in particular `k_1 = … = k_{m-1} = 0`). -/
 theorem grK_of_lt (p q r : ℕ) {n : ℕ} (hn : n < p + q + r) : grK p q r n = 0 := by
-  rw [grK_eq_grNext, grNext, if_pos hn]
+  rw [grK_eq_grNext, grNext, ite_eq_left hn]
 
 /-- Initial value `k_m = 1`. -/
 theorem grK_order (p q r : ℕ) : grK p q r (p + q + r) = 1 := by
-  rw [grK_eq_grNext, grNext, if_neg (lt_irrefl _), if_pos rfl]
+  rw [grK_eq_grNext, grNext, ite_eq_right (lt_irrefl _), ite_eq_left rfl]
 
 /-- The growth rate sequence satisfies the Gale-Robinson max-plus recurrence. -/
 theorem isGRSolution_grK {p q r : ℕ} (hp : 0 < p) (hq : 0 < q) (hr : 0 < r) :
     IsGRSolution p q r (grK p q r) := by
   intro n hn
-  rw [grK_eq_grNext, grNext, if_neg (by omega), if_neg (by omega)]
+  rw [grK_eq_grNext, grNext, ite_eq_right (by omega), ite_eq_right (by omega)]
   simp only [Nat.add_sub_cancel]
   have hL : ∀ i, i < n + (p + q + r) → (grTable p q r (n + (p + q + r))).getD i 0 = grK p q r i :=
     fun i hi => getD_grTable p q r hi

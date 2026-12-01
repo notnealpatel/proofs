@@ -202,7 +202,7 @@ theorem greedyAux_succ (f m : ℕ) (hm : m ≤ f) : greedyAux (f + 1) m = greedy
       have hle := maxU_le m
       show (if m = 0 then 0 else greedyAux (f + 1) (m - maxU m) + 1) =
         (if m = 0 then 0 else greedyAux f (m - maxU m) + 1)
-      rw [if_neg h0, if_neg h0, ih (m - maxU m) (by omega)]
+      rw [ite_eq_right h0, ite_eq_right h0, ih (m - maxU m) (by omega)]
 
 /-- Any fuel `f ≥ m` computes `greedyCount m`. -/
 theorem greedyAux_eq (f m : ℕ) (hm : m ≤ f) : greedyAux f m = greedyCount m := by
@@ -220,7 +220,7 @@ theorem greedyCount_of_pos {m : ℕ} (hm : 0 < m) :
   have hpos : 0 < maxU (f + 1) := ((mem_fibLucasSet_iff _).1 (maxU_mem hm)).1
   have hle := maxU_le (f + 1)
   show greedyAux (f + 1) (f + 1) = _
-  simp only [greedyAux, show f + 1 ≠ 0 from by omega, if_false]
+  simp only [greedyAux, show f + 1 ≠ 0 from by omega, ite_false]
   rw [greedyAux_eq f _ (by omega)]
 
 /-- A049651: `A(n) = (F(3n+1) - 1)/2`. -/

@@ -223,7 +223,7 @@ private theorem factorization_two_slot_three (j : ℕ) :
   cases j with
   | zero => norm_num
   | succ k =>
-    simp only [Nat.succ_ne_zero, if_false]
+    simp only [Nat.succ_ne_zero, ite_false]
     apply Nat.factorization_eq_zero_of_not_dvd
     intro hdiv
     have hmod := prime_mod_four_of_dvd_higher_successor 2 k 3
@@ -262,8 +262,8 @@ theorem factorization_sigma_three (n : ℕ) (hn : 0 < n)
     intro p
     by_cases hp : p = 2
     · subst p
-      simp only [if_true, factorization_localSigma_two_three]
-    · simp only [hp, if_false]
+      simp only [ite_true, factorization_localSigma_two_three]
+    · simp only [hp, ite_false]
       exact factorization_localSigma_three_of_even p (n.factorization p) (he p hp)
   simp only [Finsupp.finsetSum_apply, hslot, Finset.sum_ite_eq']
   by_cases htwo : 2 ∈ n.primeFactors

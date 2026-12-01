@@ -67,7 +67,7 @@ theorem card_radial_filter_insert (H : Finset Plane) (x z : Plane) (d : ℝ)
       (H.filter fun y => dist z y = d).card + if dist z x = d then 1 else 0 := by
   classical
   by_cases hd : dist z x = d
-  · rw [Finset.filter_insert, if_pos hd, Finset.card_insert_of_notMem]
+  · rw [Finset.filter_insert, ite_eq_left hd, Finset.card_insert_of_notMem]
     · simp [hd]
     · exact fun hm => hx (Finset.mem_filter.mp hm).1
   · simp [Finset.filter_insert, hd]
@@ -391,7 +391,7 @@ private theorem saturation_of_centered_model (H : Finset Plane) (S : Finset ℝ)
     obtain ⟨hcover, hdh, hupper⟩ := hbudget d hd hdR
     have ht : (2 * (if d = ‖u‖ then 1 else 0) +
         (if d = dist u v then 1 else 0) : ℕ) < order H := by
-      rw [htwo, if_neg hdr]
+      rw [htwo, ite_eq_right hdr]
       split_ifs <;> omega
     have hsat : multiplicity H d = H.card :=
       eq_of_divisible_small_remainder (order H) H.card (multiplicity H d)
@@ -429,9 +429,9 @@ private theorem saturation_of_centered_model (H : Finset Plane) (S : Finset ℝ)
       · have hdell : d ≠ dist u v := by
           intro heq
           exact hellr (heq.symm.trans hdr)
-        rw [if_pos hdr, if_neg hdell]
+        rw [ite_eq_left hdr, ite_eq_right hdell]
         decide
-      · rw [if_neg hdr]
+      · rw [ite_eq_right hdr]
         split_ifs <;> omega
     · have hfour : 4 ≤ order H := by omega
       split_ifs <;> omega

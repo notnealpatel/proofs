@@ -203,13 +203,13 @@ theorem sum_divisors_shift_moebius {n : ℕ} (hn : n ≠ 0) :
     rw [hbij, sum_divisors_moebius]
     by_cases hm1 : m = 1
     · simp [hm1]
-    · rw [if_neg hm1, if_neg (by omega)]
+    · rw [ite_eq_right hm1, ite_eq_right (by omega)]
   · have hempty : (n.divisors.filter (2 ∣ ·)) = ∅ := by
       ext d
       simp only [Finset.mem_filter, Nat.mem_divisors, Finset.notMem_empty, iff_false, not_and]
       intro hd h2d
       exact h2 (h2d.trans hd.1)
-    rw [hempty, Finset.sum_empty, if_neg]
+    rw [hempty, Finset.sum_empty, ite_eq_right]
     rintro rfl
     exact h2 (dvd_refl 2)
 
@@ -230,11 +230,11 @@ theorem sum_Ioc_constTerm_mul_div_eq (N : ℕ) :
     ∑ i ∈ Finset.Ioc 0 N, constTerm i * ((N / i : ℕ) : ℤ) =
       if N ≤ 1 then 0 else ((N + 1).choose 2 : ℤ) := by
   rcases Nat.lt_or_ge N 2 with hN | hN
-  · rw [if_pos (by omega)]
+  · rw [ite_eq_left (by omega)]
     interval_cases N
     · simp
     · simp [constTerm_one]
-  · rw [if_neg (by omega), sum_Ioc_constTerm_mul_div hN]
+  · rw [ite_eq_right (by omega), sum_Ioc_constTerm_mul_div hN]
 
 /-- Swapping the floor sum: `∑_{m ≤ N} ∑_{d ∣ m} c(d) = ∑_{i ≤ N} c(i) floor(N/i)`. -/
 theorem sum_Ioc_sum_divisors_constTerm (N : ℕ) :
@@ -262,8 +262,8 @@ theorem sum_divisors_constTerm {n : ℕ} (hn : n ≠ 0) :
     · simp only [Nat.reduceAdd, Nat.not_ofNat_le_one, ↓reduceIte, Nat.choose_succ_self_right,
         Nat.cast_ofNat, Std.le_refl, zero_add, OfNat.ofNat_ne_one, sub_zero, Int.reduceAdd] at hstep ⊢
       linarith
-  · rw [if_neg (by omega), if_neg (by omega)] at hstep
-    rw [if_neg (by omega), if_neg (by omega)]
+  · rw [ite_eq_right (by omega), ite_eq_right (by omega)] at hstep
+    rw [ite_eq_right (by omega), ite_eq_right (by omega)]
     have hch : (N + 1 + 1).choose 2 = N + 1 + (N + 1).choose 2 := by
       rw [Nat.choose_succ_succ', Nat.choose_one_right]
     rw [hch] at hstep

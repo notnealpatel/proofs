@@ -185,12 +185,12 @@ theorem degree_deleteEdges_singleton (G : SimpleGraph V) [Fintype V] [DecidableE
     (G.deleteEdges {s(u, v)}).degree w
       = G.degree w - (if w = u ∨ w = v then 1 else 0) := by
   by_cases hwu : w = u
-  · rw [hwu, if_pos (Or.inl rfl)]
+  · rw [hwu, ite_eq_left (Or.inl rfl)]
     exact degree_deleteEdges_adj_left G huv
   · by_cases hwv : w = v
-    · rw [hwv, if_pos (Or.inr rfl)]
+    · rw [hwv, ite_eq_left (Or.inr rfl)]
       exact degree_deleteEdges_adj_right G huv
-    · rw [if_neg (fun hc => hc.elim hwu hwv)]
+    · rw [ite_eq_right (fun hc => hc.elim hwu hwv)]
       exact degree_deleteEdges_of_ne G hwu hwv
 
 /-- Deleting an edge strictly decreases the number of edges. -/
@@ -263,7 +263,7 @@ theorem false_of_adjacent_degreeGeFour {G : SimpleGraph V} [Fintype V] [Decidabl
     intro w
     rw [degree_deleteEdges_singleton G huv w]
     by_cases hw : w = u ∨ w = v
-    · rw [if_pos hw]
+    · rw [ite_eq_left hw]
       have h4 : 4 ≤ G.degree w := by
         rcases hw with hwu | hwv
         · rw [hwu]
@@ -271,7 +271,7 @@ theorem false_of_adjacent_degreeGeFour {G : SimpleGraph V} [Fintype V] [Decidabl
         · rw [hwv]
           exact hv
       omega
-    · rw [if_neg hw]
+    · rw [ite_eq_right hw]
       exact hmin.degree_ge_three w
   exact hmin.false_of_size_lexLt (G.deleteEdges {s(u, v)})
     (IsCounterexample.of_deleteEdges hmin.1 {s(u, v)} hdeg)
@@ -297,10 +297,10 @@ theorem false_of_forall_neighbor_degreeGeFour {G : SimpleGraph V} [Fintype V] [D
     intro x
     rw [degree_induce_compl_singleton G v x]
     by_cases hx : G.Adj (x : V) v
-    · rw [if_pos hx]
+    · rw [ite_eq_left hx]
       have h4 : 4 ≤ G.degree (x : V) := hv (x : V) hx.symm
       omega
-    · rw [if_neg hx]
+    · rw [ite_eq_right hx]
       exact hmin.degree_ge_three (x : V)
   refine hmin.false_of_size_lexLt (G.induce {v}ᶜ)
     (IsCounterexample.of_induce hmin.1 {v}ᶜ hdeg hne) ?_

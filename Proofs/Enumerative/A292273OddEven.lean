@@ -40,14 +40,14 @@ example : a 6 = -1 := by
   have hsq : Squarefree 6 := by
     rw [Nat.squarefree_iff_nodup_primeFactorsList (by norm_num)]
     simp [Nat.primeFactorsList_ofNat]
-  rw [a, if_pos (by decide), moebius_apply_of_squarefree hsq, cardFactors_apply]
+  rw [a, ite_eq_left (by decide), moebius_apply_of_squarefree hsq, cardFactors_apply]
   simp [Nat.primeFactorsList_ofNat]
 
 example : a 30 = 1 := by
   have hsq : Squarefree 30 := by
     rw [Nat.squarefree_iff_nodup_primeFactorsList (by norm_num)]
     simp [Nat.primeFactorsList_ofNat]
-  rw [a, if_pos (by decide), moebius_apply_of_squarefree hsq, cardFactors_apply]
+  rw [a, ite_eq_left (by decide), moebius_apply_of_squarefree hsq, cardFactors_apply]
   simp [Nat.primeFactorsList_ofNat]
 
 /-! ## Proof -/

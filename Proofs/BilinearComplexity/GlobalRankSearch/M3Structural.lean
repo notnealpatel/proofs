@@ -345,7 +345,7 @@ theorem m3_active_output_mem_range (b : Matrix (Fin 3) (Fin 3) k)
   have hprod : A * b = β s b • C s := by
     rw [m3_product_sum α β C hmul, Finset.sum_eq_single s]
     · have hAss := congrFun hA ss
-      simp only [if_pos] at hAss
+      simp only [ite_eq_left] at hAss
       change α s A = 1 at hAss
       rw [hAss]
       simp
@@ -354,7 +354,7 @@ theorem m3_active_output_mem_range (b : Matrix (Fin 3) (Fin 3) k)
       · let tt : S := ⟨t, ht⟩
         have hAtt := congrFun hA tt
         have hne : tt ≠ ss := fun heq => hts (congrArg Subtype.val heq)
-        simp only [hne, if_false] at hAtt
+        simp only [hne, ite_false] at hAtt
         change α t A = 0 at hAtt
         simp [hAtt]
       · have hβt : β t b = 0 := not_ne_iff.mp (by

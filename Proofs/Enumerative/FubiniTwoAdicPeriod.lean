@@ -350,7 +350,7 @@ theorem fubini_two_adic_eventual_period_iff (m T : ℕ) :
     (∃ N, ∀ n, N ≤ n → A051293.fubini (n + T) ≡ A051293.fubini n [MOD 2 ^ m]) ↔
       (if m ≤ 1 then 1 else 2 ^ (max 1 (m - 4))) ∣ T := by
   by_cases hm : m ≤ 1
-  · rw [if_pos hm]
+  · rw [ite_eq_left hm]
     constructor
     · intro _
       exact one_dvd T
@@ -363,7 +363,7 @@ theorem fubini_two_adic_eventual_period_iff (m T : ℕ) :
           ⟨0, fun n _ => (ZMod.natCast_eq_natCast_iff _ _ _).mpr (fubini_succ_modEq_two n)⟩
         obtain ⟨N, hN⟩ := eventual_period_mul (fun n => (A051293.fubini n : ZMod 2)) hbase (one_dvd T)
         exact ⟨N, fun n hn => (ZMod.natCast_eq_natCast_iff _ _ _).mp (hN n hn)⟩
-  · rw [if_neg hm]
+  · rw [ite_eq_right hm]
     have hm2 : 2 ≤ m := by omega
     have hu := fubini_two_adic_upper m hm2
     have hl := fubini_two_adic_lower m hm2

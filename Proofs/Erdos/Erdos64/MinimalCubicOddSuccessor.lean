@@ -425,7 +425,7 @@ private theorem induced_deletion_degree {V : Type u} [Fintype V]
     simp [and_comm]
   rw [hcard, Finset.card_erase_eq_ite]
   by_cases h : G.Adj x.val d
-  · simp only [mem_neighborFinset, h, if_true, card_neighborFinset_eq_degree]
+  · simp only [mem_neighborFinset, h, ite_true, card_neighborFinset_eq_degree]
     have hpos : 0 < G.degree x.val := (G.degree_pos_iff_exists_adj x.val).mpr ⟨d,h⟩
     omega
   · simp [h]

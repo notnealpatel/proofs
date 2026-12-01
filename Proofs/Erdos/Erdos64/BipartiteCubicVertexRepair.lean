@@ -119,7 +119,7 @@ private theorem path_one_new {V : Type*} [Fintype V] (G : SimpleGraph V)
     by_contra! hn
     obtain ⟨r, hr, _⟩ := lift_old G v w hn
     have hp := parity G c hc r
-    rw [same_color G c hc v x.val y.val hx hy, if_pos rfl, hr, hodd] at hp
+    rw [same_color G c hc v x.val y.val hx hy, ite_eq_left rfl, hr, hodd] at hp
     omega
   obtain ⟨i, hi, hnew⟩ := hex
   have hend := path_new_edge_end G v hd w hw hx hy hi hnew

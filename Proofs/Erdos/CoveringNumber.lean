@@ -126,7 +126,7 @@ theorem isTransversal_univ [Fintype α] {F : Finset (Finset α)} (h : ∅ ∉ F)
     IsTransversal F Finset.univ := by
   intro A hA
   have hAne : A.Nonempty :=
-    Finset.nonempty_iff_ne_empty.mpr fun hAe => h (hAe ▸ hA)
+    Finset.ne_empty_iff_nonempty.mp fun hAe => h (hAe ▸ hA)
   obtain ⟨x, hx⟩ := hAne
   exact ⟨x, hx, Finset.mem_univ x⟩
 

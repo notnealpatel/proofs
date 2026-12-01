@@ -204,7 +204,7 @@ theorem part_sdiff_mem_insert_empty {a : α} {s : Finset α} (ha : a ∉ s)
   by_cases h0 : P.part a \ {a} = ∅
   · rw [h0]; exact mem_insert_self _ _
   · refine mem_insert_of_mem ?_
-    obtain ⟨x, hx⟩ := nonempty_iff_ne_empty.2 h0
+    obtain ⟨x, hx⟩ := Finset.ne_empty_iff_nonempty.1 h0
     have hxp : x ∈ P.part a := (mem_sdiff.1 hx).1
     have hxa : x ≠ a := fun h => (mem_sdiff.1 hx).2 (mem_singleton.2 h)
     have hxs : x ∈ s := (mem_insert.1 (P.part_subset a hxp)).resolve_left hxa
@@ -246,17 +246,17 @@ theorem card_filter_insert_empty {s : Finset α} (Q : Finpartition s) (k : ℕ) 
       Q.parts.filter (fun _ => #Q.parts = k + 1) := by
     apply filter_congr
     intro t ht
-    rw [if_neg (Q.ne_empty ht)]
-  rw [filter_insert, if_pos rfl, hcongr]
+    rw [ite_eq_right (Q.ne_empty ht)]
+  rw [filter_insert, ite_eq_left rfl, hcongr]
   by_cases hk : #Q.parts = k
   · have hk' : ¬ #Q.parts = k + 1 := by omega
-    rw [if_pos hk, if_pos (by omega), filter_false_of_mem (fun _ _ => hk'), if_neg hk']
+    rw [ite_eq_left hk, ite_eq_left (by omega), filter_false_of_mem (fun _ _ => hk'), ite_eq_right hk']
     simp
-  · rw [if_neg hk, if_neg (by omega)]
+  · rw [ite_eq_right hk, ite_eq_right (by omega)]
     by_cases hk1 : #Q.parts = k + 1
-    · rw [filter_true_of_mem (fun _ _ => hk1), if_pos hk1, hk1]
+    · rw [filter_true_of_mem (fun _ _ => hk1), ite_eq_left hk1, hk1]
       simp
-    · rw [filter_false_of_mem (fun _ _ => hk1), if_neg hk1]
+    · rw [filter_false_of_mem (fun _ _ => hk1), ite_eq_right hk1]
       simp
 
 /-- Combinatorial Stirling recurrence: for `a ∉ s`, the finpartitions of `insert a s` into

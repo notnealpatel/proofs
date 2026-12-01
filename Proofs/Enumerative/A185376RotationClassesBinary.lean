@@ -179,7 +179,7 @@ theorem fold_reflect {M r : ℕ} (hr : r < M) : fold M (M - 1 - r) = fold M r :=
 
 /-- `fold M` fixes the first half. -/
 theorem fold_of_lt {M r : ℕ} (hr : r < (M + 1) / 2) : fold M r = r := by
-  unfold fold; rw [if_pos hr]
+  unfold fold; rw [ite_eq_left hr]
 
 /-- Adding `M` does not change the residue mod `M` of a `ZMod N` value when `M ∣ N`. -/
 theorem val_add_natCast_mod {N M : ℕ} [NeZero N] (hMN : M ∣ N) (x : ZMod N) :

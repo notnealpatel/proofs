@@ -280,7 +280,7 @@ private theorem sum_carry_indicator_at (N : ℕ) (hN : 0 < N) (s z : ℤ)
         exact hne hu.2.symm
       simp [hnot]
     · simp
-  · simp only [hmod, if_neg (Ne.symm heq)]
+  · simp only [hmod, ite_eq_right (Ne.symm heq)]
     apply sum_eq_zero
     intro k hk
     have hnot : s ≠ z+(k.val : ℤ)*(N : ℤ) := by

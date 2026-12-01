@@ -341,7 +341,7 @@ theorem coveringNumber_le_card_family (h : ∅ ∉ F) : coveringNumber F ≤ F.c
       have hA : A ≠ ∅ := fun hAe => h (hAe ▸ Finset.mem_insert_self A G)
       have hG : ∅ ∉ G := fun hmem => h (Finset.mem_insert_of_mem hmem)
       obtain ⟨T, hT, hTcard⟩ := exists_isTransversal_card_eq hG
-      obtain ⟨a, ha⟩ := Finset.nonempty_iff_ne_empty.mpr hA
+      obtain ⟨a, ha⟩ := Finset.ne_empty_iff_nonempty.mp hA
       have hins : IsTransversal (insert A G) (insert a T) := by
         intro B hB
         rcases Finset.mem_insert.mp hB with rfl | hBG

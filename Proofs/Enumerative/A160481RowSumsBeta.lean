@@ -67,7 +67,7 @@ theorem beta_eq_zero_of_le {n m : ℕ} (h : n ≤ m) : beta n m = 0 := by
 theorem beta_succ_succ_one (n : ℕ) :
     beta (n + 2) 1 = (2 * n + 1 : ℤ) ^ 2 * beta (n + 1) 1 - ((2 * n).factorial : ℤ) := by
   have h2 : 2 * (n + 1) - 2 = 2 * n := by omega
-  simp only [beta, Nat.add_eq_zero_iff, one_ne_zero, and_false, if_false, h2]
+  simp only [beta, Nat.add_eq_zero_iff, one_ne_zero, and_false, ite_false, h2]
   push_cast
   ring
 
@@ -77,7 +77,7 @@ theorem beta_succ_succ_succ_succ {n m : ℕ} (h : m < n) :
     beta (n + 2) (m + 2) =
       (2 * n + 1 : ℤ) ^ 2 * beta (n + 1) (m + 2) - beta (n + 1) (m + 1) := by
   have hle : ¬ n + 2 ≤ m + 2 := by omega
-  rw [beta, if_neg hle]
+  rw [beta, ite_eq_right hle]
   push_cast
   ring
 

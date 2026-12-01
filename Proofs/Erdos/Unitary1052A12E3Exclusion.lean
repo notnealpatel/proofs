@@ -44,7 +44,7 @@ theorem a12_no_17_denominator (q d : ℕ) (hq : q.Prime) (ho : Odd q)
         (Nat.pow_le_pow_right (by decide) he))
   · have hx : q ≠ 19 := by omega
     have h23 : q ≠ 23 := by omega
-    simp only [if_neg hx, if_neg h23]
+    simp only [ite_eq_right hx, ite_eq_right h23]
     calc
       841 = 29 ^ 2 := by norm_num
       _ ≤ q ^ 2 := Nat.pow_le_pow_left h29 2
@@ -101,7 +101,7 @@ theorem a12_no_19_denominator (q d : ℕ) (hq : q.Prime) (ho : Odd q)
         (Nat.pow_le_pow_right (by decide) he))
   · have hx : q ≠ 17 := by omega
     have h23 : q ≠ 23 := by omega
-    simp only [if_neg hx, if_neg h23]
+    simp only [ite_eq_right hx, ite_eq_right h23]
     calc
       841 = 29 ^ 2 := by norm_num
       _ ≤ q ^ 2 := Nat.pow_le_pow_left h29 2

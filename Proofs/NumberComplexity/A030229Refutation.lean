@@ -121,7 +121,7 @@ theorem sum_divisors_moebius (m : ℕ) :
 in particular `(divMatrix n)⁻¹` is a genuine inverse, not Mathlib's junk
 value `0`. -/
 theorem det_divMatrix (n : ℕ) : (divMatrix n).det = 1 := by
-  rw [Matrix.det_of_lowerTriangular]
+  rw [Matrix.det_of_isLowerTriangular]
   · simp [divMatrix]
   · intro i j hij
     have hij' : i < j := hij

@@ -39,7 +39,7 @@ theorem card_le_contained_sum {m n : ℕ} (A : BoolMatrix m n)
     _ = ∑ i ∈ T, if ∀ c, A i c = 1 → c ∈ S then (R i).card else 0 := by
       apply Finset.sum_congr rfl
       intro i hi
-      rw [if_pos (hselected i hi)]
+      rw [ite_eq_left (hselected i hi)]
     _ ≤ ∑ i : Fin m, if ∀ c, A i c = 1 → c ∈ S then (R i).card else 0 := by
       apply Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ T)
       intro i hi hnot

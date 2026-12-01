@@ -70,7 +70,7 @@ example : filasetaPoly 2 {1, 3, 5, 6, 7, 10} =
 
 example : ZeroOneShape 2 (X ^ 3 + X + C 2 : ℤ[X]) := by
   refine ⟨by simp, fun j hj => ?_⟩
-  simp only [coeff_add, coeff_X_pow, coeff_X, coeff_C, hj, if_false, add_zero]
+  simp only [coeff_add, coeff_X_pow, coeff_X, coeff_C, hj, ite_false, add_zero]
   by_cases h3 : j = 3 <;> by_cases h1 : j = 1 <;> simp_all [eq_comm]
 
 /-- Evaluation at `1` is invariant under `Polynomial.mirror`. -/

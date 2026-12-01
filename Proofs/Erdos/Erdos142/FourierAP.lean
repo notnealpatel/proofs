@@ -128,7 +128,7 @@ theorem sum_conj_unnormalizedDFT_mul (p : ℕ) [NeZero p]
       have hzero (a b : ZMod p) : a - b = 0 ↔ b = a :=
         sub_eq_zero.trans eq_comm
       simp_rw [hzero]
-      simp only [sum_ite_eq', mem_univ, if_true, mul_ite, mul_zero]
+      simp only [sum_ite_eq', mem_univ, ite_true, mul_ite, mul_zero]
       apply sum_congr rfl
       intro a _
       ring
@@ -218,7 +218,7 @@ theorem threeAPSum_eq_fourier (p : ℕ) [NeZero p] (u v w : ZMod p → ℂ) :
     · rw [h]
       ring
   simp_rw [hrel]
-  simp only [sum_ite_eq', mem_univ, if_true, sum_mul]
+  simp only [sum_ite_eq', mem_univ, ite_true, sum_mul]
   let e : (ZMod p × ZMod p) ≃ (ZMod p × ZMod p) :=
     { toFun := fun q => (q.1 + 2 * q.2, q.1 + q.2)
       invFun := fun q => (2 * q.2 - q.1, q.1 - q.2)

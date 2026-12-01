@@ -338,12 +338,12 @@ theorem top_le_mid_ofDyck (m : ℕ) (p : DyckWord) (u : List (Fin (m + 2)))
   rw [hu, ofDyck, List.take_append, ← List.map_take, List.count_append, List.count_append]
   have hB : ((blockWord m p.semilength).take u.length).count (topL m) = 0 := by
     have := ((List.take_sublist u.length (blockWord m p.semilength)).count_le (topL m))
-    rw [count_blockWord, if_neg (by simp [topL])] at this
+    rw [count_blockWord, ite_eq_right (by simp [topL])] at this
     omega
   have ht : (topL m).val = m + 1 := rfl
   have ht' : ¬ (topL m).val = m := by rw [ht]; omega
   have hm : (midL m).val = m := rfl
-  rw [hB, count_map_stepLetter, count_map_stepLetter, if_neg ht', if_pos ht, if_pos hm]
+  rw [hB, count_map_stepLetter, count_map_stepLetter, ite_eq_right ht', ite_eq_left ht, ite_eq_left hm]
   have := p.count_D_le_count_U (u.length - (blockWord m p.semilength).length)
   omega
 
@@ -382,8 +382,8 @@ theorem lowPart_append_highPart {m : ℕ} :
   | a :: t, hw => by
     rw [List.pairwise_cons] at hw
     by_cases ha : a.val < m
-    · simp only [lowPart, highPart, List.filter_cons, ha, decide_true, if_true, Bool.not_true,
-        Bool.false_eq_true, if_false, List.cons_append]
+    · simp only [lowPart, highPart, List.filter_cons, ha, decide_true, ite_true, Bool.not_true,
+        Bool.false_eq_true, ite_false, List.cons_append]
       rw [lowPart_append_highPart t hw.2]
     · have hlow : lowPart m t = [] := by
         rw [List.filter_eq_nil_iff]
@@ -402,7 +402,7 @@ theorem lowPart_append_highPart {m : ℕ} :
           omega
         simpa using hbm
       simp only [lowPart, highPart, List.filter_cons, ha, decide_false, Bool.not_false,
-        Bool.false_eq_true, if_false, if_true]
+        Bool.false_eq_true, ite_false, ite_true]
       simp only [lowPart, highPart] at hlow hhigh
       rw [hlow, hhigh, List.nil_append]
 
@@ -410,18 +410,18 @@ theorem lowPart_append_highPart {m : ℕ} :
 theorem count_highPart {m : ℕ} (w : List (Fin (m + 2))) (c : Fin (m + 2)) :
     (highPart m w).count c = if c.val < m then 0 else w.count c := by
   by_cases hc : c.val < m
-  · rw [if_pos hc, List.count_eq_zero]
+  · rw [ite_eq_left hc, List.count_eq_zero]
     intro hmem
     simp only [List.mem_filter, Bool.not_eq_true', decide_eq_false_iff_not] at hmem
     exact hmem.2 hc
-  · rw [if_neg hc, List.count_filter (by simpa using hc)]
+  · rw [ite_eq_right hc, List.count_filter (by simpa using hc)]
 
 /-- Letter counts of the low part. -/
 theorem count_lowPart {m : ℕ} (w : List (Fin (m + 2))) (c : Fin (m + 2)) :
     (lowPart m w).count c = if c.val < m then w.count c else 0 := by
   by_cases hc : c.val < m
-  · rw [if_pos hc, List.count_filter (by simpa using hc)]
-  · rw [if_neg hc, List.count_eq_zero]
+  · rw [ite_eq_left hc, List.count_filter (by simpa using hc)]
+  · rw [ite_eq_right hc, List.count_eq_zero]
     intro hmem
     simp only [List.mem_filter, decide_eq_true_eq] at hmem
     exact hc hmem.2
@@ -452,14 +452,14 @@ theorem stepLetter_letterStep {m : ℕ} (a : Fin (m + 2)) (ha : m ≤ a.val) :
 theorem count_U_eq_count_midL (m : ℕ) (l : List DyckStep) :
     l.count .U = (l.map (stepLetter m)).count (midL m) := by
   have hm : (midL m).val = m := rfl
-  rw [count_map_stepLetter, if_pos hm]
+  rw [count_map_stepLetter, ite_eq_left hm]
 
 /-- Down steps correspond to letters `m + 1`. -/
 theorem count_D_eq_count_topL (m : ℕ) (l : List DyckStep) :
     l.count .D = (l.map (stepLetter m)).count (topL m) := by
   have ht : (topL m).val = m + 1 := rfl
   have ht' : ¬ (topL m).val = m := by rw [ht]; omega
-  rw [count_map_stepLetter, if_neg ht', if_pos ht]
+  rw [count_map_stepLetter, ite_eq_right ht', ite_eq_left ht]
 
 /-- Every `O(1213)`-avoiding `k`-regular lattice word on `Fin (m + 2)` is `ofDyck m p` for a
 Dyck word `p` of semilength `k`. -/
@@ -479,9 +479,9 @@ theorem exists_ofDyck_eq {m k : ℕ} {w : List (Fin (m + 2))}
   have hmid_ne : ¬ (midL m).val < m := by simp [midL]
   have htop_ne : ¬ (topL m).val < m := by simp [topL]
   have hU : T.count .U = k := by
-    rw [count_U_eq_count_midL m, hTT, count_highPart, if_neg hmid_ne, hw.1]
+    rw [count_U_eq_count_midL m, hTT, count_highPart, ite_eq_right hmid_ne, hw.1]
   have hD : T.count .D = k := by
-    rw [count_D_eq_count_topL m, hTT, count_highPart, if_neg htop_ne, hw.1]
+    rw [count_D_eq_count_topL m, hTT, count_highPart, ite_eq_right htop_ne, hw.1]
   have hpre : ∀ i, (T.take i).count .D ≤ (T.take i).count .U := by
     intro i
     have hTi : (T.take i).map (stepLetter m) = (highPart m w).take i := by
@@ -491,8 +491,8 @@ theorem exists_ofDyck_eq {m k : ℕ} {w : List (Fin (m + 2))}
       conv_rhs => rw [← hsplit]
       exact (List.prefix_append_right_inj _).mpr (List.take_prefix i _)
     have hlat := hw.2 _ hu (midL m) (topL m) rfl
-    rw [List.count_append, List.count_append, count_lowPart, count_lowPart, if_neg hmid_ne,
-      if_neg htop_ne] at hlat
+    rw [List.count_append, List.count_append, count_lowPart, count_lowPart, ite_eq_right hmid_ne,
+      ite_eq_right htop_ne] at hlat
     omega
   let p : DyckWord := ⟨T, hU.trans hD.symm, hpre⟩
   have hps : p.semilength = k := hU

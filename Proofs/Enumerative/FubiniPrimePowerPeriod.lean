@@ -213,7 +213,7 @@ private lemma projector_term {p n : ℕ} (hp : p.Prime) (hodd : p ≠ 2)
     simp
   by_cases hr1 : r = 1
   · subst r
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     let a : ZMod (p ^ (s + 2)) := ((p * k + 1 : ℕ) : ZMod (p ^ (s + 2)))
     have hpow : a ^ (p ^ s * (p - 1)) - 1 = -(p : ZMod (p ^ (s + 2))) ^ (s + 1) * k := by
       let x : ZMod (p ^ (s + 2)) := (p : ZMod (p ^ (s + 2))) ^ (s + 1) * k
@@ -240,7 +240,7 @@ private lemma projector_term {p n : ℕ} (hp : p.Prime) (hodd : p ≠ 2)
       _ = -(k : ZMod (p ^ (s + 2))) *
         ((p : ZMod (p ^ (s + 2))) ^ (s + 1) * (a ^ n * (1 - (a - 1) ^ (p - 1)))) := by ring
       _ = _ := by rw [he]; ring
-  · rw [if_neg hr1]
+  · rw [ite_eq_right hr1]
     have hrone : (r : ZMod p) - 1 ≠ 0 := by
       intro hz
       have hv := congrArg ZMod.val (sub_eq_zero.mp hz)
@@ -385,7 +385,7 @@ private lemma not_lower_period {p : ℕ} (hp : p.Prime) (hodd : p ≠ 2) (s : �
           rw [← projector_term hp hodd s hn.1 k r (mem_range.mp hr)]
           ring
         _ = _ := by
-          simp only [mul_ite, mul_zero, sum_ite_eq', mem_range, hp.one_lt, if_true]
+          simp only [mul_ite, mul_zero, sum_ite_eq', mem_range, hp.one_lt, ite_true]
           ring
     simp_rw [hinner]
     exact (mul_sum _ _ _).symm

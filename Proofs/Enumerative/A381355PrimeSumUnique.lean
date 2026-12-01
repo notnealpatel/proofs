@@ -30,7 +30,7 @@ theorem prime_dvd_coeff_pow_of_not_dvd (p : ℕ) [hp : Fact p.Prime] (P : ℤ[X]
       ((P.map (Int.castRingHom (ZMod p))) ^ p).coeff j := by
     rw [← Polynomial.map_pow, Polynomial.coeff_map]
     rfl
-  rw [hmap, ← ZMod.expand_card, Polynomial.coeff_expand hp.out.pos, if_neg hj]
+  rw [hmap, ← ZMod.expand_card, Polynomial.coeff_expand hp.out.pos, ite_eq_right hj]
 
 /-- If `φ` has constant term `1` and `1 ≤ m`, then
 `[x^m] φ^q = [x^m] (trunc_m φ)^q + q * [x^m] φ`. -/
@@ -41,15 +41,15 @@ theorem coeff_pow_eq_coeff_trunc_pow_add {R : Type*} [CommRing R] (φ : R⟦X⟧
   have hdvd : (X : R⟦X⟧) ^ m ∣ φ - T := by
     rw [PowerSeries.X_pow_dvd_iff]
     intro k hk
-    rw [map_sub, hT, Polynomial.coeff_coe, coeff_trunc, if_pos hk, sub_self]
+    rw [map_sub, hT, Polynomial.coeff_coe, coeff_trunc, ite_eq_left hk, sub_self]
   obtain ⟨ψ, hψ⟩ := hdvd
   have hT0 : constantCoeff T = 1 := by
     rw [hT, ← coeff_zero_eq_constantCoeff_apply, Polynomial.coeff_coe, coeff_trunc,
-      if_pos (by omega), coeff_zero_eq_constantCoeff_apply, hφ]
+      ite_eq_left (by omega), coeff_zero_eq_constantCoeff_apply, hφ]
   have hψ0 : constantCoeff ψ = coeff m φ := by
     have h := congrArg (coeff m) hψ
-    rw [map_sub, hT, Polynomial.coeff_coe, coeff_trunc, if_neg (lt_irrefl m), sub_zero,
-      PowerSeries.coeff_X_pow_mul', if_pos le_rfl, Nat.sub_self,
+    rw [map_sub, hT, Polynomial.coeff_coe, coeff_trunc, ite_eq_right (lt_irrefl m), sub_zero,
+      PowerSeries.coeff_X_pow_mul', ite_eq_left le_rfl, Nat.sub_self,
       coeff_zero_eq_constantCoeff_apply] at h
     exact h.symm
   have hgeom := Commute.geom_sum₂_mul (Commute.all φ T) q
@@ -58,7 +58,7 @@ theorem coeff_pow_eq_coeff_trunc_pow_add {R : Type*} [CommRing R] (φ : R⟦X⟧
     ring
   have hQ : constantCoeff (∑ i ∈ Finset.range q, φ ^ i * T ^ (q - 1 - i)) = q := by
     simp [map_sum, hφ, hT0]
-  rw [hdiff, map_add, PowerSeries.coeff_X_pow_mul', if_pos le_rfl, Nat.sub_self,
+  rw [hdiff, map_add, PowerSeries.coeff_X_pow_mul', ite_eq_left le_rfl, Nat.sub_self,
     coeff_zero_eq_constantCoeff_apply, map_mul, hQ, hψ0, hT, ← Polynomial.coe_pow,
     Polynomial.coeff_coe, mul_comm]
 
@@ -115,12 +115,12 @@ theorem coeff_partialF (n k : ℕ) :
   | succ m ih =>
     rw [partialF, Polynomial.coeff_add, ih, Polynomial.coeff_C_mul_X_pow]
     rcases lt_trichotomy k m with hk | hk | hk
-    · rw [if_pos hk, if_neg hk.ne, if_pos (by omega), add_zero]
+    · rw [ite_eq_left hk, ite_eq_right hk.ne, ite_eq_left (by omega), add_zero]
     · subst hk
-      rw [if_neg (lt_irrefl k), if_pos rfl, if_pos (by omega), zero_add, f, partialF,
-        Polynomial.coeff_add, ih, if_neg (lt_irrefl k), Polynomial.coeff_C_mul_X_pow,
-        if_pos rfl, zero_add]
-    · rw [if_neg (by omega), if_neg hk.ne', if_neg (by omega), add_zero]
+      rw [ite_eq_right (lt_irrefl k), ite_eq_left rfl, ite_eq_left (by omega), zero_add, f, partialF,
+        Polynomial.coeff_add, ih, ite_eq_right (lt_irrefl k), Polynomial.coeff_C_mul_X_pow,
+        ite_eq_left rfl, zero_add]
+    · rw [ite_eq_right (by omega), ite_eq_right hk.ne', ite_eq_right (by omega), add_zero]
 
 /-- `trunc n F = partialF n`. -/
 theorem trunc_F (n : ℕ) : trunc n F = partialF n := by
@@ -129,23 +129,23 @@ theorem trunc_F (n : ℕ) : trunc n F = partialF n := by
 
 /-- `f m = nextCoeff m (partialF m)`. -/
 theorem f_eq_nextCoeff (m : ℕ) : f m = nextCoeff m (partialF m) := by
-  rw [f, partialF, Polynomial.coeff_add, coeff_partialF, if_neg (lt_irrefl m),
-    Polynomial.coeff_C_mul_X_pow, if_pos rfl, zero_add]
+  rw [f, partialF, Polynomial.coeff_add, coeff_partialF, ite_eq_right (lt_irrefl m),
+    Polynomial.coeff_C_mul_X_pow, ite_eq_left rfl, zero_add]
 
 /-- `F` has constant term `1`. -/
 theorem constantCoeff_F : constantCoeff F = 1 := by
   rw [← coeff_zero_eq_constantCoeff_apply, F, coeff_mk, f_eq_nextCoeff, nextCoeff,
-    if_pos (by norm_num)]
+    ite_eq_left (by norm_num)]
 
 /-- `[x^1] F = 1`. -/
 theorem coeff_one_F : coeff 1 F = 1 := by
-  rw [F, coeff_mk, f_eq_nextCoeff, nextCoeff, if_pos (by norm_num)]
+  rw [F, coeff_mk, f_eq_nextCoeff, nextCoeff, ite_eq_left (by norm_num)]
 
 /-- The defining property of A381353: `[x^n] F(x)^{p_n} = 0` for `n ≥ 2`. -/
 theorem coeff_F_pow_prime (n : ℕ) (hn : 2 ≤ n) : coeff n (F ^ prime n) = 0 := by
   have hp : (prime n : ℚ) ≠ 0 := by exact_mod_cast (prime_prime n).ne_zero
   rw [coeff_pow_eq_coeff_trunc_pow_add F constantCoeff_F n (prime n) (by omega), trunc_F, F,
-    coeff_mk, f_eq_nextCoeff, nextCoeff, if_neg (by omega)]
+    coeff_mk, f_eq_nextCoeff, nextCoeff, ite_eq_right (by omega)]
   field_simp
   ring
 
@@ -161,14 +161,14 @@ theorem exists_int_partialF (n : ℕ) :
     obtain ⟨P, hP⟩ := ih
     have hc : ∃ z : ℤ, nextCoeff m (partialF m) = z := by
       by_cases hm : m < 2
-      · exact ⟨1, by rw [nextCoeff, if_pos hm, Int.cast_one]⟩
+      · exact ⟨1, by rw [nextCoeff, ite_eq_left hm, Int.cast_one]⟩
       · have hpp : Fact (prime m).Prime := ⟨prime_prime m⟩
         have hndvd : ¬ prime m ∣ m := fun h =>
           absurd (Nat.le_of_dvd (by omega) h) (not_le.mpr (lt_prime m))
         obtain ⟨z, hz⟩ := prime_dvd_coeff_pow_of_not_dvd (prime m) P m hndvd
         have hp : (prime m : ℚ) ≠ 0 := by exact_mod_cast (prime_prime m).ne_zero
         refine ⟨-z, ?_⟩
-        rw [nextCoeff, if_neg hm, hP, ← Polynomial.map_pow, Polynomial.coeff_map, hz,
+        rw [nextCoeff, ite_eq_right hm, hP, ← Polynomial.map_pow, Polynomial.coeff_map, hz,
           eq_intCast]
         push_cast
         field_simp
@@ -306,12 +306,12 @@ theorem eq_F_of_coeff_pow_prime (G : ℚ⟦X⟧) (h0 : constantCoeff G = 1) (h1 
       split_ifs with hk
       · rcases Nat.lt_succ_iff_lt_or_eq.mp hk with hk | hk
         · have := congrArg (fun P : ℚ[X] => P.coeff k) ih
-          simpa only [coeff_trunc, if_pos hk] using this
+          simpa only [coeff_trunc, ite_eq_left hk] using this
         · rw [hk, hm]
       · rfl
   ext k
   have := congrArg (fun P : ℚ[X] => P.coeff k) (key (k + 1))
-  simpa only [coeff_trunc, if_pos (lt_add_one k)] using this
+  simpa only [coeff_trunc, ite_eq_left (lt_add_one k)] using this
 
 /-! ## The conjecture -/
 
@@ -339,12 +339,12 @@ example : prime 2 = 3 := Nat.nth_prime_one_eq_three
 
 /-- First terms of A381353: `1, 1, -1`. -/
 theorem f_first_terms : f 0 = 1 ∧ f 1 = 1 ∧ f 2 = -1 := by
-  refine ⟨by rw [f_eq_nextCoeff, nextCoeff, if_pos (by norm_num)],
-    by rw [f_eq_nextCoeff, nextCoeff, if_pos (by norm_num)], ?_⟩
+  refine ⟨by rw [f_eq_nextCoeff, nextCoeff, ite_eq_left (by norm_num)],
+    by rw [f_eq_nextCoeff, nextCoeff, ite_eq_left (by norm_num)], ?_⟩
   have h2 : partialF 2 = 1 + Polynomial.X := by
     simp [partialF, nextCoeff]
   have hp2 : prime 2 = 3 := Nat.nth_prime_one_eq_three
-  rw [f_eq_nextCoeff, nextCoeff, if_neg (by norm_num), h2, hp2,
+  rw [f_eq_nextCoeff, nextCoeff, ite_eq_right (by norm_num), h2, hp2,
     Polynomial.coeff_one_add_X_pow]
   norm_num [Nat.choose]
 

@@ -157,7 +157,7 @@ theorem sum_range_mul_filter_dvd {M : Type*} [AddCommMonoid M] (p N : ℕ) (hp :
     · simp
     · intro b hb hb0
       have hb' : b < p := mem_range.mp hb
-      rw [if_neg]
+      rw [ite_eq_right]
       intro hd
       have : p ∣ b := (Nat.dvd_add_right (dvd_mul_right p N)).mp hd
       exact hb0 (Nat.eq_zero_of_dvd_of_lt this hb')
@@ -600,7 +600,7 @@ theorem jac3_eq (n : ℕ) : jacobiSym (n : ℤ) 3 =
 /-- `g(m) = 0` when some prime factor of `m` is `≡ 1 (mod 3)`. -/
 theorem gfac_eq_zero (m p : ℕ) (hp : p ∈ m.primeFactors) (hp3 : p % 3 = 1) : gfac m = 0 := by
   apply prod_eq_zero hp
-  rw [jac3_eq, if_neg (by omega), if_pos hp3]
+  rw [jac3_eq, ite_eq_right (by omega), ite_eq_left hp3]
   ring
 
 /-- `3 ∤ g(m)` when no prime factor of `m` is `≡ 1 (mod 3)` (every factor is `1` or `2`). -/
@@ -611,8 +611,8 @@ theorem not_three_dvd_gfac (m : ℕ) (h : ∀ p ∈ m.primeFactors, p % 3 ≠ 1)
   have hp3 := h p hp
   rw [jac3_eq] at hdvd
   by_cases h0 : p % 3 = 0
-  · rw [if_pos h0] at hdvd; norm_num at hdvd
-  · rw [if_neg h0, if_neg hp3] at hdvd; norm_num at hdvd
+  · rw [ite_eq_left h0] at hdvd; norm_num at hdvd
+  · rw [ite_eq_right h0, ite_eq_right hp3] at hdvd; norm_num at hdvd
 
 
 /-- **Core characterisation.** For odd `k`, `k ∤ S⁺(k)` iff `k = 3 m²` with no prime factor

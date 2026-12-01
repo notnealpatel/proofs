@@ -105,7 +105,7 @@ theorem leadIdx_one {m : ℕ} (hm : 0 < m) : leadIdx m 1 = m := by
 
 /-- The first binomial expansion of `0 < m` is `m = C(m, 1)`. -/
 theorem cascade_one {m : ℕ} (hm : 0 < m) : cascade m 1 = [(m, 1)] := by
-  rw [cascade, if_neg hm.ne', leadIdx_one hm, Nat.choose_one_right, Nat.sub_self, cascade]
+  rw [cascade, ite_eq_right hm.ne', leadIdx_one hm, Nat.choose_one_right, Nat.sub_self, cascade]
 
 /-! ### Closed forms of `g_i`, `h_{i-1}` at levels 1, 2, 3 -/
 
@@ -119,21 +119,21 @@ theorem mwG_one (m : ℕ) : mwG m 1 = m - 1 := by
 theorem mwH_two_eq {m : ℕ} (hm : 0 < m) :
     mwH m 2 = (leadIdx m 2 - 1) + (if m - (leadIdx m 2).choose 2 = 0 then 0 else 1) := by
   rcases Nat.eq_zero_or_pos (m - (leadIdx m 2).choose 2) with hb | hb
-  · simp [mwH, cascade, if_neg hm.ne', hb]
-  · simp [mwH, cascade, if_neg hm.ne', hb.ne', leadIdx_one hb]
+  · simp [mwH, cascade, ite_eq_right hm.ne', hb]
+  · simp [mwH, cascade, ite_eq_right hm.ne', hb.ne', leadIdx_one hb]
 
 /-- Level 2: writing `m = C(a, 2) + b` with `a = leadIdx m 2`, `g_2 = C(a - 1, 2) + (b - 1)`
 (truncated subtraction: the `b`-term is absent when `b = 0`). -/
 theorem mwG_two_eq {m : ℕ} (hm : 0 < m) :
     mwG m 2 = (leadIdx m 2 - 1).choose 2 + (m - (leadIdx m 2).choose 2 - 1) := by
   rcases Nat.eq_zero_or_pos (m - (leadIdx m 2).choose 2) with hb | hb
-  · simp [mwG, cascade, if_neg hm.ne', hb]
-  · simp [mwG, cascade, if_neg hm.ne', hb.ne', leadIdx_one hb]
+  · simp [mwG, cascade, ite_eq_right hm.ne', hb]
+  · simp [mwG, cascade, ite_eq_right hm.ne', hb.ne', leadIdx_one hb]
 
 /-- Level 3: with `p = leadIdx m 3`, `h_2 = C(p - 1, 2) + h_1(m - C(p, 3))`. -/
 theorem mwH_three_eq {m : ℕ} (hm : 0 < m) :
     mwH m 3 = (leadIdx m 3 - 1).choose 2 + mwH (m - (leadIdx m 3).choose 3) 2 := by
-  simp [mwH, cascade, if_neg hm.ne']
+  simp [mwH, cascade, ite_eq_right hm.ne']
 
 /-- If `m < C(p, 2)` then the level-2 `h` value of `m` is at most `p - 1`. -/
 theorem mwH_two_add_one_le {m p : ℕ} (hmp : m < p.choose 2) : mwH m 2 + 1 ≤ p := by

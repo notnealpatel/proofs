@@ -83,7 +83,7 @@ theorem matMulContractOne_apply {k : Type*} [CommSemiring k] (n : ℕ)
       F i j * if j = y.divNat ∧ y.modNat = z.divNat ∧ z.modNat = i then 1 else 0) =
     if y.modNat = z.divNat then F z.modNat y.divNat else 0
   by_cases h : y.modNat = z.divNat
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     rw [Finset.sum_eq_single (finProdFinEquiv.symm z).2]
     · rw [Finset.sum_eq_single (finProdFinEquiv.symm y).1]
       · simp [h]
@@ -99,7 +99,7 @@ theorem matMulContractOne_apply {k : Type*} [CommSemiring k] (n : ℕ)
       rintro ⟨_, _, hiz⟩
       exact (hi (by simpa using hiz.symm)).elim
     · simp
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     apply Finset.sum_eq_zero
     intro i _
     apply Finset.sum_eq_zero
@@ -122,7 +122,7 @@ theorem exists_outer_decomposition {k : Type*} [Field k] {n : ℕ}
   classical
   let S : Submodule k (Fin n → k) := Submodule.span k (Set.range F.col)
   let bS := Module.finBasis k S
-  have hr : F.rank = Module.finrank k S := Matrix.rank_eq_finrank_span_cols F
+  have hr : F.rank = Module.finrank k S := (Matrix.finrank_span_range_col F).symm
   let colS (j : Fin n) : S :=
     ⟨F.col j, Submodule.subset_span (Set.mem_range_self j)⟩
   let u : Fin F.rank → Fin n → k := fun p i =>
@@ -167,7 +167,7 @@ theorem matMulContractOne_rank_le {k : Type*} [Field k] (n : ℕ)
       (if l = y.modNat then v p y.divNat else 0) *
         if l = z.divNat then u p z.modNat else 0
   by_cases h : y.modNat = z.divNat
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     have hFyz := congrFun (congrFun hF z.modNat) y.divNat
     rw [hFyz]
     rw [Finset.sum_eq_single y.modNat]
@@ -175,7 +175,7 @@ theorem matMulContractOne_rank_le {k : Type*} [Field k] (n : ℕ)
     · intro l _ hl
       simp [hl]
     · simp
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     symm
     apply Finset.sum_eq_zero
     intro l _

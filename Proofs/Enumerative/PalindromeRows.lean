@@ -229,7 +229,7 @@ theorem T_two_pow_self_eq_zero (j : ℕ) (hj : 0 < j) : T (2 ^ j) (2 ^ j) = 0 :=
     simpa only [hcard] using Finset.powersetCard_self (Finset.univ : Finset (ZMod (2 ^ j)))
   unfold PalindromeBijection.zeroSumSubsets
   rw [hpowerset, Finset.filter_singleton]
-  rw [PalindromeBijection.sum_univ_zmod_two_pow j hj, if_neg hnonzero]
+  rw [PalindromeBijection.sum_univ_zmod_two_pow j hj, ite_eq_right hnonzero]
   rfl
 
 example : T 4 4 = 0 := T_two_pow_self_eq_zero 2 (by norm_num)

@@ -106,7 +106,7 @@ def SourceMoveData.step? {p : Profile} (m : SourceMoveData p)
 /-- Legal source data execute to their computed target. -/
 theorem SourceMoveData.step?_eq_some {p : Profile} (m : SourceMoveData p)
     (D : State p) (h : m.Legal D) : m.step? D = some (m.target D) := by
-  simp only [SourceMoveData.step?, h, if_true]
+  simp only [SourceMoveData.step?, h, ite_true]
 
 /-- Successful source execution constructs the corresponding old ordered
 `Move`. -/

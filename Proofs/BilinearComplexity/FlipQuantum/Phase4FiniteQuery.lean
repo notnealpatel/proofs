@@ -142,7 +142,7 @@ theorem basisState_normalized {ι : Type*} [Fintype ι] [DecidableEq ι]
     (∑ x, Complex.normSq (basisState b x)) = Complex.normSq (basisState b b) := by
       apply Finset.sum_eq_single b
       · intro x _hx hxb
-        simp only [basisState, if_neg hxb, map_zero]
+        simp only [basisState, ite_eq_right hxb, map_zero]
       · simp
     _ = 1 := by simp [basisState]
 
@@ -204,8 +204,8 @@ theorem phaseOracle_apply {ι : Type*} [Fintype ι]
   change matrixAction (phaseMatrix marked) ψ x = _
   rw [matrixAction_phaseMatrix]
   by_cases hx : marked x = true
-  · simp only [if_pos hx, neg_one_mul]
-  · simp only [if_neg hx, one_mul]
+  · simp only [ite_eq_left hx, neg_one_mul]
+  · simp only [ite_eq_right hx, one_mul]
 
 /-- A query algorithm first applies `initial`, then for each unitary in
 `afterQuery`, in list order, calls the marked phase oracle once and applies that
@@ -347,9 +347,9 @@ theorem eventWeight_nonneg {ι : Type*} [Fintype ι]
   apply Finset.sum_nonneg
   intro x _hx
   by_cases h : event x = true
-  · simp only [if_pos h]
+  · simp only [ite_eq_left h]
     exact bornWeight_nonneg ψ x
-  · simp only [if_neg h, le_refl]
+  · simp only [ite_eq_right h, le_refl]
 
 /-- A Boolean event's Born weight is at most the vector's total mass. -/
 theorem eventWeight_le_mass {ι : Type*} [Fintype ι]
@@ -358,9 +358,9 @@ theorem eventWeight_le_mass {ι : Type*} [Fintype ι]
   apply Finset.sum_le_sum
   intro x _hx
   by_cases h : event x = true
-  · simp only [if_pos h, bornWeight]
+  · simp only [ite_eq_left h, bornWeight]
     exact le_rfl
-  · simp only [if_neg h]
+  · simp only [ite_eq_right h]
     exact Complex.normSq_nonneg (ψ x)
 
 /-- Exact success probability lies in `[0,1]`. This is a semantic bound,
@@ -393,10 +393,10 @@ theorem QueryAlgorithm.successWeight_ge_of_marked_weight
       0 ≤ if marked y = true then bornWeight (A.run marked ψ) y else 0 := by
     intro y _hy
     by_cases hy : marked y = true
-    · simp only [if_pos hy]
+    · simp only [ite_eq_left hy]
       exact bornWeight_nonneg (A.run marked ψ) y
-    · simp only [if_neg hy, le_refl]
-  simpa only [if_pos hx] using
+    · simp only [ite_eq_right hy, le_refl]
+  simpa only [ite_eq_left hx] using
     Finset.single_le_sum hnonneg (Finset.mem_univ x)
 
 end Quantum

@@ -34,13 +34,13 @@ theorem twoModeCancellation_finrank_le
     rfl
   have hUrank : U.rank =
       Module.finrank (ZMod 2) (Submodule.span (ZMod 2) (Set.range u)) := by
-    rw [Matrix.rank_eq_finrank_span_cols, hUcol]
+    rw [← Matrix.finrank_span_range_col, hUcol]
   have hVcol : V.transpose.col = v := by
     funext i k
     rfl
   have hVrank : V.rank =
       Module.finrank (ZMod 2) (Submodule.span (ZMod 2) (Set.range v)) := by
-    rw [← Matrix.rank_transpose V, Matrix.rank_eq_finrank_span_cols, hVcol]
+    rw [← Matrix.rank_transpose V, ← Matrix.finrank_span_range_col, hVcol]
   rw [← hUrank, ← hVrank]
   exact Matrix.rank_add_rank_le_card_of_mul_eq_zero hUV
 
@@ -258,7 +258,7 @@ theorem fiber_nonempty_of_matrixSum_ne_zero
     (v : ι → Fin b → ZMod 2) (w : ι → Fin c → ZMod 2) (S : Finset ι)
     (h : (fun j k => ∑ i ∈ S, v i j * w i k) ≠ 0) :
     S.Nonempty := by
-  rw [Finset.nonempty_iff_ne_empty]
+  rw [← Finset.ne_empty_iff_nonempty]
   intro hEmpty
   apply h
   rw [hEmpty]
@@ -913,7 +913,7 @@ theorem pair_triple_profile_finrank_le_six
       by_contra hTuniv
       have hTproper : T ⊂ (Finset.univ : Finset (Fin 5)) :=
         Finset.ssubset_iff_subset_ne.mpr ⟨Finset.subset_univ T, hTuniv⟩
-      have hTne : T.Nonempty := Finset.nonempty_iff_ne_empty.mpr hTempty
+      have hTne : T.Nonempty := Finset.ne_empty_iff_nonempty.mp hTempty
       have hTCycle : BilinearComplexity.BinaryCircuit.BinaryCycle value T := by
         rw [BilinearComplexity.BinaryCircuit.BinaryCycle,
           BilinearComplexity.BinaryCircuit.evaluation]

@@ -57,12 +57,12 @@ theorem mexAux_spec (l : List ℕ) (f k : ℕ) :
   | succ f ih =>
     by_cases hk : k ∈ l
     · obtain ⟨h1, h2, h3⟩ := ih (k + 1)
-      simp only [mexAux, hk, if_true]
+      simp only [mexAux, hk, ite_true]
       refine ⟨by omega, fun j hj1 hj2 => ?_, h3.imp id (fun h => by omega)⟩
       rcases Nat.eq_or_lt_of_le hj1 with hj | hj
       · exact hj ▸ hk
       · exact h2 j hj hj2
-    · rw [mexAux, if_neg hk]
+    · rw [mexAux, ite_eq_right hk]
       exact ⟨le_rfl, fun j h1 h2 => by omega, Or.inl hk⟩
 
 /-- `mex l` is positive. -/

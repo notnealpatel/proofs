@@ -160,13 +160,13 @@ theorem count_eq_length (n : ℕ) : Nat.count IsTerm n = (termsBelow n).length :
     have hn : n ∉ termsBelow n := fun h => lt_irrefl n (lt_of_mem_termsBelow h)
     have hsucc : termsBelow (n + 1) = step (termsBelow n) n := rfl
     by_cases hT : IsTerm n
-    · rw [if_pos hT, hsucc]
+    · rw [ite_eq_left hT, hsucc]
       have hT' : n ∈ step (termsBelow n) n := hT
       unfold step at hT' ⊢
       split_ifs at hT' ⊢ with hc
       · simp
       · exact absurd hT' hn
-    · rw [if_neg hT, hsucc]
+    · rw [ite_eq_right hT, hsucc]
       have hT' : n ∉ step (termsBelow n) n := hT
       unfold step at hT' ⊢
       split_ifs at hT' ⊢ with hc

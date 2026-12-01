@@ -186,8 +186,8 @@ theorem count_congr_of_lt {p q : ℕ → Prop} [DecidablePred p] [DecidablePred 
     rw [Nat.count_succ, Nat.count_succ, ih fun m hm => h m (by omega)]
     have hN := h N (Nat.lt_succ_self N)
     by_cases hp : p N
-    · rw [if_pos hp, if_pos (hN.mp hp)]
-    · rw [if_neg hp, if_neg (fun hq => hp (hN.mpr hq))]
+    · rw [ite_eq_left hp, ite_eq_left (hN.mp hp)]
+    · rw [ite_eq_right hp, ite_eq_right (fun hq => hp (hN.mpr hq))]
 
 /-- There are exactly `708` primes below `5381`. -/
 theorem count_prime_5381 : Nat.count Nat.Prime 5381 = 708 := by

@@ -302,7 +302,7 @@ theorem three_nonunitSum_sharp_tail {m n : ℕ} (hm : 1 ≤ m)
     exact (hmn hn1).elim
   have hm2 : 2 ≤ m := by omega
   have hthreshold : 2 * (m / 2) ≤ n := by
-    simpa only [threeAdicOnset, if_neg hm1] using hn
+    simpa only [threeAdicOnset, ite_eq_right hm1] using hn
   have hnv : n = m - 1 := by omega
   have hpositive : m - 1 ≠ 0 := by omega
   have heven : (m - 1) % 2 = 0 := by omega
@@ -320,13 +320,13 @@ theorem three_nonunitSum_before_onset_ne_zero {m : ℕ} (hm : 1 ≤ m) :
     decide
   have hm2 : 2 ≤ m := by omega
   have hidx : threeAdicOnset m - 1 < m := by
-    simp only [threeAdicOnset, if_neg hm1]
+    simp only [threeAdicOnset, ite_eq_right hm1]
     omega
   have hpositive : threeAdicOnset m - 1 ≠ 0 := by
-    simp only [threeAdicOnset, if_neg hm1]
+    simp only [threeAdicOnset, ite_eq_right hm1]
     omega
   have hodd : (threeAdicOnset m - 1) % 2 = 1 := by
-    simp only [threeAdicOnset, if_neg hm1]
+    simp only [threeAdicOnset, ite_eq_right hm1]
     omega
   intro hz
   rw [three_nonunitSum_factor hm] at hz

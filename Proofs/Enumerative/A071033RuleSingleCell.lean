@@ -119,17 +119,17 @@ theorem altRepunit_succ (m : ℕ) :
     intro k _
     have hpar : (m + 1 + (k + 1)) % 2 = 1 ↔ (m + k) % 2 = 1 := by omega
     by_cases h : (m + k) % 2 = 1
-    · rw [if_pos (hpar.mpr h), if_pos h, pow_succ]; ring
-    · rw [if_neg (fun h' => h (hpar.mp h')), if_neg h, mul_zero]
+    · rw [ite_eq_left (hpar.mpr h), ite_eq_left h, pow_succ]; ring
+    · rw [ite_eq_right (fun h' => h (hpar.mp h')), ite_eq_right h, mul_zero]
   rw [Finset.sum_congr rfl hsum]
   by_cases hm : m % 2 = 0
   · have h1 : (m + 1 + (2 * m + 1 + 1)) % 2 = 1 := by omega
     have h2 : (m + 1 + 0) % 2 = 1 := by omega
-    rw [if_pos h1, if_pos h2, if_pos hm, if_pos hm]
+    rw [ite_eq_left h1, ite_eq_left h2, ite_eq_left hm, ite_eq_left hm]
     ring
   · have h1 : ¬ (m + 1 + (2 * m + 1 + 1)) % 2 = 1 := by omega
     have h2 : ¬ (m + 1 + 0) % 2 = 1 := by omega
-    rw [if_neg h1, if_neg h2, if_neg hm, if_neg hm]
+    rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right hm, ite_eq_right hm]
     ring
 
 /-- Closed form of the alternating repunit:
@@ -146,13 +146,13 @@ theorem altRepunit_closed (m : ℕ) :
       rw [pow_add, pow_mul]; norm_num; ring
     rcases Nat.mod_two_eq_zero_or_one m with hm | hm
     · have hev := ih.1 hm
-      rw [if_pos hm, if_pos hm, hx]
+      rw [ite_eq_left hm, ite_eq_left hm, hx]
       refine ⟨fun h => absurd h (by omega), fun _ => ?_⟩
       rw [pow_succ, pow_succ]
       nlinarith
     · have hod := ih.2 hm
       have hne : ¬ m % 2 = 0 := by omega
-      rw [if_neg hne, if_neg hne]
+      rw [ite_eq_right hne, ite_eq_right hne]
       refine ⟨fun _ => ?_, fun h => absurd h (by omega)⟩
       rw [pow_succ] at hod ⊢
       omega
@@ -174,10 +174,10 @@ theorem a_decomp (m : ℕ) :
     have hpar : (k + 1 + 1 ≤ 1 ∨ 2 * m + 3 ≤ k + 1 + 1 ∨ (m + (k + 1 + 1)) % 2 = 1) ↔
         (m + k) % 2 = 1 := by omega
     by_cases h : (m + k) % 2 = 1
-    · rw [if_pos (hiff.mpr (hpar.mpr h)), if_pos h]; ring
+    · rw [ite_eq_left (hiff.mpr (hpar.mpr h)), ite_eq_left h]; ring
     · have hf : ca (m + 2) (((m + 2 : ℕ) : ℤ) - ((k + 1 + 1 : ℕ) : ℤ)) = false := by
         rw [← Bool.not_eq_true]; exact fun h' => h (hpar.mp (hiff.mp h'))
-      rw [hf, if_neg h, mul_zero]
+      rw [hf, ite_eq_right h, mul_zero]
       rfl
   rw [Finset.sum_congr rfl hmid]
   have h0 : ca (m + 2) (((m + 2 : ℕ) : ℤ) - ((0 : ℕ) : ℤ)) = true :=
@@ -188,7 +188,7 @@ theorem a_decomp (m : ℕ) :
     (ca_digit m _ (by omega)).mpr (by omega)
   have h4 : ca (m + 2) (((m + 2 : ℕ) : ℤ) - ((2 * m + 1 + 1 + 1 + 1 : ℕ) : ℤ)) = true :=
     (ca_digit m _ (by omega)).mpr (by omega)
-  rw [if_pos h0, if_pos h1, if_pos h3, if_pos h4]
+  rw [ite_eq_left h0, ite_eq_left h1, ite_eq_left h3, ite_eq_left h4]
   ring
 
 /-- Power bookkeeping in terms of `100^m`. -/
@@ -229,9 +229,9 @@ theorem keller_conjecture (n : ℕ) (hn : 1 < n) :
     a n = if Odd n then (1099 * 100 ^ n + 9090) / 990 + 1
       else (1090 * 100 ^ n + 10) / 990 + 1 := by
   by_cases hodd : Odd n
-  · rw [if_pos hodd]
+  · rw [ite_eq_left hodd]
     exact a_odd n hn hodd
-  · rw [if_neg hodd]
+  · rw [ite_eq_right hodd]
     exact a_even n hn (Nat.not_odd_iff_even.mp hodd)
 
 /-! ## Examples -/

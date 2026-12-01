@@ -363,16 +363,16 @@ private theorem local_weighted_bound (q a : ℕ) (hq : q.Prime) (h2 : q ≠ 2) (
   rcases Nat.even_or_odd a with he | ho
   · have hk := successor_weight_le_actual q a ha he hq.pos
     by_cases hE : q ∈ ({5,7,13,17}:Finset ℕ)
-    · rw [if_pos ⟨he,hE⟩]
+    · rw [ite_eq_left ⟨he,hE⟩]
       calc
         (localA q a:ℚ)/q^(a-1) ≤ ((q:ℚ)+1)/q := local_ratio_le q a hq.two_le ha
         _ = (23/22:ℚ)^(padicValNat 2 (q+1))*((((q:ℚ)+1)/q)/(23/22:ℚ)^(padicValNat 2 (q+1))) := by
           rw [mul_comm,div_mul_cancel₀ _ (by positivity)]
         _ ≤ _ := mul_le_mul_of_nonneg_right (pow_le_pow_right₀ hr hk) (by positivity)
-    · rw [if_neg (by simp [hE]),mul_one]
+    · rw [ite_eq_right (by simp [hE]),mul_one]
       exact (local_ratio_le q a hq.two_le ha).trans
         ((successor_ratio_power_le q hq h2 h3 hE).trans (pow_le_pow_right₀ hr hk))
-  · rw [if_neg (by intro hh; exact (Nat.not_even_iff_odd.mpr ho) hh.1),mul_one]
+  · rw [ite_eq_right (by intro hh; exact (Nat.not_even_iff_odd.mpr ho) hh.1),mul_one]
     have hq5 : 5 ≤ q := by have hh := hq.two_le; have hh2 := hq.eq_two_or_odd.resolve_left h2; omega
     have hqq : (5:ℚ) ≤ q := by exact_mod_cast hq5
     have hpq : (0:ℚ) < q := by exact_mod_cast hq.pos
@@ -413,14 +413,14 @@ private theorem weighted_local_ratio_bound (dropFive : Bool) (S : Finset ℕ) (e
     by_cases hpair : Even (e q) ∧ q ∈ E0
     · have hmem : q ∈ E := by
         cases hom : dropFive
-        · simpa only [E,hom,Bool.false_eq_true,if_false] using hpair.2
+        · simpa only [E,hom,Bool.false_eq_true,ite_false] using hpair.2
         · have hne : q ≠ 5 := by
             intro hq5
             subst q
             exact (Nat.not_even_iff_odd.mpr (h5 hom hq)) hpair.1
-          simpa only [E,hom,if_true,Finset.mem_erase] using And.intro hne hpair.2
-      rw [if_pos hpair,if_pos hmem]
-    · rw [if_neg hpair]
+          simpa only [E,hom,ite_true,Finset.mem_erase] using And.intro hne hpair.2
+      rw [ite_eq_left hpair,ite_eq_left hmem]
+    · rw [ite_eq_right hpair]
       split_ifs with hh
       · exact hC q (hsub hh)
       · exact le_rfl
@@ -686,7 +686,7 @@ private theorem actual_normalized_identity (n : ℕ) (hn : 0 < n)
     intro p hp
     rw [← pow_succ',Nat.sub_add_cancel (hpos p hp)]
   have hsigma : sigmaEU n = P*A := by
-    rw [sigmaEU,if_neg (Nat.ne_of_gt hn)]
+    rw [sigmaEU,ite_eq_right (Nat.ne_of_gt hn)]
     simp_rw [local_sum_eq]
     exact Finset.prod_mul_distrib
   have hfull : A = 2*D := Nat.mul_left_cancel hP (by

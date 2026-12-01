@@ -94,7 +94,7 @@ theorem coeff_egf (n : ℕ) :
     rw [Finset.coe_range, Set.mem_Iio]
     by_contra hcon
     apply hd
-    rw [coeff_innerSeries_pow, if_neg (by omega), smul_zero]
+    rw [coeff_innerSeries_pow, ite_eq_right (by omega), smul_zero]
 
 /-- **Fidelity bridge.** The entry's definition `n! [x^n] exp(x/(1-x)^n)`
 equals the closed form `a n` for every `n`. -/
@@ -103,7 +103,7 @@ theorem entry_eq_a (n : ℕ) : entry n = a n := by
   refine Finset.sum_congr rfl fun d hd => ?_
   rw [Finset.mem_range] at hd
   have hd' : d ≤ n := by omega
-  rw [show n + 1 - 1 - d = n - d by omega, coeff_innerSeries_pow, if_pos (Nat.sub_le n d),
+  rw [show n + 1 - 1 - d = n - d by omega, coeff_innerSeries_pow, ite_eq_left (Nat.sub_le n d),
     show n - (n - d) = d by omega, Nat.cast_mul, Nat.cast_choose ℚ hd']
   field_simp
 

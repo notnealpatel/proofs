@@ -36,7 +36,7 @@ theorem zero_row_pow_le_deficit_sum (n : ℕ) (hn : 1 ≤ n)
       funext j
       simp [rowsSum, hz j]
     simp [hz, hrank]
-  · simp only [hz, if_false]
+  · simp only [hz, ite_false]
     split_ifs
     · exact matrixWeight_nonneg p hp hp1 A
     · exact le_rfl
@@ -62,7 +62,7 @@ theorem full_row_or_column_mass {n : ℕ} (p : ℝ) (r : Fin n) :
       apply Finset.sum_congr rfl
       intro x hx
       split_ifs <;> rfl
-    simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ r)]
     simp only [ite_true, entryWeight]
     congr 1
@@ -136,7 +136,7 @@ theorem full_row_or_pow_le_deficit_sum (n : ℕ) (hn : 1 ≤ n)
       obtain ⟨i, hir, hij⟩ := (hfull j).2
       exact ⟨i, Finset.mem_erase.mpr ⟨hir, Finset.mem_univ i⟩, hij⟩
     simp [hfull, hrank]
-  · simp only [hfull, if_false]
+  · simp only [hfull, ite_false]
     split_ifs
     · exact matrixWeight_nonneg p hp hp1 A
     · exact le_rfl

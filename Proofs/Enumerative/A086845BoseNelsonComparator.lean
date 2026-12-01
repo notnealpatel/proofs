@@ -52,14 +52,14 @@ theorem g_two_mul (n : ℕ) : g (2 * n) = 2 * g n := by
   · rw [show 2 * (n + 1) = (2 * n + 1) + 1 by ring, g]
     have hmod : (2 * n + 1 + 1) % 2 = 0 := by omega
     have hdiv : (2 * n + 1 + 1) / 2 = n + 1 := by omega
-    rw [if_pos hmod, hdiv]
+    rw [ite_eq_left hmod, hdiv]
 
 /-- `g (2n+1) = g n + 1`. -/
 theorem g_two_mul_add_one (n : ℕ) : g (2 * n + 1) = g n + 1 := by
   rw [g]
   have hmod : ¬ (2 * n + 1) % 2 = 0 := by omega
   have hdiv : (2 * n + 1) / 2 = n := by omega
-  rw [if_neg hmod, hdiv]
+  rw [ite_eq_right hmod, hdiv]
 
 /-- The defining recursion of `h` for `n ≥ 2`. -/
 theorem h_rec (n : ℕ) (hn : 2 ≤ n) :

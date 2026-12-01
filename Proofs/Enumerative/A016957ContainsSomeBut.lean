@@ -183,7 +183,7 @@ theorem A186423_four_mul_add_three (k : ℕ) :
     have e4 : (4 * k + 3 + 1 + 1 + 1 + 1) % 2 = 1 := by omega
     have d2 : (4 * k + 3 + 1 + 1) / 4 = k + 1 := by omega
     have d4 : (4 * k + 3 + 1 + 1 + 1 + 1) / 4 = k + 1 := by omega
-    simp only [e1, e2, e3, e4, d2, d4, if_true, one_ne_zero, if_false]
+    simp only [e1, e2, e3, e4, d2, d4, ite_true, one_ne_zero, ite_false]
     ring
 
 /-- One step of the partial sums: `A186423(n+1) = A186423(n) + A186421(n+1)`. -/
@@ -197,7 +197,7 @@ theorem A186423_four_mul (k : ℕ) : A186423 (4 * k) = 6 * k ^ 2 + 2 * k := by
   | succ k =>
     have h : 4 * (k + 1) = 4 * k + 3 + 1 := by ring
     have e : (4 * k + 3 + 1) % 2 = 0 := by omega
-    rw [h, A186423_succ, A186423_four_mul_add_three, A186421, if_pos e]
+    rw [h, A186423_succ, A186423_four_mul_add_three, A186421, ite_eq_left e]
     ring
 
 /-- `A186423(4k+1) = 6k² + 4k + 1`. -/
@@ -205,14 +205,14 @@ theorem A186423_four_mul_add_one (k : ℕ) :
     A186423 (4 * k + 1) = 6 * k ^ 2 + 4 * k + 1 := by
   have e : ¬ (4 * k + 1) % 2 = 0 := by omega
   have d : (4 * k + 1) / 4 = k := by omega
-  rw [A186423_succ, A186423_four_mul, A186421, if_neg e, d]
+  rw [A186423_succ, A186423_four_mul, A186421, ite_eq_right e, d]
   ring
 
 /-- `A186423(4k+2) = 6k² + 8k + 3`. -/
 theorem A186423_four_mul_add_two (k : ℕ) :
     A186423 (4 * k + 2) = 6 * k ^ 2 + 8 * k + 3 := by
   have e : (4 * k + 2) % 2 = 0 := by omega
-  rw [A186423_succ, A186423_four_mul_add_one, A186421, if_pos e]
+  rw [A186423_succ, A186423_four_mul_add_one, A186421, ite_eq_left e]
   ring
 
 /-- Berselli's description of A186424 at `m = n + 1`: `n + 1` is an odd term of

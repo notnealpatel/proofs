@@ -160,7 +160,7 @@ theorem indexed_dyadic_cycle_lifts {V : Type u} [Fintype V] (G : SimpleGraph V)
     have hcnt : (Finset.univ.filter (fun i =>
         (if (c i).val = z then some v else if i ∈ t then some (a i).val else none).isSome)).card =
         t.card := by
-      simpa only [havoid, if_false] using
+      simpa only [havoid, ite_false] using
         CycleCount.card_isSome_selected t (fun i => (a i).val)
     have hd : d = b := by
       change (Finset.univ.filter (fun i => (P i).first = (P i).last)).card =

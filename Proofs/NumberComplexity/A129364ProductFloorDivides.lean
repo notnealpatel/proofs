@@ -145,9 +145,9 @@ theorem factorization_prod_gcd (n p : ℕ) (hp : p.Prime) :
 theorem factorial_succ_div (n k : ℕ) :
     ((n + 1) / k).factorial = (n / k).factorial * (if k ∣ n + 1 then (n + 1) / k else 1) := by
   split_ifs with hk
-  · have hq : (n + 1) / k = n / k + 1 := by rw [Nat.succ_div, if_pos hk]
+  · have hq : (n + 1) / k = n / k + 1 := by rw [Nat.succ_div, ite_eq_left hk]
     rw [hq, Nat.factorial_succ, mul_comm]
-  · rw [Nat.succ_div, if_neg hk, add_zero, mul_one]
+  · rw [Nat.succ_div, ite_eq_right hk, add_zero, mul_one]
 
 /-- The divisors of `m` inside `[1, m]` are exactly `m.divisors`. -/
 theorem filter_Icc_dvd_eq_divisors (m : ℕ) : {k ∈ Icc 1 m | k ∣ m} = m.divisors := by

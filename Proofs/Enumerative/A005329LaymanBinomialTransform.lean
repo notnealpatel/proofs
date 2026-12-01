@@ -174,8 +174,8 @@ theorem sum_neg_one_pow_mul_binomialTransform (a : ℕ → ℤ) (n : ℕ) :
       (∑ k ∈ range (n + 1), (-1) ^ (n + k) * (n.choose k : ℤ) * (k.choose j : ℤ)) * a j = 0 := by
     refine sum_eq_zero fun j hj => ?_
     have hjn : j < n := mem_range.mp hj
-    rw [hinner j (mem_range.mpr (by omega)), if_neg (by omega), zero_mul]
-  rw [hlow, zero_add, hinner n (self_mem_range_succ n), if_pos rfl, one_mul]
+    rw [hinner j (mem_range.mpr (by omega)), ite_eq_right (by omega), zero_mul]
+  rw [hlow, zero_add, hinner n (self_mem_range_succ n), ite_eq_left rfl, one_mul]
 
 /-! ## The key identity -/
 

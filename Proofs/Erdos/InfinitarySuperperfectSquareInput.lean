@@ -92,7 +92,7 @@ theorem factorization_sigma_two_of_isSquare (n : ℕ) (hn : 0 < n)
   · subst p
     simp [factorization_localSigma_two_two]
   · have hprime := ((Nat.mem_primeFactors_of_ne_zero (ne_of_gt hn)).mp hp).1
-    simp only [hp2, if_false]
+    simp only [hp2, ite_false]
     exact factorization_localSigma_two_of_odd_of_even p (n.factorization p)
       (hprime.eq_two_or_odd.resolve_left hp2) (he p)
 
@@ -128,7 +128,7 @@ theorem exists_unique_odd_prime_bit_of_factorization_sigma_two_eq_one
       _ = 1 := hsum
   have hfone : f p = 1 := by omega
   have hcard : (binarySupport (n.factorization p)).card = 1 := by
-    simpa only [f, hp2, if_false] using hfone
+    simpa only [f, hp2, ite_false] using hfone
   obtain ⟨j, hj⟩ := Finset.card_eq_one.mp hcard
   have hjmem : j ∈ binarySupport (n.factorization p) := by simp [hj]
   have hjpos : 1 ≤ j := one_le_of_mem_binarySupport_of_even _ _
@@ -149,7 +149,7 @@ theorem exists_unique_odd_prime_bit_of_factorization_sigma_two_eq_one
         Finset.single_le_sum (fun r hr => Nat.zero_le (f r)) hqerase
       _ = 0 := herase
   have hqcard : (binarySupport (n.factorization q)).card = 0 := by
-    simpa only [f, hq2, if_false] using Nat.eq_zero_of_le_zero hfqle
+    simpa only [f, hq2, ite_false] using Nat.eq_zero_of_le_zero hfqle
   have hempty := Finset.card_eq_zero.mp hqcard
   have hbits := sum_binarySupport (n.factorization q)
   simpa [hempty] using hbits.symm

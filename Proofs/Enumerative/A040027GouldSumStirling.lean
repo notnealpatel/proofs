@@ -151,7 +151,7 @@ theorem sum_range_neg_one_pow_mul_choose_succ (n : ℕ) :
     ∑ i ∈ range (n + 2), (-1 : ℤ) ^ i * ((n + 2).choose (i + 1) : ℤ) = 1 := by
   have h := Int.alternating_sum_range_choose (n := n + 2)
   rw [sum_range_succ'] at h
-  simp only [Nat.add_eq_zero_iff, OfNat.ofNat_ne_zero, and_false, if_false, pow_zero,
+  simp only [Nat.add_eq_zero_iff, OfNat.ofNat_ne_zero, and_false, ite_false, pow_zero,
     Nat.choose_zero_right, Nat.cast_one, mul_one, pow_succ, mul_neg_one, neg_mul,
     sum_neg_distrib] at h
   linarith

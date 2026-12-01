@@ -22,9 +22,9 @@ private theorem row_singleton_mass {n : ℕ} (p : ℝ) (a : Fin n) :
     apply Finset.sum_congr rfl
     intro x hx
     split_ifs <;> rfl
-  · simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  · simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ a)]
-    simp only [ite_true, entryWeight, show (0 : BoolSemiring) ≠ 1 by decide, if_false]
+    simp only [ite_true, entryWeight, show (0 : BoolSemiring) ≠ 1 by decide, ite_false]
     have he : (∏ c ∈ Finset.univ.erase a,
         entryWeight p (if c = a then 0 else 1)) = p^(n-1) := by
       calc
@@ -54,10 +54,10 @@ theorem row_oneZero_mass {n : ℕ} (p : ℝ) :
         by_contra hba
         have h0 := hb b
         have h1 := ha b
-        simp only [ite_true, if_neg hba] at h0 h1
+        simp only [ite_true, ite_eq_right hba] at h0 h1
         exact (by decide : (0 : BoolSemiring) ≠ 1) (h0.symm.trans h1)
       rw [Finset.sum_eq_single a]
-      · rw [if_pos (show ∃ b, ∀ c, x c = if c = b then 0 else 1 from ⟨a, ha⟩), if_pos ha]
+      · rw [ite_eq_left (show ∃ b, ∀ c, x c = if c = b then 0 else 1 from ⟨a, ha⟩), ite_eq_left ha]
       · intro b _ hba
         have hb : ¬ (∀ c, x c = if c = b then 0 else 1) := fun hb => hba (hu b hb)
         simp [hb]

@@ -113,11 +113,11 @@ def centerOffset (c : ℤ) : ℕ := if 0 ≤ c then (c.toNat + 1) / 2 else 0
 
 /-- Unfolding `centerOffset` at a nonnegative target. -/
 theorem centerOffset_of_nonneg {c : ℤ} (hc : 0 ≤ c) : centerOffset c = (c.toNat + 1) / 2 :=
-  if_pos hc
+  ite_eq_left hc
 
 /-- Unfolding `centerOffset` at a negative target. -/
 theorem centerOffset_of_neg {c : ℤ} (hc : c < 0) : centerOffset c = 0 :=
-  if_neg (by omega)
+  ite_eq_right (by omega)
 
 /-- **Internal integer helper.**  Every admissible centre `a` of the target `c`
 in a set `A ⊆ [0,L)` satisfies the two integer bounds `c ≤ 2 * a` and
@@ -149,12 +149,12 @@ theorem reflectionCentersNat_subset_Ico (A : Finset ℕ) (c : ℤ) (L : ℕ)
         have := Int.toNat_of_nonneg hc
         omega
       exact_mod_cast hcast
-    rw [centerOffset, if_pos hc]
+    rw [centerOffset, ite_eq_left hc]
     omega
   · have hc' : c < 0 := by omega
     have hlt : 2 * (a : ℤ) < (b : ℤ) := by omega
     have hlt' : 2 * a < b := by exact_mod_cast hlt
-    rw [centerOffset, if_neg hc]
+    rw [centerOffset, ite_eq_right hc]
     omega
 
 /-! ## The sharp fixed-target cap bound -/

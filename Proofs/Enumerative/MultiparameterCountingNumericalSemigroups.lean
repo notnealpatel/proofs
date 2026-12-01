@@ -377,7 +377,7 @@ theorem ncard_split (hT : Transfer F m F' m' c d ψ) (P : ℕ → Prop) :
     (setOf_hasFrobenius_finite F).subset fun S hS => hS.1
   have h1 := ncard_part hT P true
   have h2 := ncard_part hT P false
-  simp only [cond_true, cond_false] at h1 h2
+  simp only [Bool.cond_true, Bool.cond_false] at h1 h2
   rw [← Set.ncard_inter_add_ncard_sdiff_eq_ncard (nsSetP F m P) {S | d ∈ S} hfin, ← h1, ← h2]
   congr 2
   · ext S
@@ -456,11 +456,11 @@ theorem stepShift_cases (F' y : ℕ) :
       (0 < y ∧ F' ≤ y ∧ stepShift F' y = y + 2) := by
   unfold stepShift
   by_cases h0 : y = 0
-  · exact Or.inl ⟨h0, if_pos h0⟩
-  rw [if_neg h0]
+  · exact Or.inl ⟨h0, ite_eq_left h0⟩
+  rw [ite_eq_right h0]
   by_cases h1 : y < F'
-  · exact Or.inr (Or.inl ⟨Nat.pos_of_ne_zero h0, h1, if_pos h1⟩)
-  · exact Or.inr (Or.inr ⟨Nat.pos_of_ne_zero h0, Nat.le_of_not_lt h1, if_neg h1⟩)
+  · exact Or.inr (Or.inl ⟨Nat.pos_of_ne_zero h0, h1, ite_eq_left h1⟩)
+  · exact Or.inr (Or.inr ⟨Nat.pos_of_ne_zero h0, Nat.le_of_not_lt h1, ite_eq_right h1⟩)
 
 /-- Case `m + 2 ≤ F < 2m` (Lemma `fmgmgran`): the free position is `F - 1`. -/
 theorem transfer_step {F' n : ℕ} (h1 : n + 1 ≤ F') (h2 : F' < 2 * n) :

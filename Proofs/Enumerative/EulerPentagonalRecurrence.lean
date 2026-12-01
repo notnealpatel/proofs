@@ -89,7 +89,7 @@ theorem partition_pentagonal_recurrence (n : ℕ) (hn : 0 < n) :
   rw [mul_comm, coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ
     (fun i j ↦ coeff i (pentagonalSeries ℤ) *
       coeff j (PowerSeries.mk (fun n ↦ (Fintype.card n.Partition : ℤ)))), coeff_one,
-    if_neg hn.ne'] at hcoeff
+    ite_eq_right hn.ne'] at hcoeff
   rw [← hcoeff]
   refine Finset.sum_of_injOn pentagonal pentagonal_injective.injOn ?_ ?_ ?_
   · intro k hk

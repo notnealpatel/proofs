@@ -189,7 +189,7 @@ theorem H1_rec (k : ℕ) : H1 k = (if k = 0 then 1 else 0) + if 2 ≤ k then H1 
   rcases Nat.lt_or_ge k 2 with hk | hk
   · interval_cases k <;> norm_num [H1]
   · obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le' hk
-    rw [if_neg (by omega : j + 2 ≠ 0), if_pos (by omega : 2 ≤ j + 2), Nat.add_sub_cancel]
+    rw [ite_eq_right (by omega : j + 2 ≠ 0), ite_eq_left (by omega : 2 ≤ j + 2), Nat.add_sub_cancel]
     simp only [H1, pow_add]
     ring
 
@@ -198,7 +198,7 @@ theorem H2_rec (k : ℕ) : H2 k = H1 k + if 2 ≤ k then H2 (k - 2) else 0 := by
   rcases Nat.lt_or_ge k 2 with hk | hk
   · interval_cases k <;> norm_num [H1, H2]
   · obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le' hk
-    rw [if_pos (by omega), Nat.add_sub_cancel]
+    rw [ite_eq_left (by omega), Nat.add_sub_cancel]
     simp only [H1, H2, pow_add]
     push_cast
     ring
@@ -208,7 +208,7 @@ theorem H3_rec (k : ℕ) : H3 k = H2 k + if 2 ≤ k then H3 (k - 2) else 0 := by
   rcases Nat.lt_or_ge k 2 with hk | hk
   · interval_cases k <;> norm_num [H3, H2]
   · obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le' hk
-    rw [if_pos (by omega), Nat.add_sub_cancel]
+    rw [ite_eq_left (by omega), Nat.add_sub_cancel]
     simp only [H3, H2, pow_add]
     push_cast
     ring
@@ -218,7 +218,7 @@ theorem H4_rec (k : ℕ) : H4 k = H3 k + if 2 ≤ k then H4 (k - 2) else 0 := by
   rcases Nat.lt_or_ge k 2 with hk | hk
   · interval_cases k <;> norm_num [H3, H4]
   · obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le' hk
-    rw [if_pos (by omega), Nat.add_sub_cancel]
+    rw [ite_eq_left (by omega), Nat.add_sub_cancel]
     simp only [H3, H4, pow_add]
     push_cast
     ring
@@ -228,7 +228,7 @@ theorem H5_rec (k : ℕ) : H5 k = H4 k + if 1 ≤ k then H5 (k - 1) else 0 := by
   rcases Nat.lt_or_ge k 1 with hk | hk
   · interval_cases k; norm_num [H5, H4]
   · obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le' hk
-    rw [if_pos (by omega), Nat.add_sub_cancel]
+    rw [ite_eq_left (by omega), Nat.add_sub_cancel]
     rcases Nat.even_or_odd j with hj | hj
     · simp only [H5, H4, pow_add, hj.neg_one_pow]
       push_cast
@@ -242,7 +242,7 @@ theorem H6_rec (k : ℕ) : H6 k = H5 k + if 1 ≤ k then H6 (k - 1) else 0 := by
   rcases Nat.lt_or_ge k 1 with hk | hk
   · interval_cases k; norm_num [H5, H6]
   · obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le' hk
-    rw [if_pos (by omega), Nat.add_sub_cancel]
+    rw [ite_eq_left (by omega), Nat.add_sub_cancel]
     rcases Nat.even_or_odd j with hj | hj
     · simp only [H5, H6, pow_add, hj.neg_one_pow]
       push_cast
@@ -301,18 +301,18 @@ theorem c0tab_add_13 (k : ℤ) : c0tab (k + 13) = c0tab k := by
 the `c₀` terms cancel because `c₀(k + 13) = c₀(k)`. -/
 theorem H7_rec (k : ℕ) : H7 k = H6 k + if 13 ≤ k then H7 (k - 13) else 0 := by
   rcases Nat.lt_or_ge k 13 with hk | hk
-  · rw [if_neg (by omega)]
+  · rw [ite_eq_right (by omega)]
     simp only [H7, Fin.sum_univ_seven, bswCoeff, c0tab_natCast]
     interval_cases k <;> norm_num [H6, c0nat, Int.even_iff]
   · obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le' hk
-    rw [if_pos (by omega), Nat.add_sub_cancel]
+    rw [ite_eq_left (by omega), Nat.add_sub_cancel]
     have hc0 : c0tab ((j + 13 : ℕ) : ℤ) = c0tab (j : ℤ) := by
       push_cast; exact c0tab_add_13 _
     rcases Nat.even_or_odd j with hj | hj
     · have he : Even ((j : ℕ) : ℤ) := by simpa using hj
       have ho : ¬ Even (((j + 13 : ℕ)) : ℤ) := by
         push_cast; rw [Int.even_add]; simp [he]; decide
-      simp only [H7, H6, Fin.sum_univ_seven, bswCoeff, hc0, if_pos he, if_neg ho, pow_add,
+      simp only [H7, H6, Fin.sum_univ_seven, bswCoeff, hc0, ite_eq_left he, ite_eq_right ho, pow_add,
         Fin.coe_ofNat_eq_mod, Nat.reduceMod,
         hj.neg_one_pow]
       push_cast
@@ -320,7 +320,7 @@ theorem H7_rec (k : ℕ) : H7 k = H6 k + if 13 ≤ k then H7 (k - 13) else 0 := 
     · have he : ¬ Even ((j : ℕ) : ℤ) := by simpa [Nat.not_even_iff_odd] using hj
       have ho : Even (((j + 13 : ℕ)) : ℤ) := by
         push_cast; rw [Int.even_add]; simp [he]; decide
-      simp only [H7, H6, Fin.sum_univ_seven, bswCoeff, hc0, if_neg he, if_pos ho, pow_add,
+      simp only [H7, H6, Fin.sum_univ_seven, bswCoeff, hc0, ite_eq_right he, ite_eq_left ho, pow_add,
         Fin.coe_ofNat_eq_mod, Nat.reduceMod,
         hj.neg_one_pow]
       push_cast
@@ -433,8 +433,8 @@ theorem expansion_unique {n : ℕ} (w : Fin n → ℤ → ℂ)
     have hc := congrArg (fun q : Polynomial ℂ => q.coeff j) hp
     simp only [p, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow,
       Polynomial.coeff_zero] at hc
-    rw [Finset.sum_eq_single j (fun b _ hb => if_neg (fun hjb => hb (Fin.ext hjb.symm)))
-      (fun hj => absurd (Finset.mem_univ j) hj), if_pos rfl] at hc
+    rw [Finset.sum_eq_single j (fun b _ hb => ite_eq_right (fun hjb => hb (Fin.ext hjb.symm)))
+      (fun hj => absurd (Finset.mem_univ j) hj), ite_eq_left rfl] at hc
     exact hc
   intro j k
   have hkdecomp : k = (((k % (P : ℤ)).toNat : ℕ) : ℤ) + (k / P) * P := by

@@ -70,7 +70,7 @@ theorem or_column_mass {m : ℕ} (p : ℝ) (i : Fin m)
       if x i = 1 then ∏ j, entryWeight p (x j) else 0) = p := by
     simpa [entryWeight] using fixed_entries_mass p {i} 1
   rw [hone, fixed_entries_mass, fixed_entries_mass]
-  simp only [entryWeight, show (0 : BoolSemiring) ≠ 1 by decide, if_false,
+  simp only [entryWeight, show (0 : BoolSemiring) ≠ 1 by decide, ite_false,
     Finset.card_insert_of_notMem hi, pow_succ]
   ring
 
@@ -104,12 +104,12 @@ private theorem mass_cover {α β : Type*} [Fintype α] (w : α → ℝ)
   intro a ha
   by_cases he : E a
   · obtain ⟨b, hb, hF⟩ := hc a he
-    rw [if_pos he]
+    rw [ite_eq_left he]
     have hsingle := Finset.single_le_sum
       (f := fun b => if F b a then w a else 0)
       (fun b _ => by split_ifs; exact hw a; exact le_refl 0) hb
-    simpa only [if_pos hF] using hsingle
-  · rw [if_neg he]
+    simpa only [ite_eq_left hF] using hsingle
+  · rw [ite_eq_right he]
     exact Finset.sum_nonneg (fun b _ => by split_ifs; exact hw a; exact le_refl 0)
 
 private theorem mass_or {α : Type*} [Fintype α] (w : α → ℝ)

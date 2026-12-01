@@ -114,17 +114,17 @@ theorem a110408_eq_zero_iff (n : ℕ) : a110408 n = 0 ↔ ¬ HasPrime n := by
   · intro h0 hp
     have hspec := Nat.find_spec hp
     have hval : a110408 n = cand n (Nat.find hp) := by
-      rw [a110408, dif_pos hp]
+      rw [a110408, dite_eq_left hp]
     exact hspec.2.ne_zero (hval ▸ h0)
   · intro hnp
-    rw [a110408, dif_neg hnp]
+    rw [a110408, dite_eq_right hnp]
 
 /-- Evaluation rule: if `rev(n)^k n` is the first prime candidate, it is `a(n)`. -/
 theorem a110408_eq_cand {n k : ℕ} (hk : 1 ≤ k) (hp : (cand n k).Prime)
     (hmin : ∀ j < k, 1 ≤ j → ¬ (cand n j).Prime) : a110408 n = cand n k := by
   classical
   have hhp : HasPrime n := ⟨k, hk, hp⟩
-  rw [a110408, dif_pos hhp]
+  rw [a110408, dite_eq_left hhp]
   congr 1
   refine le_antisymm (Nat.find_min' hhp ⟨hk, hp⟩) ?_
   by_contra hlt

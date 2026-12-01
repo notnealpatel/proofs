@@ -78,7 +78,7 @@ lemma powModAux_correct (p : ℕ) : ∀ fuel e a acc, e < 2 ^ fuel →
       intro e a acc he hacc
       rcases eq_or_ne e 0 with rfl | he0
       · simpa [powModAux] using hacc.symm
-      · rw [powModAux, if_neg he0]
+      · rw [powModAux, ite_eq_right he0]
         rw [ih (e / 2) (a * a % p) _
           (Nat.div_lt_of_lt_mul (by rw [pow_succ] at he; omega))
           (by split

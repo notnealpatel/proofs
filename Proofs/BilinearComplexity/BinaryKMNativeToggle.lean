@@ -520,7 +520,7 @@ private theorem cardReduction {D : State U V W} {a b c : Carrier U V W}
   have hcErase : c ∉ (D.erase a).erase b := by
     intro hmem
     exact hc (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hmem))
-  rw [Finset.card_insert_eq_ite, if_neg hcErase,
+  rw [Finset.card_insert_eq_ite, ite_eq_right hcErase,
     Finset.card_erase_of_mem hbErase, Finset.card_erase_of_mem ha]
   have htwo : 2 ≤ D.card := by
     have hlt : (D.erase a).card < D.card := Finset.card_erase_lt_of_mem ha
@@ -540,8 +540,8 @@ private theorem cardSplit {D : State U V W} {a b c : Carrier U V W}
   have hbInsert : b ∉ insert c (D.erase a) := by
     simp only [Finset.mem_insert, hbErase, or_false]
     exact hbc
-  rw [Finset.card_insert_eq_ite, if_neg hbInsert,
-    Finset.card_insert_eq_ite, if_neg hcErase, Finset.card_erase_of_mem ha]
+  rw [Finset.card_insert_eq_ite, ite_eq_right hbInsert,
+    Finset.card_insert_eq_ite, ite_eq_right hcErase, Finset.card_erase_of_mem ha]
   have hpos : 0 < D.card := Finset.card_pos.mpr ⟨a, ha⟩
   omega
 

@@ -86,10 +86,10 @@ theorem T_eq_weighted_sum (n k : ℕ) :
   rw [T, sum_filter, Nat.cast_sum]
   refine sum_congr rfl fun j _ => ?_
   rcases Nat.even_or_odd j with hj | hj
-  · rw [if_pos hj, hj.neg_one_pow]
+  · rw [ite_eq_left hj, hj.neg_one_pow]
     push_cast
     norm_num
-  · rw [if_neg (Nat.not_even_iff_odd.mpr hj), hj.neg_one_pow]
+  · rw [ite_eq_right (Nat.not_even_iff_odd.mpr hj), hj.neg_one_pow]
     norm_num
 
 /-! ## Lucas's theorem mod 2 -/
@@ -172,14 +172,14 @@ theorem g_two_mul_add_two (L : ℕ) : g (2 * L + 2) = g (L + 1) + g L := by
 theorem stern_two_mul (n : ℕ) : stern (2 * n) = stern n := by
   rcases n with _ | n
   · rfl
-  · rw [show 2 * (n + 1) = 2 * n + 2 by ring, stern, if_pos (by omega),
+  · rw [show 2 * (n + 1) = 2 * n + 2 by ring, stern, ite_eq_left (by omega),
       show (2 * n + 2) / 2 = n + 1 by omega]
 
 /-- Stern recurrence `s(2n+1) = s(n) + s(n+1)`. -/
 theorem stern_two_mul_add_one (n : ℕ) : stern (2 * n + 1) = stern n + stern (n + 1) := by
   rcases n with _ | n
   · simp [stern]
-  · rw [show 2 * (n + 1) + 1 = 2 * n + 1 + 2 by ring, stern, if_neg (by omega),
+  · rw [show 2 * (n + 1) + 1 = 2 * n + 1 + 2 by ring, stern, ite_eq_right (by omega),
       show (2 * n + 1 + 2) / 2 = n + 1 by omega]
 
 /-- Carlitz's identity: `Sum_{i=0..M} (C(M-i, i) mod 2) = s(M+1)`. -/
@@ -228,12 +228,12 @@ theorem evenSum_mod (k m : ℕ) :
   have hodd : ∀ r ∈ range (m + 1),
       (if Even (2 * r + 1) then k.choose (2 * r + 1) * m.choose (2 * r + 1) else 0) = 0 := by
     intro r _
-    rw [if_neg (by simp)]
+    rw [ite_eq_right (by simp)]
   have heven : ∀ r ∈ range (m + 1),
       (if Even (2 * r) then k.choose (2 * r) * m.choose (2 * r) else 0)
         = k.choose (2 * r) * m.choose (2 * r) := by
     intro r _
-    rw [if_pos (even_two_mul r)]
+    rw [ite_eq_left (even_two_mul r)]
   rw [sum_congr rfl hodd, sum_const_zero, add_zero, sum_congr rfl heven,
     ← vandermonde_range (k / 2) (m / 2) (m + 1) (by omega)]
   conv_lhs => rw [sum_nat_mod]

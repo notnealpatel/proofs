@@ -168,9 +168,9 @@ theorem tailAvoid_ne (i x k : ℕ) (hi : i < 5) (hk : 0 < k)
   have hl : (rowPrefix i).length + 1 ≤ l := by
     by_cases hi0 : i = 0
     · subst i
-      simp only [l, rowPrefix, if_pos rfl, List.length_nil]
+      simp only [l, rowPrefix, ite_eq_left rfl, List.length_nil]
       omega
-    · simp only [l, if_neg hi0]
+    · simp only [l, ite_eq_right hi0]
       omega
   rcases havoid with hbelow | ⟨j, hj, hlo, hhi⟩
   · have hmono := triangular_monotone hl

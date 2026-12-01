@@ -59,9 +59,9 @@ theorem searchFrom_spec (x : ℕ) :
   | succ fuel ih =>
     intro k m hkm hmk hm
     by_cases hk : ¬ k.Prime ∧ ¬ (k - x).Prime
-    · simp only [searchFrom, if_pos hk]
+    · simp only [searchFrom, ite_eq_left hk]
       exact ⟨hk, le_rfl, fun j hj hjk => absurd hjk (not_lt.mpr hj)⟩
-    · simp only [searchFrom, if_neg hk]
+    · simp only [searchFrom, ite_eq_right hk]
       have hkm' : k + 1 ≤ m := by
         rcases Nat.eq_or_lt_of_le hkm with h | h
         · exact absurd (h ▸ hm) hk
@@ -171,12 +171,12 @@ theorem parseStep_eq {p r : ℕ}
     (h : (Block114 p ∧ r = p + 3) ∨ (Block111144 p ∧ r = p + 6)) :
     parseStep p = some r := by
   rcases h with ⟨hb, hr⟩ | ⟨hb, hr⟩
-  · simp only [parseStep, if_pos hb, hr]
+  · simp only [parseStep, ite_eq_left hb, hr]
   · have hn : ¬ Block114 p := fun h114 => by
       have h1 := h114.2.2
       have h2 := hb.2.2.1
       omega
-    simp only [parseStep, if_neg hn, if_pos hb, hr]
+    simp only [parseStep, ite_eq_right hn, ite_eq_left hb, hr]
 
 /-- Any block decomposition agrees with the forced parse. -/
 theorem parse_eq_some {b : ℕ → ℕ} (h0 : b 0 = 5) (h : ∀ i,

@@ -65,9 +65,9 @@ example : Nonempty (Model (⊤ : SimpleGraph (Option (Fin 4 × Fin 4)))
     root_mem_iff := by decide
     overlap := by
       intro x y a hx hy hxy hax hay
-      simp only [triangle, if_neg hx, Finset.mem_image] at hax
+      simp only [triangle, ite_eq_right hx, Finset.mem_image] at hax
       obtain ⟨b, hb, rfl⟩ := hax
-      simp only [triangle, if_neg hy, Finset.mem_image] at hay
+      simp only [triangle, ite_eq_right hy, Finset.mem_image] at hay
       obtain ⟨c, hc, heq⟩ := hay
       exact (hxy (congrArg Prod.fst (Option.some.inj heq)).symm).elim
     root_leaves_nonadjacent := by decide }⟩

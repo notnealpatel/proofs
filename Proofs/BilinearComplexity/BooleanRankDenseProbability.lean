@@ -63,7 +63,7 @@ theorem singletonZero_canonical_witness {n : ℕ} (A : BoolMatrix n n) (i a : Fi
       simp only [ite_true, rowsSum]
       exact Finset.sum_eq_zero (fun j hj => (Finset.mem_filter.mp hj).2.2)
     · obtain ⟨j, hji, hja, hjb⟩ := hcover b hb
-      rw [hi b, if_neg hb]
+      rw [hi b, ite_eq_right hb]
       exact (BoolSemiring.sum_eq_one_iff _ _).mpr
         ⟨j, Finset.mem_filter.mpr ⟨Finset.mem_univ j, hji, hja⟩, hjb⟩
 
@@ -135,9 +135,9 @@ private theorem row_singleton_mass {n : ℕ} (p : ℝ) (a : Fin n) :
     intro x hx
     split_ifs <;> rfl
   ·
-    simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ a)]
-    simp only [ite_true, entryWeight, show (0 : BoolSemiring) ≠ 1 by decide, if_false]
+    simp only [ite_true, entryWeight, show (0 : BoolSemiring) ≠ 1 by decide, ite_false]
     have he : (∏ c ∈ Finset.univ.erase a,
         entryWeight p (if c = a then 0 else 1)) = p^(n-1) := by
       calc
@@ -176,7 +176,7 @@ private theorem row_pair_mass {n : ℕ} (p : ℝ) (a b : Fin n) (hab : a ≠ b) 
     · by_cases hcb : c = b
       · subst c
         simp [P, hab.symm, entryWeight]
-      · simp only [P, if_neg hca, if_neg hcb, if_true]
+      · simp only [P, ite_eq_right hca, ite_eq_right hcb, ite_true]
         exact sum_entryWeight p
   simp_rw [hs]
   rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ a)]
@@ -262,12 +262,12 @@ private theorem mass_cover {α β : Type*} [Fintype α] (w : α → ℝ)
   intro a ha
   by_cases he : E a
   · obtain ⟨b, hb, hF⟩ := hc a he
-    rw [if_pos he]
+    rw [ite_eq_left he]
     have hsingle := Finset.single_le_sum
       (f := fun b => if F b a then w a else 0)
       (fun b _ => by split_ifs; exact hw a; exact le_refl 0) hb
-    simpa only [if_pos hF] using hsingle
-  · rw [if_neg he]
+    simpa only [ite_eq_left hF] using hsingle
+  · rw [ite_eq_right he]
     exact Finset.sum_nonneg (fun b _ => by split_ifs; exact hw a; exact le_refl 0)
 
 /-- Summing the failed canonical-generation cylinders gives exactly the third
@@ -639,9 +639,9 @@ theorem denseGoodEvent_complement_mass_le (n : ℕ) (p : ℝ)
     intro A hA
     by_cases hbad : ¬ denseGoodEvent A
     · have hc : C A ∨ D A ∨ F A ∨ K A := not_denseGoodEvent_cover A hn hbad
-      simp only [if_pos hbad, if_pos hc]
+      simp only [ite_eq_left hbad, ite_eq_left hc]
       exact le_refl _
-    · rw [if_neg hbad]
+    · rw [ite_eq_right hbad]
       split_ifs
       · exact hw A
       · exact le_refl 0

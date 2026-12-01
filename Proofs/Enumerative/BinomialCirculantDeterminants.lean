@@ -140,7 +140,7 @@ theorem det_rcir_eq_prod_exp {n : ℕ} [NeZero n] (a : Fin n → ℂ) :
       a k * Complex.exp (2 * (k : ℂ) * (m : ℂ) * Real.pi * Complex.I / n) := by
   rw [det_rcir_eq_prod a (Complex.isPrimitiveRoot_exp n (NeZero.ne n))]
   refine Finset.prod_congr rfl fun m _ => Finset.sum_congr rfl fun k _ => ?_
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 2
   push_cast
   ring
@@ -192,7 +192,7 @@ theorem rcir_binomVec_hasEigenvalue {n : ℕ} [NeZero n] (z : ℂ) (m : ℕ) :
     Module.End.HasEigenvalue (toLin' (rcir (binomVec n z)))
       ((1 + z * Complex.exp (2 * (m : ℂ) * Real.pi * Complex.I / n)) ^ (n - 1)) := by
   have hμ : Complex.exp (2 * (m : ℂ) * Real.pi * Complex.I / n) ^ n = 1 := by
-    rw [← Complex.exp_nat_mul, Complex.exp_eq_one_iff]
+    rw [← Complex.exp_natCast_mul, Complex.exp_eq_one_iff]
     refine ⟨m, ?_⟩
     have hn : (n : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne n)
     field_simp
@@ -306,7 +306,7 @@ theorem sign_revPerm (m : ℕ) : Equiv.Perm.sign (Fin.revPerm : Equiv.Perm (Fin 
   | zero => rfl
   | succ m ih =>
     have h := congrArg Equiv.Perm.sign (finRotate_mul_revPerm m)
-    rw [Equiv.Perm.decomposeFin.symm_sign, if_pos rfl, one_mul, ih, Equiv.Perm.sign_mul,
+    rw [Equiv.Perm.decomposeFin.symm_sign, ite_eq_left rfl, one_mul, ih, Equiv.Perm.sign_mul,
       sign_finRotate, Nat.succ_sub_one] at h
     have hsq : ((-1 : ℤˣ) ^ m) * (-1) ^ m = 1 := by
       rw [← mul_pow, neg_one_mul, neg_neg, one_pow]
@@ -337,7 +337,7 @@ theorem choose_two_mod_two (m : ℕ) : m.choose 2 % 2 = m / 2 % 2 := by
 theorem sign_neg (n : ℕ) [NeZero n] :
     Equiv.Perm.sign (Equiv.neg (Fin n)) = (-1) ^ ((n - 1) / 2) := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := Nat.exists_eq_add_one_of_ne_zero (NeZero.ne n)
-  rw [neg_eq_decomposeFin_symm, Equiv.Perm.decomposeFin.symm_sign, if_pos rfl, one_mul,
+  rw [neg_eq_decomposeFin_symm, Equiv.Perm.decomposeFin.symm_sign, ite_eq_left rfl, one_mul,
     sign_revPerm, Nat.add_sub_cancel, Int.units_pow_eq_pow_mod_two, choose_two_mod_two,
     ← Int.units_pow_eq_pow_mod_two]
 

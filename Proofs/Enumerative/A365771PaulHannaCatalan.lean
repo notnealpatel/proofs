@@ -189,7 +189,7 @@ theorem a_mod_five_of_inB (n : ℕ) (hn : 0 < n) (hB : InB n) : a n % 5 = 4 := b
   have hD : AllDigitsLeOne (5 * q + 0) :=
     (allDigitsLeOne_five_mul_add q 0 (by norm_num) (by omega)).2 ⟨by norm_num, hq⟩
   have h := three_mul_succ_mul_a_cast (5 * q + 0) (by omega)
-  rw [if_pos hD, cast_five_mul_add] at h
+  rw [ite_eq_left hD, cast_five_mul_add] at h
   rw [show 5 * q = 5 * q + 0 from rfl]
   apply mod_five_eq_of_cast (k := 4)
   generalize (a (5 * q + 0) : ZMod 5) = x at h ⊢
@@ -205,7 +205,7 @@ theorem a_succ_mod_five_of_inB (m : ℕ) (hB : InB m) : a (m + 1) % 5 = 2 := by
   have hD : AllDigitsLeOne (5 * q + 1) :=
     (allDigitsLeOne_five_mul_add q 1 (by norm_num) (by omega)).2 ⟨le_refl 1, hq⟩
   have h := three_mul_succ_mul_a_cast (5 * q + 1) (by omega)
-  rw [if_pos hD, cast_five_mul_add] at h
+  rw [ite_eq_left hD, cast_five_mul_add] at h
   apply mod_five_eq_of_cast (k := 2)
   generalize (a (5 * q + 1) : ZMod 5) = x at h ⊢
   revert x
@@ -232,7 +232,7 @@ theorem a_mod_five_of_not_inB (n : ℕ) (hn : 0 < n) (hB : ¬ InB n) (hB' : ¬ I
     · exact hB ⟨⟨q, rfl⟩, by rwa [show (5 * q + 0) / 5 = q by omega]⟩
     · exact hB' ⟨⟨q, by omega⟩, by rwa [show (5 * q + 1 - 1) / 5 = q by omega]⟩
   have h := three_mul_succ_mul_a_cast (5 * q + r) hn
-  rw [if_neg hD, cast_five_mul_add] at h
+  rw [ite_eq_right hD, cast_five_mul_add] at h
   generalize (a (5 * q + r) : ZMod 5) = x at h ⊢
   have hr4 : r < 4 := by omega
   interval_cases r <;> revert x <;> decide

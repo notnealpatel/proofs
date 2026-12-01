@@ -62,22 +62,22 @@ branch of the `dite` (e.g. `quasilog 2.minFac = quasilog 2`) and loops.
 
 /-- `quasilog 0 = 0` (junk input, junk value). -/
 @[simp] theorem quasilog_zero : quasilog 0 = 0 := by
-  rw [quasilog, dif_pos (by norm_num : (0 : ℕ) ≤ 1)]
+  rw [quasilog, dite_eq_left (by norm_num : (0 : ℕ) ≤ 1)]
 
 /-- `quasilog 1 = 0`, the base case of OEIS A064097. -/
 @[simp] theorem quasilog_one : quasilog 1 = 0 := by
-  rw [quasilog, dif_pos (by norm_num : (1 : ℕ) ≤ 1)]
+  rw [quasilog, dite_eq_left (by norm_num : (1 : ℕ) ≤ 1)]
 
 /-- Defining equation of A064097 at a prime: `quasilog p = 1 + quasilog (p - 1)`. -/
 theorem quasilog_of_prime {p : ℕ} (hp : p.Prime) : quasilog p = 1 + quasilog (p - 1) := by
   have h2 : 2 ≤ p := hp.two_le
-  rw [quasilog, dif_neg (by omega : ¬p ≤ 1), dif_pos hp]
+  rw [quasilog, dite_eq_right (by omega : ¬p ≤ 1), dite_eq_left hp]
 
 /-- Defining equation of `quasilog` at a non-prime `2 ≤ n`: split off the least
 prime factor. -/
 theorem quasilog_of_not_prime {n : ℕ} (h2 : 2 ≤ n) (hn : ¬n.Prime) :
     quasilog n = quasilog n.minFac + quasilog (n / n.minFac) := by
-  rw [quasilog, dif_neg (by omega : ¬n ≤ 1), dif_neg hn]
+  rw [quasilog, dite_eq_right (by omega : ¬n ≤ 1), dite_eq_right hn]
 
 /-- Least-prime-factor splitting holds for every `2 ≤ n`, primes included (there the
 cofactor is `1` and contributes `0`). -/
