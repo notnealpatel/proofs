@@ -15,9 +15,8 @@ namespace BilinearComplexity
 
 section MatrixRankDefectNat
 
-variable {k rows cols ι : Type*} [Field k] [Fintype rows] [Fintype cols]
+variable {k rows cols ι : Type*} [Field k] [Fintype cols]
 
-omit [Fintype rows] in
 /-- A finite sum of matrices of rank at most one has rank at most its number of summands. -/
 theorem matrix_rank_sum_le_card_of_rank_le_one (A : ι → Matrix rows cols k)
     (hA : ∀ i, Matrix.rank (A i) ≤ 1) (s : Finset ι) :
@@ -28,7 +27,7 @@ theorem matrix_rank_sum_le_card_of_rank_le_one (A : ι → Matrix rows cols k)
     _ ≤ ∑ _i ∈ s, 1 := Finset.sum_le_sum fun i _hi => hA i
     _ = s.card := by simp
 
-omit [Fintype rows] [Fintype cols] in
+omit [Fintype cols] in
 /-- Splitting a finite matrix sum into a subset and its relative complement. -/
 theorem matrix_sum_eq_add_sdiff [DecidableEq ι]
     (A : ι → Matrix rows cols k) {I G : Finset ι}
@@ -87,7 +86,6 @@ theorem matrixRankDefectNat_pos_of_subset (A : ι → Matrix rows cols k)
     (hI : 0 < matrixRankDefectNat A I) : 0 < matrixRankDefectNat A G :=
   hI.trans_le (matrixRankDefectNat_mono A hA hIG)
 
-omit [Fintype rows] in
 /-- Every outer-product matrix has rank at most one. -/
 theorem matrix_rank_vecMulVec_le_one (v : ι → rows → k) (w : ι → cols → k) (i : ι) :
     Matrix.rank (Matrix.vecMulVec (v i) (w i)) ≤ 1 :=

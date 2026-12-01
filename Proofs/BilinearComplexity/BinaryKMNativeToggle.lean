@@ -48,6 +48,10 @@ structure ThirdFlipLaw (p t q r : Carrier U V W) : Prop where
   target_right_second : r.2.1.1 = t.2.1.1 - p.2.1.1
   target_right_third : r.2.2.1 = p.2.2.1
 
+section SwapAndJoinMoves
+
+omit [Module F2 U] [Module F2 V] [Module F2 W]
+
 /-- Swap the first two factors, retaining the common third factor. -/
 def swap12Term (t : Carrier U V W) : Carrier V U W :=
   (t.2.1, t.1, t.2.2)
@@ -56,6 +60,7 @@ def swap12Term (t : Carrier U V W) : Carrier V U W :=
 def swap12State (D : State U V W) : State V U W :=
   D.image swap12Term
 
+omit [DecidableEq U] [DecidableEq V] [DecidableEq W] in
 @[simp] theorem swap12Term_swap12Term (t : Carrier U V W) :
     swap12Term (swap12Term t) = t := rfl
 
@@ -81,6 +86,7 @@ def swap12State (D : State U V W) : State V U W :=
   · intro ht
     exact ⟨t, ht, rfl⟩
 
+omit [DecidableEq U] [DecidableEq V] [DecidableEq W] in
 /-- Swapping the first two factors is injective. -/
 theorem swap12Term_injective : Function.Injective
     (swap12Term : Carrier U V W → Carrier V U W) := by
@@ -98,7 +104,7 @@ theorem swap12Term_injective : Function.Injective
 
 /-- A first-coordinate join occupied at both inputs and fresh at its output is
 an intrinsic directed Reduction. -/
-def firstReduction {x y z : Carrier U V W} {D : State U V W}
+theorem firstReduction {x y z : Carrier U V W} {D : State U V W}
     (hjoin : FirstJoin x y z) (hx : x ∈ D) (hy : y ∈ D)
     (hxy : x ≠ y) (hz : z ∉ D) :
     AllModeMove D (insert z ((D.erase x).erase y)) := by
@@ -112,7 +118,7 @@ def firstReduction {x y z : Carrier U V W} {D : State U V W}
 
 /-- A first-coordinate join with occupied output and fresh inputs is an
 intrinsic Split in reverse algebraic direction. -/
-def firstSplit {x y z : Carrier U V W} {D : State U V W}
+theorem firstSplit {x y z : Carrier U V W} {D : State U V W}
     (hjoin : FirstJoin x y z) (hz : z ∈ D) (hxy : x ≠ y)
     (hx : x ∉ D.erase z) (hy : y ∉ D.erase z) :
     AllModeMove D (insert x (insert y (D.erase z))) := by
@@ -126,7 +132,7 @@ def firstSplit {x y z : Carrier U V W} {D : State U V W}
 
 /-- A second-coordinate join occupied at both inputs and fresh at its output is
 an intrinsic directed Reduction after the checked `(2,1,3)` permutation. -/
-def secondReduction {x y z : Carrier U V W} {D : State U V W}
+theorem secondReduction {x y z : Carrier U V W} {D : State U V W}
     (hjoin : SecondJoin x y z) (hx : x ∈ D) (hy : y ∈ D)
     (hxy : x ≠ y) (hz : z ∉ D) :
     AllModeMove D (insert z ((D.erase x).erase y)) := by
@@ -153,7 +159,7 @@ def secondReduction {x y z : Carrier U V W} {D : State U V W}
 
 /-- A second-coordinate join with occupied output and fresh inputs is an
 intrinsic Split after the checked `(2,1,3)` permutation. -/
-def secondSplit {x y z : Carrier U V W} {D : State U V W}
+theorem secondSplit {x y z : Carrier U V W} {D : State U V W}
     (hjoin : SecondJoin x y z) (hz : z ∈ D) (hxy : x ≠ y)
     (hx : x ∉ D.erase z) (hy : y ∉ D.erase z) :
     AllModeMove D (insert x (insert y (D.erase z))) := by
@@ -195,7 +201,9 @@ def secondSplit {x y z : Carrier U V W} {D : State U V W}
       simp only [E₀, D₀, swap12State_insert, swap12State_erase]
     rw [hE₀, permuteBACState_swap12State]
 
+end SwapAndJoinMoves
 
+omit [Module F2 U] [Module F2 W] [DecidableEq U] [DecidableEq V] [DecidableEq W] in
 /-- A second-coordinate binary join can be solved for its right input. -/
 theorem SecondJoin.rotateRight {x y z : Carrier U V W}
     (h : SecondJoin x y z) : SecondJoin x z y := by
@@ -206,6 +214,7 @@ theorem SecondJoin.rotateRight {x y z : Carrier U V W}
     _ = x.2.1.1 + (x.2.1.1 + y.2.1.1) := by rw [add_assoc]
     _ = x.2.1.1 + z.2.1.1 := by rw [← h.output_second]
 
+omit [Module F2 V] [Module F2 W] [DecidableEq U] [DecidableEq V] [DecidableEq W] in
 /-- A first-coordinate binary join can be solved for its right input. -/
 theorem FirstJoin.rotateRight {x y z : Carrier U V W}
     (h : FirstJoin x y z) : FirstJoin x z y := by
@@ -216,6 +225,7 @@ theorem FirstJoin.rotateRight {x y z : Carrier U V W}
     _ = x.1.1 + (x.1.1 + y.1.1) := by rw [add_assoc]
     _ = x.1.1 + z.1.1 := by rw [← h.output_first]
 
+omit [Module F2 W] [DecidableEq U] [DecidableEq V] [DecidableEq W] in
 /-- Swapping the two residual-pivot roles preserves the binary Flip law. -/
 theorem ThirdFlipLaw.swapPivot {p t q r : Carrier U V W}
     (h : ThirdFlipLaw p t q r) : ThirdFlipLaw q t p r := by
@@ -233,6 +243,10 @@ theorem ThirdFlipLaw.swapPivot {p t q r : Carrier U V W}
       _ = t.2.1.1 + p.2.1.1 := ZModModule.sub_eq_add _ _
       _ = t.2.1.1 + q.2.1.1 := by rw [h.target_left_second]
       _ = t.2.1.1 - q.2.1.1 := (ZModModule.sub_eq_add _ _).symm
+
+section ToggleSupport
+
+omit [Module F2 U] [Module F2 V] [Module F2 W]
 
 /-- Realize a state-independent third-factor Flip law at exact occupied and
 fresh atoms. -/
@@ -361,6 +375,8 @@ private def castPathFinish {α : Type*} [DecidableEq α]
   cases h
   rfl
 
+end ToggleSupport
+
 /-- Compile a three-support binary toggle. Runtime branches only on the actual
 membership of `p`; it returns a Split when absent and a Reduction when present. -/
 @[no_expose] def compileThreeSupportToggle (D : State U V W) (p t u : Carrier U V W)
@@ -482,6 +498,10 @@ private def twoCompilation {D M E E₀ K : State U V W}
       exact hout x hx
 
 
+section FourSupportBookkeeping
+
+omit [Module F2 U] [Module F2 V] [Module F2 W]
+
 private theorem not_mem_fourSupport_iff {p q t u v x : Carrier U V W} :
     x ∉ fourSupport p q t u v ↔
       x ≠ p ∧ x ≠ q ∧ x ≠ t ∧ x ≠ u ∧ x ≠ v := by
@@ -490,19 +510,14 @@ private theorem not_mem_fourSupport_iff {p q t u v x : Carrier U V W} :
 private theorem outsideReduction {D : State U V W}
     {a b c x : Carrier U V W} (ha : x ≠ a) (hb : x ≠ b) (hc : x ≠ c) :
     (x ∈ insert c ((D.erase a).erase b) ↔ x ∈ D) := by
-  have hax : a ≠ x := ha.symm
-  have hbx : b ≠ x := hb.symm
-  simp only [Finset.mem_insert, Finset.mem_erase, ha, hax, hb, hbx, hc,
-    false_or, not_false_eq_true, true_and]
-  tauto
+  rw [Finset.mem_insert, Finset.mem_erase, Finset.mem_erase]
+  exact ⟨fun h => (h.resolve_left hc).2.2, fun hx => Or.inr ⟨hb, ha, hx⟩⟩
 
 private theorem outsideSplit {D : State U V W}
     {a b c x : Carrier U V W} (ha : x ≠ a) (hb : x ≠ b) (hc : x ≠ c) :
     (x ∈ insert b (insert c (D.erase a)) ↔ x ∈ D) := by
-  have hax : a ≠ x := ha.symm
-  simp only [Finset.mem_insert, Finset.mem_erase, ha, hax, hb, hc, false_or,
-    not_false_eq_true, true_and]
-  tauto
+  rw [Finset.mem_insert, Finset.mem_insert, Finset.mem_erase]
+  exact ⟨fun h => ((h.resolve_left hb).resolve_left hc).2, fun hx => Or.inr (Or.inr ⟨ha, hx⟩)⟩
 
 private theorem outside_toggleFour {D : State U V W}
     {p q t u v x : Carrier U V W} (hx : x ∉ fourSupport p q t u v) :
@@ -605,6 +620,8 @@ private theorem toggleFour_eq_split_v_then_t {D : State U V W}
   by_cases hxp : x = p <;> by_cases hxq : x = q <;>
     by_cases hxt : x = t <;> by_cases hxu : x = u <;>
       by_cases hxv : x = v <;> simp_all only <;> tauto
+
+end FourSupportBookkeeping
 
 /-- Compile a collision-aware four-support exchange by branching on actual
 residual-pivot and bridge occupancy. -/

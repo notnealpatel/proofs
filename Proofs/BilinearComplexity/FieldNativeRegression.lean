@@ -465,7 +465,7 @@ def absentSecond {C : State F3 2 2 1}
   · intro heq
     have hx : atomQ ∈ contextTarget C := heq ▸ (by simp [absentMiddle])
     have hQD : atomQ ≠ atom2D := atomQ_distinct.2.2.2.1
-    simp [contextTarget, stateUnion, B3, hq, hQC, hQD, hQJ] at hx
+    simp [contextTarget, B3, hq, hQC, hQD, hQJ] at hx
 
 /-- Every q-absent endpoint-disjoint context has the direct Split-then-Flip execution. -/
 def absentExecution {C : State F3 2 2 1}
@@ -594,7 +594,7 @@ def presentSecond {C : State F3 2 2 1}
     have hx : atomB ∈ contextTarget C := heq ▸ (by simp [presentMiddle])
     have hBC : atomB ≠ atom2C := Atom.ne_of_val_ne (by decide)
     have hBJ : atomB ≠ atomJ := Atom.ne_of_val_ne (by decide)
-    simp [contextTarget, stateUnion, B3, hCB, hBD, hBC, hBJ] at hx
+    simp [contextTarget, B3, hCB, hBD, hBC, hBJ] at hx
 
 /-- Every q-present endpoint-disjoint context has the direct Flip-then-Split execution. -/
 def presentExecution {C : State F3 2 2 1}
