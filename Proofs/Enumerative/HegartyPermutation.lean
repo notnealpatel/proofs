@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-meta import Mathlib
+meta import Mathlib.Data.Nat.Find
 
 /-!
 # OEIS A094870: Hegarty's greedy AP-avoiding permutation of the positive integers

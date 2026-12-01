@@ -1,6 +1,7 @@
 module
 
 public import Mathlib
+meta import Mathlib.Combinatorics.Enumerative.Partition.Basic
 
 /-!
 # A000041: Zhi-Wei Sun's conjecture that no partition number is a perfect power
