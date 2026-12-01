@@ -22,11 +22,12 @@ namespace A000670
 theorem padicValNat_three_pow_two_pow_sub_one (r : ℕ) (hr : 1 ≤ r) :
     padicValNat 2 (3 ^ (2 ^ r) - 1) = r + 2 := by
   have heven : Even (2 ^ r) := even_iff_two_dvd.mpr (dvd_pow_self 2 (by omega))
-  have h := padicValNat.pow_two_sub_one (x := 3) (by omega) (by decide)
+  rw [Nat.padicValNat_def]
+  have h := Nat.multiplicity_pow_two_sub_one (x := 3) (by omega) (by decide)
     (pow_ne_zero r (by decide : (2 : ℕ) ≠ 0)) heven
-  have hfour : padicValNat 2 4 = 2 := by
-    exact padicValNat.prime_pow 2
-  norm_num [padicValNat.prime_pow, hfour] at h ⊢
+  have hfour : multiplicity 2 4 = 2 := by
+    exact Nat.multiplicity_prime_pow 2
+  norm_num [Nat.multiplicity_prime_pow, hfour] at h ⊢
   omega
 
 example : 1 ≤ (1 : ℕ) ∧ padicValNat 2 (3 ^ (2 ^ 1) - 1) = 3 := by
@@ -49,9 +50,9 @@ lemma two_pow_dvd_odd_increment (j r : ℕ) (hj : ¬2 ∣ j) (hr : 1 ≤ r) :
   have hn : 2 ^ r ≠ 0 := pow_ne_zero _ (by decide)
   have heven : Even (2 ^ r) := even_iff_two_dvd.mpr (dvd_pow_self 2 (by omega))
   have hpos : 1 < j ^ (2 ^ r) := one_lt_pow₀ hjbig hn
-  apply (padicValNat_dvd_iff_le (by omega : j ^ (2 ^ r) - 1 ≠ 0)).mpr
-  have h := padicValNat.pow_two_sub_one_ge hjbig hj hn heven
-  rw [padicValNat.prime_pow] at h
+  apply (multiplicity_dvd_iff_le (by omega : j ^ (2 ^ r) - 1 ≠ 0)).mpr
+  have h := Nat.multiplicity_pow_two_sub_one_ge hjbig hj hn heven
+  rw [Nat.multiplicity_prime_pow] at h
   exact h
 
 /-- Poonen's finite sum for a dyadic shift has just one surviving term. -/
@@ -158,11 +159,14 @@ lemma survivor_valuation (r n : ℕ) (hr : 1 ≤ r) :
     padicValNat 2 (4 * 3 ^ n * (3 ^ (2 ^ r) - 1)) = r + 4 := by
   have hp : 1 < 3 ^ (2 ^ r) := one_lt_pow₀ (by decide) (pow_ne_zero _ (by decide))
   have hd : 3 ^ (2 ^ r) - 1 ≠ 0 := by omega
-  have hthree : padicValNat 2 3 = 0 := padicValNat.eq_zero_of_not_dvd (by decide)
-  have hfour : padicValNat 2 4 = 2 := padicValNat.prime_pow 2
-  rw [padicValNat.mul (by positivity) hd, padicValNat.mul (by decide)
-    (pow_ne_zero _ (by decide)), padicValNat.pow, hthree, hfour,
-    padicValNat_three_pow_two_pow_sub_one r hr]
+  have hthree : multiplicity 2 3 = 0 := multiplicity_eq_zero_of_not_dvd (by decide)
+  have hfour : multiplicity 2 4 = 2 := by
+    exact Nat.multiplicity_prime_pow 2
+  rw [Nat.padicValNat_def]
+  have hmain := padicValNat_three_pow_two_pow_sub_one r hr
+  rw [Nat.padicValNat_def] at hmain
+  rw [Nat.multiplicity_mul (by positivity) hd, Nat.multiplicity_mul (by decide)
+    (pow_ne_zero _ (by decide)), Nat.multiplicity_pow, hthree, hfour, hmain]
   omega
 
 /-- The dyadic shift is not a congruence at the next power of two. -/
@@ -191,8 +195,10 @@ theorem fubini_two_pow_shift_not_modEq (r n : ℕ) (hr : 1 ≤ r) (hn : r + 4 �
   have hnonzero : 4 * 3 ^ n * (3 ^ (2 ^ r) - 1) ≠ 0 := by
     have hpow : 1 < 3 ^ (2 ^ r) := one_lt_pow₀ (by decide) (pow_ne_zero _ (by decide))
     exact mul_ne_zero (mul_ne_zero (by decide) (pow_ne_zero _ (by decide))) (by omega)
-  have hv := (padicValNat_dvd_iff_le hnonzero).mp hd
-  rw [survivor_valuation r n hr] at hv
+  have hv := (multiplicity_dvd_iff_le hnonzero).mp hd
+  have hsurv := survivor_valuation r n hr
+  rw [Nat.padicValNat_def] at hsurv
+  rw [hsurv] at hv
   omega
 
 /-- The dyadic shift is a congruence one power of two lower. -/

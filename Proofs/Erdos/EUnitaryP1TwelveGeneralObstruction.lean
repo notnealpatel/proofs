@@ -246,9 +246,10 @@ example : localA 5 15 ≤ 5^14+5^12 := localA_le_of_odd 5 15 (by decide) (by dec
 
 private theorem val_eq (n k : ℕ) (hn : n ≠ 0) (hd : 2^k ∣ n)
     (hnd : ¬ 2^(k+1) ∣ n) : padicValNat 2 n = k := by
-  have hlo := (padicValNat_dvd_iff_le hn).mp hd
-  have hhi : ¬ k+1 ≤ padicValNat 2 n := by
-    intro hh; exact hnd ((padicValNat_dvd_iff_le hn).mpr hh)
+  rw [Nat.padicValNat_def]
+  have hlo := (multiplicity_dvd_iff_le hn).mp hd
+  have hhi : ¬ k+1 ≤ multiplicity 2 n := by
+    intro hh; exact hnd ((multiplicity_dvd_iff_le hn).mpr hh)
   omega
 private theorem val6 : padicValNat 2 6 = 1 := val_eq 6 1 (by decide) (by decide) (by decide)
 private theorem val8 : padicValNat 2 8 = 3 := val_eq 8 3 (by decide) (by decide) (by decide)
@@ -258,7 +259,8 @@ private theorem val18 : padicValNat 2 18 = 1 := val_eq 18 1 (by decide) (by deci
 private theorem weight_pos (q : ℕ) (hp : q.Prime) (h2 : q ≠ 2) :
     1 ≤ padicValNat 2 (q+1) := by
   have ho := hp.eq_two_or_odd.resolve_left h2
-  apply (padicValNat_dvd_iff_le (by omega : q+1 ≠ 0)).mp
+  rw [Nat.padicValNat_def]
+  apply (multiplicity_dvd_iff_le (by omega : q+1 ≠ 0)).mp
   change 2 ∣ q+1
   exact Nat.dvd_of_mod_eq_zero (by omega)
 
@@ -271,8 +273,14 @@ private theorem successor_ratio_power_le (q : ℕ) (hp : q.Prime) (h2 : q ≠ 2)
   let w : ℕ → ℕ := fun q => padicValNat 2 (q+1)
   have hk : q ≠ 5 ∧ q ≠ 7 ∧ q ≠ 13 ∧ q ≠ 17 := by simpa [E] using hn
   have hw : 1 ≤ w q := weight_pos q hp h2
-  have hd : 2^(w q) ∣ q+1 := pow_padicValNat_dvd
-  have hnd : ¬ 2^(w q+1) ∣ q+1 := pow_succ_padicValNat_not_dvd (by omega)
+  have hd : 2^(w q) ∣ q+1 := by
+    dsimp [w]
+    rw [Nat.padicValNat_def]
+    exact pow_multiplicity_dvd 2 (q + 1)
+  have hnd : ¬ 2^(w q+1) ∣ q+1 := by
+    dsimp [w]
+    rw [Nat.padicValNat_def]
+    exact pow_succ_multiplicity_not_dvd (by omega)
   have hqpos : (0:ℚ) < q := by exact_mod_cast hp.pos
   have hratio (L : ℕ) (hL : 0 < L) (hge : L ≤ q) :
       ((q:ℚ)+1)/q ≤ ((L:ℚ)+1)/L := by
@@ -345,13 +353,15 @@ private theorem local_ratio_le_of_odd (p a : ℕ) (hp : 2 ≤ p) (ha : 3 ≤ a) 
 
 private theorem actual_weight_pos (p a : ℕ) (hp : p.Prime) (h2 : p ≠ 2) (ha : 2 ≤ a) :
     1 ≤ padicValNat 2 (localA p a) := by
-  apply (padicValNat_dvd_iff_le (Nat.ne_of_gt (localA_pos p a hp.pos (by omega)))).mp
+  rw [Nat.padicValNat_def]
+  apply (multiplicity_dvd_iff_le (Nat.ne_of_gt (localA_pos p a hp.pos (by omega)))).mp
   exact localA_even_of_prime_ne_two p a hp h2 (by omega)
 
 private theorem successor_weight_le_actual (p a : ℕ) (ha : 2 ≤ a) (he : Even a)
     (hp : 0 < p) : padicValNat 2 (p+1) ≤ padicValNat 2 (localA p a) := by
-  apply (padicValNat_dvd_iff_le (Nat.ne_of_gt (localA_pos p a hp (by omega)))).mp
-  exact (pow_padicValNat_dvd).trans (dvd_localA_of_even p a ha he)
+  simp only [Nat.padicValNat_def]
+  apply (multiplicity_dvd_iff_le (Nat.ne_of_gt (localA_pos p a hp (by omega)))).mp
+  exact (pow_multiplicity_dvd 2 (p + 1)).trans (dvd_localA_of_even p a ha he)
 
 private theorem local_weighted_bound (q a : ℕ) (hq : q.Prime) (h2 : q ≠ 2) (h3 : q ≠ 3)
     (ha : 2 ≤ a) :
@@ -501,7 +511,9 @@ private theorem general_capacity (b c : ℕ) (S : Finset ℕ) (e : ℕ → ℕ)
   let W := ∑ q ∈ S, padicValNat 2 (localA q (e q))
   have hp : 2^W ∣ ∏ q ∈ S, localA q (e q) := by
     rw [← Finset.prod_pow_eq_pow_sum]
-    exact Finset.prod_dvd_prod_of_dvd _ _ (fun q _ => pow_padicValNat_dvd)
+    simp_rw [Nat.padicValNat_def]
+    exact Finset.prod_dvd_prod_of_dvd _ _
+      (fun q _ => pow_multiplicity_dvd 2 (localA q (e q)))
   have hC := localA_even_of_prime_ne_two 229 c (by norm_num) (by decide) (by omega)
   have hco : Nat.Coprime 2 (3^(b-1)*229^(c-1)*(∏ q ∈ S, q^(e q-1))) :=
     (((show Nat.Coprime 2 3 from by decide).pow_right _).mul_right

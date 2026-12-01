@@ -154,8 +154,8 @@ theorem two_boundary_term_ne_zero (m T : ℕ) (hm : 2 ≤ m) (hpos : 0 < T) :
     have hone : 2 ∣ 1 := (Nat.dvd_sub_iff_right (by omega) htwo).mp hd
     exact (by decide : ¬ 2 ∣ 1) hone
   have hval : padicValNat 2 (2 ^ (m - 1) * (2 ^ T - 1)) = m - 1 := by
-    rw [padicValNat.mul (by positivity) (by omega), padicValNat.prime_pow,
-      padicValNat.eq_zero_of_not_dvd hodd, add_zero]
+    rw [Nat.padicValNat_def, Nat.multiplicity_mul (by positivity) (by omega),
+      Nat.multiplicity_prime_pow, multiplicity_eq_zero_of_not_dvd hodd, add_zero]
   intro hz
   have hrewrite : (-2 : ZMod (2 ^ m)) * (-2 : ZMod (2 ^ m)) ^ (m - 2) *
       ((2 : ZMod (2 ^ m)) ^ T - 1) =
@@ -169,7 +169,8 @@ theorem two_boundary_term_ne_zero (m T : ℕ) (hm : 2 ≤ m) (hpos : 0 < T) :
   have hcast : ((2 ^ (m - 1) * (2 ^ T - 1) : ℕ) : ZMod (2 ^ m)) = 0 :=
     (isUnit_one.neg.pow (m - 1)).mul_right_eq_zero.mp hz
   have hd := (ZMod.natCast_eq_zero_iff _ _).mp hcast
-  have hv := (padicValNat_dvd_iff_le (mul_ne_zero (pow_ne_zero _ (by decide)) (by omega) : 2 ^ (m - 1) * (2 ^ T - 1) ≠ 0)).mp hd
+  have hv := (multiplicity_dvd_iff_le (mul_ne_zero (pow_ne_zero _ (by decide)) (by omega) : 2 ^ (m - 1) * (2 ^ T - 1) ≠ 0)).mp hd
+  rw [Nat.padicValNat_def] at hval
   rw [hval] at hv
   omega
 
