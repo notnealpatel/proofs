@@ -73,7 +73,9 @@ theorem roots_adjacent_of_minimal {V : Type u} [Fintype V] [Nonempty V]
   obtain ⟨m, hm, hlen, c, hc, hadj⟩ := walk_cycle_index p hp
   by_cases hk2 : k = 2
   · have hm3 : m = 3 := by
-      have h4 : m + 1 = 4 := by rw [← hm, hl, hk2]
+      have h4 : m + 1 = 4 := by
+        rw [← hm, hl, hk2]
+        rfl
       omega
     subst m
     exact four_cycle_roots_adjacent G hG huv hCenters hcu hcv hdu hdv hHIGH c hc hadj
