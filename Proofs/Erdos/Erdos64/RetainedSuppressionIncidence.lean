@@ -180,7 +180,7 @@ noncomputable def incidenceEquiv
       H.Adj a c → H.Adj c b → H.Adj a d → H.Adj d b → c = d)
     (x : Retained H) : (suppression H).neighborSet x ≃ H.neighborSet x.val :=
   Equiv.ofBijective (fun y => firstStep H htri hunique x y.val y.property)
-    (firstStep_bijective H hmin hind htri hunique x)
+    (by exact firstStep_bijective H hmin hind htri hunique x)
 
 /-- The forward incidence equivalence is precisely the specified first-step map. -/
 theorem incidenceEquiv_apply

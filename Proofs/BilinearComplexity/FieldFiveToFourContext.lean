@@ -960,7 +960,7 @@ theorem residualContext_disjoint_signedResidualEndpoints_of_sourceSource_q_not_m
 
 /-- Splice one already checked residual whole-state path into the actual full scanned
 five-to-four bridge. This is conditional infrastructure: it constructs no residual path. -/
-noncomputable def compose {I : DisplayedF3PairTriple a b c}
+@[no_expose] noncomputable def compose {I : DisplayedF3PairTriple a b c}
     (B : CertifiedFiveToFour I) (C : State F3 a b c)
     (hC : Disjoint C (stateUnion I.sourceState I.targetState))
     (fourPath : StrictNativePath (requestStart B C) (requestFinish B C)) :
@@ -1338,7 +1338,7 @@ private def execComposeWithLength {I : DisplayedF3PairTriple a b c}
 
 /-- Computably splice a checked residual path with the stored actual outer primitive.
 The returned packet contains computed endpoint states and the ordinary indexed strict path. -/
-def execCompose {I : DisplayedF3PairTriple a b c}
+@[no_expose] def execCompose {I : DisplayedF3PairTriple a b c}
     (B : CertifiedFiveToFour I) (C : State F3 a b c)
     (hC : Disjoint C (displayedCarrier I))
     (fourPath : StrictNativePath (requestStart B C) (requestFinish B C)) :

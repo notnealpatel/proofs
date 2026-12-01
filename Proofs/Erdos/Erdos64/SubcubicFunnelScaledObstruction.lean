@@ -27,7 +27,7 @@ def mid (i : Fin 9) : Fin 16 := ⟨7 + i.val, by omega⟩
 
 example : old 4 = 4 ∧ mid 5 = 12 := by decide
 
-private def sEdges : List (Fin 16 × Fin 16) := [(0,7), (0,8), (1,9), (1,10), (2,11), (2,12), (3,13), (4,14), (5,15), (7,2), (8,3), (9,5), (10,6), (11,3), (12,4), (13,6), (14,5), (15,6)]
+def sEdges : List (Fin 16 × Fin 16) := [(0,7), (0,8), (1,9), (1,10), (2,11), (2,12), (3,13), (4,14), (5,15), (7,2), (8,3), (9,5), (10,6), (11,3), (12,4), (13,6), (14,5), (15,6)]
 
 /-- The uniform two-subdivision of H7, with midpoint 7+i on edge number i. -/
 def S : SimpleGraph (Fin 16) where
@@ -56,7 +56,7 @@ def rightMap : Fin 16 → Fin 30 :=
 example : leftMap 0 = 0 ∧ rightMap 0 = 16 ∧ rightMap 4 = 4 ∧ rightMap 12 = 12 :=
   by decide
 
-private def gEdges : List (Fin 30 × Fin 30) :=
+def gEdges : List (Fin 30 × Fin 30) :=
   sEdges.map (fun e => (leftMap e.1, leftMap e.2)) ++
   sEdges.map (fun e => (rightMap e.1, rightMap e.2))
 

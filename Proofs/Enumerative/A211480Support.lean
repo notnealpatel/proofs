@@ -74,7 +74,7 @@ lemma count_equation {k : ℕ} (p : Nat.Partition (k + 3)) (h : p.parts.sup = 3)
   have hpos := count_three_pos p h
   omega
 
-private def counts (N : ℕ) (p : Nat.Partition N) : ℕ × ℕ × ℕ :=
+def counts (N : ℕ) (p : Nat.Partition N) : ℕ × ℕ × ℕ :=
   (p.parts.count 1, p.parts.count 2, p.parts.count 3 - 1)
 
 lemma counts_mem_coinTriples {k : ℕ} (p : Nat.Partition (k + 3)) (h : p.parts.sup = 3) :

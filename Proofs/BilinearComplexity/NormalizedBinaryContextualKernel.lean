@@ -28,7 +28,7 @@ open NormalizedBinaryAllModeMoveTransport
 open NormalizedBinaryAllModeMoveData
 open Scheme.Action
 
-private abbrev stateDecidableEq (q : Profile) : DecidableEq (State q) :=
+abbrev stateDecidableEq (q : Profile) : DecidableEq (State q) :=
   @Finset.decidableEq (Carrier q) inferInstance
 
 local instance (q : Profile) : DecidableEq (State q) := stateDecidableEq q

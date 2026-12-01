@@ -89,7 +89,10 @@ private theorem label_bijective (A : RootNode R) :
 /-- Root neighbors correspond bijectively to the original labels in that root clique. -/
 noncomputable def rootNeighborEquiv (A : RootNode R) :
     (cliqueRoot R).neighborSet A ≃ {x : V // x ∈ A.val} :=
-  Equiv.ofBijective _ (label_bijective R hDiamond hClaw hNonSim A)
+  Equiv.ofBijective
+    (fun B : (cliqueRoot R).neighborSet A =>
+      (⟨intersectionLabel R B.property, label_mem_left R B.property⟩ : A.val))
+    (by exact label_bijective R hDiamond hClaw hNonSim A)
 
 /-- The forward equivalence sends a neighbor to the unique intersection label. -/
 theorem rootNeighborEquiv_apply (A : RootNode R) (B : (cliqueRoot R).neighborSet A) :

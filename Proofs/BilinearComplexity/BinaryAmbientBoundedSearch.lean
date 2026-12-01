@@ -84,7 +84,7 @@ structure Result (D : State U V W) (k H : ℕ) where
 /-- Using supplied full coordinate equivalences, exhaustively optimize over all
 bounded intrinsic ambient paths and return an ambient path and its complete
 minimum-cardinality certificate. -/
-def optimize
+@[no_expose] def optimize
     (eU : Coord a ≃ₗ[F2] U) (eV : Coord b ≃ₗ[F2] V)
     (eW : Coord c ≃ₗ[F2] W) (D : State U V W) (k H : ℕ)
     (hD : D.card ≤ H) : Result D k H := by

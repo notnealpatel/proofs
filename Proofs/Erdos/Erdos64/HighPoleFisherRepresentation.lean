@@ -24,10 +24,10 @@ variable (hG : IsCounterexample G) {v : V} (hc : Claw G v)
 variable (hu : ∀ w, Claw G w → w = v)
 variable (hN : ∀ a b, G.Adj v a → G.Adj v b → ¬ G.Adj a b)
 
-private abbrev Q := completion G v
-private abbrev H := cliqueRoot (Q G (v := v))
-private abbrev K := RetainedDegreeSuppression.suppression (H G (v := v))
-private abbrev z := retainedPole G hG hc hu hN
+abbrev Q := completion G v
+abbrev H := cliqueRoot (Q G (v := v))
+abbrev K := RetainedDegreeSuppression.suppression (H G (v := v))
+abbrev z := retainedPole G hG hc hu hN
 
 include hG hN in
 private theorem nonSim : ∀ x : {x : V // x ≠ v}, ∃ a b,
@@ -37,7 +37,7 @@ private theorem nonSim : ∀ x : {x : V // x ≠ v}, ∃ a b,
     HighPoleCompletion.completion_nonsimplicial G hG hN x
   exact ⟨a,b,hab,ha,hb,hn⟩
 
-private def inc (A : RetainedDegreeSuppression.Retained (H G (v := v))) :=
+def inc (A : RetainedDegreeSuppression.Retained (H G (v := v))) :=
   RetainedSuppressionIncidence.incidenceEquiv (H G)
     (root_min_degree2 G hG hc hu hN)
     (root_degreeTwo_independent G hG hc hu hN)
@@ -51,7 +51,7 @@ private def lab (A : RootNode (Q G (v := v))) :=
 
 /-- An ordinary suppressed incidence is labeled by its actual first root edge,
 then by the unique original vertex shared by the two root cliques. -/
-def ordinaryLabel (p : PartialFisherCore.OrdinaryPort (K G (v := v)) (z G hG hc hu hN)) :
+@[no_expose] def ordinaryLabel (p : PartialFisherCore.OrdinaryPort (K G (v := v)) (z G hG hc hu hN)) :
     {x : V // x ≠ v} :=
   (lab G hG hu hN p.val.1.val (inc G hG hc hu hN p.val.1 ⟨p.val.2,p.property.2⟩)).val
 
@@ -424,7 +424,7 @@ theorem quotientLabel_adj
   · exact generator_adj G hG hc hu hN p r hlabels hforward
   · exact (generator_adj G hG hc hu hN r p hlabels.symm hbackward).symm
 
-private abbrev q₀ := PartialFisherCore.q (K G (v := v)) (z G hG hc hu hN) (HighPoleMatching.M G hG hc)
+abbrev q₀ := PartialFisherCore.q (K G (v := v)) (z G hG hc hu hN) (HighPoleMatching.M G hG hc)
 private abbrev core := PartialFisherCore.G (K G (v := v)) (z G hG hc hu hN) (HighPoleMatching.M G hG hc)
 
 private theorem exists_port_at (A : RetainedDegreeSuppression.Retained (H G (v := v)))

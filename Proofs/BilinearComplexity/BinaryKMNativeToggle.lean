@@ -363,7 +363,7 @@ private def castPathFinish {α : Type*} [DecidableEq α]
 
 /-- Compile a three-support binary toggle. Runtime branches only on the actual
 membership of `p`; it returns a Split when absent and a Reduction when present. -/
-def compileThreeSupportToggle (D : State U V W) (p t u : Carrier U V W)
+@[no_expose] def compileThreeSupportToggle (D : State U V W) (p t u : Carrier U V W)
     (laws : ThreeSupportLaws p t u) (ht : t ∈ D) (hu : u ∉ D) :
     LocalCompilation D (toggleThree D p t u) (threeSupport p t u) := by
   by_cases hp : p ∈ D
@@ -608,7 +608,7 @@ private theorem toggleFour_eq_split_v_then_t {D : State U V W}
 
 /-- Compile a collision-aware four-support exchange by branching on actual
 residual-pivot and bridge occupancy. -/
-def compileFourSupportToggle (D : State U V W)
+@[no_expose] def compileFourSupportToggle (D : State U V W)
     (p q t u v : Carrier U V W) (laws : FourSupportLaws p q t u v)
     (ht : t ∈ D) (hu : u ∉ D) :
     LocalCompilation D (toggleFour D p q t u) (fourSupport p q t u v) := by

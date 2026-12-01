@@ -464,7 +464,7 @@ private lemma lagrangeValue_eq_prod {ι : Type*} [Fintype ι] [DecidableEq ι]
   eval_lagrangeBasis_eq_prod Finset.univ node i x
 
 /-- The fundamental Lagrange polynomial associated with node `i`, evaluated at `x`. -/
-def fundamental {n : ℕ} (X : Row n) (i : X.ι) (x : ℝ) : ℝ :=
+@[no_expose] def fundamental {n : ℕ} (X : Row n) (i : X.ι) (x : ℝ) : ℝ :=
   lagrangeValue (fun j ↦ (X.node j : ℝ)) i x
 
 /-- The Lagrange interpolant determined by a row. -/
@@ -2369,7 +2369,7 @@ private noncomputable def stageRow (k n : ℕ) (hlower : stageBoundary k < n)
       Nat.le_antisymm (Nat.le_of_not_gt hpair) hupper
     hboundary ▸ exteriorRow k (preLevel (levels k))
 
-private noncomputable def arrayRow (n : ℕ) : Row n :=
+@[no_expose] noncomputable def arrayRow (n : ℕ) : Row n :=
   if hn : n ≤ stageBoundary 0 then baseRow n
   else stageRow (stageIndex n) n
     (stageIndex_lower (by simpa [stageBoundary] using hn)) (stageIndex_upper n)

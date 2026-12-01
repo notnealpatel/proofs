@@ -34,7 +34,7 @@ open NormalizedBinaryAllModeMove
 open NormalizedBinaryAllModeMoveTransport
 open Scheme.Action
 
-private abbrev stateDecidableEq (q : Profile) : DecidableEq (State q) :=
+abbrev stateDecidableEq (q : Profile) : DecidableEq (State q) :=
   @Finset.decidableEq (Carrier q) inferInstance
 
 local instance (q : Profile) : DecidableEq (State q) :=
@@ -348,7 +348,7 @@ private def run?_cert {q : Profile} {D E : State q}
 
 /-- Successful list execution constructs a concrete dependent `MovePath` in
 the existing all-mode relation. -/
-def run?_path {q : Profile} {D E : State q}
+@[no_expose] def run?_path {q : Profile} {D E : State q}
     {ws : List (FixedMoveData q)} (h : run? D ws = some E) :
     MovePath (@AllModeMove q) D E :=
   (run?_cert h).1

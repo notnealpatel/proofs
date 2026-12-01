@@ -61,7 +61,7 @@ def isotypicPiLinearEquiv :
     isotypicComponent R (Π i, A i) T ≃ₗ[R] Π i, isotypicComponent R (A i) T where
   toFun x i := ⟨x.val i,
     (LinearMap.proj i : (Π j, A j) →ₗ[R] A i).le_comap_isotypicComponent T x.property⟩
-  invFun y := ⟨fun i => (y i).val, mem_isotypicComponent_pi A _ (fun i => (y i).property)⟩
+  invFun y := ⟨fun i => (y i).val, by exact mem_isotypicComponent_pi A _ (fun i => (y i).property)⟩
   left_inv x := Subtype.ext rfl
   right_inv y := by
     funext i

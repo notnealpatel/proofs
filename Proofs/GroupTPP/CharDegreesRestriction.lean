@@ -84,7 +84,7 @@ theorem card_rightCosets : Nat.card (Quotient (QuotientGroup.rightRel A)) = A.in
   Nat.card_congr (QuotientGroup.quotientRightRelEquivQuotientLeftRel A)
 
 /-- Restriction of the regular group algebra uses the genuine inclusion action. -/
-noncomputable def regularRestrictionEquiv [Finite G] :
+@[no_expose] noncomputable def regularRestrictionEquiv [Finite G] :
     letI := Module.compHom (MonoidAlgebra ℂ G)
       (MonoidAlgebra.mapDomainAlgHom ℂ ℂ A.subtype).toRingHom
     (Quotient (QuotientGroup.rightRel A) → MonoidAlgebra ℂ A) ≃ₗ[MonoidAlgebra ℂ A]

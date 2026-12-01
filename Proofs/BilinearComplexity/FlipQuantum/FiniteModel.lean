@@ -13,13 +13,13 @@ namespace BilinearComplexity.FlipQuantum
 
 namespace FiniteModel
 
-private abbrev F := ZMod 2
+abbrev F := ZMod 2
 
-private def vectorA : Fin 2 → F := ![0, 1]
+def vectorA : Fin 2 → F := ![0, 1]
 
-private def vectorB : Fin 2 → F := ![1, 0]
+def vectorB : Fin 2 → F := ![1, 0]
 
-private def vectorC : Fin 2 → F := ![1, 1]
+def vectorC : Fin 2 → F := ![1, 1]
 
 example : vectorA 0 = 0 ∧ vectorA 1 = 1 := by
   norm_num [vectorA]
@@ -30,12 +30,12 @@ example : vectorB 0 = 1 ∧ vectorB 1 = 0 := by
 example : vectorC 0 = 1 ∧ vectorC 1 = 1 := by
   norm_num [vectorC]
 
-private def reducibleScheme : Scheme F 2 2 2 3 := ⟨![
+def reducibleScheme : Scheme F 2 2 2 3 := ⟨![
   (vectorA, vectorA, vectorA),
   (vectorA, vectorB, vectorA),
   (vectorC, vectorB, vectorC)]⟩
 
-private def irreducibleScheme : Scheme F 2 2 2 3 := ⟨![
+def irreducibleScheme : Scheme F 2 2 2 3 := ⟨![
   (vectorA, vectorA, vectorA),
   (vectorA, vectorB, vectorB),
   (vectorB, vectorB, vectorC)]⟩
@@ -50,7 +50,7 @@ example : irreducibleScheme.term 0 = (vectorA, vectorA, vectorA) ∧
     irreducibleScheme.term 2 = (vectorB, vectorB, vectorC) := by
   norm_num [irreducibleScheme]
 
-private def tensor : BilinearComplexity.Tensor F 2 2 2 :=
+def tensor : BilinearComplexity.Tensor F 2 2 2 :=
   reducibleScheme.sumTensor
 
 -- Kernel reduction checks the eight advertised tensor coordinates.
@@ -268,7 +268,7 @@ private theorem irreducibleScheme_irreducible :
   · exact irreducibleScheme_not_reducible_31 h31
   · exact irreducibleScheme_not_reducible_32 h32
 
-private def decode : Fin 2 → Scheme F 2 2 2 3 :=
+def decode : Fin 2 → Scheme F 2 2 2 3 :=
   ![reducibleScheme, irreducibleScheme]
 
 example : decode 0 = reducibleScheme ∧ decode 1 = irreducibleScheme := by
@@ -286,7 +286,7 @@ private theorem decode_injective : Function.Injective decode := by
       vectorA, vectorB] at hfactor
   · rfl
 
-private def marked : Fin 2 → Bool := fun i => i == 0
+def marked : Fin 2 → Bool := fun i => i == 0
 
 example : marked 0 = true ∧ marked 1 = false := by
   norm_num [marked]
@@ -313,7 +313,7 @@ private theorem marksReducible :
           simpa [decode] using hreducible
         exact (irreducibleScheme_irreducible hirreducible).elim
 
-private noncomputable def amplitude : Quantum.State (Fin 2) :=
+noncomputable def amplitude : Quantum.State (Fin 2) :=
   fun _ => (Real.sqrt 2 / 2 : ℝ)
 
 example : amplitude 0 = (Real.sqrt 2 / 2 : ℝ) ∧

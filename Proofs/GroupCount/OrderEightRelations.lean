@@ -122,7 +122,7 @@ private def dihedralHom {G : Type*} [Group G] (a b : G) (ha : orderOf a = 4)
         rw [← mul_assoc b (b * rotation a (-i)), ← mul_assoc b b, ← pow_two, hsq, one_mul, rotation_sub a ha]
 
 /-- An order-eight group with the dihedral generator relations is isomorphic to D8. -/
-noncomputable def dihedralMulEquiv {G : Type*} [Group G] [Finite G]
+@[no_expose] noncomputable def dihedralMulEquiv {G : Type*} [Group G] [Finite G]
     (hcard : Nat.card G = 8) (a b : G) (ha : orderOf a = 4)
     (hb : b ∉ Subgroup.zpowers a) (hinv : b * a * b⁻¹ = a⁻¹)
     (hsq : b ^ 2 = 1) : G ≃* DihedralGroup 4 :=
@@ -182,7 +182,7 @@ private def quaternionHom {G : Type*} [Group G] (a b : G) (ha : orderOf a = 4)
         rw [mul_assoc]
 
 /-- An order-eight group with the quaternion generator relations is isomorphic to Q8. -/
-noncomputable def quaternionMulEquiv {G : Type*} [Group G] [Finite G]
+@[no_expose] noncomputable def quaternionMulEquiv {G : Type*} [Group G] [Finite G]
     (hcard : Nat.card G = 8) (a b : G) (ha : orderOf a = 4)
     (hb : b ∉ Subgroup.zpowers a) (hinv : b * a * b⁻¹ = a⁻¹)
     (hsq : b ^ 2 = a ^ 2) : G ≃* QuaternionGroup 2 :=
@@ -253,7 +253,7 @@ private def productHom {G : Type*} [Group G] (a b : G) (ha : orderOf a = 4)
     rw [← mul_assoc (b ^ e.toAdd.val), hcomm, mul_assoc]
 
 /-- An order-eight group with commuting order-four and outside involution generators is C4 × C2. -/
-noncomputable def commutingMulEquiv {G : Type*} [Group G] [Finite G]
+@[no_expose] noncomputable def commutingMulEquiv {G : Type*} [Group G] [Finite G]
     (hcard : Nat.card G = 8) (a b : G) (ha : orderOf a = 4)
     (hb : b ∉ Subgroup.zpowers a) (hc : Commute a b)
     (hsq : b ^ 2 = 1) : G ≃* (Multiplicative (ZMod 4) × Multiplicative (ZMod 2)) :=

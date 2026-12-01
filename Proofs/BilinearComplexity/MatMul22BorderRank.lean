@@ -39,9 +39,9 @@ theorem matMul22Projection_contract_apply {k : Type*} [Field k] {ℓ : ℕ}
     simp [matMul22Projection, Fin.sum_univ_succ,
       finProdFinEquiv, Fin.divNat, Fin.modNat]
 
-private abbrev p01 : KoszulPair 3 := ⟨(0, 1), by decide⟩
-private abbrev p02 : KoszulPair 3 := ⟨(0, 2), by decide⟩
-private abbrev p12 : KoszulPair 3 := ⟨(1, 2), by decide⟩
+abbrev p01 : KoszulPair 3 := ⟨(0, 1), by decide⟩
+abbrev p02 : KoszulPair 3 := ⟨(0, 2), by decide⟩
+abbrev p12 : KoszulPair 3 := ⟨(1, 2), by decide⟩
 
 private def block (k : Type*) [Field k] : Matrix (Fin 6) (Fin 6) k :=
   ![![0,1,0,-1,0,0], ![0,0,1,0,0,0], ![0,0,0,0,0,1],
@@ -61,13 +61,13 @@ private theorem block_mul_inverse (k : Type*) [Field k] :
   fin_cases i <;> fin_cases j <;>
     simp [block, blockInverse, Fin.sum_univ_succ]
 
-private def groupedRows {ℓ : ℕ} (x : Fin ℓ × Fin 6) :
+def groupedRows {ℓ : ℕ} (x : Fin ℓ × Fin 6) :
     Fin (ℓ * 2) × KoszulPair 3 :=
   ![(finProdFinEquiv (x.1, 0), p01), (finProdFinEquiv (x.1, 0), p02),
     (finProdFinEquiv (x.1, 0), p12), (finProdFinEquiv (x.1, 1), p01),
     (finProdFinEquiv (x.1, 1), p02), (finProdFinEquiv (x.1, 1), p12)] x.2
 
-private def groupedCols {ℓ : ℕ} (x : Fin ℓ × Fin 6) :
+def groupedCols {ℓ : ℕ} (x : Fin ℓ × Fin 6) :
     Fin (2 * ℓ) × Fin 3 :=
   ![(finProdFinEquiv (0, x.1), 0), (finProdFinEquiv (0, x.1), 1),
     (finProdFinEquiv (0, x.1), 2), (finProdFinEquiv (1, x.1), 0),

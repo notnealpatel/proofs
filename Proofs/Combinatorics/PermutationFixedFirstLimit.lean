@@ -219,7 +219,7 @@ private theorem b_mem (K : ℕ) (hK : 4 ≤ K) : b K hK ∈ Set.Icc (0 : ℝ) 1 
     exact_mod_cast Nat.card_le_card_of_injective Subtype.val Subtype.val_injective
 
 /-- The common limit is the infimum of the stabilized minimum-first short fractions. -/
-noncomputable def L0 : ℝ := sInf (Set.range (fun K : {K : ℕ // 4 ≤ K} => b K.val K.property))
+@[no_expose] noncomputable def L0 : ℝ := sInf (Set.range (fun K : {K : ℕ // 4 ≤ K} => b K.val K.property))
 
 example : L0 = sInf (Set.range (fun K : {K : ℕ // 4 ≤ K} => b K.val K.property)) := rfl
 

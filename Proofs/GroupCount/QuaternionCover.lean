@@ -37,9 +37,9 @@ private theorem carrier_inv : ∀ i x, x ∈ carrier i → x⁻¹ ∈ carrier i 
 /-- The three explicit four-element subgroups of Q8. -/
 def subgroup (i : Fin 3) : Subgroup (QuaternionGroup 2) where
   carrier := ↑(carrier i)
-  one_mem' := carrier_one i
-  mul_mem' := fun {x y} => carrier_mul i x y
-  inv_mem' := fun {x} => carrier_inv i x
+  one_mem' := by exact carrier_one i
+  mul_mem' := fun {x y} => by exact carrier_mul i x y
+  inv_mem' := fun {x} => by exact carrier_inv i x
 
 example (i : Fin 3) (g : QuaternionGroup 2) : g ∈ subgroup i ↔ g ∈ carrier i := Iff.rfl
 

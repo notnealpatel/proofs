@@ -36,7 +36,7 @@ open NormalizedBinaryAllModeMoveData
 open NormalizedBinaryAllModeMoveTransport
 open Scheme.Action
 
-private abbrev stateDecidableEq (q : Profile) : DecidableEq (State q) :=
+abbrev stateDecidableEq (q : Profile) : DecidableEq (State q) :=
   @Finset.decidableEq (Carrier q) inferInstance
 local instance (q : Profile) : DecidableEq (State q) := stateDecidableEq q
 
@@ -59,7 +59,7 @@ local instance : FinEnum F2 :=
     · simp [hx])
 
 /-- Enumerate every normalized nonzero carrier term constructively. -/
-private def carrierList (p : Profile) : List (Carrier p) := FinEnum.toList (Carrier p)
+def carrierList (p : Profile) : List (Carrier p) := FinEnum.toList (Carrier p)
 
 example : carrierList { first := 0, second := 0, third := 0 } = [] := by
   decide

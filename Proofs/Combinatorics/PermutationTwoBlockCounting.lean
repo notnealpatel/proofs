@@ -41,7 +41,7 @@ private theorem blockEquiv_left (s : ℕ) (i : Fin (s + 1)) :
 private theorem blockEquiv_right (s : ℕ) (i : Fin (s + 1)) :
     blockEquiv s (Sum.inr i) = rightBlock s i := rfl
 
-private theorem compl_card {s : ℕ} (A : Finset (Fin (2 * (s + 1))))
+theorem compl_card {s : ℕ} (A : Finset (Fin (2 * (s + 1))))
     (hA : A.card = s + 1) : Aᶜ.card = s + 1 := by
   rw [Finset.card_compl, Fintype.card_fin, hA]
   omega
@@ -155,9 +155,9 @@ noncomputable def fiberSubsetEquiv {s : ℕ} (α β : Equiv.Perm (Fin (s + 1)))
       {A : {A : Finset (Fin (2 * (s + 1))) // A.card = s + 1} //
         A.val.orderEmbOfFin A.property (α 0) = p ∧
         A.valᶜ.orderEmbOfFin (compl_card A.val A.property) (β (Fin.last s)) = q} :=
-    ⟨⟨Finset.univ.image (fun i => π.val (leftBlock s i)), image_card _ _⟩,
-      (recover_left π.val α π.property.1 0).trans π.property.2.2.1,
-      (recover_right π.val β π.property.2.1 (Fin.last s)).trans π.property.2.2.2⟩
+    ⟨⟨Finset.univ.image (fun i => π.val (leftBlock s i)), by exact image_card _ _⟩,
+      (by exact (recover_left π.val α π.property.1 0).trans π.property.2.2.1),
+      (by exact (recover_right π.val β π.property.2.1 (Fin.last s)).trans π.property.2.2.2)⟩
   apply Equiv.ofBijective f
   constructor
   · intro π τ h

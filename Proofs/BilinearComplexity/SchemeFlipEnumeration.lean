@@ -12,7 +12,7 @@ namespace FlipReduction
 
 variable {a b c : ℕ}
 
-private instance schemeDecidableEqF2 : DecidableEq (Scheme (ZMod 2) a b c 2) :=
+instance schemeDecidableEqF2 : DecidableEq (Scheme (ZMod 2) a b c 2) :=
   Function.Injective.decidableEq (f := Scheme.term) (by
     intro S R h
     cases S

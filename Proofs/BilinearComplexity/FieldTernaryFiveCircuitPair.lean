@@ -771,7 +771,7 @@ def Candidate.Valid {a b c : ℕ} (candidate : Candidate)
     | .yz => y candidate.first = candidate.firstScalar • y candidate.second ∧
         z candidate.first = candidate.secondScalar • z candidate.second
 
-private instance candidateValidDecidable {a b c : ℕ} (candidate : Candidate)
+instance candidateValidDecidable {a b c : ℕ} (candidate : Candidate)
     (x : Fin 5 → Fin a → F3) (y : Fin 5 → Fin b → F3)
     (z : Fin 5 → Fin c → F3) : Decidable (candidate.Valid x y z) := by
   unfold Candidate.Valid
