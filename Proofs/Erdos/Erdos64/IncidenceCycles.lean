@@ -52,15 +52,10 @@ universe u
 
 variable {P B : Type u}
 
-section Incidence
-
-variable [Fintype P] [Fintype B] [DecidableEq P] [DecidableEq B]
-
 namespace IncidenceConfig
 
 /-! ### The Berge triangle of six incidence data -/
 
-omit [Fintype P] [Fintype B] [DecidableEq P] [DecidableEq B] in
 /-- Six incidence data with pairwise distinct points and pairwise distinct block indices give a
 Berge triangle: the points `p₀, p₁, p₂` indexed by `Fin 3` and the blocks `b₀, b₁, b₂` indexed
 by `Fin 3`, with the consecutive incidences `p₀ ∈ b₀ ∩ b₁`, `p₁ ∈ b₁ ∩ b₂`, `p₂ ∈ b₂ ∩ b₀`.
@@ -186,7 +181,5 @@ theorem hasSimpleCycleOfLength_six_iff_nonempty_bergeTriangle (C : IncidenceConf
    fun h => h.elim fun T => BergeTriangle.hasSimpleCycleOfLength_six T⟩
 
 end IncidenceConfig
-
-end Incidence
 
 end Erdos64

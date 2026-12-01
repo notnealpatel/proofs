@@ -21,7 +21,7 @@ def h7 : SimpleGraph (Fin 7) where
   symm := ⟨fun _ _ h => h.symm⟩
   loopless := ⟨by intro i; fin_cases i <;> decide⟩
 
-instance : DecidableRel h7.Adj := fun i j => inferInstanceAs (Decidable (_ ∨ _))
+instance : DecidableRel h7.Adj := fun _ _ => inferInstanceAs (Decidable (_ ∨ _))
 
 /-- Ground-truth bridge: H7 adjacency is exactly the specified nine unordered pairs. -/
 theorem h7_adj_iff (i j : Fin 7) : h7.Adj i j ↔

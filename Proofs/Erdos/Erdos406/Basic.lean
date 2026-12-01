@@ -12,6 +12,8 @@ module
 
 public import Erdos.Erdos175.KummerDigits
 
+import Mathlib.Data.Set.Finite.Lattice
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -74,7 +76,7 @@ exponents is finite, then eventually `3` divides
 theorem eventually_three_dvd_centralBinom_of_finite
     (hfinite : {k : ℕ | ZeroOneBase3 (2 ^ k)}.Finite) :
     ∃ K : ℕ, ∀ k : ℕ, K ≤ k → 3 ∣ Nat.centralBinom (2 ^ k) := by
-  obtain ⟨M, hM⟩ := hfinite.exists_le
+  obtain ⟨M, hM⟩ := bddAbove_def.mp hfinite.bddAbove
   refine ⟨M + 1, fun k hk => ?_⟩
   by_contra hnot
   have hzeroOne : ZeroOneBase3 (2 ^ k) :=

@@ -140,7 +140,6 @@ theorem member_node_unique {V : Type u} [Fintype V]
 
 private theorem zero_target_of_root_port {V : Type u} (G : SimpleGraph V)
     {v : V} {s : Triangle G} {y : Node G}
-    (h : Connector G v (some s) y v v)
     (hz : v ≠ v ∨ some s = none ∨ y = none) : y = none := by
   rcases hz with hbad | hbad | hy
   · exact (hbad rfl).elim
@@ -167,7 +166,7 @@ theorem connector_neighbor_unique {V : Type u} [Fintype V]
     subst c
     by_cases hav : a = v
     · subst a
-      exact (zero_target_of_root_port G h hz).trans (zero_target_of_root_port G h' hz').symm
+      exact (zero_target_of_root_port G hz).trans (zero_target_of_root_port G hz').symm
     · cases y with
       | none => exact (hav h.2.2.1).elim
       | some t =>

@@ -103,10 +103,6 @@ universe u
 
 variable {P B : Type u}
 
-section Incidence
-
-variable [Fintype P] [Fintype B] [DecidableEq P] [DecidableEq B]
-
 /-- An incidence configuration over a point type `P` and a block-index type `B`: each block
 index `b` carries a `Finset P` of points, `C.blocks b`.  The structure is universe-polymorphic
 and assumes nothing about `P` or `B`; finiteness enters only through the instances carried by the
@@ -124,11 +120,11 @@ namespace IncidenceConfig
 def Inc (C : IncidenceConfig P B) (p : P) (b : B) : Prop :=
   p ∈ C.blocks b
 
-instance (C : IncidenceConfig P B) (p : P) (b : B) : Decidable (C.Inc p b) :=
+instance [DecidableEq P] (C : IncidenceConfig P B) (p : P) (b : B) : Decidable (C.Inc p b) :=
   inferInstanceAs (Decidable (p ∈ C.blocks b))
 
 /-- The set of block indices whose block contains the point `p`. -/
-def incidentBlocks (C : IncidenceConfig P B) (p : P) : Finset B :=
+def incidentBlocks [Fintype B] [DecidableEq P] (C : IncidenceConfig P B) (p : P) : Finset B :=
   Finset.univ.filter (fun b => p ∈ C.blocks b)
 
 /-! ### The Levi graph -/
@@ -143,8 +139,8 @@ def leviGraph (C : IncidenceConfig P B) : SimpleGraph (Sum P B) where
     | Sum.inl p, Sum.inr b => p ∈ C.blocks b
     | Sum.inr b, Sum.inl p => p ∈ C.blocks b
     | _, _ => False
-  symm := ⟨by rintro (_ | _) (_ | _) h <;> simpa using h⟩
-  loopless := ⟨by rintro (_ | _) h <;> simpa using h⟩
+  symm := ⟨by rintro (_ | _) (_ | _) h <;> exact h⟩
+  loopless := ⟨by rintro (_ | _) h <;> exact h⟩
 
 /-- A point vertex is adjacent to a block-index vertex in the Levi graph exactly when the point
 lies in that block. -/
@@ -160,7 +156,7 @@ theorem leviGraph_adj_inr_inl (C : IncidenceConfig P B) (b : B) (p : P) :
     C.leviGraph.Adj (Sum.inr b) (Sum.inl p) ↔ p ∈ C.blocks b :=
   Iff.rfl
 
-instance (C : IncidenceConfig P B) : DecidableRel C.leviGraph.Adj := fun u v => by
+instance [DecidableEq P] (C : IncidenceConfig P B) : DecidableRel C.leviGraph.Adj := fun u v => by
   rcases u with p | b <;> rcases v with q | b'
   · exact isFalse (by simp [leviGraph])
   · exact inferInstanceAs (Decidable (p ∈ C.blocks b'))
@@ -212,6 +208,10 @@ theorem leviGraph_isBipartite (C : IncidenceConfig P B) : C.leviGraph.IsBipartit
 
 /-! ### Degrees of the Levi graph -/
 
+section Degrees
+
+variable [Fintype P] [Fintype B] [DecidableEq P]
+
 /-- The neighbours of the point vertex `Sum.inl p` are exactly the block indices containing `p`,
 transported along `Sum.inr`. -/
 theorem neighborFinset_inl (C : IncidenceConfig P B) (p : P) :
@@ -244,6 +244,8 @@ theorem degree_inr (C : IncidenceConfig P B) (b : B) :
   classical
   rw [← SimpleGraph.card_neighborFinset_eq_degree, neighborFinset_inr, Finset.card_map]
 
+end Degrees
+
 /-! ### Uniformity, regularity, linearity -/
 
 /-- `3`-uniformity: every block contains exactly three points. -/
@@ -252,7 +254,7 @@ def IsThreeUniform (C : IncidenceConfig P B) : Prop :=
 
 /-- `3`-regularity: every point lies in exactly three indexed blocks.  Block indices are counted
 with multiplicity, so two equal-neighborhood block indices both count towards a shared point. -/
-def IsThreeRegular (C : IncidenceConfig P B) : Prop :=
+def IsThreeRegular [Fintype B] [DecidableEq P] (C : IncidenceConfig P B) : Prop :=
   ∀ p : P, (C.incidentBlocks p).card = 3
 
 /-- Linearity: distinct block indices share at most one point.  Stated in the equivalent pointwise
@@ -268,8 +270,9 @@ def HasSharedPair (C : IncidenceConfig P B) : Prop :=
 
 /-- `3`-uniformity plus `3`-regularity makes the Levi graph regular of degree three.  Both sides of
 `Sum P B` are handled separately, so equal-neighborhood block indices remain distinct vertices. -/
-theorem isRegularOfDegree_three (C : IncidenceConfig P B) (hU : C.IsThreeUniform)
-    (hR : C.IsThreeRegular) : C.leviGraph.IsRegularOfDegree 3 := by
+theorem isRegularOfDegree_three [Fintype P] [Fintype B] [DecidableEq P]
+    (C : IncidenceConfig P B) (hU : C.IsThreeUniform) (hR : C.IsThreeRegular) :
+    C.leviGraph.IsRegularOfDegree 3 := by
   intro v
   rcases v with p | b
   · rw [degree_inl, hR p]
@@ -283,7 +286,8 @@ theorem not_isLinear_of_hasSharedPair (C : IncidenceConfig P B) (h : C.HasShared
   exact hpq (hlin hb hp₁ hp₂ hq₁ hq₂)
 
 /-- A non-linear configuration has two distinct blocks sharing two distinct points. -/
-theorem hasSharedPair_of_not_isLinear (C : IncidenceConfig P B) (h : ¬ C.IsLinear) :
+theorem hasSharedPair_of_not_isLinear [DecidableEq P] (C : IncidenceConfig P B)
+    (h : ¬ C.IsLinear) :
     C.HasSharedPair := by
   by_contra hc
   apply h
@@ -292,7 +296,7 @@ theorem hasSharedPair_of_not_isLinear (C : IncidenceConfig P B) (h : ¬ C.IsLine
   exact hc ⟨b₁, b₂, hb, p, q, hpq, hp₁, hp₂, hq₁, hq₂⟩
 
 /-- Linearity is exactly the absence of a shared point pair. -/
-theorem isLinear_iff_not_hasSharedPair (C : IncidenceConfig P B) :
+theorem isLinear_iff_not_hasSharedPair [DecidableEq P] (C : IncidenceConfig P B) :
     C.IsLinear ↔ ¬ C.HasSharedPair :=
   ⟨fun h hc => C.not_isLinear_of_hasSharedPair hc h,
    fun h => by
@@ -333,14 +337,14 @@ theorem hasSimpleCycleOfLength_four_of_hasSharedPair (C : IncidenceConfig P B)
       (Walk.nil : C.leviGraph.Walk (Sum.inl q) (Sum.inl q)))).support.tail.Disjoint
       (Walk.cons e₂ (Walk.cons e₃
       (Walk.nil : C.leviGraph.Walk (Sum.inl p) (Sum.inl p)))).support.tail := by
-    simp [List.disjoint_left, hb, hpq, hpq.symm]
+    simp [List.disjoint_left, hb, hpq.symm]
   refine ⟨Sum.inl p,
     (Walk.cons e₀ (Walk.cons e₁
       (Walk.nil : C.leviGraph.Walk (Sum.inl q) (Sum.inl q)))).append
       (Walk.cons e₂ (Walk.cons e₃
       (Walk.nil : C.leviGraph.Walk (Sum.inl p) (Sum.inl p)))), ?_, ?_⟩
   · exact SimpleGraph.Walk.IsPath.isCycle_append hw₁ hw₂ hdisj (Or.inl (by simp))
-  · simp [Walk.length_append]
+  · simp
 
 /-- A simple `4`-cycle in the Levi graph yields two distinct blocks sharing two distinct points.
 This is the extraction half of `lem:c4`: the four vertices of the cycle alternate between the two
@@ -481,24 +485,23 @@ theorem hasSimpleCycleOfLength_six_of_berge_data (C : IncidenceConfig P B)
     (C.leviGraph_adj_inr_inl b₀ p₀).2 h₅
   have hpath₁ : (Walk.cons e₀ (Walk.cons e₁ (Walk.cons e₂
       (Walk.nil : C.leviGraph.Walk (Sum.inr b₂) (Sum.inr b₂))))).IsPath := by
-    simp [hp₀₁, hp₁₂, hb₀₁, hb₁₂]
+    simp [hp₀₁, hb₁₂]
   have hpath₂ : (Walk.cons e₃ (Walk.cons e₄ (Walk.cons e₅
       (Walk.nil : C.leviGraph.Walk (Sum.inl p₀) (Sum.inl p₀))))).IsPath := by
-    simp [hp₀₁, hp₀₂, hp₀₂.symm, hb₀₂, hb₀₂.symm]
+    simp [hp₀₂.symm, hb₀₂.symm]
   have hdisj :
       (Walk.cons e₀ (Walk.cons e₁ (Walk.cons e₂
         (Walk.nil : C.leviGraph.Walk (Sum.inr b₂) (Sum.inr b₂))))).support.tail.Disjoint
       (Walk.cons e₃ (Walk.cons e₄ (Walk.cons e₅
         (Walk.nil : C.leviGraph.Walk (Sum.inl p₀) (Sum.inl p₀))))).support.tail := by
-    simp [List.disjoint_left, hp₀₁, hp₀₁.symm, hp₁₂, hp₁₂.symm, hp₀₂, hp₀₂.symm,
-      hb₀₁, hb₀₁.symm, hb₁₂, hb₁₂.symm, hb₀₂, hb₀₂.symm]
+    simp [List.disjoint_left, hp₀₁.symm, hp₁₂, hb₀₁.symm, hb₀₂.symm]
   refine ⟨Sum.inl p₀,
     (Walk.cons e₀ (Walk.cons e₁ (Walk.cons e₂
       (Walk.nil : C.leviGraph.Walk (Sum.inr b₂) (Sum.inr b₂))))).append
     (Walk.cons e₃ (Walk.cons e₄ (Walk.cons e₅
       (Walk.nil : C.leviGraph.Walk (Sum.inl p₀) (Sum.inl p₀))))), ?_, ?_⟩
   · exact SimpleGraph.Walk.IsPath.isCycle_append hpath₁ hpath₂ hdisj (Or.inl (by simp))
-  · simp [Walk.length_append]
+  · simp
 
 /-- A Berge triangle yields a simple `6`-cycle of the Levi graph. -/
 theorem BergeTriangle.hasSimpleCycleOfLength_six {C : IncidenceConfig P B}
@@ -524,7 +527,5 @@ theorem BergeTriangle.hasSimpleCycleOfLength_six {C : IncidenceConfig P B}
     i0.2 i1.1 i1.2 i2.1 i2.2 i0.1
 
 end IncidenceConfig
-
-end Incidence
 
 end Erdos64

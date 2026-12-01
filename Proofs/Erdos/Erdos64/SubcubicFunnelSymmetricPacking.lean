@@ -802,10 +802,10 @@ private theorem center_aligned {V : Type*} {G : SimpleGraph V}
     neighbor_eq_of_three hdeg (List.Nodup.map g.injective (by decide : ([2,3,6] : List (Fin 7)).Nodup)) ge52 ge53 ge56 hx
   by_cases ht : f 2 = g 2
   · intro i
-    fin_cases i <;> grind (splits := 15)
+    fin_cases i <;> grind
   · have hd : [g 2, g 3, g 5, f 6, f 5, f 3, f 2, f 0].Nodup := by
       simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, List.nodup_nil]
-      grind (splits := 15)
+      grind
     exact False.elim (h8 (cycle_eight_of_tuple hd ge23 ge35
       (h6.symm ▸ ge56) fe65 fe53 fe32 fe20 (h0.symm ▸ ge02)))
 set_option maxHeartbeats 1000000 in
@@ -1518,7 +1518,7 @@ private theorem triangle_checkpoint {V : Type*} {G : SimpleGraph V}
     neighbor_eq_of_three hdeg (List.Nodup.map g.injective (by decide : ([0,1,6] : List (Fin 7)).Nodup)) ge40 ge41 ge46 hx
   have gs5 (x : V) (hx : G.Adj (g 5) x) : x = g 2 ∨ x = g 3 ∨ x = g 6 :=
     neighbor_eq_of_three hdeg (List.Nodup.map g.injective (by decide : ([2,3,6] : List (Fin 7)).Nodup)) ge52 ge53 ge56 hx
-  grind (splits := 15)
+  grind
 
 /-- The six paired permutations of the triangle vertices and their associated
 ports, fixing the center. Each row is an exact map in the prescribed Fin-7 labeling. -/
@@ -1893,7 +1893,7 @@ private theorem center_checkpoint {V : Type*} {G : SimpleGraph V} [Fintype V] [D
     neighbor_eq_of_three hdeg (List.Nodup.map g.injective (by decide : ([0,1,6] : List (Fin 7)).Nodup)) ge40 ge41 ge46 hx
   have gs5 (x : V) (hx : G.Adj (g 5) x) : x = g 2 ∨ x = g 3 ∨ x = g 6 :=
     neighbor_eq_of_three hdeg (List.Nodup.map g.injective (by decide : ([2,3,6] : List (Fin 7)).Nodup)) ge52 ge53 ge56 hx
-  grind (splits := 15)
+  grind
 
 set_option maxHeartbeats 1000000 in
 /-- Every nonempty overlap reduces to a shared center or a shared triangle vertex.
@@ -2275,7 +2275,7 @@ private theorem overlap_checkpoint {V : Type*} {G : SimpleGraph V} [Fintype V] [
   have collision66 (he : f 6 = g 6) : f 4 = g 4 ∨ f 4 = g 5 ∨ f 5 = g 4 ∨ f 5 = g 5 := by
     have hh := four_neighbors hdeg fe64 fe65 (he.symm ▸ ge64) (he.symm ▸ ge65)
     grind
-  fin_cases i <;> fin_cases j <;> grind (splits := 15)
+  fin_cases i <;> fin_cases j <;> grind
 
 /-- The exact symmetric graph is subcubic. -/
 theorem h7Symm_subcubic : ∀ v, h7Symm.degree v ≤ 3 := by decide

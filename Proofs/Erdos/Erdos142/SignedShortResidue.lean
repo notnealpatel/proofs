@@ -96,7 +96,7 @@ theorem shortSignedSet_val {R q : ℕ} (hR : 1 ≤ R) (hRq : 2 * R ≤ q)
     {a : ZMod q} (ha : a ∈ shortSignedSet R q) :
     a.val ≤ R - 1 ∨ q - (R - 1) ≤ a.val := by
   obtain ⟨m, hm1, hm2, hm3⟩ := (mem_shortSignedSet).mp ha
-  haveI : NeZero q := ⟨by omega⟩
+  have : NeZero q := ⟨by omega⟩
   have hval : (a.val : ℤ) = m % (q : ℤ) := by
     rw [← hm3, ZMod.val_intCast]
   rcases le_or_gt 0 m with hm | hm
@@ -137,7 +137,7 @@ theorem shortSignedSet_sub_val {R q : ℕ} (hR : 1 ≤ R) (hRq : 2 * R ≤ q)
       (q : ℤ) - ((R : ℤ) - 1) ≤ |(Z.val : ℤ) - X.val| := by
   obtain ⟨m, hm1, hm2, hm3⟩ := (mem_shortSignedSet).mp h
   have hq : 0 < q := by have := hR; omega
-  haveI : NeZero q := ⟨by omega⟩
+  have : NeZero q := ⟨by omega⟩
   set d : ℤ := (Z.val : ℤ) - (X.val : ℤ) with hd
   have hdcast : (d : ZMod q) = (m : ZMod q) := by
     rw [hd]; push_cast; rw [ZMod.natCast_zmod_val, ZMod.natCast_zmod_val]; exact hm3.symm

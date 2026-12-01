@@ -267,7 +267,7 @@ theorem padicValNat_choose_add_eq_card_carries {p m n b : ℕ} (hp : p.Prime)
     (hb : Nat.log p (m + n) < b) :
     padicValNat p ((m + n).choose m) =
       ((Finset.Ico 1 b).filter (fun i => carry p m n i = true)).card := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have hcomm : m + n = n + m := Nat.add_comm m n
   rw [hcomm]
   calc
@@ -314,7 +314,7 @@ theorem exists_carry_iff_exists_mem_Ico {p m n b : ℕ} (hp : 1 < p)
     iff adding `m` and `n` in base `p` produces at least one carry. -/
 theorem prime_dvd_choose_add_iff_exists_carry {p m n : ℕ} (hp : p.Prime) :
     p ∣ (m + n).choose m ↔ ∃ i, carry p m n i = true := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have hb : Nat.log p (m + n) < Nat.log p (m + n) + 1 := Nat.lt_succ_self _
   have hne : (m + n).choose m ≠ 0 := (Nat.choose_pos (Nat.le_add_right m n)).ne'
   rw [exists_carry_iff_exists_mem_Ico hp.one_lt hb]

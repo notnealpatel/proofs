@@ -294,6 +294,16 @@ noncomputable def isolatedModel {V : Type u} [Fintype V]
     (hHIGH : ∀ a b, 4 ≤ G.degree a → 4 ≤ G.degree b → ¬ G.Adj a b)
     (v : V) : Model (addIsolated G) (addIsolated (kernel G)) none none := by
   classical
+  -- Elaborate the private adjacency lemmas inside proofs, not in the exposed data term.
+  have hAdjNoneLeft {A : Type u} (Q : SimpleGraph A) (a : Option A) :
+      ¬ (addIsolated Q).Adj none a := by
+    exact isolated_none_left Q a
+  have hAdjNoneRight {A : Type u} (Q : SimpleGraph A) (a : Option A) :
+      ¬ (addIsolated Q).Adj a none := by
+    exact isolated_none_right Q a
+  have hAdjSome {A : Type u} (Q : SimpleGraph A) (a b : A) :
+      (addIsolated Q).Adj (some a) (some b) ↔ Q.Adj a b := by
+    exact isolated_some_adj Q a b
   let emb : V ↪ Option V := ⟨Option.some, Option.some_injective V⟩
   let tri : Option (Triangle G) → Finset (Option V) := fun x =>
     match x with
@@ -328,28 +338,28 @@ noncomputable def isolatedModel {V : Type u} [Fintype V]
     | none => exact (hx rfl).elim
     | some s => exact s.property.map (f := emb)
   · intro y hy
-    exact (isolated_none_left (kernel G) y hy).elim
+    exact (hAdjNoneLeft (kernel G) y hy).elim
   · intro x y hx hxy
     cases x with
     | none => exact (hx rfl).elim
     | some s =>
       cases y with
-      | none => exact (isolated_none_right (kernel G) (some s) hxy).elim
+      | none => exact (hAdjNoneRight (kernel G) (some s) hxy).elim
       | some t =>
         exact (hmem s _).mpr
-          (port_connector G hG v ((isolated_some_adj (kernel G) s t).mp hxy)).2.1
+          (port_connector G hG v ((hAdjSome (kernel G) s t).mp hxy)).2.1
   · intro x y z hx hxy hxz heq
     cases x with
     | none => exact (hx rfl).elim
     | some s =>
       cases y with
-      | none => exact (isolated_none_right (kernel G) (some s) hxy).elim
+      | none => exact (hAdjNoneRight (kernel G) (some s) hxy).elim
       | some t =>
         cases z with
-        | none => exact (isolated_none_right (kernel G) (some s) hxz).elim
+        | none => exact (hAdjNoneRight (kernel G) (some s) hxz).elim
         | some r =>
-          have ht := port_connector G hG v ((isolated_some_adj (kernel G) s t).mp hxy)
-          have hr := port_connector G hG v ((isolated_some_adj (kernel G) s r).mp hxz)
+          have ht := port_connector G hG v ((hAdjSome (kernel G) s t).mp hxy)
+          have hr := port_connector G hG v ((hAdjSome (kernel G) s r).mp hxz)
           have he : port G v s t = port G v s r := Option.some.inj heq
           rw [← he] at hr
           exact congrArg some (connector_target_unique G hG hNoClaw ht hr)
@@ -361,30 +371,30 @@ noncomputable def isolatedModel {V : Type u} [Fintype V]
       | none => exact (hnone s ha).elim
       | some a =>
         obtain ⟨t, b, ht⟩ := connector_exists G hG hNoClaw s ((hmem s a).mp ha)
-        exact ⟨some t, (isolated_some_adj (kernel G) s t).mpr ⟨a, b, ht⟩,
+        exact ⟨some t, (hAdjSome (kernel G) s t).mpr ⟨a, b, ht⟩,
           congrArg some (port_eq G hG v ht)⟩
   · intro x y hxy
     cases x with
-    | none => exact (isolated_none_left (kernel G) y hxy).elim
+    | none => exact (hAdjNoneLeft (kernel G) y hxy).elim
     | some s =>
       cases y with
-      | none => exact (isolated_none_right (kernel G) (some s) hxy).elim
+      | none => exact (hAdjNoneRight (kernel G) (some s) hxy).elim
       | some t =>
-        have ht := port_connector G hG v ((isolated_some_adj (kernel G) s t).mp hxy)
+        have ht := port_connector G hG v ((hAdjSome (kernel G) s t).mp hxy)
         exact ht.2.2.2.elim (fun he => Or.inl (congrArg some he))
-          (fun he => Or.inr ((isolated_some_adj G _ _).mpr he.1))
+          (fun he => Or.inr ((hAdjSome G _ _).mpr he.1))
   · intro x y z hx hxy hzero hxz hzero'
     cases x with
     | none => exact (hx rfl).elim
     | some s =>
       cases y with
-      | none => exact (isolated_none_right (kernel G) (some s) hxy).elim
+      | none => exact (hAdjNoneRight (kernel G) (some s) hxy).elim
       | some t =>
         cases z with
-        | none => exact (isolated_none_right (kernel G) (some s) hxz).elim
+        | none => exact (hAdjNoneRight (kernel G) (some s) hxz).elim
         | some r =>
-          have ht := port_connector G hG v ((isolated_some_adj (kernel G) s t).mp hxy)
-          have hr := port_connector G hG v ((isolated_some_adj (kernel G) s r).mp hxz)
+          have ht := port_connector G hG v ((hAdjSome (kernel G) s t).mp hxy)
+          have hr := port_connector G hG v ((hAdjSome (kernel G) s r).mp hxz)
           have he : port G v s t = port G v t s := Option.some.inj hzero
           have he' : port G v s r = port G v r s := Option.some.inj hzero'
           rw [← he] at ht
@@ -403,7 +413,7 @@ noncomputable def isolatedModel {V : Type u} [Fintype V]
     cases x with
     | none => exact (hx rfl).elim
     | some s =>
-      exact iff_of_false (hnone s) (fun h => isolated_none_left (kernel G) _ h.1)
+      exact iff_of_false (hnone s) (fun h => hAdjNoneLeft (kernel G) _ h.1)
   · intro x y a hx hy hxy hax hay
     cases x with
     | none => exact (hx rfl).elim
@@ -417,11 +427,11 @@ noncomputable def isolatedModel {V : Type u} [Fintype V]
           have hst : s ≠ t := fun he => hxy (congrArg some he)
           have ht : Connector G s t a a :=
             ⟨hst, (hmem s a).mp hax, (hmem t a).mp hay, Or.inl rfl⟩
-          exact Or.inl ⟨(isolated_some_adj (kernel G) s t).mpr ⟨a, a, ht⟩,
+          exact Or.inl ⟨(hAdjSome (kernel G) s t).mpr ⟨a, a, ht⟩,
             congrArg some ((port_eq G hG v ht).trans (port_eq G hG v ht.symm).symm),
             congrArg some (port_eq G hG v ht)⟩
   · intro x y hx hzero hy hzero'
-    exact (isolated_none_left (kernel G) x hx).elim
+    exact (hAdjNoneLeft (kernel G) x hx).elim
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- A cycle in the isolated extension descends to an original literal cycle,
@@ -511,8 +521,8 @@ theorem hasPowerOfTwoCycle_original {V : Type u} [Fintype V] [Nonempty V]
   classical
   let v : V := Classical.choice inferInstance
   obtain ⟨s, hs⟩ := vertex_triangle G hG hNoClaw v
-  letI : Nonempty (Triangle G) := ⟨s⟩
-  letI : DecidableRel (kernel G).Adj := Classical.decRel _
+  let : Nonempty (Triangle G) := ⟨s⟩
+  let : DecidableRel (kernel G).Adj := Classical.decRel _
   have hcard := card_kernel_lt G hG hHIGH inferInstance
   have hdegree : ∀ t, 3 ≤ (kernel G).degree t := by
     intro t

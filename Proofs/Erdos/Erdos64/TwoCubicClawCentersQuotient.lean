@@ -389,7 +389,7 @@ example :
       (∀ w, G.degree w = 3) ∧
       (∀ a b, 4 ≤ G.degree a → 4 ≤ G.degree b → ¬ G.Adj a b) := by
   intro r G
-  letI : DecidableRel G.Adj := fun a b =>
+  let : DecidableRel G.Adj := fun a b =>
     show Decidable (a ≠ b ∧ (r a b ∨ r b a)) from inferInstance
   dsimp only [Claw]
   decide

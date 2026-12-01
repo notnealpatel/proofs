@@ -183,7 +183,7 @@ theorem two_le_padicValNat_centralBinom {p n : ℕ} (hp : p.Prime)
     (hcert : (Nat.digits p (2 * n)).sum + 2 * (p - 1) ≤
       2 * (Nat.digits p n).sum) :
     2 ≤ padicValNat p (Nat.centralBinom n) := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have hp2 := hp.two_le
   have h := sub_one_mul_multiplicity_choose_eq_sub_sum_digits (p := p)
     (k := n) (n := 2 * n) (by omega)

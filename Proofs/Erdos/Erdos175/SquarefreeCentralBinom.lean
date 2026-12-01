@@ -279,7 +279,7 @@ theorem not_squarefree_choose_half_of_odd_of_oddCarryCertificate {n : ℕ}
     (hc : Residual.oddCarryCertificate (n / 2 + 1)) :
     ¬ Squarefree (n.choose (n / 2)) := by
   obtain ⟨p, hp3, hp, hcarry⟩ := Residual.oddCarryCertificate_sound hm hc
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have hvaluation : 2 ≤ padicValNat p (Nat.centralBinom (n / 2 + 1)) :=
     Erdos175.two_le_padicValNat_centralBinom hp hcarry
   have hnotdvd : ¬ p ∣ 2 := by

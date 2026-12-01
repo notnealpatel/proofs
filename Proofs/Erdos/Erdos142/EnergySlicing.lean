@@ -106,7 +106,7 @@ theorem exists_energyBin_card_le {E : P → ℝ} {M Δ : ℝ} (hΔ : 0 < Δ)
   classical
   set J : ℕ := Nat.floor (M / Δ) + 1 with hJ
   have hJpos : 0 < J := Nat.succ_pos _
-  haveI : Nonempty (Fin J) := ⟨⟨0, hJpos⟩⟩
+  have : Nonempty (Fin J) := ⟨⟨0, hJpos⟩⟩
   let f : P → Fin J := fun X =>
     ⟨Nat.floor (E X / Δ), by
       have hle : E X / Δ ≤ M / Δ := div_le_div_of_nonneg_right (hE_le X) hΔ.le

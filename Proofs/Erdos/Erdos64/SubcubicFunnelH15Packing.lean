@@ -341,7 +341,7 @@ theorem h15_no_cycle_eight : ¬ HasSimpleCycleOfLength h15 8 := by
                     have hn := hw.support_nodup
                     simp only [Walk.support_cons, Walk.support_nil, List.tail_cons, List.nodup_cons,
                       List.mem_cons, List.not_mem_nil, List.nodup_nil, not_or, and_true] at hn
-                    exact h15_no_closed_eight _ _ e0 (by simp [hn,ne_comm])
+                    exact h15_no_closed_eight _ _ e0 (by simp [hn])
                       _ e1 (by simp [hn,ne_comm])
                       _ e2 (by simp [hn,ne_comm])
                       _ e3 (by simp [hn,ne_comm])

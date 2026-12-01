@@ -501,7 +501,7 @@ theorem quotient_hasPowerOfTwoCycle {V : Type u} [Fintype V] [Nonempty V]
     (hCubic : ∀ x, G.degree x = 3)
     (hFew : Nat.card {x : V // UniqueCubicClawCenter.Claw G x} ≤ 2) :
     HasPowerOfTwoCycle (quotient G) := by
-  letI : Nonempty (Block G) := block_type_nonempty G hCubic
+  let : Nonempty (Block G) := block_type_nonempty G hCubic
   apply hminimal (quotient G) (card_block_lt G hG hCubic hFew)
   intro s
   rw [quotient_cubic G hG hCubic s]

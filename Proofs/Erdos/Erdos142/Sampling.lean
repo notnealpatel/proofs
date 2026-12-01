@@ -48,6 +48,8 @@ theorem sum_threeAPCount_powersetCard (A : Finset ℕ) (t : ℕ) (ht : 3 ≤ t)
     ∑ B ∈ A.powersetCard t, threeAPCount B =
       threeAPCount A * Nat.choose (A.card - 3) (t - 3) := by
   classical
+  by_cases hfull : A.card ≤ t
+  · rw [le_antisymm htA hfull, powersetCard_self, sum_singleton, Nat.choose_self, mul_one]
   calc
     ∑ B ∈ A.powersetCard t, threeAPCount B =
         ∑ B ∈ A.powersetCard t,

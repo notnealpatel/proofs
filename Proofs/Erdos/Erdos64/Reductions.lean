@@ -375,7 +375,7 @@ theorem not_card_lt_of_minDegree_three_induce {G : SimpleGraph V} [Fintype V] [D
   have hne : Nonempty s := by
     by_contra hne
     rw [not_nonempty_iff] at hne
-    haveI : Subsingleton s := ⟨fun a _ => isEmptyElim a⟩
+    have : Subsingleton s := ⟨fun a _ => isEmptyElim a⟩
     rw [minDegree_of_subsingleton] at hdeg
     omega
   have hdeg' : ∀ v : s, 3 ≤ (G.induce s).degree v := fun v =>

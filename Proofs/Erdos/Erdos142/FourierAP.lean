@@ -248,8 +248,8 @@ theorem threeAPSum_eq_fourier (p : ℕ) [NeZero p] (u v w : ZMod p → ℂ) :
       rcases q with ⟨x, d⟩
       change u x * v (x + d) * w (x + 2 * d) * (p : ℂ) =
         u (2 * (x + d) - (x + 2 * d)) * v (x + d) * w (x + 2 * d) * (p : ℂ)
-      congr 1
-      ring
+      have hx : 2 * (x + d) - (x + 2 * d) = x := by ring
+      rw [hx]
     _ = ∑ a : ZMod p, ∑ b : ZMod p,
           u (2 * b - a) * v b * w a * (p : ℂ) :=
       Fintype.sum_prod_type (fun q : ZMod p × ZMod p =>

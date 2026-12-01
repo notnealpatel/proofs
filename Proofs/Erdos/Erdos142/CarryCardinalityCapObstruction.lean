@@ -313,7 +313,7 @@ the half-slicing lower bound `rothNumberNat N ≤ 2 * B.card`. -/
 lemma exists_zmod_free_with_zero {N : ℕ} (hN : 3 ≤ N) :
     ∃ B : Finset (ZMod N), 0 ∈ B ∧ ThreeAPFree (B : Set (ZMod N)) ∧
       2 * B.card ≤ N ∧ rothNumberNat N ≤ 2 * B.card := by
-  haveI : NeZero N := ⟨by omega⟩
+  have : NeZero N := ⟨by omega⟩
   obtain ⟨B₀, hB₀sub, hB₀free, hB₀cap, hB₀low⟩ := exists_halfSlice hN
   have hB₀lt : ∀ x ∈ B₀, x < N := by
     intro x hx
@@ -535,7 +535,7 @@ theorem exists_carryCardinalityCap (N : ℕ) (hN : 3 ≤ N) :
       N * rothNumberNat N ≤ 2 * G.card ∧
       (0, 0) ∈ G ∧ (1, 1) ∈ G ∧ (2, 2) ∈ G ∧
       ({0, N + 1, 2 * (N + 1)} : Finset ℕ) ⊆ scalarImage N G := by
-  haveI : NeZero N := ⟨by omega⟩
+  have : NeZero N := ⟨by omega⟩
   obtain ⟨B, hB0, hBfree, hBcap, hBlow⟩ := exists_zmod_free_with_zero hN
   have hG00 : (0, 0) ∈ carryGraph N B :=
     mem_carryGraph.mpr ⟨by omega, by omega, by simpa using hB0⟩

@@ -131,7 +131,7 @@ theorem auxiliary_hasPowerOfTwoCycle {V : Type u} [Fintype V] [Nonempty V]
     (hdu : G.degree u = 3) (hdv : G.degree v = 3)
     (hHIGH : ∀ a b, 4 ≤ G.degree a → 4 ≤ G.degree b → ¬ G.Adj a b) :
     HasPowerOfTwoCycle (auxiliary G u v) := by
-  letI : Nonempty (Node G) := ⟨.inl ⟨false⟩⟩
+  let : Nonempty (Node G) := ⟨.inl ⟨false⟩⟩
   apply hminimal (auxiliary G u v) (card_node_lt G hG huv hCenters hcu hcv hdu hdv hHIGH)
   intro x
   exact (auxiliary_cubic G hG huv hCenters hcu hcv hdu hdv x).ge

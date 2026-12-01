@@ -229,7 +229,7 @@ theorem IsCounterexample.card_verts_ge_four {G : SimpleGraph V} [Fintype V] [Dec
 /-- A counterexample has minimum degree at least three, in the `minDegree` formulation. -/
 theorem IsCounterexample.minDegree_ge_three {G : SimpleGraph V} [Fintype V] [DecidableRel G.Adj]
     (h : IsCounterexample G) : 3 ≤ G.minDegree := by
-  haveI : Nonempty V := h.1
+  have : Nonempty V := h.1
   exact le_minDegree_of_forall_le_degree G 3 h.2.1
 
 /-- The two natural formulations of "counterexample" agree: the vertex-wise degree condition
@@ -245,7 +245,7 @@ theorem isCounterexample_iff_minDegree_ge_three (G : SimpleGraph V) [Fintype V]
     refine ⟨?_, ?_, hcyc⟩
     · by_contra hV
       rw [not_nonempty_iff] at hV
-      haveI : Subsingleton V := ⟨fun a _ => isEmptyElim a⟩
+      have : Subsingleton V := ⟨fun a _ => isEmptyElim a⟩
       rw [minDegree_of_subsingleton] at hmin
       omega
     · intro v
